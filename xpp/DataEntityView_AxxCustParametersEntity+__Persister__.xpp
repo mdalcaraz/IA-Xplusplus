@@ -1,0 +1,342 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxCustParameters_ID(1)
+    
+    // Data source buffers
+    AxxCustParameters m_AxxCustParameters;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxCustParameters'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxCustParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxCustParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxCustParameters');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxCustParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxCustParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxCustParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxCustParameters');
+            // deletes data source [AxxCustParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxCustParameters _axxCustParameters, AxxCustParametersEntity _axxCustParametersEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, Key), _axxCustParameters, fieldnum(AxxCustParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVATNumValidation), _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVATNumValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeDueInvoiceValidationInCreditLimit), _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeDueInvoiceValidationInCreditLimit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeTYPaymModeInCreditLimit), _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeTYPaymModeInCreditLimit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDocRptCurrencyType), _axxCustParameters, fieldnum(AxxCustParameters, AxxDocRptCurrencyType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDirectDeliveryPackingSlipStub), _axxCustParameters, fieldnum(AxxCustParameters, AxxDirectDeliveryPackingSlipStub), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCalcIIBBHeadboardExpenses), _axxCustParameters, fieldnum(AxxCustParameters, AxxCalcIIBBHeadboardExpenses), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateByDocDate), _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateByDocDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVatNumDisableValidationForeign), _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVatNumDisableValidationForeign), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, DefaultOfficialPackingInTransferOrders), _axxCustParameters, fieldnum(AxxCustParameters, DefaultOfficialPackingInTransferOrders), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, MinAmountMiPyMe), _axxCustParameters, fieldnum(AxxCustParameters, MinAmountMiPyMe), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateManual), _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateManual), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCreditInvoiceTransmissionType), _axxCustParameters, fieldnum(AxxCustParameters, AxxCreditInvoiceTransmissionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholding), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholding), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingJournalName), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingJournalName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingEnabledCancPeriod), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingEnabledCancPeriod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingNumSeq), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingNumSeq), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxCustParameters, _axxCustParametersEntity);
+        _axxCustParameters.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxCustParameters _axxCustParameters, AxxCustParametersEntity _axxCustParametersEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, Key), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, Key), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVATNumValidation), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVATNumValidation), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeDueInvoiceValidationInCreditLimit), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeDueInvoiceValidationInCreditLimit), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeTYPaymModeInCreditLimit), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeTYPaymModeInCreditLimit), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxDocRptCurrencyType), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDocRptCurrencyType), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxDirectDeliveryPackingSlipStub), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDirectDeliveryPackingSlipStub), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxCalcIIBBHeadboardExpenses), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCalcIIBBHeadboardExpenses), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, IsExchRateByDocDate), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateByDocDate), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVatNumDisableValidationForeign), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVatNumDisableValidationForeign), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, DefaultOfficialPackingInTransferOrders), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, DefaultOfficialPackingInTransferOrders), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, MinAmountMiPyMe), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, MinAmountMiPyMe), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, IsExchRateManual), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateManual), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxCreditInvoiceTransmissionType), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCreditInvoiceTransmissionType), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholding), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholding), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingJournalName), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingJournalName), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingEnabledCancPeriod), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingEnabledCancPeriod), false);
+        this.mapDataSourceFieldToEntityField(_axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingNumSeq), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingNumSeq), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxCustParameters, _axxCustParametersEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxCustParametersEntity.fromViewDataSource(_dataSourceCtx.id(), _axxCustParameters);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxCustParametersEntity _axxCustParametersEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, Key)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxCustVendVATNumValidation)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxIncludeDueInvoiceValidationInCreditLimit)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxIncludeTYPaymModeInCreditLimit)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxDocRptCurrencyType)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxDirectDeliveryPackingSlipStub)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxCalcIIBBHeadboardExpenses)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, IsExchRateByDocDate)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxCustVendVatNumDisableValidationForeign)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, DefaultOfficialPackingInTransferOrders)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, MinAmountMiPyMe)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, IsExchRateManual)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxCreditInvoiceTransmissionType)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholding)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingJournalName)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingEnabledCancPeriod)))
+        {
+            return true;
+        }
+        if(_axxCustParametersEntity.isFieldSet(fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingNumSeq)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxCustParametersEntity, 'AxxCustParameters', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxCustParametersEntity _axxCustParametersEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxCustParameters _axxCustParameters)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, Key), 'AxxCustParametersEntity.Key', _axxCustParameters, fieldnum(AxxCustParameters, Key), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVATNumValidation), 'AxxCustParametersEntity.AxxCustVendVATNumValidation', _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVATNumValidation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeDueInvoiceValidationInCreditLimit), 'AxxCustParametersEntity.AxxIncludeDueInvoiceValidationInCreditLimit', _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeDueInvoiceValidationInCreditLimit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxIncludeTYPaymModeInCreditLimit), 'AxxCustParametersEntity.AxxIncludeTYPaymModeInCreditLimit', _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeTYPaymModeInCreditLimit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDocRptCurrencyType), 'AxxCustParametersEntity.AxxDocRptCurrencyType', _axxCustParameters, fieldnum(AxxCustParameters, AxxDocRptCurrencyType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxDirectDeliveryPackingSlipStub), 'AxxCustParametersEntity.AxxDirectDeliveryPackingSlipStub', _axxCustParameters, fieldnum(AxxCustParameters, AxxDirectDeliveryPackingSlipStub), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCalcIIBBHeadboardExpenses), 'AxxCustParametersEntity.AxxCalcIIBBHeadboardExpenses', _axxCustParameters, fieldnum(AxxCustParameters, AxxCalcIIBBHeadboardExpenses), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateByDocDate), 'AxxCustParametersEntity.IsExchRateByDocDate', _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateByDocDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCustVendVatNumDisableValidationForeign), 'AxxCustParametersEntity.AxxCustVendVatNumDisableValidationForeign', _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVatNumDisableValidationForeign), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, DefaultOfficialPackingInTransferOrders), 'AxxCustParametersEntity.DefaultOfficialPackingInTransferOrders', _axxCustParameters, fieldnum(AxxCustParameters, DefaultOfficialPackingInTransferOrders), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, MinAmountMiPyMe), 'AxxCustParametersEntity.MinAmountMiPyMe', _axxCustParameters, fieldnum(AxxCustParameters, MinAmountMiPyMe), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, IsExchRateManual), 'AxxCustParametersEntity.IsExchRateManual', _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateManual), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxCreditInvoiceTransmissionType), 'AxxCustParametersEntity.AxxCreditInvoiceTransmissionType', _axxCustParameters, fieldnum(AxxCustParameters, AxxCreditInvoiceTransmissionType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholding), 'AxxCustParametersEntity.AxxTaxWHSelfWithholding', _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholding), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingJournalName), 'AxxCustParametersEntity.AxxTaxWHSelfWithholdingJournalName', _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingJournalName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingEnabledCancPeriod), 'AxxCustParametersEntity.AxxTaxWHSelfWithholdingEnabledCancPeriod', _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingEnabledCancPeriod), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxCustParametersEntity, fieldnum(AxxCustParametersEntity, AxxTaxWHSelfWithholdingNumSeq), 'AxxCustParametersEntity.AxxTaxWHSelfWithholdingNumSeq', _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingNumSeq), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxCustParametersEntity, _dataSourceCtx, _axxCustParameters) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxCustParameters _axxCustParameters, AxxCustParameters _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, Key), _matchingRecord, fieldnum(AxxCustParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVATNumValidation), _matchingRecord, fieldnum(AxxCustParameters, AxxCustVendVATNumValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeDueInvoiceValidationInCreditLimit), _matchingRecord, fieldnum(AxxCustParameters, AxxIncludeDueInvoiceValidationInCreditLimit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxIncludeTYPaymModeInCreditLimit), _matchingRecord, fieldnum(AxxCustParameters, AxxIncludeTYPaymModeInCreditLimit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxDocRptCurrencyType), _matchingRecord, fieldnum(AxxCustParameters, AxxDocRptCurrencyType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxDirectDeliveryPackingSlipStub), _matchingRecord, fieldnum(AxxCustParameters, AxxDirectDeliveryPackingSlipStub), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxCalcIIBBHeadboardExpenses), _matchingRecord, fieldnum(AxxCustParameters, AxxCalcIIBBHeadboardExpenses), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateByDocDate), _matchingRecord, fieldnum(AxxCustParameters, IsExchRateByDocDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxCustVendVatNumDisableValidationForeign), _matchingRecord, fieldnum(AxxCustParameters, AxxCustVendVatNumDisableValidationForeign), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, DefaultOfficialPackingInTransferOrders), _matchingRecord, fieldnum(AxxCustParameters, DefaultOfficialPackingInTransferOrders), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, MinAmountMiPyMe), _matchingRecord, fieldnum(AxxCustParameters, MinAmountMiPyMe), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, IsExchRateManual), _matchingRecord, fieldnum(AxxCustParameters, IsExchRateManual), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxCreditInvoiceTransmissionType), _matchingRecord, fieldnum(AxxCustParameters, AxxCreditInvoiceTransmissionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholding), _matchingRecord, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholding), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingJournalName), _matchingRecord, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingJournalName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingEnabledCancPeriod), _matchingRecord, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingEnabledCancPeriod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxCustParameters, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingNumSeq), _matchingRecord, fieldnum(AxxCustParameters, AxxTaxWHSelfWithholdingNumSeq), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxCustParametersEntity), _axxCustParameters, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxCustParameters_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxCustParameters', m_AxxCustParameters, this.getDataSourceId('AxxCustParameters'), this.getDataSourceRuntimeId('AxxCustParameters'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxCustParameters LookForUniqueKeyMatch_DS1(AxxCustParametersEntity _axxCustParametersEntity, AxxCustParameters _axxCustParameters)
+    {
+        AxxCustParameters axxCustParameters_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxCustParameters_
+        where
+            axxCustParameters_.Key == _axxCustParameters.Key
+        ;
+        
+        if (axxCustParameters_)
+        {
+            return axxCustParameters_;
+        }
+        
+        return axxCustParameters_;
+    }
+
+}
+

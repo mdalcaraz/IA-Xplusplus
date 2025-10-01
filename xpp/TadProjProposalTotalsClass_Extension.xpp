@@ -1,0 +1,38 @@
+/// <summary>
+///    Clase creada para modificacion del tipo de cambio en proyectos de facturas
+///    
+/// </summary>
+[ExtensionOf(classStr(ProjProposalTotals))]
+final class TadProjProposalTotalsClass_Extension
+{
+    /// <summary>
+    /// Calcula el importe final en la tabla temporal
+    /// </summary>
+    public void calc()
+    {
+        next calc();
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        if(projProposalJour.TADFixedExchangeRate > 0  && projProposalJour.CurrencyId != currencyCode ) //USD
+        {
+            balanceMST = balance * projProposalJour.TADFixedExchangeRate;
+        }
+        
+    }
+
+    /// <summary>
+    ///Muestra los nuevos valores
+    /// </summary>
+    /// <param name="fields"> Campo a reemplazar</param>
+    /// <return>Retorna el contenedor modificado</return>
+    public container displayFields(container fields)
+    {
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        container   displayFields2 = next displayFields(fields);
+        if(projProposalJour.TADFixedExchangeRate > 0) //USD
+        {
+            displayFields2 = conPoke(displayFields2, ProjProposalTotals::posExchRate() , (this.balanceMST/this.balance)*100);
+        }
+        return displayFields2;
+    }
+
+}

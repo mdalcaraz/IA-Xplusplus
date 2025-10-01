@@ -1,0 +1,34 @@
+[ExtensionOf(tableStr(TmpTaxTotals))]
+final class TadTmpTaxTotals_Tadeo_Extension
+{
+    void insert()
+    {
+        LedgerJournalTrans ledgerJournalTrans;
+        TaxUncommitted  taxUncommited;
+        TadARSPendingLedgerJournalTableTaxAmount    tadARSPendingLedgerJournalTableTaxAmount;
+        real acumulated = 0,taxAcumulated = 0;
+
+        while select firstonly ledgerJournalTrans where ledgerJournalTrans.JournalNum == this.JournalNum &&
+            ledgerJournalTrans.AccountType == LedgerJournalACType::Ledger
+        {
+
+            while select taxUncommited where taxUncommited.InvoiceId == ledgerJournalTrans.Invoice && taxUncommited.TaxCode == this.TaxCode
+            {
+                acumulated +=  taxUncommited.SourceBaseAmountCur;
+            }
+
+            while select tadARSPendingLedgerJournalTableTaxAmount
+                where tadARSPendingLedgerJournalTableTaxAmount.OriLedgerJournalTransJournalNum == ledgerJournalTrans.JournalNum &&
+            tadARSPendingLedgerJournalTableTaxAmount.TaxCode == this.TaxCode
+            {
+                taxAcumulated += tadARSPendingLedgerJournalTableTaxAmount.TaxRegulationAmountCur;
+            }
+
+
+        }
+        this.TadSourceBaseAmountCur = acumulated;
+        this.TadSourceRegulateAmountARS = taxAcumulated;
+        next insert();
+    }
+
+}

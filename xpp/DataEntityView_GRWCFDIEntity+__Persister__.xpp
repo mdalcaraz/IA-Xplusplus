@@ -1,0 +1,556 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.EInvoiceJour_MX_ID(1)
+    
+    // Data source buffers
+    EInvoiceJour_MX m_EInvoiceJour_MX;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('EInvoiceJour_MX'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [EInvoiceJour_MX]
+            if(!this.preSaveDataSource(_entityCtx, 'EInvoiceJour_MX'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('EInvoiceJour_MX');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [EInvoiceJour_MX].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [EInvoiceJour_MX]
+            if(!this.preSaveDataSource(_entityCtx, 'EInvoiceJour_MX'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('EInvoiceJour_MX');
+            // deletes data source [EInvoiceJour_MX].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, GRWCFDIEntity _gRWCFDIEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationCode), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationYear), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationYear), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CertificateSubject), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CertificateSubject), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDI), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDI), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelationId), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelationId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelDate), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelKeyName), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelKeyName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICertificateNumber), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICertificateNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIConfirmNumber), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIConfirmNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDateTimeStamp), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDateTimeStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDocType), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDocType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIForeignTrade), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIForeignTrade), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIIncotermCode), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIIncotermCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageStatus), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageType), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDINumRegIdTrib), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDINumRegIdTrib), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIOriginalString), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIOriginalString), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIPurpose), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIResponse), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIResponse), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATCertificateNumber), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATCertificateNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATStamp), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIShippingReason), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIShippingReason), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISourceCertificate_MX), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISourceCertificate_MX), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStamp), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStatus), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIUUID), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIVersion), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIVersion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, FiscalAddress), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, FiscalAddress), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, ForeignTaxRegistration), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, ForeignTaxRegistration), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceDateTime), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceFolio), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceFolio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceSeries), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceSeries), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, IsReturn), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, IsReturn), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, KeyVaultCertificateRef), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, KeyVaultCertificateRef), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMethod), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMode), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PrintInMST), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PrintInMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefRecId), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefTableId), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefTableId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Series), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Series), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, UseAdvCertificateStore), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, UseAdvCertificateStore), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Version), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Version), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, XMLDoc), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, XMLDoc), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _eInvoiceJour_MX, _gRWCFDIEntity);
+        _eInvoiceJour_MX.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, GRWCFDIEntity _gRWCFDIEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationCode), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationCode), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationYear), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationYear), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CertificateSubject), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CertificateSubject), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDI), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDI), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelationId), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelationId), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelDate), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelDate), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelKeyName), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelKeyName), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICertificateNumber), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICertificateNumber), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIConfirmNumber), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIConfirmNumber), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDateTimeStamp), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDateTimeStamp), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDocType), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDocType), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIForeignTrade), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIForeignTrade), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIIncotermCode), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIIncotermCode), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageStatus), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageStatus), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageType), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageType), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDINumRegIdTrib), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDINumRegIdTrib), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIOriginalString), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIOriginalString), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIPurpose), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIResponse), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIResponse), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATCertificateNumber), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATCertificateNumber), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATStamp), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATStamp), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIShippingReason), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIShippingReason), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISourceCertificate_MX), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISourceCertificate_MX), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStamp), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStamp), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStatus), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStatus), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIUUID), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIVersion), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIVersion), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, FiscalAddress), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, FiscalAddress), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, ForeignTaxRegistration), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, ForeignTaxRegistration), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceDateTime), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceDateTime), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceFolio), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceFolio), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceSeries), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceSeries), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, IsReturn), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, IsReturn), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, KeyVaultCertificateRef), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, KeyVaultCertificateRef), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMethod), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PrintInMST), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PrintInMST), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefRecId), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefRecId), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefTableId), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefTableId), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Series), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Series), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, UseAdvCertificateStore), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, UseAdvCertificateStore), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Version), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Version), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, XMLDoc), _gRWCFDIEntity, fieldnum(GRWCFDIEntity, XMLDoc), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _eInvoiceJour_MX, _gRWCFDIEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCFDIEntity.fromViewDataSource(_dataSourceCtx.id(), _eInvoiceJour_MX);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWCFDIEntity _gRWCFDIEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, AuthorizationCode)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, AuthorizationYear)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CertificateSubject)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDI)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDICancelationId)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDICancelDate)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDICancelKeyName)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDICertificateNumber)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIConfirmNumber)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIDateTimeStamp)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIDocType)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIForeignTrade)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIIncotermCode)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIMessageStatus)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIMessageType)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDINumRegIdTrib)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIOriginalString)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIPurpose)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIResponse)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDISATCertificateNumber)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDISATStamp)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIShippingReason)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDISourceCertificate_MX)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIStamp)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIStatus)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIUUID)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, CFDIVersion)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, FiscalAddress)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, ForeignTaxRegistration)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, InvoiceDateTime)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, InvoiceFolio)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, InvoiceSeries)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, IsReturn)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, KeyVaultCertificateRef)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, PaymMethod)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, PaymMode)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, PrintInMST)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, RefRecId)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, RefTableId)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, Series)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, UseAdvCertificateStore)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, Version)))
+        {
+            return true;
+        }
+        if(_gRWCFDIEntity.isFieldSet(fieldnum(GRWCFDIEntity, XMLDoc)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCFDIEntity, 'EInvoiceJour_MX', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWCFDIEntity _gRWCFDIEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationCode), 'GRWCFDIEntity.AuthorizationCode', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, AuthorizationYear), 'GRWCFDIEntity.AuthorizationYear', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationYear), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CertificateSubject), 'GRWCFDIEntity.CertificateSubject', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CertificateSubject), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDI), 'GRWCFDIEntity.CFDI', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDI), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelationId), 'GRWCFDIEntity.CFDICancelationId', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelationId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelDate), 'GRWCFDIEntity.CFDICancelDate', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICancelKeyName), 'GRWCFDIEntity.CFDICancelKeyName', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelKeyName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDICertificateNumber), 'GRWCFDIEntity.CFDICertificateNumber', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICertificateNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIConfirmNumber), 'GRWCFDIEntity.CFDIConfirmNumber', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIConfirmNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDateTimeStamp), 'GRWCFDIEntity.CFDIDateTimeStamp', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDateTimeStamp), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIDocType), 'GRWCFDIEntity.CFDIDocType', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDocType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIForeignTrade), 'GRWCFDIEntity.CFDIForeignTrade', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIForeignTrade), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIIncotermCode), 'GRWCFDIEntity.CFDIIncotermCode', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIIncotermCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageStatus), 'GRWCFDIEntity.CFDIMessageStatus', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageStatus), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIMessageType), 'GRWCFDIEntity.CFDIMessageType', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDINumRegIdTrib), 'GRWCFDIEntity.CFDINumRegIdTrib', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDINumRegIdTrib), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIOriginalString), 'GRWCFDIEntity.CFDIOriginalString', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIOriginalString), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIPurpose), 'GRWCFDIEntity.CFDIPurpose', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIResponse), 'GRWCFDIEntity.CFDIResponse', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIResponse), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATCertificateNumber), 'GRWCFDIEntity.CFDISATCertificateNumber', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATCertificateNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISATStamp), 'GRWCFDIEntity.CFDISATStamp', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATStamp), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIShippingReason), 'GRWCFDIEntity.CFDIShippingReason', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIShippingReason), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDISourceCertificate_MX), 'GRWCFDIEntity.CFDISourceCertificate_MX', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISourceCertificate_MX), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStamp), 'GRWCFDIEntity.CFDIStamp', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStamp), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIStatus), 'GRWCFDIEntity.CFDIStatus', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStatus), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIUUID), 'GRWCFDIEntity.CFDIUUID', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, CFDIVersion), 'GRWCFDIEntity.CFDIVersion', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIVersion), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, FiscalAddress), 'GRWCFDIEntity.FiscalAddress', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, FiscalAddress), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, ForeignTaxRegistration), 'GRWCFDIEntity.ForeignTaxRegistration', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, ForeignTaxRegistration), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceDateTime), 'GRWCFDIEntity.InvoiceDateTime', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceDateTime), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceFolio), 'GRWCFDIEntity.InvoiceFolio', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceFolio), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, InvoiceSeries), 'GRWCFDIEntity.InvoiceSeries', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceSeries), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, IsReturn), 'GRWCFDIEntity.IsReturn', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, IsReturn), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, KeyVaultCertificateRef), 'GRWCFDIEntity.KeyVaultCertificateRef', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, KeyVaultCertificateRef), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMethod), 'GRWCFDIEntity.PaymMethod', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PaymMode), 'GRWCFDIEntity.PaymMode', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, PrintInMST), 'GRWCFDIEntity.PrintInMST', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PrintInMST), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefRecId), 'GRWCFDIEntity.RefRecId', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, RefTableId), 'GRWCFDIEntity.RefTableId', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefTableId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Series), 'GRWCFDIEntity.Series', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Series), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, UseAdvCertificateStore), 'GRWCFDIEntity.UseAdvCertificateStore', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, UseAdvCertificateStore), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, Version), 'GRWCFDIEntity.Version', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Version), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCFDIEntity, fieldnum(GRWCFDIEntity, XMLDoc), 'GRWCFDIEntity.XMLDoc', _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, XMLDoc), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCFDIEntity, _dataSourceCtx, _eInvoiceJour_MX) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, EInvoiceJour_MX _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationCode), _matchingRecord, fieldnum(EInvoiceJour_MX, AuthorizationCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, AuthorizationYear), _matchingRecord, fieldnum(EInvoiceJour_MX, AuthorizationYear), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CertificateSubject), _matchingRecord, fieldnum(EInvoiceJour_MX, CertificateSubject), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDI), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDI), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelationId), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDICancelationId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelDate), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDICancelDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICancelKeyName), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDICancelKeyName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDICertificateNumber), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDICertificateNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIConfirmNumber), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIConfirmNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDateTimeStamp), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIDateTimeStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIDocType), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIDocType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIForeignTrade), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIForeignTrade), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIIncotermCode), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIIncotermCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageStatus), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIMessageStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIMessageType), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIMessageType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDINumRegIdTrib), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDINumRegIdTrib), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIOriginalString), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIOriginalString), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIPurpose), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIResponse), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIResponse), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATCertificateNumber), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDISATCertificateNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISATStamp), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDISATStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIShippingReason), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIShippingReason), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDISourceCertificate_MX), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDISourceCertificate_MX), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStamp), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIStamp), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIStatus), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIVersion), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIVersion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, FiscalAddress), _matchingRecord, fieldnum(EInvoiceJour_MX, FiscalAddress), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, ForeignTaxRegistration), _matchingRecord, fieldnum(EInvoiceJour_MX, ForeignTaxRegistration), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceDateTime), _matchingRecord, fieldnum(EInvoiceJour_MX, InvoiceDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceFolio), _matchingRecord, fieldnum(EInvoiceJour_MX, InvoiceFolio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, InvoiceSeries), _matchingRecord, fieldnum(EInvoiceJour_MX, InvoiceSeries), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, IsReturn), _matchingRecord, fieldnum(EInvoiceJour_MX, IsReturn), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, KeyVaultCertificateRef), _matchingRecord, fieldnum(EInvoiceJour_MX, KeyVaultCertificateRef), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), _matchingRecord, fieldnum(EInvoiceJour_MX, PaymMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), _matchingRecord, fieldnum(EInvoiceJour_MX, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PrintInMST), _matchingRecord, fieldnum(EInvoiceJour_MX, PrintInMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefRecId), _matchingRecord, fieldnum(EInvoiceJour_MX, RefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefTableId), _matchingRecord, fieldnum(EInvoiceJour_MX, RefTableId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Series), _matchingRecord, fieldnum(EInvoiceJour_MX, Series), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, UseAdvCertificateStore), _matchingRecord, fieldnum(EInvoiceJour_MX, UseAdvCertificateStore), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, Version), _matchingRecord, fieldnum(EInvoiceJour_MX, Version), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, XMLDoc), _matchingRecord, fieldnum(EInvoiceJour_MX, XMLDoc), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCFDIEntity), _eInvoiceJour_MX, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceJour_MX_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LedgerBasic'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'EInvoiceJour_MX', m_EInvoiceJour_MX, this.getDataSourceId('EInvoiceJour_MX'), this.getDataSourceRuntimeId('EInvoiceJour_MX'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private EInvoiceJour_MX LookForUniqueKeyMatch_DS1(GRWCFDIEntity _gRWCFDIEntity, EInvoiceJour_MX _eInvoiceJour_MX)
+    {
+        EInvoiceJour_MX eInvoiceJour_MX_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                eInvoiceJour_MX_
+        where
+            eInvoiceJour_MX_.RecId == _eInvoiceJour_MX.RecId
+        ;
+        
+        if (eInvoiceJour_MX_)
+        {
+            return eInvoiceJour_MX_;
+        }
+        
+        return eInvoiceJour_MX_;
+    }
+
+}
+

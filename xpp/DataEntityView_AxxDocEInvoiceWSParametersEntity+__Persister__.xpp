@@ -1,0 +1,484 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxDocEInvoiceWSParameters_ID(1)
+    
+    // Data source buffers
+    AxxDocEInvoiceWSParameters m_AxxDocEInvoiceWSParameters;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxDocEInvoiceWSParameters'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocEInvoiceWSParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocEInvoiceWSParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocEInvoiceWSParameters');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxDocEInvoiceWSParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocEInvoiceWSParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocEInvoiceWSParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocEInvoiceWSParameters');
+            // deletes data source [AxxDocEInvoiceWSParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocEInvoiceWSParameters _axxDocEInvoiceWSParameters, AxxDocEInvoiceWSParametersEntity _axxDocEInvoiceWSParametersEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, AdditionalConfig), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, AdditionalConfig), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateDueDate), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateFile), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificatePass), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificatePass), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateUser), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Description), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EDocumentType), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EDocumentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EnableForeingCurrencyForLocalInvoice), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EnableForeingCurrencyForLocalInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogPath), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogPath), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogSave), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogSave), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, PathLogin), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, PathLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProviderId), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProviderId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyDomain), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyDomain), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyPassword), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyPassword), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyUser), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, RoundingDifferenceAllowedTotal), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, RoundingDifferenceAllowedTotal), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceId), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ShowLogInsteadSend), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ShowLogInsteadSend), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SignAlgorithmType), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SignAlgorithmType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestMethod), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestTemplate), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Url), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Url), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlLogin), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UseProxy), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UseProxy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, TimeOut), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, TimeOut), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EToken), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EToken), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ECertificateStr), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ECertificateStr), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditInvoiceTransmissionType), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditInvoiceTransmissionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ValidateReprocess), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ValidateReprocess), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, WSSecurityProtocolType), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, WSSecurityProtocolType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditBankAccountId), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditBankAccountId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, MinAmountAFIP), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, MinAmountAFIP), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceName), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlQR), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlQR), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxDocEInvoiceWSParameters, _axxDocEInvoiceWSParametersEntity);
+        _axxDocEInvoiceWSParameters.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocEInvoiceWSParameters _axxDocEInvoiceWSParameters, AxxDocEInvoiceWSParametersEntity _axxDocEInvoiceWSParametersEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, AdditionalConfig), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, AdditionalConfig), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateDueDate), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateDueDate), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateFile), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateFile), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificatePass), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificatePass), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateUser), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateUser), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Description), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EDocumentType), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EDocumentType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EnableForeingCurrencyForLocalInvoice), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EnableForeingCurrencyForLocalInvoice), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogPath), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogPath), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogSave), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogSave), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, PathLogin), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, PathLogin), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProviderId), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProviderId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyDomain), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyDomain), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyPassword), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyPassword), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyUser), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyUser), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, RoundingDifferenceAllowedTotal), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, RoundingDifferenceAllowedTotal), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceId), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ShowLogInsteadSend), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ShowLogInsteadSend), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SignAlgorithmType), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SignAlgorithmType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestMethod), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestMethod), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestTemplate), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestTemplate), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Url), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Url), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlLogin), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlLogin), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UseProxy), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UseProxy), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, TimeOut), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, TimeOut), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EToken), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EToken), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ECertificateStr), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ECertificateStr), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditInvoiceTransmissionType), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditInvoiceTransmissionType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ValidateReprocess), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ValidateReprocess), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, WSSecurityProtocolType), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, WSSecurityProtocolType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditBankAccountId), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditBankAccountId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, MinAmountAFIP), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, MinAmountAFIP), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceName), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceName), false);
+        this.mapDataSourceFieldToEntityField(_axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlQR), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlQR), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxDocEInvoiceWSParameters, _axxDocEInvoiceWSParametersEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxDocEInvoiceWSParametersEntity.fromViewDataSource(_dataSourceCtx.id(), _axxDocEInvoiceWSParameters);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxDocEInvoiceWSParametersEntity _axxDocEInvoiceWSParametersEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, AdditionalConfig)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateDueDate)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateFile)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CertificatePass)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateUser)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, Description)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, EDocumentType)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, EnableForeingCurrencyForLocalInvoice)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, LogPath)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, LogSave)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, PathLogin)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ProviderId)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyDomain)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyPassword)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyUser)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, RoundingDifferenceAllowedTotal)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceId)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ShowLogInsteadSend)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, SignAlgorithmType)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestMethod)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestTemplate)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, Url)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, UrlLogin)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, UseProxy)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, TimeOut)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, EToken)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ECertificateStr)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CreditInvoiceTransmissionType)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ValidateReprocess)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, WSSecurityProtocolType)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, CreditBankAccountId)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, MinAmountAFIP)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceName)))
+        {
+            return true;
+        }
+        if(_axxDocEInvoiceWSParametersEntity.isFieldSet(fieldnum(AxxDocEInvoiceWSParametersEntity, UrlQR)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxDocEInvoiceWSParametersEntity, 'AxxDocEInvoiceWSParameters', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxDocEInvoiceWSParametersEntity _axxDocEInvoiceWSParametersEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocEInvoiceWSParameters _axxDocEInvoiceWSParameters)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, AdditionalConfig), 'AxxDocEInvoiceWSParametersEntity.AdditionalConfig', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, AdditionalConfig), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateDueDate), 'AxxDocEInvoiceWSParametersEntity.CertificateDueDate', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateDueDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateFile), 'AxxDocEInvoiceWSParametersEntity.CertificateFile', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateFile), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificatePass), 'AxxDocEInvoiceWSParametersEntity.CertificatePass', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificatePass), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CertificateUser), 'AxxDocEInvoiceWSParametersEntity.CertificateUser', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateUser), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Description), 'AxxDocEInvoiceWSParametersEntity.Description', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EDocumentType), 'AxxDocEInvoiceWSParametersEntity.EDocumentType', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EDocumentType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EnableForeingCurrencyForLocalInvoice), 'AxxDocEInvoiceWSParametersEntity.EnableForeingCurrencyForLocalInvoice', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EnableForeingCurrencyForLocalInvoice), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogPath), 'AxxDocEInvoiceWSParametersEntity.LogPath', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogPath), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, LogSave), 'AxxDocEInvoiceWSParametersEntity.LogSave', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogSave), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, PathLogin), 'AxxDocEInvoiceWSParametersEntity.PathLogin', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, PathLogin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProviderId), 'AxxDocEInvoiceWSParametersEntity.ProviderId', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProviderId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyDomain), 'AxxDocEInvoiceWSParametersEntity.ProxyDomain', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyDomain), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyPassword), 'AxxDocEInvoiceWSParametersEntity.ProxyPassword', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyPassword), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ProxyUser), 'AxxDocEInvoiceWSParametersEntity.ProxyUser', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyUser), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, RoundingDifferenceAllowedTotal), 'AxxDocEInvoiceWSParametersEntity.RoundingDifferenceAllowedTotal', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, RoundingDifferenceAllowedTotal), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceId), 'AxxDocEInvoiceWSParametersEntity.ServiceId', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ShowLogInsteadSend), 'AxxDocEInvoiceWSParametersEntity.ShowLogInsteadSend', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ShowLogInsteadSend), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SignAlgorithmType), 'AxxDocEInvoiceWSParametersEntity.SignAlgorithmType', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SignAlgorithmType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestMethod), 'AxxDocEInvoiceWSParametersEntity.SOAPRequestMethod', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestMethod), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, SOAPRequestTemplate), 'AxxDocEInvoiceWSParametersEntity.SOAPRequestTemplate', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestTemplate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, Url), 'AxxDocEInvoiceWSParametersEntity.Url', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Url), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlLogin), 'AxxDocEInvoiceWSParametersEntity.UrlLogin', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlLogin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UseProxy), 'AxxDocEInvoiceWSParametersEntity.UseProxy', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UseProxy), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, TimeOut), 'AxxDocEInvoiceWSParametersEntity.TimeOut', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, TimeOut), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, EToken), 'AxxDocEInvoiceWSParametersEntity.EToken', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EToken), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ECertificateStr), 'AxxDocEInvoiceWSParametersEntity.ECertificateStr', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ECertificateStr), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditInvoiceTransmissionType), 'AxxDocEInvoiceWSParametersEntity.CreditInvoiceTransmissionType', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditInvoiceTransmissionType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ValidateReprocess), 'AxxDocEInvoiceWSParametersEntity.ValidateReprocess', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ValidateReprocess), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, WSSecurityProtocolType), 'AxxDocEInvoiceWSParametersEntity.WSSecurityProtocolType', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, WSSecurityProtocolType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, CreditBankAccountId), 'AxxDocEInvoiceWSParametersEntity.CreditBankAccountId', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditBankAccountId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, MinAmountAFIP), 'AxxDocEInvoiceWSParametersEntity.MinAmountAFIP', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, MinAmountAFIP), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, ServiceName), 'AxxDocEInvoiceWSParametersEntity.ServiceName', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceName), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocEInvoiceWSParametersEntity, fieldnum(AxxDocEInvoiceWSParametersEntity, UrlQR), 'AxxDocEInvoiceWSParametersEntity.UrlQR', _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlQR), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxDocEInvoiceWSParametersEntity, _dataSourceCtx, _axxDocEInvoiceWSParameters) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocEInvoiceWSParameters _axxDocEInvoiceWSParameters, AxxDocEInvoiceWSParameters _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, AdditionalConfig), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, AdditionalConfig), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateDueDate), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CertificateDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateFile), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CertificateFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificatePass), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CertificatePass), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CertificateUser), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CertificateUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Description), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EDocumentType), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, EDocumentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EnableForeingCurrencyForLocalInvoice), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, EnableForeingCurrencyForLocalInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogPath), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, LogPath), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, LogSave), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, LogSave), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, PathLogin), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, PathLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProviderId), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ProviderId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyDomain), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ProxyDomain), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyPassword), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ProxyPassword), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ProxyUser), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ProxyUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, RoundingDifferenceAllowedTotal), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, RoundingDifferenceAllowedTotal), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceId), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ShowLogInsteadSend), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ShowLogInsteadSend), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SignAlgorithmType), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, SignAlgorithmType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestMethod), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestTemplate), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, SOAPRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, Url), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, Url), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlLogin), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, UrlLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UseProxy), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, UseProxy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, TimeOut), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, TimeOut), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, EToken), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, EToken), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ECertificateStr), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ECertificateStr), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditInvoiceTransmissionType), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CreditInvoiceTransmissionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ValidateReprocess), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ValidateReprocess), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, WSSecurityProtocolType), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, WSSecurityProtocolType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, CreditBankAccountId), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, CreditBankAccountId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, MinAmountAFIP), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, MinAmountAFIP), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, ServiceName), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, ServiceName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocEInvoiceWSParameters, fieldnum(AxxDocEInvoiceWSParameters, UrlQR), _matchingRecord, fieldnum(AxxDocEInvoiceWSParameters, UrlQR), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxDocEInvoiceWSParametersEntity), _axxDocEInvoiceWSParameters, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocEInvoiceWSParameters_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxDocEInvoiceWSParameters', m_AxxDocEInvoiceWSParameters, this.getDataSourceId('AxxDocEInvoiceWSParameters'), this.getDataSourceRuntimeId('AxxDocEInvoiceWSParameters'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxDocEInvoiceWSParameters LookForUniqueKeyMatch_DS1(AxxDocEInvoiceWSParametersEntity _axxDocEInvoiceWSParametersEntity, AxxDocEInvoiceWSParameters _axxDocEInvoiceWSParameters)
+    {
+        AxxDocEInvoiceWSParameters axxDocEInvoiceWSParameters_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxDocEInvoiceWSParameters_
+        where
+            axxDocEInvoiceWSParameters_.ServiceId == _axxDocEInvoiceWSParameters.ServiceId && axxDocEInvoiceWSParameters_.EDocumentType == _axxDocEInvoiceWSParameters.EDocumentType
+        ;
+        
+        if (axxDocEInvoiceWSParameters_)
+        {
+            return axxDocEInvoiceWSParameters_;
+        }
+        
+        return axxDocEInvoiceWSParameters_;
+    }
+
+}
+

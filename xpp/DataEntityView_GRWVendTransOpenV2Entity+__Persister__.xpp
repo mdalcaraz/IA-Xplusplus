@@ -1,0 +1,290 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.GRWVendTransOpenAllView_ID(1)
+    
+    // Data source buffers
+    GRWVendTransOpenAllView m_GRWVendTransOpenAllView;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWVendTransOpenAllView'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWVendTransOpenAllView _gRWVendTransOpenAllView, GRWVendTransOpenV2Entity _gRWVendTransOpenV2Entity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AccountNum), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AmountCur), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AmountMST), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, BankAccountID), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, BankAccountNum), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, CurrencyCode), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, DueDate), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, ExchRate), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Invoice), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, OffsetAccountLedgerAccountNum), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, OffsetAccountLedgerAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, PaymMode), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, PaymReference), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymReference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, TransDate), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, TransDatePayment), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDatePayment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Txt), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Txt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Voucher), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Voucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, WorkflowApprovalStatusNone), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, WorkflowApprovalStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Company), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Company), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWVendTransOpenAllView, _gRWVendTransOpenV2Entity);
+        _gRWVendTransOpenAllView.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWVendTransOpenAllView_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWVendTransOpenAllView _gRWVendTransOpenAllView, GRWVendTransOpenV2Entity _gRWVendTransOpenV2Entity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AccountNum), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AccountNum), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountCur), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AmountCur), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountMST), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, AmountMST), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountID), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, BankAccountID), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountNum), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, BankAccountNum), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, CurrencyCode), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, DueDate), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, DueDate), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, ExchRate), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, ExchRate), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Invoice), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Invoice), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, OffsetAccountLedgerAccountNum), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, OffsetAccountLedgerAccountNum), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymMode), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymReference), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, PaymReference), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDate), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDatePayment), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, TransDatePayment), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Txt), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Txt), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Voucher), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Voucher), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, WorkflowApprovalStatus), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, WorkflowApprovalStatusNone), false);
+        this.mapDataSourceFieldToEntityField(_gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Company), _gRWVendTransOpenV2Entity, fieldnum(GRWVendTransOpenV2Entity, Company), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWVendTransOpenAllView, _gRWVendTransOpenV2Entity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWVendTransOpenV2Entity.fromViewDataSource(_dataSourceCtx.id(), _gRWVendTransOpenAllView);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWVendTransOpenAllView_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWVendTransOpenAllView_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWVendTransOpenV2Entity _gRWVendTransOpenV2Entity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, AccountNum)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, AmountCur)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, AmountMST)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, BankAccountID)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, BankAccountNum)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, DueDate)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, ExchRate)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, Invoice)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, OffsetAccountLedgerAccountNum)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, PaymMode)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, PaymReference)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, TransDate)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, TransDatePayment)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, Txt)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, Voucher)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, WorkflowApprovalStatusNone)))
+        {
+            return true;
+        }
+        if(_gRWVendTransOpenV2Entity.isFieldSet(fieldnum(GRWVendTransOpenV2Entity, Company)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWVendTransOpenV2Entity, 'GRWVendTransOpenAllView', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWVendTransOpenAllView_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWVendTransOpenAllView _gRWVendTransOpenAllView, GRWVendTransOpenAllView _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AccountNum), _matchingRecord, fieldnum(GRWVendTransOpenAllView, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountCur), _matchingRecord, fieldnum(GRWVendTransOpenAllView, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, AmountMST), _matchingRecord, fieldnum(GRWVendTransOpenAllView, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountID), _matchingRecord, fieldnum(GRWVendTransOpenAllView, BankAccountID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, BankAccountNum), _matchingRecord, fieldnum(GRWVendTransOpenAllView, BankAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, CurrencyCode), _matchingRecord, fieldnum(GRWVendTransOpenAllView, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, DueDate), _matchingRecord, fieldnum(GRWVendTransOpenAllView, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, ExchRate), _matchingRecord, fieldnum(GRWVendTransOpenAllView, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Invoice), _matchingRecord, fieldnum(GRWVendTransOpenAllView, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, OffsetAccountLedgerAccountNum), _matchingRecord, fieldnum(GRWVendTransOpenAllView, OffsetAccountLedgerAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymMode), _matchingRecord, fieldnum(GRWVendTransOpenAllView, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, PaymReference), _matchingRecord, fieldnum(GRWVendTransOpenAllView, PaymReference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDate), _matchingRecord, fieldnum(GRWVendTransOpenAllView, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, TransDatePayment), _matchingRecord, fieldnum(GRWVendTransOpenAllView, TransDatePayment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Txt), _matchingRecord, fieldnum(GRWVendTransOpenAllView, Txt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Voucher), _matchingRecord, fieldnum(GRWVendTransOpenAllView, Voucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, WorkflowApprovalStatus), _matchingRecord, fieldnum(GRWVendTransOpenAllView, WorkflowApprovalStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWVendTransOpenAllView, fieldnum(GRWVendTransOpenAllView, Company), _matchingRecord, fieldnum(GRWVendTransOpenAllView, Company), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWVendTransOpenV2Entity), _gRWVendTransOpenAllView, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWVendTransOpenAllView_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'GRWVendTransOpenAllView', m_GRWVendTransOpenAllView, this.getDataSourceId('GRWVendTransOpenAllView'), this.getDataSourceRuntimeId('GRWVendTransOpenAllView'), false/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private GRWVendTransOpenAllView LookForUniqueKeyMatch_DS1(GRWVendTransOpenV2Entity _gRWVendTransOpenV2Entity, GRWVendTransOpenAllView _gRWVendTransOpenAllView)
+    {
+        GRWVendTransOpenAllView gRWVendTransOpenAllView_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWVendTransOpenAllView_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                AccountNum, AmountCur, AmountMST, BankAccountID, BankAccountNum, CurrencyCode, DueDate, ExchRate, Invoice, OffsetAccountLedgerAccountNum, PaymMode, PaymReference, TransDate, TransDatePayment, Txt, Voucher, WorkflowApprovalStatus, Company
+            from
+                gRWVendTransOpenAllView_
+        where
+            gRWVendTransOpenAllView_.RecId == _gRWVendTransOpenAllView.RecId
+        ;
+        
+        if (gRWVendTransOpenAllView_)
+        {
+            return gRWVendTransOpenAllView_;
+        }
+        
+        return gRWVendTransOpenAllView_;
+    }
+
+}
+

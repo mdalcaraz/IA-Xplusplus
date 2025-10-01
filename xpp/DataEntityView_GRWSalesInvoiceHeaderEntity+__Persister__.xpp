@@ -1,0 +1,1080 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.CustInvoiceJour_ID(1)
+    #define.SalesTable_ID(2)
+    #define.HcmWorker_ID(3)
+    #define.LogisticsPostalAddressBaseEntity_ID(4)
+    #define.CustInvoiceJourTotalTaxAmountView_ID(5)
+    #define.EInvoiceJour_MX_ID(6)
+    #define.CustTrans_ID(7)
+    #define.CustTable_ID(8)
+    
+    // Data source buffers
+    CustInvoiceJour m_CustInvoiceJour;
+    SalesTable m_SalesTable;
+    HcmWorker m_HcmWorker;
+    LogisticsPostalAddressBaseEntity m_LogisticsPostalAddressBaseEntity;
+    CustInvoiceJourTotalTaxAmountView m_CustInvoiceJourTotalTaxAmountView;
+    EInvoiceJour_MX m_EInvoiceJour_MX;
+    CustTrans m_CustTrans;
+    CustTable m_CustTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustInvoiceJour'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('SalesTable'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('HcmWorker'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('LogisticsPostalAddressBaseEntity'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustInvoiceJourTotalTaxAmountView'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('EInvoiceJour_MX'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustTrans'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJour _custInvoiceJour, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceNumber), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceDate), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalInvoiceAmount), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAmount), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CurrencyCode), _custInvoiceJour, fieldnum(CustInvoiceJour, CurrencyCode), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalTaxAmount), _custInvoiceJour, fieldnum(CustInvoiceJour, SumTax), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalChargeAmount), _custInvoiceJour, fieldnum(CustInvoiceJour, SumMarkup), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalDiscountCustomerGroupCode), _custInvoiceJour, fieldnum(CustInvoiceJour, EndDisc), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceCustomerAccountNumber), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAccount), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DueDate), _custInvoiceJour, fieldnum(CustInvoiceJour, DueDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, ExchRate), _custInvoiceJour, fieldnum(CustInvoiceJour, ExchRate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesBalance), _custInvoiceJour, fieldnum(CustInvoiceJour, SalesBalance), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _custInvoiceJour, _gRWSalesInvoiceHeaderEntity);
+            _custInvoiceJour.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, SalesTable _salesTable, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, ContactPersonId), _salesTable, fieldnum(SalesTable, ContactPersonId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CustomersOrderReference), _salesTable, fieldnum(SalesTable, CustomerRef), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryModeCode), _salesTable, fieldnum(SalesTable, DlvMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryTermsCode), _salesTable, fieldnum(SalesTable, DlvTerm), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymentTermsName), _salesTable, fieldnum(SalesTable, Payment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderNumber), _salesTable, fieldnum(SalesTable, SalesId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _salesTable, _gRWSalesInvoiceHeaderEntity);
+        _salesTable.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS3(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, HcmWorker _hcmWorker, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderResponsiblePersonnelNumber), _hcmWorker, fieldnum(HcmWorker, PersonnelNumber), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _hcmWorker, _gRWSalesInvoiceHeaderEntity);
+        _hcmWorker.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS4(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, LogisticsPostalAddressBaseEntity _logisticsPostalAddressBaseEntity, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _logisticsPostalAddressBaseEntity, _gRWSalesInvoiceHeaderEntity);
+        _logisticsPostalAddressBaseEntity.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS5(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJourTotalTaxAmountView _custInvoiceJourTotalTaxAmountView, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _custInvoiceJourTotalTaxAmountView, _gRWSalesInvoiceHeaderEntity);
+        _custInvoiceJourTotalTaxAmountView.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS6(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CFDIUUID), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CFDIPurpose), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymMode), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymMethod), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _eInvoiceJour_MX, _gRWSalesInvoiceHeaderEntity);
+        _eInvoiceJour_MX.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS7(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DocumentNum), _custTrans, fieldnum(CustTrans, DocumentNum), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _custTrans, _gRWSalesInvoiceHeaderEntity);
+            _custTrans.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS8(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTable _custTable, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SegmentId), _custTable, fieldnum(CustTable, SegmentId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SubsegmentId), _custTable, fieldnum(CustTable, SubsegmentId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, Alias1), _custTable, fieldnum(CustTable, GRWAlias1), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, Alias2), _custTable, fieldnum(CustTable, GRWAlias2), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CCVL), _custTable, fieldnum(CustTable, GRWCCVL), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, INDV), _custTable, fieldnum(CustTable, GRWINDV), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SIIC), _custTable, fieldnum(CustTable, GRWSIIC), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, VALM), _custTable, fieldnum(CustTable, GRWVALM), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _custTable, _gRWSalesInvoiceHeaderEntity);
+            _custTable.trackFieldExternallySet(false);
+        }
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustInvoiceJour_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #SalesTable_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #HcmWorker_ID:
+                this.mapToDataSource_DS3(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LogisticsPostalAddressBaseEntity_ID:
+                this.mapToDataSource_DS4(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceJourTotalTaxAmountView_ID:
+                this.mapToDataSource_DS5(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #EInvoiceJour_MX_ID:
+                this.mapToDataSource_DS6(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTrans_ID:
+                this.mapToDataSource_DS7(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTable_ID:
+                this.mapToDataSource_DS8(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJour _custInvoiceJour, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceId), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceNumber), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceDate), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceDate), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAmount), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalInvoiceAmount), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, CurrencyCode), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, SumTax), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalTaxAmount), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, SumMarkup), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalChargeAmount), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, EndDisc), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, TotalDiscountCustomerGroupCode), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAccount), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceCustomerAccountNumber), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, DueDate), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DueDate), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, ExchRate), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, ExchRate), false);
+        this.mapDataSourceFieldToEntityField(_custInvoiceJour, fieldnum(CustInvoiceJour, SalesBalance), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesBalance), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custInvoiceJour, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _custInvoiceJour);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, SalesTable _salesTable, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, ContactPersonId), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, ContactPersonId), false);
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, CustomerRef), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CustomersOrderReference), false);
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, DlvMode), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryModeCode), false);
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, DlvTerm), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryTermsCode), false);
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, Payment), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymentTermsName), false);
+        this.mapDataSourceFieldToEntityField(_salesTable, fieldnum(SalesTable, SalesId), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderNumber), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _salesTable, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _salesTable);
+    }
+    private void mapFromDataSource_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, HcmWorker _hcmWorker, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_hcmWorker, fieldnum(HcmWorker, PersonnelNumber), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderResponsiblePersonnelNumber), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _hcmWorker, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _hcmWorker);
+    }
+    private void mapFromDataSource_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, LogisticsPostalAddressBaseEntity _logisticsPostalAddressBaseEntity, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _logisticsPostalAddressBaseEntity, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _logisticsPostalAddressBaseEntity);
+    }
+    private void mapFromDataSource_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJourTotalTaxAmountView _custInvoiceJourTotalTaxAmountView, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custInvoiceJourTotalTaxAmountView, fieldnum(CustInvoiceJourTotalTaxAmountView, TaxAmount), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceHeaderTaxAmount), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custInvoiceJourTotalTaxAmountView, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _custInvoiceJourTotalTaxAmountView);
+    }
+    private void mapFromDataSource_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CFDIUUID), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CFDIPurpose), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, PaymMethod), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _eInvoiceJour_MX, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _eInvoiceJour_MX);
+    }
+    private void mapFromDataSource_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, DocumentNum), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, DocumentNum), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custTrans, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _custTrans);
+    }
+    private void mapFromDataSource_DS8(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTable _custTable, GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, SegmentId), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SegmentId), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, SubsegmentId), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SubsegmentId), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWAlias1), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, Alias1), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWAlias2), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, Alias2), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWCCVL), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, CCVL), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWINDV), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, INDV), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWSIIC), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, SIIC), false);
+        this.mapDataSourceFieldToEntityField(_custTable, fieldnum(CustTable, GRWVALM), _gRWSalesInvoiceHeaderEntity, fieldnum(GRWSalesInvoiceHeaderEntity, VALM), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custTable, _gRWSalesInvoiceHeaderEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWSalesInvoiceHeaderEntity.fromViewDataSource(_dataSourceCtx.id(), _custTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustInvoiceJour_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #SalesTable_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #HcmWorker_ID:
+                this.mapFromDataSource_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LogisticsPostalAddressBaseEntity_ID:
+                this.mapFromDataSource_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceJourTotalTaxAmountView_ID:
+                this.mapFromDataSource_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #EInvoiceJour_MX_ID:
+                this.mapFromDataSource_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTrans_ID:
+                this.mapFromDataSource_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTable_ID:
+                this.mapFromDataSource_DS8(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustInvoiceJour_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #SalesTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #HcmWorker_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS3(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #LogisticsPostalAddressBaseEntity_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS4(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustInvoiceJourTotalTaxAmountView_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS5(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #EInvoiceJour_MX_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS6(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS7(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS8(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceNumber)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceDate)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, TotalInvoiceAmount)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, TotalTaxAmount)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, TotalChargeAmount)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, TotalDiscountCustomerGroupCode)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceCustomerAccountNumber)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, DueDate)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, ExchRate)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SalesBalance)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'CustInvoiceJour', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, ContactPersonId)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, CustomersOrderReference)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryModeCode)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, DeliveryTermsCode)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, PaymentTermsName)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderNumber)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'SalesTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS3(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SalesOrderResponsiblePersonnelNumber)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'HcmWorker', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS4(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'LogisticsPostalAddressBaseEntity', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS5(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, InvoiceHeaderTaxAmount)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'CustInvoiceJourTotalTaxAmountView', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS6(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, CFDIUUID)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, CFDIPurpose)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, PaymMode)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, PaymMethod)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'EInvoiceJour_MX', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS7(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, DocumentNum)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'CustTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS8(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SegmentId)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SubsegmentId)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, Alias1)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, Alias2)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, CCVL)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, INDV)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, SIIC)))
+        {
+            return true;
+        }
+        if(_gRWSalesInvoiceHeaderEntity.isFieldSet(fieldnum(GRWSalesInvoiceHeaderEntity, VALM)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWSalesInvoiceHeaderEntity, 'CustTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustInvoiceJour_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #SalesTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            case #HcmWorker_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord());
+                break;
+            case #LogisticsPostalAddressBaseEntity_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS4(_entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceJourTotalTaxAmountView_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS5(_entityCtx.getEntityRecord());
+                break;
+            case #EInvoiceJour_MX_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS6(_entityCtx.getEntityRecord());
+                break;
+            case #CustTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS7(_entityCtx.getEntityRecord());
+                break;
+            case #CustTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS8(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJour _custInvoiceJour, CustInvoiceJour _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceId), _matchingRecord, fieldnum(CustInvoiceJour, InvoiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceDate), _matchingRecord, fieldnum(CustInvoiceJour, InvoiceDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAmount), _matchingRecord, fieldnum(CustInvoiceJour, InvoiceAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, CurrencyCode), _matchingRecord, fieldnum(CustInvoiceJour, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, SumTax), _matchingRecord, fieldnum(CustInvoiceJour, SumTax), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, SumMarkup), _matchingRecord, fieldnum(CustInvoiceJour, SumMarkup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, EndDisc), _matchingRecord, fieldnum(CustInvoiceJour, EndDisc), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, InvoiceAccount), _matchingRecord, fieldnum(CustInvoiceJour, InvoiceAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, DueDate), _matchingRecord, fieldnum(CustInvoiceJour, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, ExchRate), _matchingRecord, fieldnum(CustInvoiceJour, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, SalesBalance), _matchingRecord, fieldnum(CustInvoiceJour, SalesBalance), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _custInvoiceJour, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJour, fieldnum(CustInvoiceJour, SalesId), _matchingRecord, fieldnum(CustInvoiceJour, SalesId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, SalesTable _salesTable, SalesTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, ContactPersonId), _matchingRecord, fieldnum(SalesTable, ContactPersonId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, CustomerRef), _matchingRecord, fieldnum(SalesTable, CustomerRef), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, DlvMode), _matchingRecord, fieldnum(SalesTable, DlvMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, DlvTerm), _matchingRecord, fieldnum(SalesTable, DlvTerm), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, Payment), _matchingRecord, fieldnum(SalesTable, Payment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, SalesId), _matchingRecord, fieldnum(SalesTable, SalesId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _salesTable, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _salesTable, fieldnum(SalesTable, WorkerSalesResponsible), _matchingRecord, fieldnum(SalesTable, WorkerSalesResponsible), 1);
+    }
+    private void mapToMatchingRecord_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, HcmWorker _hcmWorker, HcmWorker _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _hcmWorker, fieldnum(HcmWorker, PersonnelNumber), _matchingRecord, fieldnum(HcmWorker, PersonnelNumber), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _hcmWorker, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, LogisticsPostalAddressBaseEntity _logisticsPostalAddressBaseEntity, LogisticsPostalAddressBaseEntity _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _logisticsPostalAddressBaseEntity, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _logisticsPostalAddressBaseEntity, fieldnum(LogisticsPostalAddressBaseEntity, AddressRecId), _matchingRecord, fieldnum(LogisticsPostalAddressBaseEntity, AddressRecId), 1);
+    }
+    private void mapToMatchingRecord_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceJourTotalTaxAmountView _custInvoiceJourTotalTaxAmountView, CustInvoiceJourTotalTaxAmountView _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _custInvoiceJourTotalTaxAmountView, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceJourTotalTaxAmountView, fieldnum(CustInvoiceJourTotalTaxAmountView, CustInvoiceJourRecId), _matchingRecord, fieldnum(CustInvoiceJourTotalTaxAmountView, CustInvoiceJourRecId), 1);
+    }
+    private void mapToMatchingRecord_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceJour_MX _eInvoiceJour_MX, EInvoiceJour_MX _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIUUID), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, CFDIPurpose), _matchingRecord, fieldnum(EInvoiceJour_MX, CFDIPurpose), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMode), _matchingRecord, fieldnum(EInvoiceJour_MX, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, PaymMethod), _matchingRecord, fieldnum(EInvoiceJour_MX, PaymMethod), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _eInvoiceJour_MX, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefRecId), _matchingRecord, fieldnum(EInvoiceJour_MX, RefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceJour_MX, fieldnum(EInvoiceJour_MX, RefTableId), _matchingRecord, fieldnum(EInvoiceJour_MX, RefTableId), 1);
+    }
+    private void mapToMatchingRecord_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, CustTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, DocumentNum), _matchingRecord, fieldnum(CustTrans, DocumentNum), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _custTrans, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, Invoice), _matchingRecord, fieldnum(CustTrans, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, AccountNum), _matchingRecord, fieldnum(CustTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, TransDate), _matchingRecord, fieldnum(CustTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, Voucher), _matchingRecord, fieldnum(CustTrans, Voucher), 1);
+    }
+    private void mapToMatchingRecord_DS8(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTable _custTable, CustTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, SegmentId), _matchingRecord, fieldnum(CustTable, SegmentId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, SubsegmentId), _matchingRecord, fieldnum(CustTable, SubsegmentId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWAlias1), _matchingRecord, fieldnum(CustTable, GRWAlias1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWAlias2), _matchingRecord, fieldnum(CustTable, GRWAlias2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWCCVL), _matchingRecord, fieldnum(CustTable, GRWCCVL), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWINDV), _matchingRecord, fieldnum(CustTable, GRWINDV), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWSIIC), _matchingRecord, fieldnum(CustTable, GRWSIIC), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTable, fieldnum(CustTable, GRWVALM), _matchingRecord, fieldnum(CustTable, GRWVALM), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWSalesInvoiceHeaderEntity), _custTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustInvoiceJour_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #SalesTable_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #HcmWorker_ID:
+                this.mapToMatchingRecord_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #LogisticsPostalAddressBaseEntity_ID:
+                this.mapToMatchingRecord_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustInvoiceJourTotalTaxAmountView_ID:
+                this.mapToMatchingRecord_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #EInvoiceJour_MX_ID:
+                this.mapToMatchingRecord_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustTrans_ID:
+                this.mapToMatchingRecord_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustTable_ID:
+                this.mapToMatchingRecord_DS8(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LogisticsBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LogisticsBasic'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Root data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'CustInvoiceJour','LedgerBasic'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'CustTrans','LedgerBasic'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'CustTable','LedgerBasic'));
+        }
+    }
+    protected int getValidTimeStateUpdateModeForDataSource(DataEntityRuntimeContext _entityCtx, int _dataSourceId, str _dataSourceName)
+    {
+        int validTimeStateUpdate_ = ValidTimeStateUpdate::CreateNewTimePeriod;
+        
+        // returns ValidTimeStateUpdate value for date effective data sources.
+        
+        switch (_dataSourceId)
+        {
+            case #LogisticsPostalAddressBaseEntity_ID:
+                validTimeStateUpdate_ = ValidTimeStateUpdate::CreateNewTimePeriod;
+                break;
+            default : validTimeStateUpdate_ = super(_entityCtx,_dataSourceId,_dataSourceName);
+        }
+        return validTimeStateUpdate_;
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #CustInvoiceJour_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS1(_originalRecord, _updatedRecord);
+                break;
+            case #SalesTable_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS2(_originalRecord, _updatedRecord);
+                break;
+            case #HcmWorker_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS3(_originalRecord, _updatedRecord);
+                break;
+            case #CustTrans_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS7(_originalRecord, _updatedRecord);
+                break;
+            case #CustTable_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS8(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'CustInvoiceJour', m_CustInvoiceJour, this.getDataSourceId('CustInvoiceJour'), this.getDataSourceRuntimeId('CustInvoiceJour'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'SalesTable', m_SalesTable, this.getDataSourceId('SalesTable'), this.getDataSourceRuntimeId('SalesTable'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'HcmWorker', m_HcmWorker, this.getDataSourceId('HcmWorker'), this.getDataSourceRuntimeId('HcmWorker'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'LogisticsPostalAddressBaseEntity', m_LogisticsPostalAddressBaseEntity, this.getDataSourceId('LogisticsPostalAddressBaseEntity'), this.getDataSourceRuntimeId('LogisticsPostalAddressBaseEntity'), true/* optional */, true/* readonly */, false/* oneToMany */, true/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustInvoiceJourTotalTaxAmountView', m_CustInvoiceJourTotalTaxAmountView, this.getDataSourceId('CustInvoiceJourTotalTaxAmountView'), this.getDataSourceRuntimeId('CustInvoiceJourTotalTaxAmountView'), true/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'EInvoiceJour_MX', m_EInvoiceJour_MX, this.getDataSourceId('EInvoiceJour_MX'), this.getDataSourceRuntimeId('EInvoiceJour_MX'), true/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustTrans', m_CustTrans, this.getDataSourceId('CustTrans'), this.getDataSourceRuntimeId('CustTrans'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustTable', m_CustTable, this.getDataSourceId('CustTable'), this.getDataSourceRuntimeId('CustTable'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS1(CustInvoiceJour _originalRecord, CustInvoiceJour _updatedRecord)
+    {
+        if (_originalRecord.InvoiceId != _updatedRecord.InvoiceId)
+        {
+            return true;
+        }
+        if (_originalRecord.InvoiceDate != _updatedRecord.InvoiceDate)
+        {
+            return true;
+        }
+        if (_originalRecord.InvoiceAmount != _updatedRecord.InvoiceAmount)
+        {
+            return true;
+        }
+        if (_originalRecord.CurrencyCode != _updatedRecord.CurrencyCode)
+        {
+            return true;
+        }
+        if (_originalRecord.SumTax != _updatedRecord.SumTax)
+        {
+            return true;
+        }
+        if (_originalRecord.SumMarkup != _updatedRecord.SumMarkup)
+        {
+            return true;
+        }
+        if (_originalRecord.EndDisc != _updatedRecord.EndDisc)
+        {
+            return true;
+        }
+        if (_originalRecord.InvoiceAccount != _updatedRecord.InvoiceAccount)
+        {
+            return true;
+        }
+        if (_originalRecord.DueDate != _updatedRecord.DueDate)
+        {
+            return true;
+        }
+        if (_originalRecord.ExchRate != _updatedRecord.ExchRate)
+        {
+            return true;
+        }
+        if (_originalRecord.SalesBalance != _updatedRecord.SalesBalance)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS2(SalesTable _originalRecord, SalesTable _updatedRecord)
+    {
+        if (_originalRecord.ContactPersonId != _updatedRecord.ContactPersonId)
+        {
+            return true;
+        }
+        if (_originalRecord.CustomerRef != _updatedRecord.CustomerRef)
+        {
+            return true;
+        }
+        if (_originalRecord.DlvMode != _updatedRecord.DlvMode)
+        {
+            return true;
+        }
+        if (_originalRecord.DlvTerm != _updatedRecord.DlvTerm)
+        {
+            return true;
+        }
+        if (_originalRecord.Payment != _updatedRecord.Payment)
+        {
+            return true;
+        }
+        if (_originalRecord.SalesId != _updatedRecord.SalesId)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS3(HcmWorker _originalRecord, HcmWorker _updatedRecord)
+    {
+        if (_originalRecord.PersonnelNumber != _updatedRecord.PersonnelNumber)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS7(CustTrans _originalRecord, CustTrans _updatedRecord)
+    {
+        if (_originalRecord.DocumentNum != _updatedRecord.DocumentNum)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS8(CustTable _originalRecord, CustTable _updatedRecord)
+    {
+        if (_originalRecord.SegmentId != _updatedRecord.SegmentId)
+        {
+            return true;
+        }
+        if (_originalRecord.SubsegmentId != _updatedRecord.SubsegmentId)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWAlias1 != _updatedRecord.GRWAlias1)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWAlias2 != _updatedRecord.GRWAlias2)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWCCVL != _updatedRecord.GRWCCVL)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWINDV != _updatedRecord.GRWINDV)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWSIIC != _updatedRecord.GRWSIIC)
+        {
+            return true;
+        }
+        if (_originalRecord.GRWVALM != _updatedRecord.GRWVALM)
+        {
+            return true;
+        }
+        return false;
+    }
+    private CustInvoiceJour LookForUniqueKeyMatch_DS1(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, CustInvoiceJour _custInvoiceJour)
+    {
+        CustInvoiceJour custInvoiceJour_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custInvoiceJour_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                InvoiceId, InvoiceDate, InvoiceAmount, CurrencyCode, SumTax, SumMarkup, EndDisc, InvoiceAccount, DueDate, ExchRate, SalesBalance, InvoicePostalAddress, RecId, TableId, LedgerVoucher, numberSequenceGroup
+            from
+                custInvoiceJour_
+        where
+            custInvoiceJour_.InvoiceId == _custInvoiceJour.InvoiceId && custInvoiceJour_.InvoiceDate == _custInvoiceJour.InvoiceDate && custInvoiceJour_.numberSequenceGroup == _custInvoiceJour.numberSequenceGroup && custInvoiceJour_.RecId == _custInvoiceJour.RecId
+        ;
+        
+        if (custInvoiceJour_)
+        {
+            return custInvoiceJour_;
+        }
+        
+        return custInvoiceJour_;
+    }
+    private SalesTable LookForUniqueKeyMatch_DS2(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, SalesTable _salesTable)
+    {
+        SalesTable salesTable_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        salesTable_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                ContactPersonId, CustomerRef, DlvMode, DlvTerm, Payment, SalesId, CustAccount, PurchOrderFormNum
+            from
+                salesTable_
+        where
+            salesTable_.SalesId == _salesTable.SalesId
+        ;
+        
+        if (salesTable_)
+        {
+            return salesTable_;
+        }
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                ContactPersonId, CustomerRef, DlvMode, DlvTerm, Payment, SalesId, CustAccount, PurchOrderFormNum
+            from
+                salesTable_
+        where
+            salesTable_.CustAccount == _salesTable.CustAccount && salesTable_.SalesId == _salesTable.SalesId && salesTable_.PurchOrderFormNum == _salesTable.PurchOrderFormNum
+        ;
+        
+        if (salesTable_)
+        {
+            return salesTable_;
+        }
+        
+        return salesTable_;
+    }
+    private HcmWorker LookForUniqueKeyMatch_DS3(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, HcmWorker _hcmWorker)
+    {
+        HcmWorker hcmWorker_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        hcmWorker_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                PersonnelNumber, RecId
+            from
+                hcmWorker_
+        where
+            hcmWorker_.PersonnelNumber == _hcmWorker.PersonnelNumber
+        ;
+        
+        if (hcmWorker_)
+        {
+            return hcmWorker_;
+        }
+        
+        return hcmWorker_;
+    }
+    private LogisticsPostalAddressBaseEntity LookForUniqueKeyMatch_DS4(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, LogisticsPostalAddressBaseEntity _logisticsPostalAddressBaseEntity)
+    {
+        LogisticsPostalAddressBaseEntity logisticsPostalAddressBaseEntity_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        logisticsPostalAddressBaseEntity_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+            // Applying min/max date range since ApplyDateFilter is No for date effective data source.
+            validTimeState(minimumDateTime, maximumDateTime)
+                // Specify explicit field selection for read-only data source.
+                LocationId, ValidFrom
+            from
+                logisticsPostalAddressBaseEntity_
+        where
+            logisticsPostalAddressBaseEntity_.LocationId == _logisticsPostalAddressBaseEntity.LocationId && logisticsPostalAddressBaseEntity_.ValidFrom == _logisticsPostalAddressBaseEntity.ValidFrom
+        ;
+        
+        if (logisticsPostalAddressBaseEntity_)
+        {
+            return logisticsPostalAddressBaseEntity_;
+        }
+        
+        return logisticsPostalAddressBaseEntity_;
+    }
+    private CustInvoiceJourTotalTaxAmountView LookForUniqueKeyMatch_DS5(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, CustInvoiceJourTotalTaxAmountView _custInvoiceJourTotalTaxAmountView)
+    {
+        CustInvoiceJourTotalTaxAmountView custInvoiceJourTotalTaxAmountView_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custInvoiceJourTotalTaxAmountView_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                TaxAmount
+            from
+                custInvoiceJourTotalTaxAmountView_
+        where
+            custInvoiceJourTotalTaxAmountView_.RecId == _custInvoiceJourTotalTaxAmountView.RecId
+        ;
+        
+        if (custInvoiceJourTotalTaxAmountView_)
+        {
+            return custInvoiceJourTotalTaxAmountView_;
+        }
+        
+        return custInvoiceJourTotalTaxAmountView_;
+    }
+    private EInvoiceJour_MX LookForUniqueKeyMatch_DS6(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, EInvoiceJour_MX _eInvoiceJour_MX)
+    {
+        EInvoiceJour_MX eInvoiceJour_MX_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        eInvoiceJour_MX_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                CFDIUUID, CFDIPurpose, PaymMode, PaymMethod
+            from
+                eInvoiceJour_MX_
+        where
+            eInvoiceJour_MX_.RecId == _eInvoiceJour_MX.RecId
+        ;
+        
+        if (eInvoiceJour_MX_)
+        {
+            return eInvoiceJour_MX_;
+        }
+        
+        return eInvoiceJour_MX_;
+    }
+    private CustTrans LookForUniqueKeyMatch_DS7(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, CustTrans _custTrans)
+    {
+        CustTrans custTrans_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custTrans_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                DocumentNum
+            from
+                custTrans_
+        where
+            custTrans_.RecId == _custTrans.RecId
+        ;
+        
+        if (custTrans_)
+        {
+            return custTrans_;
+        }
+        
+        return custTrans_;
+    }
+    private CustTable LookForUniqueKeyMatch_DS8(GRWSalesInvoiceHeaderEntity _gRWSalesInvoiceHeaderEntity, CustTable _custTable)
+    {
+        CustTable custTable_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custTable_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                SegmentId, SubsegmentId, GRWAlias1, GRWAlias2, GRWCCVL, GRWINDV, GRWSIIC, GRWVALM, AccountNum
+            from
+                custTable_
+        where
+            custTable_.RecId == _custTable.RecId
+        ;
+        
+        if (custTable_)
+        {
+            return custTable_;
+        }
+        
+        return custTable_;
+    }
+
+}
+

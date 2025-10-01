@@ -1,0 +1,352 @@
+//Creación automática de pedidos de venta a partir de los remitos especiales de los pedidos de venta
+class TadRemEspSalesOrdersCreation
+{
+    public static void main(Args _args)
+    {
+
+        TadGuaranteedDataTable oriTadGuaranteedDataTable=_args.record();
+        TadGuaranteedDataTable tadGuaranteedDataTable;
+        TadRemEspMaterials tadRemEspMaterials;
+        SalesTable tadSalesTable;
+        smmParametersTable smmParametersTable=smmParametersTable::find();
+
+        SalesTable tadSalesTable2;
+        tadSalesTable=tadSalesTable2;
+
+        TadRemEspSalesOrdersCreation tadRemEspSalesOrdersCreation= new TadRemEspSalesOrdersCreation();
+
+        if(oriTadGuaranteedDataTable.SalesIdRemEsp)
+        {
+            throw error(strFmt("@Tadeo:Tad_RemEsp_021",oriTadGuaranteedDataTable.SalesIdRemEsp));
+        }
+
+        if(smmParametersTable.TadBlankSerialFlag)
+        {
+
+            if(!tadRemEspSalesOrdersCreation.ctrlSerialAndInventTransId(oriTadGuaranteedDataTable))
+            {
+                throw error("@Tadeo:Tad_RemEsp_027");
+            }
+
+        }
+
+        ttsbegin;
+        
+        //Creo la cabedcera del pedido
+        if(oriTadGuaranteedDataTable.OriSalesId)
+        {
+            tadSalesTable=tadRemEspSalesOrdersCreation.createSalesTable(oriTadGuaranteedDataTable);
+        }
+        else
+        {
+            tadSalesTable=tadRemEspSalesOrdersCreation.createSalesTableFromInventTransferTable(oriTadGuaranteedDataTable);
+        }
+
+        if(tadSalesTable)
+        {
+
+            //Creo las líneas del pedido
+            tadRemEspSalesOrdersCreation.createSalesLine(tadSalesTable,oriTadGuaranteedDataTable);
+
+            //Creo los registros en la tablas TadPackingListHead y TadPackingListItems
+            tadRemEspSalesOrdersCreation.createTadPackingListHead(tadSalesTable,oriTadGuaranteedDataTable,tadRemEspSalesOrdersCreation);
+
+            //Actualizo la tabla tadGuaranteedDataTable con el número de pedido creado
+            select forupdate tadGuaranteedDataTable where tadGuaranteedDataTable.RecId==oriTadGuaranteedDataTable.RecId;
+
+            if(tadGuaranteedDataTable)
+            {
+                tadGuaranteedDataTable.SalesIdRemEsp=tadSalesTable.SalesId;
+                tadGuaranteedDataTable.update();
+            }
+            else
+            {
+                throw error("@Tadeo:Tad_RemEsp_018");
+            }
+            
+        }
+        else
+        {
+            throw error("@Tadeo:Tad_RemEsp_018");
+        }
+        
+        ttscommit;
+
+    }
+
+    public SalesTable createSalesTable(TadGuaranteedDataTable _tadGuaranteedDataTable)
+    {
+
+        SalesTable oriSalesTable=SalesTable::find(_tadGuaranteedDataTable.OriSalesId);
+        SalesLine oriSalesLine=SalesLine::findRecId(_tadGuaranteedDataTable.OriSalesLineRecId);
+        SalesTable newSalesTable;
+        NumberSeq numberSeq;
+
+        numberSeq = NumberSeq::newGetNum(SalesParameters::numRefSalesId());
+        numberSeq.used();
+
+        newSalesTable.clear();
+        newSalesTable.data(oriSalesTable);
+        newSalesTable.RecId=0;
+        newSalesTable.DocumentStatus=DocumentStatus::None;
+        newSalesTable.SalesId=numberSeq.num();
+        newSalesTable.initValue();
+        newSalesTable.CustAccount=oriSalesTable.CustAccount;
+        newSalesTable.TadCreateFromRemEspFlag=NoYes::Yes;
+        newSalesTable.TadOriSalesIdRemEsp=oriSalesTable.SalesId;
+        newSalesTable.initFromCustTable();
+        newSalesTable.InventSiteId=oriSalesTable.InventSiteId;
+        newSalesTable.InventLocationId=oriSalesTable.InventLocationId;
+        newSalesTable.TadRemEspDeclaredValue=oriSalesLine.LineAmount/oriSalesLine.SalesQty;
+
+        if (!newSalesTable.validateWrite())
+        {
+            throw Exception::Error;
+        }
+
+        newSalesTable.insert();
+
+        return newSalesTable;
+
+    }
+
+    public SalesTable createSalesTableFromInventTransferTable(TadGuaranteedDataTable _tadGuaranteedDataTable)
+    {
+
+        InventTransferTable oriInventTransferTable=InventTransferTable::find(_tadGuaranteedDataTable.OriTransferId);
+        InventTransferLine oriInventTransferLine=InventTransferLine::findRecId(_tadGuaranteedDataTable.OriInventTransferLineRecId);
+        SalesTable newSalesTable;
+        NumberSeq numberSeq;
+
+        numberSeq = NumberSeq::newGetNum(SalesParameters::numRefSalesId());
+        numberSeq.used();
+
+        newSalesTable.clear();
+        newSalesTable.SalesType=SalesType::Sales;
+        newSalesTable.ProjId="";
+        newSalesTable.RecId=0;
+        newSalesTable.DocumentStatus=DocumentStatus::None;
+        newSalesTable.SalesId=numberSeq.num();
+        newSalesTable.initValue();
+        newSalesTable.CustAccount=_tadGuaranteedDataTable.InvoiceAccount;
+        newSalesTable.TadCreateFromRemEspFlag=NoYes::Yes;
+        newSalesTable.TadOriTransferIdRemEsp=_tadGuaranteedDataTable.OriTransferId;
+        newSalesTable.initFromCustTable();
+        //newSalesTable.InventSiteId=oriInventTransferTable.InventSiteId;
+        newSalesTable.InventLocationId=oriInventTransferTable.InventLocationIdFrom;
+        //newSalesTable.TadRemEspDeclaredValue=oriSalesLine.LineAmount/oriSalesLine.SalesQty;
+
+        if (!newSalesTable.validateWrite())
+        {
+            throw Exception::Error;
+        }
+
+        newSalesTable.insert();
+
+        return newSalesTable;
+
+    }
+
+    public void createSalesLine(SalesTable _salesTable, TadGuaranteedDataTable _tadGuaranteedDataTable)
+    {
+
+        smmParametersTable smmParametersTable=smmParametersTable::find();
+        TadRemEspMaterials tadRemEspMaterials;
+        SalesLine salesLine;
+        InventTable inventTable;
+        InventTransferLine inventTransferLine;
+        SalesLineForeignTradeCategory salesLineForeignTradeCategory;
+        SalesLine salesLineOri;
+
+        if(_tadGuaranteedDataTable.OriSalesLineRecId)
+        {
+            salesLineOri=SalesLine::findRecId(_tadGuaranteedDataTable.OriSalesLineRecId);
+        }
+        else
+        {
+            inventTransferLine=InventTransferLine::findRecId(_tadGuaranteedDataTable.OriInventTransferLineRecId);
+        }
+
+        while select forupdate tadRemEspMaterials
+            where tadRemEspMaterials.TadGuaranteedDataTableRecId==_tadGuaranteedDataTable.RecId
+        {
+
+            salesLine.clear();
+            salesLine.initFromSalesTable(_salesTable);
+            salesLine.SalesId = _salesTable.SalesId;
+            salesLine.SalesCategory=smmParametersTable.TadRemEspSalesCategory;
+            salesLine.modifiedField(fieldNum(SalesLine, SalesCategory));
+
+            inventTable=InventTable::find(tadRemEspMaterials.BOMItemId);
+
+            if(inventTable)
+            {
+                salesLine.Name=inventTable.productName(_salesTable.LanguageId);
+            }
+
+            salesLine.SalesQty=tadRemEspMaterials.Qty;
+            salesLine.SalesUnit=tadRemEspMaterials.UnitId;
+            salesLine.AxxJurisdictionId=LogisticsPostalAddress::findRecId(salesLine.DeliveryPostalAddress).State;
+
+            if(_tadGuaranteedDataTable.OriSalesLineRecId)
+            {
+                salesLine.ExternalItemId=salesLineOri.ItemId;
+                salesLine.CustomerLineNum=salesLineOri.LineNum;
+            }
+            else
+            {
+                salesLine.ExternalItemId=inventTransferLine.ItemId;
+                salesLine.CustomerLineNum=inventTransferLine.LineNum;
+            }
+
+            salesLine.TadCreateFromRemEspFlag=NoYes::Yes;
+
+            salesLine.createLine(true, true, true, true, true, true);
+
+            if (salesLine.isCategoryBased())
+            {
+                salesLineForeignTradeCategory.clear();
+                salesLineForeignTradeCategory.initFromSalesLine(salesLine);
+                salesLineForeignTradeCategory.insert();
+            }
+
+            tadRemEspMaterials.SalesLineRecId=salesLine.RecId;
+            tadRemEspMaterials.update();
+
+            //Creo el registro en la tabla TadPendingPackingListItems
+            TadPendingPackingListItems::createFromTadRemEspMaterials(tadRemEspMaterials,_salesTable.SalesId);
+
+        }
+
+    }
+
+    static void copySalesOrders(SalesId _salesId)
+    {
+
+        SalesTable  salesTable = SalesTable::find(_salesId);
+        SalesLine   salesLine;
+        SalesTable  salesTableNew;
+        SalesOrderCopyingContract contract = SalesOrderCopyingContract::newIsCreditNote(false);
+    
+        SalesCopying            salesCopying;
+        TmpFrmVirtual           tmpFrmVirtualLines;
+        TmpFrmVirtual           tmpFrmVirtualHeader;
+    
+        void writeTmpFrmVirtual(TmpFrmVirtual _tmpFrmVirtual, TableId _tableId, RecId _recId, Num _id, LineNum _lineNum = 0, TransDate _transDate = systemDateGet(), Qty _qty = 0)
+        {
+            _tmpFrmVirtual.clear();
+            _tmpFrmVirtual.TableNum     = _tableId;
+            _tmpFrmVirtual.RecordNo     = _recId;
+            _tmpFrmVirtual.Id           = _id;
+            _tmpFrmVirtual.LineNum      = _lineNum;
+            _tmpFrmVirtual.TransDate    = _transDate;
+            _tmpFrmVirtual.Qty          = _qty;
+
+            _tmpFrmVirtual.write();
+        }
+    
+        // Create your new sales header
+        salesTableNew.SalesId = NumberSeq::newGetNum(SalesParameters::numRefSalesId()).num();
+        salesTableNew.initValue();
+        salesTableNew.CustAccount = salesTable.CustAccount;
+        salesTableNew.initFromCustTable();
+        salesTableNew.insert();
+    
+        // Build header virtual
+        writeTmpFrmVirtual(tmpFrmVirtualHeader, salesTable.TableId, salesTable.RecId, salesTable.SalesId);
+    
+        while select salesLine
+        where salesLine.SalesId == salesTable.SalesId
+        {
+            writeTmpFrmVirtual(tmpFrmVirtualLines, salesLine.TableId, salesLine.RecId, salesLine.SalesId, salesLine.LineNum, systemDateGet(), salesLine.SalesQty);
+        }
+    
+        contract.parmSalesPurchCopy(SalesPurchCopy::CopyAllHeader);
+        contract.parmCallingTableSalesId(salesTableNew.SalesId);
+        contract.parmTmpFrmVirtualLines(tmpFrmVirtualLines);
+        contract.parmTmpFrmVirtualHeader(tmpFrmVirtualHeader);
+        contract.parmQtyFactor(1);
+        contract.parmRecalculateAmount(NoYes::No);
+        contract.parmReverseSign(NoYes::No);
+        contract.parmCopyMarkup(NoYes::No);
+        contract.parmCopyPrecisely(NoYes::No);
+        contract.parmDeleteLines(NoYes::Yes);
+    
+        SalesCopying::copyServer(contract.pack(), false);
+
+    }
+
+    public boolean ctrlSerialAndInventTransId(TadGuaranteedDataTable _tadGuaranteedDataTable)
+    {
+
+        TadRemEspMaterials tadRemEspMaterials;
+        boolean isComplete=true;
+
+        while select tadRemEspMaterials
+            where tadRemEspMaterials.TadGuaranteedDataTableRecId==_tadGuaranteedDataTable.RecId
+            && (tadRemEspMaterials.InventSerialId=="" || tadRemEspMaterials.InventBatchId=="")
+        {
+            isComplete=false;
+            break;
+        }
+
+        return isComplete;
+
+    }
+
+    public void createTadPackingListHead(SalesTable _salesTable, TadGuaranteedDataTable _tadGuaranteedDataTable, TadRemEspSalesOrdersCreation _tadRemEspSalesOrdersCreation)
+    {
+
+        TadGuaranteedDataLines tadGuaranteedDataLines;
+        TadPackingListHead tadPackingListHead;
+        int cantPacking;
+
+        while select tadGuaranteedDataLines
+            where tadGuaranteedDataLines.TadGuaranteedDataTableRecId==_tadGuaranteedDataTable.RecId
+            && tadGuaranteedDataLines.TadRemEspAntFlag==NoYes::No
+        {
+
+            cantPacking+=1;
+
+            tadPackingListHead.clear();
+
+            tadPackingListHead.PackingListNum=cantPacking;
+            tadPackingListHead.ItemId=tadGuaranteedDataLines.ItemId;
+            tadPackingListHead.ItemName=InventTable::find(tadGuaranteedDataLines.ItemId).productName(SystemParameters::getSystemLanguageId());
+            tadPackingListHead.SalesIdRemEsp=_salesTable.SalesId;
+            tadPackingListHead.IsUsed=NoYes::No;
+
+            tadPackingListHead.insert();
+
+            //Creo los registros de la tabla TadPackingListItems
+            _tadRemEspSalesOrdersCreation.createTadPackingListItems(_salesTable,_tadGuaranteedDataTable,tadGuaranteedDataLines,tadPackingListHead);
+
+        }
+
+    }
+
+    public void createTadPackingListItems(SalesTable _salesTable, TadGuaranteedDataTable _tadGuaranteedDataTable, TadGuaranteedDataLines _tadGuaranteedDataLines, TadPackingListHead _tadPackingListHead)
+    {
+
+        TadPendingPackingListItems tadPendingPackingListItems;
+        TadPackingListItems tadPackingListItems;
+
+        while select tadPendingPackingListItems
+                where tadPendingPackingListItems.TadGuaranteedDataLinesRecId==_tadGuaranteedDataLines.RecId
+                && tadPendingPackingListItems.TadGuaranteedDataTableRecId==_tadGuaranteedDataTable.RecId
+                && tadPendingPackingListItems.SalesIdRemEsp==_salesTable.SalesId
+        {
+
+            //Creo el registro en la tabla TadPackingListItems
+            tadPackingListItems.createFromTadPendingPackingListItems(tadPendingPackingListItems,_tadPackingListHead.RecId);
+
+            //Descuento la cantidad agregada en el packing list de la cantidad pendiente
+            tadPendingPackingListItems.decreaseQty(tadPendingPackingListItems.RecId,tadPendingPackingListItems.PackingListQty);
+            
+
+        }
+
+
+    }
+
+}

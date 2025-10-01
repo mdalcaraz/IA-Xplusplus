@@ -1,0 +1,16 @@
+[Extensionof(tableStr(ProdTable))]
+final class TadProdTableTable_Extension
+{
+
+    public void insert(boolean _dropEstimated, Common _childBuffer, boolean _expandBOMRoute)
+    {
+
+        InventTable tadInventTable=InventTable::find(this.ItemId);
+        
+        this.TadReportableRemitoFlag=tadInventTable.TadReportableRemitoFlag;
+
+        next insert(_dropEstimated,_childBuffer,_expandBOMRoute);
+
+    }
+
+}

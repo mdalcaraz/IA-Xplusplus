@@ -1,0 +1,20 @@
+
+/// <summary>
+/// Extension para setear reporte GRW
+/// </summary>
+[ExtensionOf(classStr(CustAccountStatementIntController))]
+public final class GRWCustAccountStatementIntController_Extension
+{
+    
+    protected void prePromptModifyContract()
+    {
+        SRSCatalogItemName reportNameLocal = ssrsReportStr(GRWCustAccountStatementInt, Report);
+
+        next prePromptModifyContract();
+        
+        this.parmReportName(reportNameLocal);
+        this.parmReportContract().parmReportName(reportNameLocal);
+
+    }
+
+}

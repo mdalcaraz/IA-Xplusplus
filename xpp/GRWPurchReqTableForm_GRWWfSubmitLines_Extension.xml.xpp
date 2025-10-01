@@ -1,0 +1,17 @@
+
+[ExtensionOf(formControlStr(PurchReqTable, GRWPurchReqLineWorkflowSubmitLines))]
+final class GRWPurchReqTableForm_GRWWfSubmitLines_Extension
+{
+    /// <summary>
+    ///
+    /// </summary>
+    public void clicked()
+    {
+        next clicked();
+        
+        FormFunctionButtonControl GRWPurchReqLineWorkflowSubmitLines = any2Object(this) as FormFunctionButtonControl;
+        GRWPurchReqLineWorkflowSubmitLines.enabled(false);
+
+    }
+
+}

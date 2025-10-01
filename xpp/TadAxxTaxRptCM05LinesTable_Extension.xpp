@@ -1,0 +1,85 @@
+//Modificación CM05 - 15/06/2021 - DCarrera
+[Extensionof(tableStr(AxxTaxRptCM05Lines))]
+final class TadAxxTaxRptCM05LinesTable_Extension
+{
+    
+        public void initFromCustInvoiceTrans(CustInvoiceTrans _custInvoiceTrans)
+    {
+        LogisticsPostalAddress tadLogisticsPostalAddress;
+        LogisticsAddressCounty tadLogisticsAddressCounty;
+
+        next initFromCustInvoiceTrans(_custInvoiceTrans);
+
+        tadLogisticsPostalAddress=LogisticsPostalAddress::findRecId(_custInvoiceTrans.TadCM05LogisticsPostalAddress);
+        tadLogisticsAddressCounty=LogisticsAddressCounty::find(tadLogisticsPostalAddress.CountryRegionId
+            ,tadLogisticsPostalAddress.State,tadLogisticsPostalAddress.County,false);
+
+        this.County=tadLogisticsAddressCounty.CountyId;
+        this.TadCountyName=tadLogisticsAddressCounty.Name;
+        this.TadCityName=tadLogisticsPostalAddress.City;
+        this.TadSumDifferenceLineAmount=this.LineAmountMST+this.TadDifferenceAmountCur;
+    
+    }
+
+    public void initTaxRptLedgerBookInvoiceLines(AxxTaxRptLedgerBookInvoiceLines _axxTaxRptLedgerBookInvoiceLines)
+    {
+
+        LogisticsPostalAddress tadLogisticsPostalAddress;
+        LogisticsAddressCounty tadLogisticsAddressCounty;
+        CustInvoiceTrans custInvoiceTrans;
+        LedgerJournalTrans ledgerJournalTrans;
+        VendInvoiceTrans    vendInvoiceTrans;
+
+        next initTaxRptLedgerBookInvoiceLines(_axxTaxRptLedgerBookInvoiceLines);
+
+        custInvoiceTrans=CustInvoiceTrans::findRecId(_axxTaxRptLedgerBookInvoiceLines.CustInvoiceTransRefRecId);
+        tadLogisticsPostalAddress=LogisticsPostalAddress::findRecId(custInvoiceTrans.TadCM05LogisticsPostalAddress);
+        tadLogisticsAddressCounty=LogisticsAddressCounty::find(tadLogisticsPostalAddress.CountryRegionId
+            ,tadLogisticsPostalAddress.State,tadLogisticsPostalAddress.County,false);
+        
+        /* Agergado MAlcaraz 03/23 */
+
+        ProjInvoiceItem projInvoiceItem;
+        SalesLine   salesLine;
+        
+        if(! tadLogisticsPostalAddress && !tadLogisticsAddressCounty)
+        {
+            select firstonly projInvoiceItem join salesLine where projInvoiceItem.INVENTTRANSID == salesLine.INVENTTRANSID &&
+            projInvoiceItem.recid == _axxTaxRptLedgerBookInvoiceLines.ProjInvoiceItemRefRecId;
+
+            tadLogisticsPostalAddress=LogisticsPostalAddress::findRecId(SalesLine.DeliveryPostalAddress);
+            tadLogisticsAddressCounty=LogisticsAddressCounty::find(tadLogisticsPostalAddress.CountryRegionId
+            ,tadLogisticsPostalAddress.State,tadLogisticsPostalAddress.County,false);
+        }
+        
+        /* Fin Agregado MAlcaraz 03/23 */
+
+        this.County=tadLogisticsAddressCounty.CountyId;
+        this.TadCountyName=tadLogisticsAddressCounty.Name;
+        this.TadDifferenceAmountCur=TadCM05PrepaymentDoc::findByCustInvoiceTransRecId(custInvoiceTrans.RecId).DifferenceAmountCur;
+        this.TadCityName=tadLogisticsPostalAddress.City;
+        this.TadSumDifferenceLineAmount=this.LineAmountMST+this.TadDifferenceAmountCur;
+
+        /* Agergado MAlcaraz 01/23 */
+        if(_axxTaxRptLedgerBookInvoiceLines.LedgerJournalTransRefRecId != 0 && _axxTaxRptLedgerBookInvoiceLines.VendInvoiceTransRefRecId == 0)
+        {
+           // ledgerJournalTrans = ledgerJournalTrans::findByRef("tad", _axxTaxRptLedgerBookInvoiceLines.LedgerJournalTransRefRecId);
+           ledgerJournalTrans = ledgerJournalTrans::findRecId(_axxTaxRptLedgerBookInvoiceLines.LedgerJournalTransRefRecId, false);
+            this.TadCategory = ledgerJournalTrans.TadPurchCategory;
+        }
+        if(_axxTaxRptLedgerBookInvoiceLines.LedgerJournalTransRefRecId == 0 && _axxTaxRptLedgerBookInvoiceLines.VendInvoiceTransRefRecId != 0)
+        {
+            vendInvoiceTrans = VendInvoiceTrans::findRecId(_axxTaxRptLedgerBookInvoiceLines.VendInvoiceTransRefRecId);
+            this.TadCategory = vendInvoiceTrans.ProcurementCategory;
+        }
+        
+        /* Fin Agregado MAlcaraz 01/23 */
+    }
+
+    public void initFromCustInvoiceJour(CustInvoiceJour _custInvoiceJour)
+    {
+
+        next initFromCustInvoiceJour(_custInvoiceJour);
+    }
+
+}

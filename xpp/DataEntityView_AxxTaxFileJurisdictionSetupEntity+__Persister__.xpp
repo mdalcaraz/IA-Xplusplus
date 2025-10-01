@@ -1,0 +1,244 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileJurisdictionSetup_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileJurisdictionSetup m_AxxTaxFileJurisdictionSetup;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileJurisdictionSetup'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileJurisdictionSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileJurisdictionSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileJurisdictionSetup');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileJurisdictionSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileJurisdictionSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileJurisdictionSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileJurisdictionSetup');
+            // deletes data source [AxxTaxFileJurisdictionSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileJurisdictionSetup _axxTaxFileJurisdictionSetup, AxxTaxFileJurisdictionSetupEntity _axxTaxFileJurisdictionSetupEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, JurisdictionId), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, UpdateType), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, UpdateType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Placement), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Placement), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Active), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Active), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileJurisdictionSetup, _axxTaxFileJurisdictionSetupEntity);
+        _axxTaxFileJurisdictionSetup.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileJurisdictionSetup _axxTaxFileJurisdictionSetup, AxxTaxFileJurisdictionSetupEntity _axxTaxFileJurisdictionSetupEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, JurisdictionId), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, JurisdictionId), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, UpdateType), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, UpdateType), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Placement), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Placement), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Active), _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Active), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileJurisdictionSetup, _axxTaxFileJurisdictionSetupEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileJurisdictionSetupEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileJurisdictionSetup);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileJurisdictionSetupEntity _axxTaxFileJurisdictionSetupEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileJurisdictionSetupEntity.isFieldSet(fieldnum(AxxTaxFileJurisdictionSetupEntity, JurisdictionId)))
+        {
+            return true;
+        }
+        if(_axxTaxFileJurisdictionSetupEntity.isFieldSet(fieldnum(AxxTaxFileJurisdictionSetupEntity, UpdateType)))
+        {
+            return true;
+        }
+        if(_axxTaxFileJurisdictionSetupEntity.isFieldSet(fieldnum(AxxTaxFileJurisdictionSetupEntity, Placement)))
+        {
+            return true;
+        }
+        if(_axxTaxFileJurisdictionSetupEntity.isFieldSet(fieldnum(AxxTaxFileJurisdictionSetupEntity, Active)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileJurisdictionSetupEntity, 'AxxTaxFileJurisdictionSetup', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileJurisdictionSetupEntity _axxTaxFileJurisdictionSetupEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileJurisdictionSetup _axxTaxFileJurisdictionSetup)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, JurisdictionId), 'AxxTaxFileJurisdictionSetupEntity.JurisdictionId', _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, JurisdictionId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, UpdateType), 'AxxTaxFileJurisdictionSetupEntity.UpdateType', _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, UpdateType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Placement), 'AxxTaxFileJurisdictionSetupEntity.Placement', _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Placement), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileJurisdictionSetupEntity, fieldnum(AxxTaxFileJurisdictionSetupEntity, Active), 'AxxTaxFileJurisdictionSetupEntity.Active', _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Active), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileJurisdictionSetupEntity, _dataSourceCtx, _axxTaxFileJurisdictionSetup) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileJurisdictionSetup _axxTaxFileJurisdictionSetup, AxxTaxFileJurisdictionSetup _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, JurisdictionId), _matchingRecord, fieldnum(AxxTaxFileJurisdictionSetup, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, UpdateType), _matchingRecord, fieldnum(AxxTaxFileJurisdictionSetup, UpdateType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Placement), _matchingRecord, fieldnum(AxxTaxFileJurisdictionSetup, Placement), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileJurisdictionSetup, fieldnum(AxxTaxFileJurisdictionSetup, Active), _matchingRecord, fieldnum(AxxTaxFileJurisdictionSetup, Active), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileJurisdictionSetupEntity), _axxTaxFileJurisdictionSetup, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileJurisdictionSetup_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileJurisdictionSetup', m_AxxTaxFileJurisdictionSetup, this.getDataSourceId('AxxTaxFileJurisdictionSetup'), this.getDataSourceRuntimeId('AxxTaxFileJurisdictionSetup'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileJurisdictionSetup LookForUniqueKeyMatch_DS1(AxxTaxFileJurisdictionSetupEntity _axxTaxFileJurisdictionSetupEntity, AxxTaxFileJurisdictionSetup _axxTaxFileJurisdictionSetup)
+    {
+        AxxTaxFileJurisdictionSetup axxTaxFileJurisdictionSetup_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileJurisdictionSetup_
+        where
+            axxTaxFileJurisdictionSetup_.JurisdictionId == _axxTaxFileJurisdictionSetup.JurisdictionId && axxTaxFileJurisdictionSetup_.UpdateType == _axxTaxFileJurisdictionSetup.UpdateType
+        ;
+        
+        if (axxTaxFileJurisdictionSetup_)
+        {
+            return axxTaxFileJurisdictionSetup_;
+        }
+        
+        return axxTaxFileJurisdictionSetup_;
+    }
+
+}
+

@@ -1,0 +1,36 @@
+[ExtensionOf(TableStr(CustQuotationTrans))]
+final class TadCustQuotationTransTable_Extension
+{
+
+    void initFromSalesQuotationLine(SalesQuotationLine  _salesQuotationLine)
+    {
+
+        EcoResCategory tadEcoResCategory;
+
+        next initFromSalesQuotationLine(_salesQuotationLine);
+
+        this.TadTermDays=_salesQuotationLine.TadTermDays;
+    
+        if(_salesQuotationLine.Name)
+        {
+            this.TadItemDescription=_salesQuotationLine.Name;
+        }
+        else if(_salesQuotationLine.SalesCategory)
+        {
+
+            select RecId,Name from tadEcoResCategory where tadEcoResCategory.RecId==_salesQuotationLine.SalesCategory;
+            
+            if(tadEcoResCategory.RecId)
+            {
+                this.TadItemDescription=tadEcoResCategory.Name;
+            }
+
+        }
+        else
+        {
+            this.TadItemDescription=_salesQuotationLine.ProjCategoryId;
+        }
+
+    }
+
+}

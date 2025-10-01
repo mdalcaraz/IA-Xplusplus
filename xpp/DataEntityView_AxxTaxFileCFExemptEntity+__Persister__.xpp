@@ -1,0 +1,324 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileCFExempt_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileCFExempt m_AxxTaxFileCFExempt;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileCFExempt'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFExempt]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFExempt'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFExempt');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileCFExempt].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFExempt]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFExempt'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFExempt');
+            // deletes data source [AxxTaxFileCFExempt].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFExempt _axxTaxFileCFExempt, AxxTaxFileCFExemptEntity _axxTaxFileCFExemptEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Attached), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Attached), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Department), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Department), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, District), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, District), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Floor), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Floor), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, FromDate), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Gate), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Gate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Name), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Request), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Request), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Street), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Street), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ToDate), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Tower), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Tower), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, VatNum), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ZipCode), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ZipCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, UpdateDate), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, UpdateDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFExempt, _axxTaxFileCFExemptEntity);
+        _axxTaxFileCFExempt.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFExempt _axxTaxFileCFExempt, AxxTaxFileCFExemptEntity _axxTaxFileCFExemptEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Attached), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Attached), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Department), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Department), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, District), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, District), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Floor), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Floor), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, FromDate), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Gate), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Gate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Name), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Request), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Request), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Street), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Street), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ToDate), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Tower), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Tower), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, VatNum), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ZipCode), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ZipCode), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, UpdateDate), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, UpdateDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFExempt, _axxTaxFileCFExemptEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileCFExemptEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileCFExempt);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileCFExemptEntity _axxTaxFileCFExemptEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Attached)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Department)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, District)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Floor)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Gate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Request)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Street)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, Tower)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, ZipCode)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFExemptEntity.isFieldSet(fieldnum(AxxTaxFileCFExemptEntity, UpdateDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileCFExemptEntity, 'AxxTaxFileCFExempt', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileCFExemptEntity _axxTaxFileCFExemptEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFExempt _axxTaxFileCFExempt)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Attached), 'AxxTaxFileCFExemptEntity.Attached', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Attached), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Department), 'AxxTaxFileCFExemptEntity.Department', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Department), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, District), 'AxxTaxFileCFExemptEntity.District', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, District), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Floor), 'AxxTaxFileCFExemptEntity.Floor', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Floor), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, FromDate), 'AxxTaxFileCFExemptEntity.FromDate', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Gate), 'AxxTaxFileCFExemptEntity.Gate', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Gate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Name), 'AxxTaxFileCFExemptEntity.Name', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Request), 'AxxTaxFileCFExemptEntity.Request', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Request), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Street), 'AxxTaxFileCFExemptEntity.Street', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Street), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ToDate), 'AxxTaxFileCFExemptEntity.ToDate', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, Tower), 'AxxTaxFileCFExemptEntity.Tower', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Tower), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, VatNum), 'AxxTaxFileCFExemptEntity.VatNum', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, ZipCode), 'AxxTaxFileCFExemptEntity.ZipCode', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ZipCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFExemptEntity, fieldnum(AxxTaxFileCFExemptEntity, UpdateDate), 'AxxTaxFileCFExemptEntity.UpdateDate', _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileCFExemptEntity, _dataSourceCtx, _axxTaxFileCFExempt) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFExempt _axxTaxFileCFExempt, AxxTaxFileCFExempt _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Attached), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Attached), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Department), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Department), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, District), _matchingRecord, fieldnum(AxxTaxFileCFExempt, District), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Floor), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Floor), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, FromDate), _matchingRecord, fieldnum(AxxTaxFileCFExempt, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Gate), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Gate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Name), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Request), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Request), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Street), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Street), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ToDate), _matchingRecord, fieldnum(AxxTaxFileCFExempt, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, Tower), _matchingRecord, fieldnum(AxxTaxFileCFExempt, Tower), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, VatNum), _matchingRecord, fieldnum(AxxTaxFileCFExempt, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, ZipCode), _matchingRecord, fieldnum(AxxTaxFileCFExempt, ZipCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFExempt, fieldnum(AxxTaxFileCFExempt, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileCFExempt, UpdateDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileCFExemptEntity), _axxTaxFileCFExempt, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFExempt_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileCFExempt', m_AxxTaxFileCFExempt, this.getDataSourceId('AxxTaxFileCFExempt'), this.getDataSourceRuntimeId('AxxTaxFileCFExempt'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileCFExempt LookForUniqueKeyMatch_DS1(AxxTaxFileCFExemptEntity _axxTaxFileCFExemptEntity, AxxTaxFileCFExempt _axxTaxFileCFExempt)
+    {
+        AxxTaxFileCFExempt axxTaxFileCFExempt_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileCFExempt_
+        where
+            axxTaxFileCFExempt_.VatNum == _axxTaxFileCFExempt.VatNum && axxTaxFileCFExempt_.ToDate == _axxTaxFileCFExempt.ToDate && axxTaxFileCFExempt_.FromDate == _axxTaxFileCFExempt.FromDate
+        ;
+        
+        if (axxTaxFileCFExempt_)
+        {
+            return axxTaxFileCFExempt_;
+        }
+        
+        return axxTaxFileCFExempt_;
+    }
+
+}
+

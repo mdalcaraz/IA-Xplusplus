@@ -1,0 +1,14 @@
+[Extensionof(tableStr(CustPackingSlipJour))]
+final class TadCustPackingSlipJourTable_Extension
+{
+
+    void  initFromSalesTable(SalesTable _salesTable)
+    {
+
+        next initFromSalesTable(_salesTable);
+
+        this.TadPackingListContainerHeadRecId=_salesTable.TadPackingListContainerHeadRecId;
+
+    }
+
+}

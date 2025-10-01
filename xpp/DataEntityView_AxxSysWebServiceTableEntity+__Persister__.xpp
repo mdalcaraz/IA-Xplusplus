@@ -1,0 +1,468 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxSysWebServiceTable_ID(1)
+    
+    // Data source buffers
+    AxxSysWebServiceTable m_AxxSysWebServiceTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxSysWebServiceTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysWebServiceTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysWebServiceTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysWebServiceTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxSysWebServiceTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysWebServiceTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysWebServiceTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysWebServiceTable');
+            // deletes data source [AxxSysWebServiceTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceTable _axxSysWebServiceTable, AxxSysWebServiceTableEntity _axxSysWebServiceTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, AdditionalConfig), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, AdditionalConfig), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateDueDate), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateFile), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificatePass), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificatePass), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateUser), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Description), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocumentType), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocumentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EnableForeingCurrencyForLocalInvoice), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EnableForeingCurrencyForLocalInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogPath), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogPath), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogSave), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogSave), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, PathLogin), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, PathLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProviderId), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProviderId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyDomain), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyDomain), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyPassword), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyPassword), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyUser), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, RoundingDifferenceAllowedTotal), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, RoundingDifferenceAllowedTotal), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceId), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ShowLogInsteadSend), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ShowLogInsteadSend), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SignAlgorithmType), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SignAlgorithmType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Url), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Url), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UrlLogin), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UrlLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UseProxy), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UseProxy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TimeOut), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TimeOut), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EToken), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EToken), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ECertificateStr), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ECertificateStr), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CreditBankAccountId), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CreditBankAccountId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceName), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SysWebEnvironment), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SysWebEnvironment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TypeArchitecture), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TypeArchitecture), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocGetFiles), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocGetFiles), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SecurityMode), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SecurityMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, WSSecurityProtocolType), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, WSSecurityProtocolType), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxSysWebServiceTable, _axxSysWebServiceTableEntity);
+        _axxSysWebServiceTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceTable _axxSysWebServiceTable, AxxSysWebServiceTableEntity _axxSysWebServiceTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, AdditionalConfig), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, AdditionalConfig), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateDueDate), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateDueDate), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateFile), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateFile), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificatePass), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificatePass), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateUser), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateUser), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Description), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocumentType), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocumentType), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EnableForeingCurrencyForLocalInvoice), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EnableForeingCurrencyForLocalInvoice), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogPath), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogPath), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogSave), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogSave), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, PathLogin), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, PathLogin), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProviderId), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProviderId), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyDomain), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyDomain), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyPassword), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyPassword), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyUser), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyUser), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, RoundingDifferenceAllowedTotal), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, RoundingDifferenceAllowedTotal), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceId), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceId), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ShowLogInsteadSend), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ShowLogInsteadSend), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SignAlgorithmType), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SignAlgorithmType), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Url), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Url), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UrlLogin), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UrlLogin), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UseProxy), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UseProxy), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TimeOut), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TimeOut), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EToken), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EToken), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ECertificateStr), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ECertificateStr), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CreditBankAccountId), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CreditBankAccountId), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceName), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceName), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SysWebEnvironment), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SysWebEnvironment), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TypeArchitecture), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TypeArchitecture), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocGetFiles), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocGetFiles), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SecurityMode), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SecurityMode), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, WSSecurityProtocolType), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, WSSecurityProtocolType), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxSysWebServiceTable, _axxSysWebServiceTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxSysWebServiceTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxSysWebServiceTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxSysWebServiceTableEntity _axxSysWebServiceTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, AdditionalConfig)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, CertificateDueDate)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, CertificateFile)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, CertificatePass)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, CertificateUser)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, Description)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, EDocumentType)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, EnableForeingCurrencyForLocalInvoice)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, LogPath)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, LogSave)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, PathLogin)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ProviderId)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ProxyDomain)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ProxyPassword)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ProxyUser)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, RoundingDifferenceAllowedTotal)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ServiceId)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ShowLogInsteadSend)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, SignAlgorithmType)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, Url)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, UrlLogin)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, UseProxy)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, TimeOut)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, EToken)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ECertificateStr)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, CreditBankAccountId)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, ServiceName)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, SysWebEnvironment)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, TypeArchitecture)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, EDocGetFiles)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, SecurityMode)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceTableEntity.isFieldSet(fieldnum(AxxSysWebServiceTableEntity, WSSecurityProtocolType)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxSysWebServiceTableEntity, 'AxxSysWebServiceTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxSysWebServiceTableEntity _axxSysWebServiceTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceTable _axxSysWebServiceTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, AdditionalConfig), 'AxxSysWebServiceTableEntity.AdditionalConfig', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, AdditionalConfig), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateDueDate), 'AxxSysWebServiceTableEntity.CertificateDueDate', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateDueDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateFile), 'AxxSysWebServiceTableEntity.CertificateFile', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateFile), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificatePass), 'AxxSysWebServiceTableEntity.CertificatePass', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificatePass), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CertificateUser), 'AxxSysWebServiceTableEntity.CertificateUser', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateUser), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Description), 'AxxSysWebServiceTableEntity.Description', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocumentType), 'AxxSysWebServiceTableEntity.EDocumentType', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocumentType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EnableForeingCurrencyForLocalInvoice), 'AxxSysWebServiceTableEntity.EnableForeingCurrencyForLocalInvoice', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EnableForeingCurrencyForLocalInvoice), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogPath), 'AxxSysWebServiceTableEntity.LogPath', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogPath), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, LogSave), 'AxxSysWebServiceTableEntity.LogSave', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogSave), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, PathLogin), 'AxxSysWebServiceTableEntity.PathLogin', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, PathLogin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProviderId), 'AxxSysWebServiceTableEntity.ProviderId', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProviderId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyDomain), 'AxxSysWebServiceTableEntity.ProxyDomain', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyDomain), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyPassword), 'AxxSysWebServiceTableEntity.ProxyPassword', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyPassword), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ProxyUser), 'AxxSysWebServiceTableEntity.ProxyUser', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyUser), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, RoundingDifferenceAllowedTotal), 'AxxSysWebServiceTableEntity.RoundingDifferenceAllowedTotal', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, RoundingDifferenceAllowedTotal), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceId), 'AxxSysWebServiceTableEntity.ServiceId', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ShowLogInsteadSend), 'AxxSysWebServiceTableEntity.ShowLogInsteadSend', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ShowLogInsteadSend), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SignAlgorithmType), 'AxxSysWebServiceTableEntity.SignAlgorithmType', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SignAlgorithmType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, Url), 'AxxSysWebServiceTableEntity.Url', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Url), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UrlLogin), 'AxxSysWebServiceTableEntity.UrlLogin', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UrlLogin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, UseProxy), 'AxxSysWebServiceTableEntity.UseProxy', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UseProxy), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TimeOut), 'AxxSysWebServiceTableEntity.TimeOut', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TimeOut), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EToken), 'AxxSysWebServiceTableEntity.EToken', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EToken), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ECertificateStr), 'AxxSysWebServiceTableEntity.ECertificateStr', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ECertificateStr), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, CreditBankAccountId), 'AxxSysWebServiceTableEntity.CreditBankAccountId', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CreditBankAccountId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, ServiceName), 'AxxSysWebServiceTableEntity.ServiceName', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceName), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['CO'], _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SysWebEnvironment), 'AxxSysWebServiceTableEntity.SysWebEnvironment', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SysWebEnvironment), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, TypeArchitecture), 'AxxSysWebServiceTableEntity.TypeArchitecture', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TypeArchitecture), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, EDocGetFiles), 'AxxSysWebServiceTableEntity.EDocGetFiles', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocGetFiles), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, SecurityMode), 'AxxSysWebServiceTableEntity.SecurityMode', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SecurityMode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceTableEntity, fieldnum(AxxSysWebServiceTableEntity, WSSecurityProtocolType), 'AxxSysWebServiceTableEntity.WSSecurityProtocolType', _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, WSSecurityProtocolType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxSysWebServiceTableEntity, _dataSourceCtx, _axxSysWebServiceTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceTable _axxSysWebServiceTable, AxxSysWebServiceTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, AdditionalConfig), _matchingRecord, fieldnum(AxxSysWebServiceTable, AdditionalConfig), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateDueDate), _matchingRecord, fieldnum(AxxSysWebServiceTable, CertificateDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateFile), _matchingRecord, fieldnum(AxxSysWebServiceTable, CertificateFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificatePass), _matchingRecord, fieldnum(AxxSysWebServiceTable, CertificatePass), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CertificateUser), _matchingRecord, fieldnum(AxxSysWebServiceTable, CertificateUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Description), _matchingRecord, fieldnum(AxxSysWebServiceTable, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocumentType), _matchingRecord, fieldnum(AxxSysWebServiceTable, EDocumentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EnableForeingCurrencyForLocalInvoice), _matchingRecord, fieldnum(AxxSysWebServiceTable, EnableForeingCurrencyForLocalInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogPath), _matchingRecord, fieldnum(AxxSysWebServiceTable, LogPath), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, LogSave), _matchingRecord, fieldnum(AxxSysWebServiceTable, LogSave), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, PathLogin), _matchingRecord, fieldnum(AxxSysWebServiceTable, PathLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProviderId), _matchingRecord, fieldnum(AxxSysWebServiceTable, ProviderId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyDomain), _matchingRecord, fieldnum(AxxSysWebServiceTable, ProxyDomain), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyPassword), _matchingRecord, fieldnum(AxxSysWebServiceTable, ProxyPassword), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ProxyUser), _matchingRecord, fieldnum(AxxSysWebServiceTable, ProxyUser), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, RoundingDifferenceAllowedTotal), _matchingRecord, fieldnum(AxxSysWebServiceTable, RoundingDifferenceAllowedTotal), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceId), _matchingRecord, fieldnum(AxxSysWebServiceTable, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ShowLogInsteadSend), _matchingRecord, fieldnum(AxxSysWebServiceTable, ShowLogInsteadSend), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SignAlgorithmType), _matchingRecord, fieldnum(AxxSysWebServiceTable, SignAlgorithmType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, Url), _matchingRecord, fieldnum(AxxSysWebServiceTable, Url), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UrlLogin), _matchingRecord, fieldnum(AxxSysWebServiceTable, UrlLogin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, UseProxy), _matchingRecord, fieldnum(AxxSysWebServiceTable, UseProxy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TimeOut), _matchingRecord, fieldnum(AxxSysWebServiceTable, TimeOut), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EToken), _matchingRecord, fieldnum(AxxSysWebServiceTable, EToken), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ECertificateStr), _matchingRecord, fieldnum(AxxSysWebServiceTable, ECertificateStr), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, CreditBankAccountId), _matchingRecord, fieldnum(AxxSysWebServiceTable, CreditBankAccountId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, ServiceName), _matchingRecord, fieldnum(AxxSysWebServiceTable, ServiceName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SysWebEnvironment), _matchingRecord, fieldnum(AxxSysWebServiceTable, SysWebEnvironment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, TypeArchitecture), _matchingRecord, fieldnum(AxxSysWebServiceTable, TypeArchitecture), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, EDocGetFiles), _matchingRecord, fieldnum(AxxSysWebServiceTable, EDocGetFiles), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, SecurityMode), _matchingRecord, fieldnum(AxxSysWebServiceTable, SecurityMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceTable, fieldnum(AxxSysWebServiceTable, WSSecurityProtocolType), _matchingRecord, fieldnum(AxxSysWebServiceTable, WSSecurityProtocolType), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxSysWebServiceTableEntity), _axxSysWebServiceTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxSysWebServiceTable', m_AxxSysWebServiceTable, this.getDataSourceId('AxxSysWebServiceTable'), this.getDataSourceRuntimeId('AxxSysWebServiceTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxSysWebServiceTable LookForUniqueKeyMatch_DS1(AxxSysWebServiceTableEntity _axxSysWebServiceTableEntity, AxxSysWebServiceTable _axxSysWebServiceTable)
+    {
+        AxxSysWebServiceTable axxSysWebServiceTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxSysWebServiceTable_
+        where
+            axxSysWebServiceTable_.ServiceId == _axxSysWebServiceTable.ServiceId
+        ;
+        
+        if (axxSysWebServiceTable_)
+        {
+            return axxSysWebServiceTable_;
+        }
+        
+        return axxSysWebServiceTable_;
+    }
+
+}
+

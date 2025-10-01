@@ -1,0 +1,41 @@
+
+[ExtensionOf(FormControlStr(projProjectTransactionsListPage, MarRelatedSFAExpenseButton))]
+final class MarProjProjectTransactionsListPageForm_Extension
+{
+            /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(projProjectTransactionsListPage, MarRelatedSFAExpenseButton), FormControlEventType::Clicked)]
+    public static void MarRelatedSFAExpenseButton_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        Args            args;
+        MenuFunction    menuFunction;
+        ProjPostTransView selectedRecord = sender.formRun().dataSource().cursor();
+
+        if(selectedRecord)
+        {
+            args = projProjectTransListPageInteraction::setupArgForMenuCall(sender.formRun(), selectedRecord);
+
+            if(args.record())
+            {
+                args.name(menuItemDisplayStr(MarRelatedSFAExpense));
+                args.record(selectedRecord);
+                args.parmEnumType(enumNum(FormOpenMode));
+                args.parmEnum(FormOpenMode::ForEdit);
+
+                if(selectedRecord.ProjTransType == ProjTransType::Cost)
+                {
+                    menuFunction = new menuFunction(menuItemDisplayStr(MarRelatedSFAExpense), MenuItemType::Display);
+                    menuFunction.run(args);
+                }
+                else
+                {
+                    throw error("@MarCust0027:MAR0041");
+                }
+            }
+        }
+    }
+
+}

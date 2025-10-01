@@ -1,0 +1,433 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.BankAccountTrans_ID(1)
+    
+    // Data source buffers
+    BankAccountTrans m_BankAccountTrans;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('BankAccountTrans'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [BankAccountTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'BankAccountTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('BankAccountTrans');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [BankAccountTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [BankAccountTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'BankAccountTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('BankAccountTrans');
+            // deletes data source [BankAccountTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, BankAccountTrans _bankAccountTrans, GRWBankAccountTrans _gRWBankAccountTrans)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Bank')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountId), _bankAccountTrans, fieldnum(BankAccountTrans, AccountId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatement), _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatement), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatementDate), _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatementDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AcknowledgementDate), _bankAccountTrans, fieldnum(BankAccountTrans, AcknowledgementDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCorrect), _bankAccountTrans, fieldnum(BankAccountTrans, AmountCorrect), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCur), _bankAccountTrans, fieldnum(BankAccountTrans, AmountCur), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountMST), _bankAccountTrans, fieldnum(BankAccountTrans, AmountMST), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransAmountCur), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransAmountCur), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransCurrencyCode), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransCurrencyCode), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransType), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransType), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Cancel), _bankAccountTrans, fieldnum(BankAccountTrans, Cancel), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CancelPending), _bankAccountTrans, fieldnum(BankAccountTrans, CancelPending), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ChequeNum), _bankAccountTrans, fieldnum(BankAccountTrans, ChequeNum), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CurrencyCode), _bankAccountTrans, fieldnum(BankAccountTrans, CurrencyCode), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, DepositNum), _bankAccountTrans, fieldnum(BankAccountTrans, DepositNum), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Included), _bankAccountTrans, fieldnum(BankAccountTrans, Included), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, LedgerTransType), _bankAccountTrans, fieldnum(BankAccountTrans, LedgerTransType), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Manual), _bankAccountTrans, fieldnum(BankAccountTrans, Manual), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymentMode), _bankAccountTrans, fieldnum(BankAccountTrans, PaymentMode), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymReference), _bankAccountTrans, fieldnum(BankAccountTrans, PaymReference), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ReasonRefRecID), _bankAccountTrans, fieldnum(BankAccountTrans, ReasonRefRecID), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Reconciled), _bankAccountTrans, fieldnum(BankAccountTrans, Reconciled), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxGroup), _bankAccountTrans, fieldnum(BankAccountTrans, TaxGroup), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxItemGroup), _bankAccountTrans, fieldnum(BankAccountTrans, TaxItemGroup), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TransDate), _bankAccountTrans, fieldnum(BankAccountTrans, TransDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Txt), _bankAccountTrans, fieldnum(BankAccountTrans, Txt), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Voucher), _bankAccountTrans, fieldnum(BankAccountTrans, Voucher), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _bankAccountTrans, _gRWBankAccountTrans);
+            _bankAccountTrans.trackFieldExternallySet(false);
+        }
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, BankAccountTrans _bankAccountTrans, GRWBankAccountTrans _gRWBankAccountTrans)
+    {
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AccountId), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountId), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AccountStatement), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatement), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AccountStatementDate), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatementDate), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AcknowledgementDate), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AcknowledgementDate), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AmountCorrect), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCorrect), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AmountCur), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCur), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, AmountMST), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountMST), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, BankTransAmountCur), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransAmountCur), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, BankTransCurrencyCode), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransCurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, BankTransType), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransType), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Cancel), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Cancel), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, CancelPending), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CancelPending), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, ChequeNum), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ChequeNum), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, CurrencyCode), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, DepositNum), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, DepositNum), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Included), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Included), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, LedgerTransType), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, LedgerTransType), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Manual), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Manual), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, PaymentMode), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymentMode), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, PaymReference), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymReference), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, ReasonRefRecID), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ReasonRefRecID), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Reconciled), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Reconciled), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, TaxGroup), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxGroup), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, TaxItemGroup), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxItemGroup), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, TransDate), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Txt), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Txt), false);
+        this.mapDataSourceFieldToEntityField(_bankAccountTrans, fieldnum(BankAccountTrans, Voucher), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Voucher), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _bankAccountTrans, _gRWBankAccountTrans);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWBankAccountTrans.fromViewDataSource(_dataSourceCtx.id(), _bankAccountTrans);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWBankAccountTrans _gRWBankAccountTrans, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AccountId)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AccountStatement)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AccountStatementDate)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AcknowledgementDate)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AmountCorrect)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AmountCur)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, AmountMST)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, BankTransAmountCur)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, BankTransCurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, BankTransType)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Cancel)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, CancelPending)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, ChequeNum)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, DepositNum)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Included)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, LedgerTransType)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Manual)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, PaymentMode)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, PaymReference)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, ReasonRefRecID)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Reconciled)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, TaxGroup)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, TaxItemGroup)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, TransDate)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Txt)))
+        {
+            return true;
+        }
+        if(_gRWBankAccountTrans.isFieldSet(fieldnum(GRWBankAccountTrans, Voucher)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWBankAccountTrans, 'BankAccountTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWBankAccountTrans _gRWBankAccountTrans, DataEntityDataSourceRuntimeContext _dataSourceCtx, BankAccountTrans _bankAccountTrans)
+    {
+        boolean rtrn = true;
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Bank')))
+        {
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountId), 'GRWBankAccountTrans.AccountId', _bankAccountTrans, fieldnum(BankAccountTrans, AccountId), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatement), 'GRWBankAccountTrans.AccountStatement', _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatement), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AccountStatementDate), 'GRWBankAccountTrans.AccountStatementDate', _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatementDate), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['IT'], _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AcknowledgementDate), 'GRWBankAccountTrans.AcknowledgementDate', _bankAccountTrans, fieldnum(BankAccountTrans, AcknowledgementDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCorrect), 'GRWBankAccountTrans.AmountCorrect', _bankAccountTrans, fieldnum(BankAccountTrans, AmountCorrect), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountCur), 'GRWBankAccountTrans.AmountCur', _bankAccountTrans, fieldnum(BankAccountTrans, AmountCur), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, AmountMST), 'GRWBankAccountTrans.AmountMST', _bankAccountTrans, fieldnum(BankAccountTrans, AmountMST), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransAmountCur), 'GRWBankAccountTrans.BankTransAmountCur', _bankAccountTrans, fieldnum(BankAccountTrans, BankTransAmountCur), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransCurrencyCode), 'GRWBankAccountTrans.BankTransCurrencyCode', _bankAccountTrans, fieldnum(BankAccountTrans, BankTransCurrencyCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, BankTransType), 'GRWBankAccountTrans.BankTransType', _bankAccountTrans, fieldnum(BankAccountTrans, BankTransType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Cancel), 'GRWBankAccountTrans.Cancel', _bankAccountTrans, fieldnum(BankAccountTrans, Cancel), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CancelPending), 'GRWBankAccountTrans.CancelPending', _bankAccountTrans, fieldnum(BankAccountTrans, CancelPending), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ChequeNum), 'GRWBankAccountTrans.ChequeNum', _bankAccountTrans, fieldnum(BankAccountTrans, ChequeNum), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, CurrencyCode), 'GRWBankAccountTrans.CurrencyCode', _bankAccountTrans, fieldnum(BankAccountTrans, CurrencyCode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, DepositNum), 'GRWBankAccountTrans.DepositNum', _bankAccountTrans, fieldnum(BankAccountTrans, DepositNum), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Included), 'GRWBankAccountTrans.Included', _bankAccountTrans, fieldnum(BankAccountTrans, Included), true/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, LedgerTransType), 'GRWBankAccountTrans.LedgerTransType', _bankAccountTrans, fieldnum(BankAccountTrans, LedgerTransType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Manual), 'GRWBankAccountTrans.Manual', _bankAccountTrans, fieldnum(BankAccountTrans, Manual), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymentMode), 'GRWBankAccountTrans.PaymentMode', _bankAccountTrans, fieldnum(BankAccountTrans, PaymentMode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, PaymReference), 'GRWBankAccountTrans.PaymReference', _bankAccountTrans, fieldnum(BankAccountTrans, PaymReference), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, ReasonRefRecID), 'GRWBankAccountTrans.ReasonRefRecID', _bankAccountTrans, fieldnum(BankAccountTrans, ReasonRefRecID), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Reconciled), 'GRWBankAccountTrans.Reconciled', _bankAccountTrans, fieldnum(BankAccountTrans, Reconciled), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxGroup), 'GRWBankAccountTrans.TaxGroup', _bankAccountTrans, fieldnum(BankAccountTrans, TaxGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TaxItemGroup), 'GRWBankAccountTrans.TaxItemGroup', _bankAccountTrans, fieldnum(BankAccountTrans, TaxItemGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, TransDate), 'GRWBankAccountTrans.TransDate', _bankAccountTrans, fieldnum(BankAccountTrans, TransDate), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Txt), 'GRWBankAccountTrans.Txt', _bankAccountTrans, fieldnum(BankAccountTrans, Txt), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWBankAccountTrans, fieldnum(GRWBankAccountTrans, Voucher), 'GRWBankAccountTrans.Voucher', _bankAccountTrans, fieldnum(BankAccountTrans, Voucher), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWBankAccountTrans, _dataSourceCtx, _bankAccountTrans) ? rtrn : false;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, BankAccountTrans _bankAccountTrans, BankAccountTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AccountId), _matchingRecord, fieldnum(BankAccountTrans, AccountId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatement), _matchingRecord, fieldnum(BankAccountTrans, AccountStatement), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AccountStatementDate), _matchingRecord, fieldnum(BankAccountTrans, AccountStatementDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AcknowledgementDate), _matchingRecord, fieldnum(BankAccountTrans, AcknowledgementDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AmountCorrect), _matchingRecord, fieldnum(BankAccountTrans, AmountCorrect), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AmountCur), _matchingRecord, fieldnum(BankAccountTrans, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, AmountMST), _matchingRecord, fieldnum(BankAccountTrans, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransAmountCur), _matchingRecord, fieldnum(BankAccountTrans, BankTransAmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransCurrencyCode), _matchingRecord, fieldnum(BankAccountTrans, BankTransCurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, BankTransType), _matchingRecord, fieldnum(BankAccountTrans, BankTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Cancel), _matchingRecord, fieldnum(BankAccountTrans, Cancel), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, CancelPending), _matchingRecord, fieldnum(BankAccountTrans, CancelPending), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, ChequeNum), _matchingRecord, fieldnum(BankAccountTrans, ChequeNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, CurrencyCode), _matchingRecord, fieldnum(BankAccountTrans, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, DepositNum), _matchingRecord, fieldnum(BankAccountTrans, DepositNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Included), _matchingRecord, fieldnum(BankAccountTrans, Included), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, LedgerTransType), _matchingRecord, fieldnum(BankAccountTrans, LedgerTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Manual), _matchingRecord, fieldnum(BankAccountTrans, Manual), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, PaymentMode), _matchingRecord, fieldnum(BankAccountTrans, PaymentMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, PaymReference), _matchingRecord, fieldnum(BankAccountTrans, PaymReference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, ReasonRefRecID), _matchingRecord, fieldnum(BankAccountTrans, ReasonRefRecID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Reconciled), _matchingRecord, fieldnum(BankAccountTrans, Reconciled), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, TaxGroup), _matchingRecord, fieldnum(BankAccountTrans, TaxGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, TaxItemGroup), _matchingRecord, fieldnum(BankAccountTrans, TaxItemGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, TransDate), _matchingRecord, fieldnum(BankAccountTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Txt), _matchingRecord, fieldnum(BankAccountTrans, Txt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _bankAccountTrans, fieldnum(BankAccountTrans, Voucher), _matchingRecord, fieldnum(BankAccountTrans, Voucher), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWBankAccountTrans), _bankAccountTrans, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #BankAccountTrans_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('Bank')))
+        {
+            // Root data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'BankAccountTrans','Bank'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'BankAccountTrans', m_BankAccountTrans, this.getDataSourceId('BankAccountTrans'), this.getDataSourceRuntimeId('BankAccountTrans'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private BankAccountTrans LookForUniqueKeyMatch_DS1(GRWBankAccountTrans _gRWBankAccountTrans, BankAccountTrans _bankAccountTrans)
+    {
+        BankAccountTrans bankAccountTrans_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                bankAccountTrans_
+        where
+            bankAccountTrans_.AccountId == _bankAccountTrans.AccountId && bankAccountTrans_.TransDate == _bankAccountTrans.TransDate && bankAccountTrans_.RecId == _bankAccountTrans.RecId
+        ;
+        
+        if (bankAccountTrans_)
+        {
+            return bankAccountTrans_;
+        }
+        
+        return bankAccountTrans_;
+    }
+
+}
+

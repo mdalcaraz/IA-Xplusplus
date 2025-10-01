@@ -1,0 +1,117 @@
+[Extensionof(ClassStr(SalesFormLetter))]
+final class TadSalesFormLetterClass_Extension
+{
+    protected static SalesFormLetter constructAndInitialize(
+        SalesFormLetterCachedArguments  _cachedArgs,
+        Common                          _record,
+        Object                          _callerForm,
+        container                       _dataSourceRecordsPacked)
+    {
+
+        SalesFormLetter tadSalesFormLetter;
+
+        if(_callerForm.Name()=='TadPackingListContainer')
+        {
+            _dataSourceRecordsPacked=SalesFormLetter::getFormPackingListContainerRecord(_record);
+        }
+
+        tadSalesFormLetter = next constructAndInitialize(_cachedArgs,_record,_callerForm,_dataSourceRecordsPacked);
+
+        return tadSalesFormLetter;
+    }
+
+    static container getFormPackingListContainerRecord(Common _record)
+    {
+        Common      tradeRecord;
+        Map         mapTradeRecord = new Map(typeName2Type(extendedTypeStr(RecId)), Types::Record);
+        TadPackingListContainerItems tadPackingListContainerItemsAux;
+        SalesTable tadSalesTable=_record;
+        RefRecId tadContainerHeadRecId=tadSalesTable.TadPackingListContainerHeadRecId;
+        TadPackingListItems tadPackingListItems;
+        TadRemEspMaterials tadRemEspMaterials;
+        SalesQty tadSalesDeliverNowQty;
+        RefRecId tadSalesLineRecId;
+        SalesLine tadSalesLine;
+
+        ttsbegin;
+
+        //Borro las cantidades pendientes de entrega
+        while select tadPackingListContainerItemsAux
+                where tadPackingListContainerItemsAux.TadPackingListContainerHeadRecId==tadContainerHeadRecId
+        {
+
+            while select tadPackingListItems
+                where tadPackingListItems.TadPackingListHeadRecId==tadPackingListContainerItemsAux.TadPackingListHeadRecId
+            join tadRemEspMaterials where tadRemEspMaterials.RecId==tadPackingListItems.TadRemEspMaterialsRecId
+            {
+
+                tadSalesLine=SalesLine::findRecId(tadRemEspMaterials.SalesLineRecId,true);
+
+                if(tadSalesLine.SalesDeliverNow)
+                {
+                    tadSalesLine.SalesDeliverNow=0;
+                    tadSalesLine.update();
+                }
+
+            }
+
+        }
+
+        while select tadPackingListContainerItemsAux
+                where tadPackingListContainerItemsAux.TadPackingListContainerHeadRecId==tadContainerHeadRecId
+        {
+
+            tadSalesTable=SalesTable::find(tadPackingListContainerItemsAux.SalesIdRemEsp);
+
+            if(tadSalesTable)
+            {
+                tradeRecord=tadSalesTable;
+
+                mapTradeRecord.insert(tradeRecord.RecId,tradeRecord);
+            }
+
+            //Actualizo las cantidades pendientes de entrega
+            while select tadPackingListItems 
+                where tadPackingListItems.TadPackingListHeadRecId==tadPackingListContainerItemsAux.TadPackingListHeadRecId
+            join tadRemEspMaterials where tadRemEspMaterials.RecId==tadPackingListItems.TadRemEspMaterialsRecId
+            {
+
+                tadSalesLine=SalesLine::findRecId(tadRemEspMaterials.SalesLineRecId,true);
+
+                if(tadSalesLine)
+                {
+                    tadSalesLine.SalesDeliverNow+=tadPackingListItems.Qty;
+                    tadSalesLine.update();
+                }
+
+            }
+
+        }
+
+        ttscommit;
+
+        return mapTradeRecord.pack();
+
+    }
+
+    protected boolean initializeFromCallerForm(SalesFormLetterCachedArguments _cachedArgs)
+    {
+
+        boolean tadFlag;
+
+        tadFlag= next initializeFromCallerForm(_cachedArgs);
+
+        switch (_cachedArgs.callerFormName)
+        {
+        
+            case formStr(TadPackingListContainer):
+
+                this.specQty(SalesUpdate::DeliverNow);
+
+        }
+
+        return tadFlag;
+
+    }
+
+}

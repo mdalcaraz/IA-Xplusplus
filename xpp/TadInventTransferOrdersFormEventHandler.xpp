@@ -1,0 +1,102 @@
+class TadInventTransferOrdersFormEventHandler
+{
+
+    [FormDataFieldEventHandler(formDataFieldStr(InventTransferOrders, InventTransferTable, TadProdId), FormDataFieldEventType::Modified)]
+    public static void TadProdId_OnModified(FormDataObject sender, FormDataFieldEventArgs e)
+    {
+
+        FormRun formRun = sender.dataSource().formRun();
+        InventTransferTable inventTransferTable=formRun.dataSource(formDataSourceStr(InventTransferOrders,InventTransferTable)).cursor();
+        InventTransferLine inventTransferLine;
+
+        ttsbegin;
+
+        update_recordset inventTransferLine 
+            setting TadProdId=inventTransferTable.TadProdId
+        where inventTransferLine.TransferId==inventTransferTable.TransferId;
+
+        ttscommit;
+
+        formRun.dataSource(formDataSourceStr(InventTransferOrders,InventTransferLine)).reread();
+
+    }
+
+    [FormDataSourceEventHandler(formDataSourceStr(InventTransferOrders, InventTransferTable), FormDataSourceEventType::Activated)]
+    public static void InventTransferTable_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        
+        FormRun fr = sender.formRun() as FormRun;
+        FormDataSource fds = fr.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable tadInventTransferTable = fds.cursor() as InventTransferTable;
+        TadGuaranteedDataTable tadGuaranteedDataTable;
+
+        if(tadInventTransferTable.AxxDocOfficialPackingSlip)
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,TadGuaranteedDataTableSalesLine)).enabled(false);
+        }
+        else
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,TadGuaranteedDataTableSalesLine)).enabled(true);
+        }
+
+        select tadGuaranteedDataTable where tadGuaranteedDataTable.OriTransferId==tadInventTransferTable.TransferId;
+
+        if(tadGuaranteedDataTable)
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,InventTransferTable_AxxDocOfficialPackingSlip)).enabled(false);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,CopyOfAddButton)).enabled(false);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,RemoveButton)).enabled(false);
+        }
+        else
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,InventTransferTable_AxxDocOfficialPackingSlip)).enabled(true);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,CopyOfAddButton)).enabled(true);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,RemoveButton)).enabled(true);
+        }
+
+    }
+
+    [FormDataFieldEventHandler(formDataFieldStr(InventTransferOrders, InventTransferTable, AxxDocOfficialPackingSlip), FormDataFieldEventType::Modified)]
+    public static void AxxDocOfficialPackingSlip_OnModified(FormDataObject sender, FormDataFieldEventArgs e)
+    {
+
+        FormRun fr = sender.dataSource().formRun() as FormRun;
+        FormDataSource fds = fr.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable tadInventTransferTable = fds.cursor() as InventTransferTable;
+
+        if(tadInventTransferTable.AxxDocOfficialPackingSlip)
+        {
+            sender.dataSource().formRun().design().controlName(formControlStr(InventTransferOrders,TadGuaranteedDataTableSalesLine)).enabled(false);
+        }
+        else
+        {
+            sender.dataSource().formRun().design().controlName(formControlStr(InventTransferOrders,TadGuaranteedDataTableSalesLine)).enabled(true);
+        }
+
+    }
+
+    [FormDataSourceEventHandler(formDataSourceStr(InventTransferOrders, InventTransferLine), FormDataSourceEventType::Activated)]
+    public static void InventTransferLine_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        
+        FormRun fr = sender.formRun() as FormRun;
+        FormDataSource fds = fr.dataSource(formDataSourceStr(InventTransferOrders, InventTransferLine)) as FormDataSource;
+        InventTransferLine tadInventTransferLine = fds.cursor() as InventTransferLine;
+        InventTransferTable tadInventTransferTable=InventTransferTable::find(tadInventTransferLine.TransferId);
+        TadGuaranteedDataTable tadGuaranteedDataTable;
+
+        select tadGuaranteedDataTable where tadGuaranteedDataTable.OriTransferId==tadInventTransferLine.TransferId;
+
+        if(tadGuaranteedDataTable)
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,CopyOfAddButton)).enabled(false);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,RemoveButton)).enabled(false);
+        }
+        else
+        {
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,CopyOfAddButton)).enabled(true);
+            sender.formRun().design().controlName(formControlStr(InventTransferOrders,RemoveButton)).enabled(true);
+        }
+
+    }
+

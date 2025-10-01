@@ -1,0 +1,238 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.DevAxEREquivalence_ID(1)
+    
+    // Data source buffers
+    DevAxEREquivalence m_DevAxEREquivalence;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('DevAxEREquivalence'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [DevAxEREquivalence]
+            if(!this.preSaveDataSource(_entityCtx, 'DevAxEREquivalence'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('DevAxEREquivalence');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [DevAxEREquivalence].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [DevAxEREquivalence]
+            if(!this.preSaveDataSource(_entityCtx, 'DevAxEREquivalence'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('DevAxEREquivalence');
+            // deletes data source [DevAxEREquivalence].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, DevAxEREquivalence _devAxEREquivalence, DevAxEREquivalenceEntity _devAxEREquivalenceEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameOld), _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameOld), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameNew), _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameNew), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameOld), _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameOld), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameNew), _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameNew), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _devAxEREquivalence, _devAxEREquivalenceEntity);
+        _devAxEREquivalence.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, DevAxEREquivalence _devAxEREquivalence, DevAxEREquivalenceEntity _devAxEREquivalenceEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameOld), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameOld), false);
+        this.mapDataSourceFieldToEntityField(_devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameNew), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameNew), false);
+        this.mapDataSourceFieldToEntityField(_devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameOld), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameOld), false);
+        this.mapDataSourceFieldToEntityField(_devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameNew), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameNew), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _devAxEREquivalence, _devAxEREquivalenceEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _devAxEREquivalenceEntity.fromViewDataSource(_dataSourceCtx.id(), _devAxEREquivalence);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(DevAxEREquivalenceEntity _devAxEREquivalenceEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_devAxEREquivalenceEntity.isFieldSet(fieldnum(DevAxEREquivalenceEntity, ModelNameOld)))
+        {
+            return true;
+        }
+        if(_devAxEREquivalenceEntity.isFieldSet(fieldnum(DevAxEREquivalenceEntity, ModelNameNew)))
+        {
+            return true;
+        }
+        if(_devAxEREquivalenceEntity.isFieldSet(fieldnum(DevAxEREquivalenceEntity, FormatNameOld)))
+        {
+            return true;
+        }
+        if(_devAxEREquivalenceEntity.isFieldSet(fieldnum(DevAxEREquivalenceEntity, FormatNameNew)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_devAxEREquivalenceEntity, 'DevAxEREquivalence', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, DevAxEREquivalenceEntity _devAxEREquivalenceEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, DevAxEREquivalence _devAxEREquivalence)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameOld), 'DevAxEREquivalenceEntity.ModelNameOld', _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameOld), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, ModelNameNew), 'DevAxEREquivalenceEntity.ModelNameNew', _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameNew), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameOld), 'DevAxEREquivalenceEntity.FormatNameOld', _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameOld), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _devAxEREquivalenceEntity, fieldnum(DevAxEREquivalenceEntity, FormatNameNew), 'DevAxEREquivalenceEntity.FormatNameNew', _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameNew), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _devAxEREquivalenceEntity, _dataSourceCtx, _devAxEREquivalence) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, DevAxEREquivalence _devAxEREquivalence, DevAxEREquivalence _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameOld), _matchingRecord, fieldnum(DevAxEREquivalence, ModelNameOld), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalence, fieldnum(DevAxEREquivalence, ModelNameNew), _matchingRecord, fieldnum(DevAxEREquivalence, ModelNameNew), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameOld), _matchingRecord, fieldnum(DevAxEREquivalence, FormatNameOld), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _devAxEREquivalence, fieldnum(DevAxEREquivalence, FormatNameNew), _matchingRecord, fieldnum(DevAxEREquivalence, FormatNameNew), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(DevAxEREquivalenceEntity), _devAxEREquivalence, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DevAxEREquivalence_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'DevAxEREquivalence', m_DevAxEREquivalence, this.getDataSourceId('DevAxEREquivalence'), this.getDataSourceRuntimeId('DevAxEREquivalence'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private DevAxEREquivalence LookForUniqueKeyMatch_DS1(DevAxEREquivalenceEntity _devAxEREquivalenceEntity, DevAxEREquivalence _devAxEREquivalence)
+    {
+        DevAxEREquivalence devAxEREquivalence_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                devAxEREquivalence_
+        where
+            devAxEREquivalence_.ModelNameOld == _devAxEREquivalence.ModelNameOld && devAxEREquivalence_.FormatNameOld == _devAxEREquivalence.FormatNameOld
+        ;
+        
+        if (devAxEREquivalence_)
+        {
+            return devAxEREquivalence_;
+        }
+        
+        return devAxEREquivalence_;
+    }
+
+}
+

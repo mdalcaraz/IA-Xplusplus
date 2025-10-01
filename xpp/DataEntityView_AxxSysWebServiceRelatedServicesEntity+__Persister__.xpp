@@ -1,0 +1,318 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxSysWebServiceRelatedServices_ID(1)
+    
+    // Data source buffers
+    AxxSysWebServiceRelatedServices m_AxxSysWebServiceRelatedServices;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxSysWebServiceRelatedServices'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysWebServiceRelatedServices]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysWebServiceRelatedServices'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysWebServiceRelatedServices');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxSysWebServiceRelatedServices].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysWebServiceRelatedServices]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysWebServiceRelatedServices'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysWebServiceRelatedServices');
+            // deletes data source [AxxSysWebServiceRelatedServices].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceRelatedServices _axxSysWebServiceRelatedServices, AxxSysWebServiceRelatedServicesEntity _axxSysWebServiceRelatedServicesEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ServiceId), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceIdFK), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceIdFK), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceId), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceType), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ERFormatMappingID), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ERFormatMappingID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPMethod), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPRequestTemplate), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, OutputReplacementCode), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, OutputReplacementCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTMethod), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTRequestTemplate), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RequestEmbeddedFile), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RequestEmbeddedFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ResponseEmbeddedFile), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ResponseEmbeddedFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ValidateSign), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ValidateSign), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SignRequest), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SignRequest), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxSysWebServiceRelatedServices, _axxSysWebServiceRelatedServicesEntity);
+        _axxSysWebServiceRelatedServices.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceRelatedServices _axxSysWebServiceRelatedServices, AxxSysWebServiceRelatedServicesEntity _axxSysWebServiceRelatedServicesEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ServiceId), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ServiceId), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceIdFK), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceIdFK), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceId), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceId), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceType), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceType), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ERFormatMappingID), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ERFormatMappingID), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPMethod), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPMethod), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPRequestTemplate), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPRequestTemplate), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, OutputReplacementCode), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, OutputReplacementCode), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTMethod), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTMethod), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTRequestTemplate), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTRequestTemplate), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RequestEmbeddedFile), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RequestEmbeddedFile), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ResponseEmbeddedFile), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ResponseEmbeddedFile), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ValidateSign), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ValidateSign), false);
+        this.mapDataSourceFieldToEntityField(_axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SignRequest), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SignRequest), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxSysWebServiceRelatedServices, _axxSysWebServiceRelatedServicesEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxSysWebServiceRelatedServicesEntity.fromViewDataSource(_dataSourceCtx.id(), _axxSysWebServiceRelatedServices);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxSysWebServiceRelatedServicesEntity _axxSysWebServiceRelatedServicesEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, ServiceId)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceIdFK)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceId)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceType)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, ERFormatMappingID)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPMethod)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPRequestTemplate)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, OutputReplacementCode)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTMethod)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTRequestTemplate)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, RequestEmbeddedFile)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, ResponseEmbeddedFile)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, ValidateSign)))
+        {
+            return true;
+        }
+        if(_axxSysWebServiceRelatedServicesEntity.isFieldSet(fieldnum(AxxSysWebServiceRelatedServicesEntity, SignRequest)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxSysWebServiceRelatedServicesEntity, 'AxxSysWebServiceRelatedServices', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxSysWebServiceRelatedServicesEntity _axxSysWebServiceRelatedServicesEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceRelatedServices _axxSysWebServiceRelatedServices)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ServiceId), 'AxxSysWebServiceRelatedServicesEntity.ServiceId', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ServiceId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceIdFK), 'AxxSysWebServiceRelatedServicesEntity.RelatedServiceIdFK', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceIdFK), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceId), 'AxxSysWebServiceRelatedServicesEntity.RelatedServiceId', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RelatedServiceType), 'AxxSysWebServiceRelatedServicesEntity.RelatedServiceType', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ERFormatMappingID), 'AxxSysWebServiceRelatedServicesEntity.ERFormatMappingID', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ERFormatMappingID), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPMethod), 'AxxSysWebServiceRelatedServicesEntity.SOAPMethod', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPMethod), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SOAPRequestTemplate), 'AxxSysWebServiceRelatedServicesEntity.SOAPRequestTemplate', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPRequestTemplate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, OutputReplacementCode), 'AxxSysWebServiceRelatedServicesEntity.OutputReplacementCode', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, OutputReplacementCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTMethod), 'AxxSysWebServiceRelatedServicesEntity.RESTMethod', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTMethod), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RESTRequestTemplate), 'AxxSysWebServiceRelatedServicesEntity.RESTRequestTemplate', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTRequestTemplate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, RequestEmbeddedFile), 'AxxSysWebServiceRelatedServicesEntity.RequestEmbeddedFile', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RequestEmbeddedFile), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ResponseEmbeddedFile), 'AxxSysWebServiceRelatedServicesEntity.ResponseEmbeddedFile', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ResponseEmbeddedFile), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, ValidateSign), 'AxxSysWebServiceRelatedServicesEntity.ValidateSign', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ValidateSign), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysWebServiceRelatedServicesEntity, fieldnum(AxxSysWebServiceRelatedServicesEntity, SignRequest), 'AxxSysWebServiceRelatedServicesEntity.SignRequest', _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SignRequest), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxSysWebServiceRelatedServicesEntity, _dataSourceCtx, _axxSysWebServiceRelatedServices) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysWebServiceRelatedServices _axxSysWebServiceRelatedServices, AxxSysWebServiceRelatedServices _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ServiceId), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, ServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceIdFK), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceIdFK), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceId), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceType), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RelatedServiceType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ERFormatMappingID), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, ERFormatMappingID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPMethod), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, SOAPMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SOAPRequestTemplate), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, SOAPRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, OutputReplacementCode), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, OutputReplacementCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTMethod), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RESTMethod), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RESTRequestTemplate), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RESTRequestTemplate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, RequestEmbeddedFile), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, RequestEmbeddedFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ResponseEmbeddedFile), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, ResponseEmbeddedFile), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, ValidateSign), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, ValidateSign), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysWebServiceRelatedServices, fieldnum(AxxSysWebServiceRelatedServices, SignRequest), _matchingRecord, fieldnum(AxxSysWebServiceRelatedServices, SignRequest), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxSysWebServiceRelatedServicesEntity), _axxSysWebServiceRelatedServices, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysWebServiceRelatedServices_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxSysWebServiceRelatedServices', m_AxxSysWebServiceRelatedServices, this.getDataSourceId('AxxSysWebServiceRelatedServices'), this.getDataSourceRuntimeId('AxxSysWebServiceRelatedServices'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxSysWebServiceRelatedServices LookForUniqueKeyMatch_DS1(AxxSysWebServiceRelatedServicesEntity _axxSysWebServiceRelatedServicesEntity, AxxSysWebServiceRelatedServices _axxSysWebServiceRelatedServices)
+    {
+        AxxSysWebServiceRelatedServices axxSysWebServiceRelatedServices_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxSysWebServiceRelatedServices_
+        where
+            axxSysWebServiceRelatedServices_.RelatedServiceId == _axxSysWebServiceRelatedServices.RelatedServiceId
+        ;
+        
+        if (axxSysWebServiceRelatedServices_)
+        {
+            return axxSysWebServiceRelatedServices_;
+        }
+        
+        return axxSysWebServiceRelatedServices_;
+    }
+
+}
+

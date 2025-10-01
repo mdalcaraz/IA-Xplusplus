@@ -1,0 +1,445 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.EInvoiceCFDIReferenceParm_MX_ID(1)
+    #define.CustInvoiceTable_ID(2)
+    
+    // Data source buffers
+    EInvoiceCFDIReferenceParm_MX m_EInvoiceCFDIReferenceParm_MX;
+    CustInvoiceTable m_CustInvoiceTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('EInvoiceCFDIReferenceParm_MX'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustInvoiceTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS2(CustInvoiceTable _custInvoiceTable, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_custInvoiceTable.isFieldSet(fieldnum(CustInvoiceTable,InvoiceId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _custInvoiceTable) ? true : false;
+        return rtrn;
+    }
+    private void foreignKeyPropagation_DS1(DataEntityRuntimeContext _entityCtx, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX)
+    {
+        CustInvoiceTable custInvoiceTable_ = _entityCtx.getRuntimeContextByName('CustInvoiceTable').getBuffer();
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_eInvoiceCFDIReferenceParm_MX.RefTableId != custInvoiceTable_.TableId)
+        {
+            _eInvoiceCFDIReferenceParm_MX.RefTableId = custInvoiceTable_.TableId;
+        }
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_eInvoiceCFDIReferenceParm_MX.RefRecId != custInvoiceTable_.RecId)
+        {
+            _eInvoiceCFDIReferenceParm_MX.RefRecId = custInvoiceTable_.RecId;
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('EInvoiceCFDIReferenceParm_MX').getDatabaseOperation();
+        GRWCustFreeInvoiceRefParmEntity dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'EInvoiceCFDIReferenceParm_MX.RefTableId', _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, RefTableId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'EInvoiceCFDIReferenceParm_MX.RefRecId', _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, RefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // save/update data sources referenced by [EInvoiceCFDIReferenceParm_MX].
+            {
+                // handle datasources which are part of extensions and need to be saved before [CustInvoiceTable]
+                if(!this.preSaveDataSource(_entityCtx, 'CustInvoiceTable'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustInvoiceTable');
+                // propagates foreign key values from referenced data sources which are part of extensions.
+                this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                if(this.isAnyFieldSet_DS2(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                {
+                    // invoke conflict detection for read-only data source.
+                    CustInvoiceTable resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                    if(!resolvedRecord)
+                    {
+                        CustInvoiceTable custInvoiceTable_ = _dataSourceCtx.getBuffer();
+                        if((custInvoiceTable_.SourceDocumentHeader))
+                        {
+                            container dataSourceKeys = ["SourceDocumentHeader"];
+                            container resolvedRecordValues = [resolvedRecord.SourceDocumentHeader];
+                            container dataSourceConflictingValues = [custInvoiceTable_.SourceDocumentHeader];
+                            str errorMessage = "";
+                            for(int i = 1; i <= conLen(dataSourceKeys); i++)
+                            {
+                                if(conPeek(dataSourceConflictingValues, i))
+                                {
+                                    errorMessage += strfmt("'%1': %2, ", conPeek(dataSourceKeys, i), conPeek(resolvedRecordValues, i));
+                                }
+                            }
+                            errorMessage = strDel(errorMessage, strLen(errorMessage) - 1, 2);
+                            checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFoundWithKey", _dataSourceCtx.name(), errorMessage));
+                            throw Exception::ViewDataSourceValidation;
+                        }
+                    }
+                    // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                {
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // inserts/updates data source [CustInvoiceTable].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+            }
+            // handle datasources which are part of extensions and need to be saved before [EInvoiceCFDIReferenceParm_MX]
+            if(!this.preSaveDataSource(_entityCtx, 'EInvoiceCFDIReferenceParm_MX'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('EInvoiceCFDIReferenceParm_MX');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // propagates foreign key values from referenced data sources.
+            this.foreignKeyPropagation_DS1(_entityCtx, _dataSourceCtx.getBuffer());
+            // inserts/updates data source [EInvoiceCFDIReferenceParm_MX].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [EInvoiceCFDIReferenceParm_MX]
+            if(!this.preSaveDataSource(_entityCtx, 'EInvoiceCFDIReferenceParm_MX'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('EInvoiceCFDIReferenceParm_MX');
+            // deletes data source [EInvoiceCFDIReferenceParm_MX].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+            // deletes data sources referenced by [EInvoiceCFDIReferenceParm_MX].
+            {
+                // handle datasources which are part of extensions and need to be saved before [CustInvoiceTable]
+                if(!this.preSaveDataSource(_entityCtx, 'CustInvoiceTable'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustInvoiceTable');
+                // skips delete operation against read-only data source.
+                // marks the read-only data source as 'saved' and skips actual delete operation.
+                _dataSourceCtx.setDataSaved(true);
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // deletes data source [CustInvoiceTable].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+            }
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX, GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, CFDIUUID), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, ReferenceType), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, ReferenceType), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _eInvoiceCFDIReferenceParm_MX, _gRWCustFreeInvoiceRefParmEntity);
+        _eInvoiceCFDIReferenceParm_MX.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceTable _custInvoiceTable, GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, InvoiceId), _custInvoiceTable, fieldnum(CustInvoiceTable, InvoiceId), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _custInvoiceTable, _gRWCustFreeInvoiceRefParmEntity);
+            _custInvoiceTable.trackFieldExternallySet(false);
+        }
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceTable_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX, GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, CFDIUUID), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, CFDIUUID), false);
+        this.mapDataSourceFieldToEntityField(_eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, ReferenceType), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, ReferenceType), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _eInvoiceCFDIReferenceParm_MX, _gRWCustFreeInvoiceRefParmEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustFreeInvoiceRefParmEntity.fromViewDataSource(_dataSourceCtx.id(), _eInvoiceCFDIReferenceParm_MX);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceTable _custInvoiceTable, GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custInvoiceTable, fieldnum(CustInvoiceTable, InvoiceId), _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, InvoiceId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custInvoiceTable, _gRWCustFreeInvoiceRefParmEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustFreeInvoiceRefParmEntity.fromViewDataSource(_dataSourceCtx.id(), _custInvoiceTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceTable_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustInvoiceTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustFreeInvoiceRefParmEntity.isFieldSet(fieldnum(GRWCustFreeInvoiceRefParmEntity, CFDIUUID)))
+        {
+            return true;
+        }
+        if(_gRWCustFreeInvoiceRefParmEntity.isFieldSet(fieldnum(GRWCustFreeInvoiceRefParmEntity, ReferenceType)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustFreeInvoiceRefParmEntity, 'EInvoiceCFDIReferenceParm_MX', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustFreeInvoiceRefParmEntity.isFieldSet(fieldnum(GRWCustFreeInvoiceRefParmEntity, InvoiceId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustFreeInvoiceRefParmEntity, 'CustInvoiceTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #CustInvoiceTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, CFDIUUID), 'GRWCustFreeInvoiceRefParmEntity.CFDIUUID', _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, CFDIUUID), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['MX'], _gRWCustFreeInvoiceRefParmEntity, fieldnum(GRWCustFreeInvoiceRefParmEntity, ReferenceType), 'GRWCustFreeInvoiceRefParmEntity.ReferenceType', _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, ReferenceType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCustFreeInvoiceRefParmEntity, _dataSourceCtx, _eInvoiceCFDIReferenceParm_MX) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX, EInvoiceCFDIReferenceParm_MX _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, CFDIUUID), _matchingRecord, fieldnum(EInvoiceCFDIReferenceParm_MX, CFDIUUID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, ReferenceType), _matchingRecord, fieldnum(EInvoiceCFDIReferenceParm_MX, ReferenceType), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustFreeInvoiceRefParmEntity), _eInvoiceCFDIReferenceParm_MX, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, RefTableId), _matchingRecord, fieldnum(EInvoiceCFDIReferenceParm_MX, RefTableId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _eInvoiceCFDIReferenceParm_MX, fieldnum(EInvoiceCFDIReferenceParm_MX, RefRecId), _matchingRecord, fieldnum(EInvoiceCFDIReferenceParm_MX, RefRecId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustInvoiceTable _custInvoiceTable, CustInvoiceTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custInvoiceTable, fieldnum(CustInvoiceTable, InvoiceId), _matchingRecord, fieldnum(CustInvoiceTable, InvoiceId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustFreeInvoiceRefParmEntity), _custInvoiceTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #EInvoiceCFDIReferenceParm_MX_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustInvoiceTable_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'CustInvoiceTable','LedgerBasic'));
+        }
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #CustInvoiceTable_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS2(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'EInvoiceCFDIReferenceParm_MX', m_EInvoiceCFDIReferenceParm_MX, this.getDataSourceId('EInvoiceCFDIReferenceParm_MX'), this.getDataSourceRuntimeId('EInvoiceCFDIReferenceParm_MX'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustInvoiceTable', m_CustInvoiceTable, this.getDataSourceId('CustInvoiceTable'), this.getDataSourceRuntimeId('CustInvoiceTable'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS2(CustInvoiceTable _originalRecord, CustInvoiceTable _updatedRecord)
+    {
+        if (_originalRecord.InvoiceId != _updatedRecord.InvoiceId)
+        {
+            return true;
+        }
+        return false;
+    }
+    private EInvoiceCFDIReferenceParm_MX LookForUniqueKeyMatch_DS1(GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity, EInvoiceCFDIReferenceParm_MX _eInvoiceCFDIReferenceParm_MX)
+    {
+        EInvoiceCFDIReferenceParm_MX eInvoiceCFDIReferenceParm_MX_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                eInvoiceCFDIReferenceParm_MX_
+        where
+            eInvoiceCFDIReferenceParm_MX_.RecId == _eInvoiceCFDIReferenceParm_MX.RecId
+        ;
+        
+        if (eInvoiceCFDIReferenceParm_MX_)
+        {
+            return eInvoiceCFDIReferenceParm_MX_;
+        }
+        
+        return eInvoiceCFDIReferenceParm_MX_;
+    }
+    private CustInvoiceTable LookForUniqueKeyMatch_DS2(GRWCustFreeInvoiceRefParmEntity _gRWCustFreeInvoiceRefParmEntity, CustInvoiceTable _custInvoiceTable)
+    {
+        CustInvoiceTable custInvoiceTable_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custInvoiceTable_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                InvoiceId, TableId, RecId
+            from
+                custInvoiceTable_
+        where
+            custInvoiceTable_.RecId == _custInvoiceTable.RecId
+        ;
+        
+        if (custInvoiceTable_)
+        {
+            return custInvoiceTable_;
+        }
+        
+        return custInvoiceTable_;
+    }
+
+}
+

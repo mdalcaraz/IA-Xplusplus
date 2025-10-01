@@ -1,0 +1,28 @@
+
+public class AxxDocEShipmentJurisdictionEquivalence extends common
+{
+    /// <summary>
+    ///
+    /// </summary>
+    [SysClientCacheDataMethodAttribute(true)]
+    public display Description jurisdictionName()
+    {
+        Description description;
+
+        description = AxxTaxJurisdictionTable::find(this.JurisdictionId).JurisdictionDesc;
+
+        return description;
+    }
+
+    public static AxxDocEShipmentJurisdictionEquivalence find(AxxTaxJurisdictionId _jurisdictionId)
+    {
+        AxxDocEShipmentJurisdictionEquivalence  jurisdictionEquivalence;
+
+        select firstonly * from jurisdictionEquivalence
+            where jurisdictionEquivalence.JurisdictionId == _jurisdictionId;
+
+        return jurisdictionEquivalence;
+    
+      }
+
+}

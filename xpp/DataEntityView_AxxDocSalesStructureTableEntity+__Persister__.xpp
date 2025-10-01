@@ -1,0 +1,236 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxDocSalesStructureTable_ID(1)
+    
+    // Data source buffers
+    AxxDocSalesStructureTable m_AxxDocSalesStructureTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxDocSalesStructureTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocSalesStructureTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocSalesStructureTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocSalesStructureTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxDocSalesStructureTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocSalesStructureTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocSalesStructureTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocSalesStructureTable');
+            // deletes data source [AxxDocSalesStructureTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesStructureTable _axxDocSalesStructureTable, AxxDocSalesStructureTableEntity _axxDocSalesStructureTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, Description), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesStructureId), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesStructureId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesTransType), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesTransType), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxDocSalesStructureTable, _axxDocSalesStructureTableEntity);
+        _axxDocSalesStructureTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesStructureTable _axxDocSalesStructureTable, AxxDocSalesStructureTableEntity _axxDocSalesStructureTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, Description), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesStructureId), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesStructureId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesTransType), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesTransType), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxDocSalesStructureTable, _axxDocSalesStructureTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxDocSalesStructureTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxDocSalesStructureTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxDocSalesStructureTableEntity _axxDocSalesStructureTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxDocSalesStructureTableEntity.isFieldSet(fieldnum(AxxDocSalesStructureTableEntity, Description)))
+        {
+            return true;
+        }
+        if(_axxDocSalesStructureTableEntity.isFieldSet(fieldnum(AxxDocSalesStructureTableEntity, DocSalesStructureId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesStructureTableEntity.isFieldSet(fieldnum(AxxDocSalesStructureTableEntity, DocSalesTransType)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxDocSalesStructureTableEntity, 'AxxDocSalesStructureTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxDocSalesStructureTableEntity _axxDocSalesStructureTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesStructureTable _axxDocSalesStructureTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, Description), 'AxxDocSalesStructureTableEntity.Description', _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesStructureId), 'AxxDocSalesStructureTableEntity.DocSalesStructureId', _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesStructureId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesStructureTableEntity, fieldnum(AxxDocSalesStructureTableEntity, DocSalesTransType), 'AxxDocSalesStructureTableEntity.DocSalesTransType', _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesTransType), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxDocSalesStructureTableEntity, _dataSourceCtx, _axxDocSalesStructureTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesStructureTable _axxDocSalesStructureTable, AxxDocSalesStructureTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, Description), _matchingRecord, fieldnum(AxxDocSalesStructureTable, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesStructureId), _matchingRecord, fieldnum(AxxDocSalesStructureTable, DocSalesStructureId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesStructureTable, fieldnum(AxxDocSalesStructureTable, DocSalesTransType), _matchingRecord, fieldnum(AxxDocSalesStructureTable, DocSalesTransType), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxDocSalesStructureTableEntity), _axxDocSalesStructureTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesStructureTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxDocSalesStructureTable', m_AxxDocSalesStructureTable, this.getDataSourceId('AxxDocSalesStructureTable'), this.getDataSourceRuntimeId('AxxDocSalesStructureTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxDocSalesStructureTable LookForUniqueKeyMatch_DS1(AxxDocSalesStructureTableEntity _axxDocSalesStructureTableEntity, AxxDocSalesStructureTable _axxDocSalesStructureTable)
+    {
+        AxxDocSalesStructureTable axxDocSalesStructureTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxDocSalesStructureTable_
+        where
+            axxDocSalesStructureTable_.DocSalesStructureId == _axxDocSalesStructureTable.DocSalesStructureId && axxDocSalesStructureTable_.DocSalesTransType == _axxDocSalesStructureTable.DocSalesTransType
+        ;
+        
+        if (axxDocSalesStructureTable_)
+        {
+            return axxDocSalesStructureTable_;
+        }
+        
+        return axxDocSalesStructureTable_;
+    }
+
+}
+

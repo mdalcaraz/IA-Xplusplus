@@ -1,0 +1,33 @@
+[ExtensionOf(ClassStr(PsaQuotationsController))]
+final class TadPsaQuotationsControllerClass_Extension
+{
+
+
+    protected void initArgs(Args _args, SRSCatalogItemName _reportName)
+    {
+
+        CustQuotationJour   tadCustQuotationJour;
+
+        next initArgs(_args,_reportName);
+
+        /*
+        if(curExt()=="TAD")
+        {
+            journalList.first(tadCustQuotationJour);
+            this.parmReportName(ssrsReportStr(TadPSAQuotationsTAD, Report));
+        }
+        else if(curExt()=="TES")
+        {
+            journalList.first(tadCustQuotationJour);
+            this.parmReportName(ssrsReportStr(TadPSAQuotationsTES, Report));
+        }
+        else
+        {
+            journalList.first(tadCustQuotationJour);
+            this.parmReportName(ssrsReportStr(PSAQuotations, Report));
+        }
+        */
+
+    }
+
+}

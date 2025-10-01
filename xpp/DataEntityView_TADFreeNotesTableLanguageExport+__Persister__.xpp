@@ -1,0 +1,390 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.FreeNotesTable_IT_ID(1)
+    #define.LanguageTxt_ID(2)
+    
+    // Data source buffers
+    FreeNotesTable_IT m_FreeNotesTable_IT;
+    LanguageTxt m_LanguageTxt;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('FreeNotesTable_IT'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('LanguageTxt'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, FreeNotesTable_IT _freeNotesTable_IT, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendCode), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendRelation), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendRelation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, HeaderLines), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, HeaderLines), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemCode), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemRelation), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemRelation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Module), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Module), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnConfirmation), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnConfirmation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnDeliveryNote), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnDeliveryNote), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnFreeTextInvoice), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnFreeTextInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnInvoice), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPackingSlip), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPackingSlip), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPickingList), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPickingList), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPrepaymentRequest), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPrepaymentRequest), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPurchOrder), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPurchOrder), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnQuotation), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnQuotation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Restriction), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Restriction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Text), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Text), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _freeNotesTable_IT, _tADFreeNotesTableLanguageExport);
+        _freeNotesTable_IT.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, LanguageTxt _languageTxt, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageId), _languageTxt, fieldnum(LanguageTxt, LanguageId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageTXT), _languageTxt, fieldnum(LanguageTxt, Txt), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _languageTxt, _tADFreeNotesTableLanguageExport);
+        _languageTxt.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LanguageTxt_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, FreeNotesTable_IT _freeNotesTable_IT, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport)
+    {
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendCode), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendCode), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendRelation), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendRelation), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, HeaderLines), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, HeaderLines), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemCode), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemCode), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemRelation), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemRelation), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Module), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Module), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnConfirmation), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnConfirmation), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnDeliveryNote), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnDeliveryNote), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnFreeTextInvoice), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnFreeTextInvoice), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnInvoice), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnInvoice), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPackingSlip), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPackingSlip), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPickingList), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPickingList), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPrepaymentRequest), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPrepaymentRequest), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPurchOrder), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPurchOrder), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnQuotation), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnQuotation), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Restriction), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Restriction), false);
+        this.mapDataSourceFieldToEntityField(_freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Text), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Text), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _freeNotesTable_IT, _tADFreeNotesTableLanguageExport);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _tADFreeNotesTableLanguageExport.fromViewDataSource(_dataSourceCtx.id(), _freeNotesTable_IT);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, LanguageTxt _languageTxt, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport)
+    {
+        this.mapDataSourceFieldToEntityField(_languageTxt, fieldnum(LanguageTxt, LanguageId), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageId), false);
+        this.mapDataSourceFieldToEntityField(_languageTxt, fieldnum(LanguageTxt, Txt), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageTXT), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _languageTxt, _tADFreeNotesTableLanguageExport);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _tADFreeNotesTableLanguageExport.fromViewDataSource(_dataSourceCtx.id(), _languageTxt);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LanguageTxt_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #LanguageTxt_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, CustVendCode)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, CustVendRelation)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, HeaderLines)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, ItemCode)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, ItemRelation)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, Module)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnConfirmation)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnDeliveryNote)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnFreeTextInvoice)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnInvoice)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnPackingSlip)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnPickingList)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnPrepaymentRequest)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnPurchOrder)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, OnQuotation)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, Restriction)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, Text)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_tADFreeNotesTableLanguageExport, 'FreeNotesTable_IT', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, LanguageId)))
+        {
+            return true;
+        }
+        if(_tADFreeNotesTableLanguageExport.isFieldSet(fieldnum(TADFreeNotesTableLanguageExport, LanguageTXT)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_tADFreeNotesTableLanguageExport, 'LanguageTxt', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #LanguageTxt_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, DataEntityDataSourceRuntimeContext _dataSourceCtx, FreeNotesTable_IT _freeNotesTable_IT)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendCode), 'TADFreeNotesTableLanguageExport.CustVendCode', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, CustVendRelation), 'TADFreeNotesTableLanguageExport.CustVendRelation', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendRelation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, HeaderLines), 'TADFreeNotesTableLanguageExport.HeaderLines', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, HeaderLines), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemCode), 'TADFreeNotesTableLanguageExport.ItemCode', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, ItemRelation), 'TADFreeNotesTableLanguageExport.ItemRelation', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemRelation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Module), 'TADFreeNotesTableLanguageExport.Module', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Module), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnConfirmation), 'TADFreeNotesTableLanguageExport.OnConfirmation', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnConfirmation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnDeliveryNote), 'TADFreeNotesTableLanguageExport.OnDeliveryNote', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnDeliveryNote), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnFreeTextInvoice), 'TADFreeNotesTableLanguageExport.OnFreeTextInvoice', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnFreeTextInvoice), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnInvoice), 'TADFreeNotesTableLanguageExport.OnInvoice', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnInvoice), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPackingSlip), 'TADFreeNotesTableLanguageExport.OnPackingSlip', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPackingSlip), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPickingList), 'TADFreeNotesTableLanguageExport.OnPickingList', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPickingList), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPrepaymentRequest), 'TADFreeNotesTableLanguageExport.OnPrepaymentRequest', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPrepaymentRequest), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnPurchOrder), 'TADFreeNotesTableLanguageExport.OnPurchOrder', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPurchOrder), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, OnQuotation), 'TADFreeNotesTableLanguageExport.OnQuotation', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnQuotation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Restriction), 'TADFreeNotesTableLanguageExport.Restriction', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Restriction), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, Text), 'TADFreeNotesTableLanguageExport.Text', _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Text), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _tADFreeNotesTableLanguageExport, _dataSourceCtx, _freeNotesTable_IT) ? rtrn : false;
+        return rtrn;
+    }
+    private boolean validateDataSource_DS2(DataEntityRuntimeContext _entityCtx, TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, DataEntityDataSourceRuntimeContext _dataSourceCtx, LanguageTxt _languageTxt)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageId), 'TADFreeNotesTableLanguageExport.LanguageId', _languageTxt, fieldnum(LanguageTxt, LanguageId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _tADFreeNotesTableLanguageExport, fieldnum(TADFreeNotesTableLanguageExport, LanguageTXT), 'TADFreeNotesTableLanguageExport.LanguageTXT', _languageTxt, fieldnum(LanguageTxt, Txt), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _tADFreeNotesTableLanguageExport, _dataSourceCtx, _languageTxt) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            case #LanguageTxt_ID:
+                rtrn = this.validateDataSource_DS2(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, FreeNotesTable_IT _freeNotesTable_IT, FreeNotesTable_IT _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendCode), _matchingRecord, fieldnum(FreeNotesTable_IT, CustVendCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, CustVendRelation), _matchingRecord, fieldnum(FreeNotesTable_IT, CustVendRelation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, HeaderLines), _matchingRecord, fieldnum(FreeNotesTable_IT, HeaderLines), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemCode), _matchingRecord, fieldnum(FreeNotesTable_IT, ItemCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, ItemRelation), _matchingRecord, fieldnum(FreeNotesTable_IT, ItemRelation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Module), _matchingRecord, fieldnum(FreeNotesTable_IT, Module), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnConfirmation), _matchingRecord, fieldnum(FreeNotesTable_IT, OnConfirmation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnDeliveryNote), _matchingRecord, fieldnum(FreeNotesTable_IT, OnDeliveryNote), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnFreeTextInvoice), _matchingRecord, fieldnum(FreeNotesTable_IT, OnFreeTextInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnInvoice), _matchingRecord, fieldnum(FreeNotesTable_IT, OnInvoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPackingSlip), _matchingRecord, fieldnum(FreeNotesTable_IT, OnPackingSlip), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPickingList), _matchingRecord, fieldnum(FreeNotesTable_IT, OnPickingList), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPrepaymentRequest), _matchingRecord, fieldnum(FreeNotesTable_IT, OnPrepaymentRequest), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnPurchOrder), _matchingRecord, fieldnum(FreeNotesTable_IT, OnPurchOrder), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, OnQuotation), _matchingRecord, fieldnum(FreeNotesTable_IT, OnQuotation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Restriction), _matchingRecord, fieldnum(FreeNotesTable_IT, Restriction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _freeNotesTable_IT, fieldnum(FreeNotesTable_IT, Text), _matchingRecord, fieldnum(FreeNotesTable_IT, Text), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(TADFreeNotesTableLanguageExport), _freeNotesTable_IT, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, LanguageTxt _languageTxt, LanguageTxt _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _languageTxt, fieldnum(LanguageTxt, LanguageId), _matchingRecord, fieldnum(LanguageTxt, LanguageId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _languageTxt, fieldnum(LanguageTxt, Txt), _matchingRecord, fieldnum(LanguageTxt, Txt), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(TADFreeNotesTableLanguageExport), _languageTxt, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #FreeNotesTable_IT_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #LanguageTxt_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'FreeNotesTable_IT', m_FreeNotesTable_IT, this.getDataSourceId('FreeNotesTable_IT'), this.getDataSourceRuntimeId('FreeNotesTable_IT'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'LanguageTxt', m_LanguageTxt, this.getDataSourceId('LanguageTxt'), this.getDataSourceRuntimeId('LanguageTxt'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private FreeNotesTable_IT LookForUniqueKeyMatch_DS1(TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, FreeNotesTable_IT _freeNotesTable_IT)
+    {
+        FreeNotesTable_IT freeNotesTable_IT_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                freeNotesTable_IT_
+        where
+            freeNotesTable_IT_.RecId == _freeNotesTable_IT.RecId
+        ;
+        
+        if (freeNotesTable_IT_)
+        {
+            return freeNotesTable_IT_;
+        }
+        
+        return freeNotesTable_IT_;
+    }
+    private LanguageTxt LookForUniqueKeyMatch_DS2(TADFreeNotesTableLanguageExport _tADFreeNotesTableLanguageExport, LanguageTxt _languageTxt)
+    {
+        LanguageTxt languageTxt_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                languageTxt_
+        where
+            languageTxt_.TxtTableId == _languageTxt.TxtTableId && languageTxt_.TxtRecId == _languageTxt.TxtRecId && languageTxt_.LanguageId == _languageTxt.LanguageId
+        ;
+        
+        if (languageTxt_)
+        {
+            return languageTxt_;
+        }
+        
+        return languageTxt_;
+    }
+
+}
+

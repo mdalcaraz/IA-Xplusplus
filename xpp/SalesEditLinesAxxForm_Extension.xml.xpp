@@ -1,0 +1,407 @@
+
+[ExtensionOf(formstr(SalesEditLines))]
+public final class SalesEditLinesAxxForm_Extension
+{
+
+    /// <summary>
+    /// Check actions when the SalesParmTable record  is  activated
+    /// </summary>
+    /// <param name="sender">sender Data Source</param>
+    /// <param name="e">FormDataSource arguments</param>
+    [FormDataSourceEventHandler(formDataSourceStr(SalesEditLines, SalesParmTable), FormDataSourceEventType::Activated)]
+    public void SalesParmTable_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        CustTable custTable = CustTable::find(SalesParmTable.InvoiceAccount);
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            if (!SalesParmTable.DocumentDate)
+            {
+                SalesParmTable.DocumentDate = SalesParmTable.TransDate;
+                SalesParmTable.doUpdate();
+                sender.write();
+            }
+            
+            
+                //sender.research(true);
+            
+            
+        }
+    }
+
+    /// <summary>
+    /// Check actions when the SalesParmUpdate record  is  activated  
+    /// </summary>
+    /// <param name="sender">sender Data Source</param>
+    /// <param name="e">FormDataSource arguments</param>
+    [FormDataSourceEventHandler(formDataSourceStr(SalesEditLines, SalesParmUpdate), FormDataSourceEventType::Activated)]
+    public void SalesParmUpdate_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        boolean showWarehouseAndStubInParmTable = (SalesParmUpdate.DocumentStatus == DocumentStatus::PackingSlip);
+        
+        SalesParmTable_AxxInventLocationId.Visible(showWarehouseAndStubInParmTable);
+        //SalesParmTable_AxxDocCombinationId.Visible(showWarehouseAndStubInParmTable);
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(SalesEditLines, SalesParmTable), FormDataSourceEventType::Initialized)]
+    public  void SalesParmTable_OnInitialized(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormDataObject formDataObject;
+
+        formDataObject = sender.object(fieldNum(SalesParmTable, AxxDocCombinationId));
+        formDataObject.registerOverrideMethod(methodStr(FormDataObject, jumpRef), methodStr(SalesEditLinesAxxForm_Extension, SalesParmTable_Combination_OnLookup), this);
+        formDataObject.registerOverrideMethod(methodStr(FormDataObject, Lookup), methodStr(SalesEditLinesAxxForm_Extension, lookupCombinationId), this);
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(SalesEditLines, SalesParmUpdate), FormDataSourceEventType::Initialized)]
+    public  void SalesParmUpdate_OnInitialized(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormDataObject formDataObject;
+
+        formDataObject = sender.object(fieldNum(SalesParmUpdate, AxxDocCombinationId));
+        FormDataObject.registerOverrideMethod(methodStr(FormDataObject, jumpRef), methodStr(SalesEditLinesAxxForm_Extension, SalesParmUpdate_Combination_OnLookup), this);
+        formDataObject.registerOverrideMethod(methodStr(FormDataObject, Lookup), methodStr(SalesEditLinesAxxForm_Extension, lookupCombinationId), this);
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_targetField"></param>
+    public void SalesParmTable_Combination_OnLookup(FormDataObject _targetField)
+    {
+        switch (SalesParmUpdate.DocumentStatus)
+        {
+            case DocumentStatus::Invoice:
+                AxxDocSalesStructureSegmentSetup::jumpRefAxxDocCombinationId( _targetField.getValue(), OpenMode::View, AxxDocSalesTransType::SalesInvoice);
+                break;
+
+            case DocumentStatus::AxxPackingSlip:
+                AxxDocSalesStructureSegmentSetup::jumpRefAxxDocCombinationId( _targetField.getValue(), OpenMode::View, AxxDocSalesTransType::PackingSlip);
+                break;
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_targetField"></param>
+    public void SalesParmUpdate_Combination_OnLookup(FormDataObject _targetField)
+    {
+        switch (SalesParmUpdate.DocumentStatus)
+        {
+            case DocumentStatus::Invoice:
+                AxxDocSalesStructureSegmentSetup::jumpRefAxxDocCombinationId( _targetField.getValue(), OpenMode::View, AxxDocSalesTransType::SalesInvoice);
+                break;
+
+            case DocumentStatus::AxxPackingSlip:
+                AxxDocSalesStructureSegmentSetup::jumpRefAxxDocCombinationId( _targetField.getValue(), OpenMode::View, AxxDocSalesTransType::PackingSlip);
+                break;
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataFieldEventHandler(formDataFieldStr(SalesEditLines, SalesParmUpdate, AxxDocCombinationId), FormDataFieldEventType::Modified)]
+    public static void AxxDocCombinationId_OnModified(FormDataObject sender, FormDataFieldEventArgs e)
+    {
+        if (AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            if (AxxSEModuleChecker::isEnabledLatamCountry())
+            {
+                FormRun         form = sender.datasource().formRun();
+                FormDataSource  salesParmUpdate_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmUpdate)) as FormDataSource;
+                FormDataSource  salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+                SalesParmUpdate salesParmUpdate = salesParmUpdate_ds.cursor();
+
+                if (SalesParmUpdate.DocumentStatus == DocumentStatus::Invoice || SalesParmUpdate.DocumentStatus == DocumentStatus::PackingSlip)
+                {
+                    SalesParmTable  salesParmTable = salesParmTable_ds.getFirst() as SalesParmTable;
+                
+                    while (salesParmTable)
+                    {
+                        if ( !AxxDocCustVendInvoiceJournalLink::findLinkIfExists( salesParmTable.TableId, salesParmTable.RecId) )
+                        {
+                            ttsbegin;
+                            salesParmTable.AxxDocCombinationId = SalesParmUpdate.AxxDocCombinationId;
+                            salesParmTable.update();
+                            ttscommit;
+                        }
+                        salesParmTable = salesParmTable_ds.getNext() as SalesParmTable;
+                    }
+                    salesParmTable_ds.executeQuery();
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(SalesEditLines, OK), FormControlEventType::Clicked)]
+    public void OK_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        /*if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            FormCommandButtonControl  callerButton = sender as FormCommandButtonControl;
+            FormRun form = callerButton.formRun();
+
+            FormDataSource salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+            SalesParmTable salesParmTable = salesParmTable_ds.cursor();
+            SalesParmUpdate     salesParmUpdate = SalesParmUpdate::find( salesParmTable.ParmId);
+
+            AxxDocSalesStructureSegmentSetup    salesStructureSetup;
+
+            if ( salesParmUpdate.DocumentStatus == DocumentStatus::Invoice)
+            {
+                salesStructureSetup = AxxDocSalesStructureSegmentSetup::find( salesParmTable.AxxDocCombinationId);
+                AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(AxxDocEInvoiceWSParameters::findbyType(salesStructureSetup.EDocumentType));
+            }
+        }*/
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    //[FormControlEventHandler(formControlStr(SalesEditLines, EInvoiceRegenerateTicketBtn), FormControlEventType::Clicked)]
+    //public static void EInvoiceRegenerateTicketBtn_OnClicked(FormControl sender, FormControlEventArgs e)
+    //{
+    //    if ( AxxSEModuleChecker::isEnabledLatamCountry())
+    //    {
+    //        FormCommandButtonControl  callerButton = sender as FormCommandButtonControl;
+    //        FormRun form = callerButton.formRun();
+
+    //        FormDataSource salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+    //        SalesParmTable salesParmTable = salesParmTable_ds.cursor();
+    //        SalesParmUpdate     salesParmUpdate = SalesParmUpdate::find( salesParmTable.ParmId);
+
+    //        AxxDocSalesStructureSegmentSetup    salesStructureSetup;
+
+    //        if ( salesParmUpdate.DocumentStatus == DocumentStatus::Invoice)
+    //        {
+    //            salesStructureSetup = AxxDocSalesStructureSegmentSetup::find( salesParmTable.AxxDocCombinationId);
+    //            AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(AxxDocEInvoiceWSParameters::findbyType(salesStructureSetup.EDocumentType));
+    //        }
+    //    }
+    //}
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormEventHandler(formStr(SalesEditLines), FormEventType::Initialized)]
+    public static void SalesEditLines_OnInitialized(xFormRun sender, FormEventArgs e)
+    {
+        //The commented code has been replaced by the following lines
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            AxxDocEInvoiceARHelper::checkAndRegenerateTicketFromServiceParameters();
+        }
+        /*
+        AxxDocEInvoiceWSParameters axxDocEInvoiceWSParameters;
+
+        try 
+        {
+            axxDocEInvoiceWSParameters = AxxDocEInvoiceWSParameters::findbyType(AxxEDocumentType::Local);
+                if ( axxDocEInvoiceWSParameters && axxDocEInvoiceWSParameters.CertificateFile)
+            {
+                AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(axxDocEInvoiceWSParameters);
+            }
+
+            axxDocEInvoiceWSParameters = AxxDocEInvoiceWSParameters::findbyType(AxxEDocumentType::LocalDetailedAR);
+            if ( axxDocEInvoiceWSParameters && axxDocEInvoiceWSParameters.CertificateFile)
+            {
+                AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(axxDocEInvoiceWSParameters);
+            }
+
+            axxDocEInvoiceWSParameters = AxxDocEInvoiceWSParameters::findbyType(AxxEDocumentType::Export);
+            if ( axxDocEInvoiceWSParameters && axxDocEInvoiceWSParameters.CertificateFile)
+            {
+                AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(axxDocEInvoiceWSParameters);
+            }
+
+            axxDocEInvoiceWSParameters = AxxDocEInvoiceWSParameters::findbyType(AxxEDocumentType::TaxBondsAR);
+            if ( axxDocEInvoiceWSParameters && axxDocEInvoiceWSParameters.CertificateFile)
+            {
+                AxxDocEInvoiceARTicketRegenerator::checkAndRegenerateTicketFromServiceParameters(axxDocEInvoiceWSParameters);
+            }
+        }
+        catch 
+        {
+            warning("No se puede actualizar el ticket para los servicios de Factura Electrónica");    
+        }
+        */
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(SalesEditLines, Cancel), FormControlEventType::Clicked)]
+    public void Cancel_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            boolean findLink = false;
+            FormCommandButtonControl  callerButton = sender as FormCommandButtonControl;
+            FormRun         form = callerButton.formRun();
+            FormDataSource  salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+            
+            SalesParmTable  salesParmTable  = salesParmTable_ds.getFirst();
+
+            do
+            {
+                //if (AxxDocCustVendInvoiceJournalLink::findLinkIfExists( salesParmTable.TableId, salesParmTable.RecId))
+                //{
+                if (AxxDocCustVendInvoiceJournalLink::removeLink( salesParmTable.TableId, salesParmTable.RecId))
+                {
+                    info ( strFmt( "@Axxon:LD_Setup742", salesParmTable.SalesId));
+                }
+                //}
+                AxxDocCustCustomsDocumentLink::removeLink( salesParmTable.TableId, salesParmTable.RecId);
+
+                salesParmTable  = salesParmTable_ds.getNext();
+            }
+            while  ( salesParmTable.recId != 0);
+        }
+
+    }
+
+    /*
+    //this method was passed to the SalesEditLinesAxxCore_Extension Class
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="args"></param>
+    [PreHandlerFor(formStr(SalesEditLines), formMethodStr(SalesEditLines, closeOk))]
+    public static void SalesEditLines_Pre_closeOk(XppPrePostArgs args)
+    {
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            FormRun         formRun         = args.getThis();
+            FormDataSource  formDataSource  = formRun.dataSource(2);
+        
+            if ( formDataSource.cursor().TableId == tableNum( SalesParmTable))
+            {
+                SalesParmTable  salesParmTable  = formDataSource.cursor();
+                if ( AxxDocSalesStructureSegmentSetup::stubRequireRelatedDocument( salesParmTable.AxxDocCombinationId)
+                    && !AxxDocCustVendInvoiceJournalLink::findLinkIfExists(salesParmTable.TableId, salesParmTable.RecId))
+                {
+                    throw Error ( "@Axxon:LD_Setup578");
+                }
+            }
+        }
+    }
+    */
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="args"></param>
+    [PostHandlerFor(formStr(SalesEditLines), formMethodStr(SalesEditLines, canClose))]
+    public static void SalesEditLines_Post_canClose(XppPrePostArgs args)
+    {
+        /*if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            FormRun         formRun             = args.getThis();
+            FormDataSource  salesParmTable_ds   = formRun.dataSource(2);
+            boolean         ret = args.getReturnValue();
+            
+            if ( ret)
+            {
+                SalesParmTable  salesParmTable  = salesParmTable_ds.getFirst();
+
+                do
+                {
+                    if (AxxDocCustVendInvoiceJournalLink::findLinkIfExists( salesParmTable.TableId, salesParmTable.RecId))
+                    {
+                        AxxDocCustVendInvoiceJournalLink::removeLink( salesParmTable.TableId, salesParmTable.RecId);
+                        info ( strFmt( "Sales order %1", salesParmTable.SalesId));
+                    }
+
+                    salesParmTable  = salesParmTable_ds.getNext();
+                }
+                while  ( salesParmTable.recId != 0);
+            }
+            
+        }*/
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(SalesEditLines, buttonReArrange), FormControlEventType::Clicked)]
+    public static void buttonReArrange_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+
+            FormButtonControl  callerButton = sender as FormButtonControl;
+            FormRun         form = callerButton.formRun();
+            FormDataSource  salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+            
+            SalesParmTable  salesParmTable  = salesParmTable_ds.getFirst();
+
+            do
+            {
+                //if (AxxDocCustVendInvoiceJournalLink::findLinkIfExists( salesParmTable.TableId, salesParmTable.RecId))
+                //{
+                if( AxxDocCustVendInvoiceJournalLink::removeLink( salesParmTable.TableId, salesParmTable.RecId))
+                {
+                    info ( strFmt( "@Axxon:LD_Setup742", salesParmTable.SalesId));
+                }
+                //}
+
+                AxxDocCustCustomsDocumentLink::removeLink( salesParmTable.TableId, salesParmTable.RecId);
+
+                salesParmTable  = salesParmTable_ds.getNext();
+            }
+            while  ( salesParmTable.recId != 0);
+        }
+    }
+
+    public void lookupCombinationId(FormControl _formControl)
+    {
+        #IsoCountryRegionCodes
+        switch (SalesParmUpdate.DocumentStatus)
+        {
+            case DocumentStatus::Invoice:
+                AxxDocSalesStructureSegmentSetup::lookupCombinations(_formControl , salesParmTable.InvoiceAccount, SysModule::Cust, AxxDocSalesTransType::SalesInvoice);
+                break;
+
+            case DocumentStatus::PackingSlip:
+            case DocumentStatus::ProjectPackingSlip:
+            case DocumentStatus::AxxPackingSlip:
+                if (SysCountryRegionCode::isLegalEntityInCountryRegion([#isoUY]))
+                {
+                    AxxRemitoBookSalesStructureSegmentSetupUtil::lookupCombinations(_formControl , salesParmTable.InvoiceAccount, SysModule::Cust, AxxDocSalesTransType::PackingSlip);
+                }
+                else
+                {
+                    AxxDocSalesStructureSegmentSetup::lookupCombinations(_formControl , salesParmTable.InvoiceAccount, SysModule::Cust, AxxDocSalesTransType::PackingSlip);                
+                }
+                break;
+            
+        }
+    }
+
+}

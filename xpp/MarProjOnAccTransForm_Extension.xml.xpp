@@ -1,0 +1,75 @@
+
+[ExtensionOf(formStr(ProjTransOnAcc))]
+final class MarProjOnAccTransForm_Extension
+{
+    
+
+    
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(ProjTransOnAcc, ProjOnAccTrans_MarProjCategory), FormControlEventType::Lookup)]
+    public static void ProjOnAccTrans_MarProjCategory_OnLookup(FormControl sender, FormControlEventArgs e)
+    {
+        //Query           query = new Query();
+        //SysTableLookup  sysTableLookup;
+        //QueryBuildDataSource qbds;
+
+        //sysTableLookup = SysTableLookup::newParameters(tableNum(CategoryTable), sender);
+
+        //sysTableLookup.addLookupfield(fieldNum(CategoryTable,CategoryId), true);
+        //sysTableLookup.addLookupfield(fieldNum(CategoryTable,CategoryName));
+
+        //qbds = query.addDataSource(tableNum(CategoryTable));
+        //qbds.addRange(fieldNum(CategoryTable, UseInProject)).value(int2Str(enum2int(NoYes::Yes)));
+
+        //sysTableLookup.parmQuery(query);
+        //sysTableLookup.performFormLookup();
+    }
+
+    [FormDataSourceEventHandler(formDataSourceStr(ProjTransOnAcc, ProjOnAccTrans), FormDataSourceEventType::Activated)]
+    public static void ProjOnAccTrans_OnActive(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormDataSource dataSource = sender;
+        ProjOnAccTrans projOnAccTrans = dataSource.cursor();
+        FormDataSource projOnAccTrans_ds = sender.formRun().dataSource("ProjOnAccTrans");
+        FormRun element = sender.formRun(); 
+        FormControl SystemDefinedDeleteButton = element.design(0).controlName("SystemDefinedDeleteButton");
+        if(projOnAccTrans.MarApprovalStatus == MarApprovalStatus::Approved)
+        {
+            SystemDefinedDeleteButton.enabled(false);
+        }
+        else
+        {
+            SystemDefinedDeleteButton.enabled(true);
+
+        }
+        boolean isEditable;
+
+        FormRun formRun = dataSource.formRun();
+        FormDesign formDesign = formRun.design();
+        FormControl formControl;
+        
+        if(projOnAccTrans.MarApprovalStatus == MarApprovalStatus::Pending || projOnAccTrans.MarApprovalStatus == MarApprovalStatus::NotApproved)
+        {
+            isEditable = true;
+        }
+        else
+        {
+            isEditable = false;
+        }
+
+        formControl = formDesign.controlName(formControlStr(ProjTransOnAcc, CurrencyIdGrid));
+        if (formControl) formControl.enabled(isEditable);
+
+        formControl = formDesign.controlName(formControlStr(ProjTransOnAcc, amountGrid));
+        if (formControl) formControl.enabled(isEditable);
+
+        formControl = formDesign.controlName(formControlStr(ProjTransOnAcc, projonacctrans_marapprovalstatus));
+        if (formControl) formControl.enabled(isEditable);
+        
+    }
+
+}

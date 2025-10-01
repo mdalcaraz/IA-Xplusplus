@@ -1,0 +1,1008 @@
+
+class GRWLoadFile_SalesTable extends GRWLoadFile
+{
+    GRWSalesTableImportStaging  salesTableStaging;
+    GRWSalesLineImportStaging   salesLineStaging;
+    protected TmpRecIdFilter    tmpRecIdFilter;
+    private const str           lineNumMsj = "@Grow:LineNum";
+    private LineNum             lineNum;
+    private const str 1         DETAIL = 'D';
+    private const str 1         HEADER = 'H';
+    private boolean             canProcess;
+    private Counter             counterLine;
+    CustParameters              custParameters;
+
+    public void new ()
+    {
+        super();
+        this.initRow = 1;
+        counterLine = 1;
+        delete_from tmpRecIdFilter;
+        canProcess = true;
+        custParameters = CustParameters::find();
+    }
+
+    [SuppressBPWarningAttribute("BPCheckNestedLoopinCode","The loops control the creation of sales header, then sales line, confirm SO, then repeat process for each sales order header")]
+    protected void processFile()
+    {
+        SalesTable      salesTable;
+        SalesFormLetter salesFormLetter;
+        int             i = 0;
+        boolean         isOk = true;
+        
+        if (!canProcess)
+        {
+            return;
+        }
+        
+        ttsbegin;
+        while select salesTableStaging
+            exists join tmpRecIdFilter
+                where salesTableStaging.RecId    == tmpRecIdFilter.RefRecId &&
+                    salesTableStaging.TableId    == tmpRecIdFilter.RefTableId
+        {
+            i++;
+            salesTable = this.createSalesTable();
+
+            while select salesLineStaging
+                where salesLineStaging.SalesTableRecId == salesTableStaging.RecId
+            {
+                this.createSalesLine(salesTable, salesLineStaging);
+            }
+
+            salesFormLetter= SalesFormLetter::construct(DocumentStatus::Confirmation);
+
+            salesTable.reread();
+            salesFormLetter.update(salesTable, salesTableStaging.TransDate);
+
+            // Marca las transacciones 
+            if (this.handlePostInsertSalesTable(salesTable))
+            {
+                info(strFmt("@SYS76767", salesTable.SalesId));
+            }
+            else
+            {
+                isOk = false;
+                break;
+            }
+        }
+        if (isOk)
+        {
+            ttscommit;
+        }
+        else
+        {
+            error("@SYS21628");
+            ttsabort;
+        }
+        
+    }
+
+    protected boolean handlePostInsertSalesTable(SalesTable _salesTable)
+    {
+        CustTrans       custTrans;
+        CustTransOpen   custTransOpen;
+        InvoiceId       invoice;
+        container       conInvoices;
+        Counter         counter;
+        Amount          amount, totalAmount;
+        SalesTotals     salesTotals;
+        CustVendOpenTransManager manager;
+        CurrencyExchangeHelper  currencyExchangeHelper;
+
+        if (_salesTable.GRWInvoices 
+            && !_salesTable.grwIsRefactura()) // GRW 06.09.2024
+        {
+            conInvoices  = str2con(_salesTable.GRWInvoices, ',', false);
+            
+            salesTotals = SalesTotals::construct(_salesTable);
+            salesTotals.calc();
+
+            for (counter = 1; counter <= conLen(conInvoices); counter ++)
+            {
+                invoice = conPeek(conInvoices, counter);
+                amount  = 0; //any2Real(conPeek(conInvoices, counter + 1));
+
+                select firstonly custTransOpen
+                    join CurrencyCode from custTrans
+                    where custTrans.Invoice     == invoice
+                        && custTrans.AccountNum == _salesTable.CustAccount
+                        && custTrans.RecId      == custTransOpen.RefRecId 
+                        && custTrans.AccountNum == custTransOpen.AccountNum;
+                if (custTransOpen)
+                {
+                    manager = CustVendOpenTransManager::construct(_salesTable);
+                    amount  = custTransOpen.AmountCur;
+                    
+                    // Verifica que el monto a liquidar no sea mayor a la OV
+                    if (_salesTable.CurrencyCode != custTrans.CurrencyCode && amount)
+                    {
+                        currencyExchangeHelper = CurrencyExchangeHelper::newExchangeDate(Ledger::current(), DateTimeUtil::getToday(DateTimeUtil::getUserPreferredTimeZone()));
+                        totalAmount += currencyExchangeHelper.calculateCurrencyToCurrency(custTrans.CurrencyCode, _salesTable.CurrencyCode, amount, true);
+                    }
+                    else
+                    {
+                        totalAmount += amount;
+                    }
+                    _salesTable.reread();
+                    manager.updateTransMarked(custTransOpen, NoYes::Yes);
+                    
+                    // If transactions were marked, write back to originating record if needed
+                    manager.updateOriginatorForMarkedTrans();
+
+                    // update all SpecTrans records with date used to calculate discount
+                    manager.updateSpecTransWithSelectedDate();
+
+                    // Check amount
+                    if (amount)
+                    {
+                        manager.updateSettleAmount(custTransOpen, amount);
+                    }
+                }
+                
+                if (abs(totalAmount) < abs(salesTotals.totalAmount()))
+                {
+                    error(strFmt('El monto de las facturas (%2) debe ser menor o igual al de la orden de venta (%1)', abs(salesTotals.totalAmount()), abs(totalAmount)));
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    SalesTable createSalesTable()
+    {
+        SalesTable  salesTable;
+        NumberSeq   numberSeq;
+        PaymTerm    payment;
+        
+        numberSeq = NumberSeq::newGetNum(SalesParameters::numRefSalesId());
+        numberSeq.used();
+        salesTable.SalesId = numberSeq.num();
+        
+        salesTable.initValue();
+                                                                              
+        salesTable.CustAccount = salesTableStaging.getCustAccout();
+                                        
+        salesTable.initFromCustTable();
+                      
+        if (this.isValidEmail(salesTableStaging.ContactOrEmail) || 
+            strContains(salesTableStaging.ContactOrEmail, '@'))
+        {
+            salesTable.Email                = salesTableStaging.ContactOrEmail;
+        }
+        else if (salesTableStaging.ContactOrEmail)
+        {
+            salesTable.ContactPersonId      = salesTableStaging.ContactOrEmail;
+            salesTable.initFromContactInfo();
+        }
+        salestable.DeliveryDate             = salesTableStaging.TransDate;
+        salesTable.ShippingDateRequested    = salesTable.DeliveryDate;
+        salesTable.ReceiptDateRequested     = salesTableStaging.TransDate;
+
+        salesTable.GRWCommissionAgent       = salesTableStaging.getCustCollectionsAgent();
+        salesTable.GRWSellerId              = salesTableStaging.SellerId;
+        salesTable.Payment                  = salesTableStaging.Payment;
+        salesTable.CommissionGroup          = salesTableStaging.CommissionGroup;
+        salesTable.CurrencyCode             = salesTableStaging.CurrencyCode;
+        salesTable.GRWInvoices              = salesTableStaging.Invoices;
+        salesTable.SalesOriginId            = salesTableStaging.SalesOriginId;
+                                          
+        if (salesTableStaging.ReasonCode)
+        {
+            salesTable.ReturnReasonCodeId = salesTableStaging.ReasonCode;
+        }
+        if (salesTable.Payment)
+        {
+            payment = salesTable.payment();
+            
+            salesTable.PaymMode             = payment.GRWCustPaymMode ? payment.GRWCustPaymMode   : salesTable.PaymMode;//payment.GRWCustPaymMode ? payment.   : salesTable.SATPurpose_MX;
+            salesTable.SATPaymMethod_MX     = payment.GRWSATPaymMethod_MX ? payment.GRWSATPaymMethod_MX : salesTable.SATPaymMethod_MX;
+        }          
+        //validate
+        if (!salesTable.validateWrite())
+        {                                                                  
+            throw Exception::Error;
+        }
+        salesTable.insert();
+
+        return salesTable;
+    }
+
+    SalesLine createSalesLine(SalesTable _salesTable, GRWSalesLineImportStaging _salesLine)
+    {
+        String255   salesDesc;
+        int         fieldId;
+        SalesLine   salesline;
+        int         salesSign = salesTableStaging.SalesOrderType == '2' ? -1 : 1;
+
+        salesline.clear();
+        salesLine.initValue();
+        salesLine.SalesId   = _salesTable.SalesId;
+        salesLine.initFromSalesTable(_salesTable);
+        salesLine.LineNum   = _salesLine.LineNum;
+        salesLine.ItemId    = _salesLine.ItemId;
+
+        salesLine.itemIdChanged();
+
+        salesLine.SalesQty      = _salesLine.Qty * salesSign;
+        salesLine.SalesPrice    = _salesLine.PriceUnit;
+        
+        salesLine.LineAmount    = salesLine.calcLineAmount();
+        salesLine.GRWAmortizableMonths = _salesLine.AmortizableMonths;
+        salesLine.GRWCurrencySalesAgreement = _salesLine.AgreementCurrency;
+        salesLine.GRWEndDate        = _salesLine.EndDate;
+        salesLine.GRWStartDate      = _salesLine.StartDate;
+        salesLine.GRWExchangeRateOptions    = _salesLine.ExchangeRateOptions;
+        salesLine.GRWExchRate       = _salesLine.ExchRate;
+        salesLine.GRWAgreementPrice = _salesLine.PriceUnit;
+        salesLine.GRWCustomExchRate = _salesLine.CustomExchRate;
+        //salesLine.Name          = _salesLine.Description;
+
+        if (_salesLine.DiscAmountTxt)
+        {
+            salesLine.LinePercent = _salesLine.DiscAmount;
+            fieldId = fieldNum(SalesLine, LinePercent);
+        }
+        else
+        {
+            salesLine.lineDisc = salesLine.grwGetDiscount(_salesLine.DiscAmount);
+            fieldId = fieldNum(SalesLine, lineDisc);
+        }
+
+        if (salesLine.validateWrite())
+        {
+            
+            salesLine.createLine(NoYes::Yes, // Validate
+                NoYes::Yes, // initFromSalesTable
+                NoYes::Yes, // initFromInventTable
+                NoYes::Yes, // calcInventQty
+                NoYes::Yes, // searchMarkup
+                NoYes::Yes); // searchPrice
+            
+            if (salesLine.(fieldId) != _salesLine.DiscAmount ||
+                salesLine.Name != _salesLine.Description     ||
+                salesLine.TaxGroup != _salesLine.TaxGroup)
+            {
+                salesLine.(fieldId)     = _salesLine.DiscAmount; 
+                if (fieldId == fieldNum(SalesLine, lineDisc))
+                {
+                    salesLine.lineDisc = salesLine.grwGetDiscount(_salesLine.DiscAmount);
+                }
+
+                if (custParameters.GRWSalesDescriptionType == GRWSalesDescriptionType::SIIC)
+                {
+                    TransDate   transDate   = salesLine.GRWStartDate ? salesLine.GRWStartDate : today();
+                    salesLine.Name          = strUpr(strFmt("%1. %2 %3  \n%4", salesLine.inventTable().defaultProductDescription(),
+                        GRWLoadFile_SalesTable::getMonthName(mthOfYr(transDate)), 
+                        year(transDate), _salesLine.Description)); // "@SYS7576",
+
+                    salesLine.GRWExchRate   = salesLine.grwGetExchangeRate(salesLine.CurrencyCode);
+                    salesline.GRWExchRate   = (salesLine.GRWExchRate / (salesLine.GRWExchRate > 100 ? 100 : 1));
+                }
+                if (custParameters.GRWSalesDescriptionType == GRWSalesDescriptionType::BMVL)
+                {
+                    if (salesLine.CurrencyCode == _salesLine.AgreementCurrency)
+                    {
+                        salesLine.Name      = strFmt("%1. %2", salesLine.inventTable().defaultProductDescription(), _salesLine.Description);
+                    }
+                    else
+                    {
+                        ExchRate exhRate    = salesLine.grwGetExchangeRate(salesLine.CurrencyCode);
+                        salesDesc           = strFmt("@Grow:SalesDescBMVL", _salesLine.PriceUnit, salesLine.GRWCurrencySalesAgreement,
+                                                num2Str((exhRate / (exhRate > 100 ? 100 : 1)), -1, (salesLine.GRWCurrencySalesAgreement == 'MXV' ? 6 : 4), DecimalSeparator::Dot, ThousandSeparator::Comma),
+                                                            _salesLine.Description);
+                        salesLine.Name          = strFmt("%1 %2", salesLine.inventTable().defaultProductDescription(), salesDesc);
+                        salesline.GRWExchRate   = (exhRate / (exhRate > 100 ? 100 : 1));
+                    }
+                    
+                    if (salesLine.GRWStartDate && salesLine.GRWEndDate)
+                    {
+                        salesDesc   = strFmt("@SYS54524", 
+                            date2Str(salesLine.GRWStartDate, 123, DateDay::Digits2, DateSeparator::Hyphen,  DateMonth::Digits2, DateSeparator::Hyphen, DateYear::Digits4),
+                            date2Str(salesLine.GRWEndDate, 123, DateDay::Digits2, DateSeparator::Hyphen,  DateMonth::Digits2, DateSeparator::Hyphen, DateYear::Digits4));
+                        salesLine.Name = strFmt("%1 %2", salesLine.Name, salesDesc);
+                    }
+                }
+                /*salesLine.Name          = strFmt("@Grow:SalesTableText", salesLine.Name,
+                                salesLine.GRWCurrencySalesAgreement, // Moneda acuerdo de ventas
+                                enum2Str(salesLine.GRWExchangeRateOptions), // Tipo de cambio
+                                salesLine.grwGetExchangeRate(salesLine.CurrencyCode) / (salesLine.GRWExchangeRateOptions == GRWExchangeRateOptions::OfficialJournal ? 100 : 1), // valor tipo de cambio
+                                date2Str(salesLine.grwGetExchangeRateDate(), 123, 2, DateSeparator::Slash, 2, DateSeparator::Slash, 4),
+                                salesLine.GRWAmortizableMonths,
+                                date2Str(salesLine.GRWStartDate, 123, 2, DateSeparator::Slash, 2, DateSeparator::Slash, 4),
+                                date2Str(salesLine.GRWEndDate, 123, 2, DateSeparator::Slash, 2, DateSeparator::Slash, 4));*/
+                
+                //salesLine.Name          = strFmt("%1 %2", salesLine.Name, _salesLine.Description);
+                salesLine.TaxGroup      = _salesLine.TaxGroup ? _salesLine.TaxGroup : salesLine.TaxGroup;
+
+                salesLine.modifiedField(fieldId);
+                salesLine.SalesQty      = _salesLine.Qty * salesSign;
+                salesLine.SalesPrice    = salesLine.grwGetPriceUnit();
+                salesLine.LineAmount    = salesLine.calcLineAmount();
+                //<GRW> BEGIN EBAJ     DefaultDimension from line not client, 
+                if(InventTable::find(salesLine.itemId).DefaultDimension)
+                {
+                    //salesLine.DefaultDimension = InventTable::find(salesLine.itemId).DefaultDimension;
+                    salesLine.DefaultDimension = this.grwMergeDefaultDimension(InventTable::find(salesLine.itemId).DefaultDimension, _salesTable.custTable_CustAccount().DefaultDimension);
+                }
+                else
+                {
+                    salesLine.DefaultDimension = _salesTable.custTable_CustAccount().DefaultDimension;
+                }
+                //<GRW> END
+                salesLine.selectForUpdate(true);
+                salesLine.update();
+            }
+        }
+        else
+        {
+            throw Exception::Error;
+        }
+
+        return salesLine;
+    }
+
+    public DimensionDefault grwMergeDefaultDimension(DimensionDefault _dimensionTable, DimensionDefault _dimensionParent)
+    {
+        DimensionDefault                            ret;
+        DimensionAttribute                          dimensionAttribute;
+        DimensionAttributeValue                     dimensionAttributeValue;
+        DimensionAttributeValueSetStorage           dimStorage;
+        Counter                                     i;
+        container                                   conName;
+        container                                   conValue;
+
+        dimStorage = DimensionAttributeValueSetStorage::find(_dimensionTable);
+        for(i = 1; i <= dimStorage.elements(); i++)
+        {
+            conName = conIns(conName, i, DimensionAttribute::find(dimStorage.getAttributeByIndex(i)).Name);
+            conValue = conIns(conValue, i, dimStorage.getDisplayValueByIndex(i));
+        }
+
+        dimStorage = DimensionAttributeValueSetStorage::find(_dimensionParent);
+        for(i = 1; i <= dimStorage.elements(); i++)
+        {
+            int pos = conFind(conName,  DimensionAttribute::find(dimStorage.getAttributeByIndex(i)).Name);
+            if(pos)
+            {
+                if(conPeek(conValue, pos) == '')
+                {
+                    conValue = conPoke(conValue, pos, dimStorage.getDisplayValueByIndex(i));
+                }
+            }
+            else
+            {
+                int lastPos = conLen(conName) + 1;
+                conName = conIns(conName, lastPos, DimensionAttribute::find(dimStorage.getAttributeByIndex(i)).Name);
+                conValue = conIns(conValue, lastPos, dimStorage.getDisplayValueByIndex(i));
+            }
+        }
+        dimStorage = new DimensionAttributeValueSetStorage();
+        str        dimValue;
+    
+        for (i = 1; i <= conLen(conName); i++)
+        {
+            dimensionAttribute = dimensionAttribute::findByName(conPeek(conName,i));
+            if (dimensionAttribute.RecId == 0)
+            {
+                continue;
+            }
+            dimValue = conPeek(conValue,i);
+            if (dimValue != "")
+            {
+                dimensionAttributeValue = dimensionAttributeValue::findByDimensionAttributeAndValue(dimensionAttribute,dimValue,false,true);
+                dimStorage.addItem(dimensionAttributeValue);
+            }
+        }
+        ret = dimStorage.save();
+
+        return ret;
+    }
+
+    public static MonthName getMonthName(int _month)
+    {
+        #define.january(1)
+        #define.february(2)
+        #define.march(3)
+        #define.april(4)
+        #define.may(5)
+        #define.june(6)
+        #define.july(7)
+        #define.august(8)
+        #define.september(9)
+        #define.october(10)
+        #define.november(11)
+        #define.december(12)
+        
+        MonthName   ret;
+
+        switch (_month)
+        {
+            case #january :
+                ret = 'Enero';
+                break;
+
+            case #february :
+                ret = 'Febrero';
+                break;
+
+            case #march :
+                ret = 'Marzo';
+                break;
+
+            case #april :
+                ret = 'Abril';
+                break;
+
+            case #may :
+                ret = 'Mayo';
+                break;
+
+            case #june :
+                ret = 'Junio';
+                break;
+
+            case #july :
+                ret = 'Julio';
+                break;
+
+            case #august :
+                ret = 'Agosto';
+                break;
+
+            case #september :
+                ret = 'Septiembre';
+                break;
+
+            case #october :
+                ret = 'Octubre';
+                break;
+
+            case #november :
+                ret = 'Noviembre';
+                break;
+
+            case #december :
+                ret = 'Diciembre';
+                break;
+
+            default :
+                throw error(strFmt("@SYS54195",funcName()));
+        }
+
+        return ret;
+    }
+
+    public boolean validate()
+    {
+        boolean ret = super();
+
+        return ret;
+    }
+
+    public boolean validateLines()
+    {
+        boolean ret = true;
+
+        while select salesTableStaging
+            join salesLineStaging 
+                where salesLineStaging.SalesTableRecId == salesTableStaging.RecId
+            exists join tmpRecIdFilter
+                where salesTableStaging.RecId    == tmpRecIdFilter.RefRecId     &&
+                    salesTableStaging.TableId    == tmpRecIdFilter.RefTableId   
+        {
+            ret = this.validateByLine(salesTableStaging) && ret;
+        }
+        
+        return ret;
+    }
+
+    public boolean validateByLine(GRWSalesTableImportStaging _salesTable = salesTableStaging)
+    {
+        boolean ret = true, existCust;
+        ContactPerson contactPerson;
+        Dialogbutton db;
+        int             validateEmail;
+        
+        ret = this.checkCustAccount(_salesTable.LineNum, _salesTable.CustAccount);
+        existCust = ret;
+        ret = this.checkCompany(_salesTable.LineNum, _salesTable.CompanyId);
+        
+        //@LPSPM 210524 CCMarzo24
+        if(_salesTable.ContactOrEmail == "")
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                strFmt('El cliente %1 no tiene contacto, operación cancelada', _salesTable.CustAccount)));
+        }
+        validateEmail = strFind(_salesTable.ContactOrEmail, "@", 1, strLen(_salesTable.ContactOrEmail));
+        //if(_salesTable.ContactOrEmail) // **CC 01/2024 LRFS
+     
+        if(_salesTable.ContactOrEmail && validateEmail == 0 ) // **CC 01/2024 LRFS 
+        {
+         // 210524
+            select contactPerson
+                where contactPerson.ContactPersonId == _salesTable.ContactOrEmail
+                    && contactPerson.CustAccount == _salesTable.CustAccount;
+
+            if(!contactPerson)
+            {
+                db = box::yesNo(strFmt("@Grow:BoxMessageContactPersonDifferent", _salesTable.CustAccount, _salesTable.ContactOrEmail), dialogButton::Yes, "");
+                if (db == dialogButton::No)
+                {
+                    throw error("@Grow:ImportProcessCanceled");
+                }
+            }
+        }
+        //CC 01/2024 LRFS END**
+
+        if (!(_salesTable.SalesOrderType == '1' ||
+            _salesTable.SalesOrderType == '2'))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@Grow:SalesOrderTypeValidate", _salesTable.SalesOrderType)));
+        }  
+        if (!_salesTable.TransDate)
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@Grow:TransDateValidate", _salesTable.TransDate)));
+        }
+        if (!Currency::exist(_salesTable.CurrencyCode))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt(Currency::txtNotExist(), _salesTable.CurrencyCode)));
+        } 
+        if (_salesTable.CustCollectionAgentName && !CustCollectionsAgent::grwExistAgentName(_salesTable.CustCollectionAgentName))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@Grow:TxtAgentNotExist", _salesTable.CustCollectionAgentName)));
+        }
+        if (_salesTable.SellerId && !GRWSellerTable::exist(_salesTable.SellerId))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                strFmt(GRWSellerTable::txtNotExist(), _salesTable.SellerId)));
+        }
+        
+        ret = existCust && this.checkContact(_salesTable.LineNum, _salesTable.ContactOrEmail) && ret;
+        
+        if (_salesTable.Payment && !PaymTerm::exist(_salesTable.Payment))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                strFmt(PaymTerm::txtNotExist(), _salesTable.Payment)));
+        }
+        
+        if (_salesTable.CommissionGroup && !CommissionCustomerGroup::exist(_salesTable.CommissionGroup))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                strFmt("@Grow:CommissionGroupNotExist", _salesTable.CommissionGroup)));
+        }
+        // GRW 11.09.2024
+        if (!_salesTable.isRefactura())
+        {
+            ret = existCust && this.checkExistInvoice(_salesTable.Invoices, _salesTable.CustAccount, _salesTable.LineNum) && ret;
+        }
+
+        if (_salesTable.SalesOriginId && !SalesOrigin::exist(_salesTable.SalesOriginId))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                strFmt('Origen de la venta %1 no existe', _salesTable.SalesOriginId)));
+        }
+
+        return ret;
+    }
+
+    public boolean validateSalesLineStaging(GRWSalesLineImportStaging _salesLine)
+    {
+        boolean ret = true;
+        //str     msjLocal = strFmt(lineNumMsj, this.currentRow);
+        
+        if (!_salesLine.ItemId || !InventTable::exist(_salesLine.ItemId))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt(InventTable::txtNotExist(), _salesLine.ItemId)));
+        }
+        if (!_salesLine.AgreementCurrency && !Currency::exist(_salesLine.AgreementCurrency))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt(Currency::txtNotExist(), _salesLine.AgreementCurrency)));
+        }
+        
+        ret = this.validateDates(this.currentRow, _salesLine.StartDate, _salesLine.EndDate, _salesLine.AmortizableMonths) && ret;
+        
+        /*if (_salesLine.ExchangeRateOptions == GRWExchangeRateOptions::UDI && !_salesLine.ExchRate)
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@SYS26332", fieldPName(GRWSalesLineImportStaging, ExchRate))));
+        }*/
+        if (_salesLine.ExchangeRateOptions  == GRWExchangeRateOptions::Empty && 
+            _salesLine.CustomExchRate       &&
+            !ExchangeRateType::findByName(_salesLine.CustomExchRate))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@SYS136412", fieldPName(GRWSalesLineImportStaging, ExchangeRateOptions), _salesLine.CustomExchRate)));
+        }
+        if (_salesLine.TaxGroup && !TaxGroupHeading::exist(_salesLine.TaxGroup))
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt(TaxGroupHeading::txtNotExist(), _salesLine.TaxGroup)));
+        }
+        
+        return ret;
+    }
+
+    public boolean validateDates(LineNum _lineNum, StartDate _startDate, EndDate _endDate, GRWAmortizableMonths _months)
+    {
+        boolean ret = true;
+        
+        if (!_startDate && !_endDate && !_months)
+        {
+            ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    "@Grow:DateMandatory"));
+        }
+        else if (!_months)
+        {
+            if (!_startDate && _endDate)
+            {
+                ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    "@Grow:EndDateMandatory"));
+            }
+            else if (_startDate && !_endDate)
+            {
+                ret = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    "@Grow:StartDateMandatory"));
+            }
+        }
+        
+        return ret;
+    }
+
+    public boolean checkCompany(LineNum _lineNum, SelectableDataArea _company)
+    {
+        boolean ret = true;
+        
+        if (_company && _company != curExt())
+        {
+            ret = checkFailed(strFmt(lineNumMsj, _lineNum,
+                strFmt("@Grow:DataAreaValidate", curExt(), _company)));
+        }
+        
+        return ret;
+    }
+
+    public boolean checkContact(LineNum _lineNum, Email _contact)
+    {
+        boolean     ret = true, isEmail;
+        container   emails;
+        Counter     counter;
+        Email       email;
+        
+        if (_contact)
+        {
+            if (strContains(_contact, '@'))
+            {
+                isEmail = true;
+                emails = str2con(_contact, (strContains(_contact, ';') ? ';' : ','), false);
+
+                for (counter = 1; counter <= conLen(emails); counter ++)
+                {
+                    email = conPeek(emails, counter);
+                    email = strRTrim(email);
+                    email = strLTrim(email);
+
+                    if (email)
+                    {
+                        ret = this.isValidEmail(email) && ret;
+                    }
+                }
+            }
+
+            if (isEmail)
+            {
+                if (!ret)
+                {
+                    checkFailed(strFmt(lineNumMsj, _lineNum, strFmt("@Grow:ContactOrEmailNotExist", _contact)));
+                }
+            }
+            else if (!ContactPerson::exist(_contact))
+            {
+                ret = checkFailed(strFmt(lineNumMsj, _lineNum,
+                    strFmt("@Grow:ContactOrEmailNotExist", _contact)));
+            }
+        }
+        
+        
+        return ret;
+    }
+
+    public boolean checkCustAccount(LineNum _lineNum, CustAccount _custAccount)
+    {
+        boolean ret = true;
+        Counter counter;
+        if (_custAccount)
+        {
+            counter = CustTable::grwGetCount(_custAccount);
+
+            if (counter == 0)
+            {
+                ret = checkFailed(strFmt(CustTable::txtNotExist(), _custAccount));
+            }
+            else if (counter > 1)
+            {
+                ret = checkFailed(strFmt("@Grow:CheckCustAccount", _lineNum));
+            }
+        }
+        else
+        {
+            ret = checkFailed(strFmt(CustTable::txtNotExist(), _custAccount));
+        }
+        return ret;
+    }
+
+    private void processHeader(OfficeOpenXml.ExcelRange _range)
+    {
+        salesTableStaging.clear();
+        
+        salesTableStaging.LineNum           = this.currentRow;
+        salesTableStaging.CustAccount       = _range.get_Item(currentRow, 2).Value;
+        salesTableStaging.CompanyId         = _range.get_Item(currentRow, 3).Value;
+        salesTableStaging.SalesOrderType    = _range.get_Item(currentRow, 4).Value;
+        salesTableStaging.TransDate         = _range.get_Item(currentRow, 5).Value;
+        salesTableStaging.CurrencyCode      = _range.get_Item(currentRow, 6).Value;
+        salesTableStaging.CustCollectionAgentName   = _range.get_Item(currentRow, 7).Value;
+        salesTableStaging.SellerId          = _range.get_Item(currentRow, 8).Value;
+        salesTableStaging.ContactOrEmail    = _range.get_Item(currentRow, 9).Value;
+        salesTableStaging.Payment           = _range.get_Item(currentRow, 10).Value;
+        //salesTableStaging.CommissionGroup   = _range.get_Item(currentRow, 11).Value;
+        salesTableStaging.Invoices          = _range.get_Item(currentRow, 11).Value;
+        salesTableStaging.ReasonCode        = _range.get_Item(currentRow, 12).Value;
+        salesTableStaging.SalesOriginId     = _range.get_Item(currentRow, 13).Value;
+        
+        salesTableStaging.insert();
+
+        canProcess = this.validateByLine(salesTableStaging) && canProcess;
+        counterLine = 1;
+
+        tmpRecIdFilter.RefRecId     = salesTableStaging.RecId;
+        TmpRecIdFilter.RefTableId   = salesTableStaging.TableId;
+        tmpRecIdFilter.doInsert();
+    }
+
+    protected void processSalesLine(OfficeOpenXml.ExcelRange _range)
+    {
+        anytype value       = _range.get_Item(currentRow, 8).Value;
+        anytype discAmount  = _range.get_Item(currentRow, 7).Value;
+        TempStr tempStr     = any2Str(discAmount);
+
+        salesLineStaging.clear();
+        
+        if (strContains(tempStr, '%'))
+        {
+            tempStr = strReplace(tempStr, '%', '');
+            salesLineStaging.DiscAmount         = str2Num(tempStr);
+            salesLineStaging.DiscAmountTxt      = tempStr;
+        }
+        else if (!tempStr)
+        {
+            salesLineStaging.DiscAmount         = 0;
+        }
+        else if (str2numOK(tempStr))
+        {
+            salesLineStaging.DiscAmount         = str2Num(tempStr);
+        }
+        else
+        {
+            canProcess = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@Grow:DiscountNotValid", tempStr)));
+        }
+        
+        salesLineStaging.ItemId             = _range.get_Item(currentRow, 2).Value;
+        salesLineStaging.Qty                = this.getNum(_range.get_Item(currentRow, 3).Value);
+        salesLineStaging.PriceUnit          = this.getNum(_range.get_Item(currentRow, 4).Value);
+        salesLineStaging.AgreementCurrency  = _range.get_Item(currentRow, 5).Value;
+        salesLineStaging.Description        = _range.get_Item(currentRow, 6).Value;
+        //salesLineStaging.DiscAmount         = _range.get_Item(currentRow, 7).Value;
+        salesLineStaging.AmortizableMonths  = this.getNum(_range.get_Item(currentRow, 8).Value); // _range.get_Item(currentRow, 8).Value;
+        salesLineStaging.StartDate          = _range.get_Item(currentRow, 9).Value;
+        salesLineStaging.StartDate          = salesLineStaging.StartDate ? salesLineStaging.StartDate : this.getTransDate(_range.get_Item(currentRow, 9).Value);
+        salesLineStaging.EndDate            = _range.get_Item(currentRow, 10).Value;
+        salesLineStaging.EndDate            = salesLineStaging.EndDate ? salesLineStaging.EndDate : this.getTransDate(_range.get_Item(currentRow, 10).Value);
+        //salesLineStaging.ExchangeRateOptions= _range.get_Item(currentRow, 11).Value;
+        salesLineStaging.ExchRate           = this.getNum(_range.get_Item(currentRow, 12).Value);
+        salesLineStaging.LineNum            = counterLine;
+        salesLineStaging.SalesTableRecId    = salesTableStaging.RecId;
+        salesLineStaging.TaxGroup           = _range.get_Item(currentRow, 13).Value;
+        
+        // Tipo de cambio
+        value = _range.get_Item(currentRow, 11).Value;
+        tempStr = any2Str(value);
+
+        [salesLineStaging.ExchangeRateOptions, 
+            salesLineStaging.CustomExchRate ]= this.getExchRateOptions(tempStr);
+
+        salesLineStaging.insert();
+        
+        canProcess = this.validateSalesLineStaging(salesLineStaging) && canProcess;
+        counterLine ++;
+    }
+
+    public Amount getNum(anytype _value)
+    {
+        Amount ret;
+        TempStr tempStr = any2Str(_value);
+
+        if (str2numOK(tempStr))
+        {
+            ret = str2Num(tempStr);
+        }
+        else if (!tempStr)
+        {
+            ret = str2Num(tempStr);
+        }
+        else
+        {
+            canProcess = checkFailed(strFmt(lineNumMsj, this.currentRow,
+                    strFmt("@Grow:QtyNotValid", _value)));
+        }
+
+        return ret;
+    }
+
+    public container getExchRateOptions(TempStr _value)
+    {
+        GRWExchangeRateOptions exchRateOptions;
+        Description customExchRate;
+
+        switch (_value)
+        {
+            case int2Str(enum2int(GRWExchangeRateOptions::Agreed)),
+                enum2Value(GRWExchangeRateOptions::Agreed),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::Agreed):
+
+                exchRateOptions = GRWExchangeRateOptions::Agreed;
+                break;
+
+            case int2Str(enum2int(GRWExchangeRateOptions::Average)),
+                enum2Value(GRWExchangeRateOptions::Average),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::Average):
+
+                exchRateOptions = GRWExchangeRateOptions::Average;
+                break;
+            
+            case int2Str(enum2int(GRWExchangeRateOptions::DayOfMonth)),
+                enum2Value(GRWExchangeRateOptions::DayOfMonth),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::DayOfMonth):
+
+                exchRateOptions = GRWExchangeRateOptions::DayOfMonth;
+                break;
+            
+            case int2Str(enum2int(GRWExchangeRateOptions::OfficialJournal)),
+                enum2Value(GRWExchangeRateOptions::OfficialJournal),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::OfficialJournal):
+
+                exchRateOptions = GRWExchangeRateOptions::OfficialJournal;
+                break;
+            
+            case int2Str(enum2int(GRWExchangeRateOptions::UDI)),
+                enum2Value(GRWExchangeRateOptions::UDI),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::UDI):
+
+                exchRateOptions = GRWExchangeRateOptions::UDI;
+                break;
+            
+            case int2Str(enum2int(GRWExchangeRateOptions::UDIClose)),
+                enum2Value(GRWExchangeRateOptions::UDIClose),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::UDIClose):
+
+                exchRateOptions = GRWExchangeRateOptions::UDIClose;
+                break;
+            
+            case int2Str(enum2int(GRWExchangeRateOptions::UDIDayOfMonth)),
+                enum2Value(GRWExchangeRateOptions::UDIDayOfMonth),
+                enum2Symbol(enumNum(GRWExchangeRateOptions), GRWExchangeRateOptions::UDIDayOfMonth):
+
+                exchRateOptions = GRWExchangeRateOptions::UDIDayOfMonth;
+                break;
+
+            default:
+                exchRateOptions = GRWExchangeRateOptions::Empty;
+                customExchRate  = _value;
+                break;
+        }
+        return [exchRateOptions, customExchRate];
+    }
+
+    protected void processRange(OfficeOpenXml.ExcelRange _range)
+    {
+        str 1 value = _range.get_Item(currentRow, 1).Value;
+
+        if (value == HEADER)
+        {
+            this.processHeader(_range);
+        }
+        else if (value == DETAIL)
+        {
+            this.processSalesLine(_range);
+        }
+
+    }
+
+    public boolean isValidEmail(str emailAddress)
+    {
+        boolean isValidInput;
+        System.Text.RegularExpressions.Match myMatch;
+        str validEmailPattern = @"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$"; //pattern check for a valid email address
+
+        try
+        {
+            //call function to see if the input matches the reg ex pattern
+            myMatch = System.Text.RegularExpressions.Regex::Match(emailAddress, validEmailPattern);
+            //check to see what the status of matching the pattern was
+            isValidInput = myMatch.get_Success();
+            //return to the call if the value follows the email pattern
+            return isValidInput;
+        }
+        catch
+        {
+            //there was an error parsing this email so return false
+            return false;
+        }
+    }
+
+    public TransDate getTransDate(anytype _value)
+    {
+        TransDate   ret;
+        TempStr     tempStr = any2Str(_value);
+        container   cAux;
+
+        if (tempStr)
+        {
+            ret = str2Date(tempStr, 123);
+
+            if (!ret)
+            {
+                cAux = str2con(tempStr, '/');
+                ret = mkDate(conPeek(cAux, 1), conPeek(cAux, 2), conPeek(cAux, 3));
+                
+            }
+        }
+
+        return ret;
+    }
+
+    protected boolean checkExistInvoice(Str1260 _invoices, CustAccount _custAccount, LineNum _lineNum)
+    {
+        boolean     ret = true;
+        CustTrans   custTrans;
+        InvoiceId   invoice;
+        container   conInvoices;
+        Counter     counter;
+
+        if (_custAccount && _invoices)
+        {
+            conInvoices  = str2con(_invoices, ',', false);
+            _custAccount = CustTable::grwFindByCustRfcOrAlias(_custAccount).AccountNum;
+            
+            for (counter = 1; counter <= conLen(conInvoices); counter ++)
+            {
+                invoice = conPeek(conInvoices, counter);
+                
+                select firstonly RecId, AmountCur, SettleAmountCur from custTrans
+                    where custTrans.Invoice == invoice
+                        && custTrans.AccountNum == _custAccount;
+
+                if (!custTrans.RecId)
+                {
+                    ret = checkFailed(strFmt("@Grow:InvoiceNotExist", _lineNum, invoice));
+                }
+                else if (custTrans.remainAmountCur() == 0)
+                {
+                    ret = checkFailed(strFmt("@Grow:InvoiceZero", _lineNum, invoice));
+                }
+            }
+        }
+
+        return ret;
+    }
+
+}

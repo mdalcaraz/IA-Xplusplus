@@ -1,0 +1,316 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileCFGeneralRegime_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileCFGeneralRegime m_AxxTaxFileCFGeneralRegime;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileCFGeneralRegime'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFGeneralRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFGeneralRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFGeneralRegime');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileCFGeneralRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFGeneralRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFGeneralRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFGeneralRegime');
+            // deletes data source [AxxTaxFileCFGeneralRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFGeneralRegime _axxTaxFileCFGeneralRegime, AxxTaxFileCFGeneralRegimeEntity _axxTaxFileCFGeneralRegimeEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, AliquotSNB), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, AliquotSNB), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, InscriptionType), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, InscriptionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Name), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PerceptionGroupNum), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Aliquot), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, FromDate), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, SubjectSNB), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, SubjectSNB), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, VatNum), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, ToDate), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PublishDate), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHGroupNum), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHPercent), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, UpdateDate), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, UpdateDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFGeneralRegime, _axxTaxFileCFGeneralRegimeEntity);
+        _axxTaxFileCFGeneralRegime.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFGeneralRegime _axxTaxFileCFGeneralRegime, AxxTaxFileCFGeneralRegimeEntity _axxTaxFileCFGeneralRegimeEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, AliquotSNB), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, AliquotSNB), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, InscriptionType), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, InscriptionType), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Name), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PerceptionGroupNum), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PerceptionGroupNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Aliquot), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Aliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, FromDate), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, SubjectSNB), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, SubjectSNB), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, VatNum), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, ToDate), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PublishDate), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PublishDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHGroupNum), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHGroupNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHPercent), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHPercent), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, UpdateDate), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, UpdateDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFGeneralRegime, _axxTaxFileCFGeneralRegimeEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileCFGeneralRegimeEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileCFGeneralRegime);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileCFGeneralRegimeEntity _axxTaxFileCFGeneralRegimeEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, AliquotSNB)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, InscriptionType)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, PerceptionGroupNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, Aliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, SubjectSNB)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, PublishDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHGroupNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHPercent)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFGeneralRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFGeneralRegimeEntity, UpdateDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileCFGeneralRegimeEntity, 'AxxTaxFileCFGeneralRegime', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileCFGeneralRegimeEntity _axxTaxFileCFGeneralRegimeEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFGeneralRegime _axxTaxFileCFGeneralRegime)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, AliquotSNB), 'AxxTaxFileCFGeneralRegimeEntity.AliquotSNB', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, AliquotSNB), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, InscriptionType), 'AxxTaxFileCFGeneralRegimeEntity.InscriptionType', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, InscriptionType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Name), 'AxxTaxFileCFGeneralRegimeEntity.Name', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PerceptionGroupNum), 'AxxTaxFileCFGeneralRegimeEntity.PerceptionGroupNum', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PerceptionGroupNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, Aliquot), 'AxxTaxFileCFGeneralRegimeEntity.Aliquot', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Aliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, FromDate), 'AxxTaxFileCFGeneralRegimeEntity.FromDate', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, SubjectSNB), 'AxxTaxFileCFGeneralRegimeEntity.SubjectSNB', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, SubjectSNB), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, VatNum), 'AxxTaxFileCFGeneralRegimeEntity.VatNum', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, ToDate), 'AxxTaxFileCFGeneralRegimeEntity.ToDate', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, PublishDate), 'AxxTaxFileCFGeneralRegimeEntity.PublishDate', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PublishDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHGroupNum), 'AxxTaxFileCFGeneralRegimeEntity.WHGroupNum', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHGroupNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, WHPercent), 'AxxTaxFileCFGeneralRegimeEntity.WHPercent', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHPercent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFGeneralRegimeEntity, fieldnum(AxxTaxFileCFGeneralRegimeEntity, UpdateDate), 'AxxTaxFileCFGeneralRegimeEntity.UpdateDate', _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileCFGeneralRegimeEntity, _dataSourceCtx, _axxTaxFileCFGeneralRegime) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFGeneralRegime _axxTaxFileCFGeneralRegime, AxxTaxFileCFGeneralRegime _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, AliquotSNB), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, AliquotSNB), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, InscriptionType), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, InscriptionType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Name), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PerceptionGroupNum), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, Aliquot), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, FromDate), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, SubjectSNB), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, SubjectSNB), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, VatNum), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, ToDate), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, PublishDate), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHGroupNum), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, WHGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, WHPercent), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, WHPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFGeneralRegime, fieldnum(AxxTaxFileCFGeneralRegime, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileCFGeneralRegime, UpdateDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileCFGeneralRegimeEntity), _axxTaxFileCFGeneralRegime, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFGeneralRegime_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileCFGeneralRegime', m_AxxTaxFileCFGeneralRegime, this.getDataSourceId('AxxTaxFileCFGeneralRegime'), this.getDataSourceRuntimeId('AxxTaxFileCFGeneralRegime'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileCFGeneralRegime LookForUniqueKeyMatch_DS1(AxxTaxFileCFGeneralRegimeEntity _axxTaxFileCFGeneralRegimeEntity, AxxTaxFileCFGeneralRegime _axxTaxFileCFGeneralRegime)
+    {
+        AxxTaxFileCFGeneralRegime axxTaxFileCFGeneralRegime_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileCFGeneralRegime_
+        where
+            axxTaxFileCFGeneralRegime_.VatNum == _axxTaxFileCFGeneralRegime.VatNum && axxTaxFileCFGeneralRegime_.ToDate == _axxTaxFileCFGeneralRegime.ToDate && axxTaxFileCFGeneralRegime_.FromDate == _axxTaxFileCFGeneralRegime.FromDate
+        ;
+        
+        if (axxTaxFileCFGeneralRegime_)
+        {
+            return axxTaxFileCFGeneralRegime_;
+        }
+        
+        return axxTaxFileCFGeneralRegime_;
+    }
+
+}
+

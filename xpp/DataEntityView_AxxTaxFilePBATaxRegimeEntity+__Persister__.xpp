@@ -1,0 +1,300 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFilePBATaxRegime_ID(1)
+    
+    // Data source buffers
+    AxxTaxFilePBATaxRegime m_AxxTaxFilePBATaxRegime;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFilePBATaxRegime'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFilePBATaxRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFilePBATaxRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFilePBATaxRegime');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFilePBATaxRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFilePBATaxRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFilePBATaxRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFilePBATaxRegime');
+            // deletes data source [AxxTaxFilePBATaxRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFilePBATaxRegime _axxTaxFilePBATaxRegime, AxxTaxFilePBATaxRegimeEntity _axxTaxFilePBATaxRegimeEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Aliquot), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, AliquotChange), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, AliquotChange), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PerceptionGroupNum), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PublishDate), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, RegimeType), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, RegimeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Member), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Member), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ContributorType), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ContributorType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, FromDate), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ToDate), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, VatNum), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, UpdateDate), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, UpdateDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFilePBATaxRegime, _axxTaxFilePBATaxRegimeEntity);
+        _axxTaxFilePBATaxRegime.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFilePBATaxRegime _axxTaxFilePBATaxRegime, AxxTaxFilePBATaxRegimeEntity _axxTaxFilePBATaxRegimeEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Aliquot), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Aliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, AliquotChange), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, AliquotChange), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PerceptionGroupNum), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PerceptionGroupNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PublishDate), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PublishDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, RegimeType), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, RegimeType), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Member), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Member), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ContributorType), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ContributorType), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, FromDate), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ToDate), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, VatNum), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, UpdateDate), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, UpdateDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFilePBATaxRegime, _axxTaxFilePBATaxRegimeEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFilePBATaxRegimeEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFilePBATaxRegime);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFilePBATaxRegimeEntity _axxTaxFilePBATaxRegimeEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, Aliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, AliquotChange)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, PerceptionGroupNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, PublishDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, RegimeType)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, Member)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, ContributorType)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFilePBATaxRegimeEntity.isFieldSet(fieldnum(AxxTaxFilePBATaxRegimeEntity, UpdateDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFilePBATaxRegimeEntity, 'AxxTaxFilePBATaxRegime', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFilePBATaxRegimeEntity _axxTaxFilePBATaxRegimeEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFilePBATaxRegime _axxTaxFilePBATaxRegime)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Aliquot), 'AxxTaxFilePBATaxRegimeEntity.Aliquot', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Aliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, AliquotChange), 'AxxTaxFilePBATaxRegimeEntity.AliquotChange', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, AliquotChange), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PerceptionGroupNum), 'AxxTaxFilePBATaxRegimeEntity.PerceptionGroupNum', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PerceptionGroupNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, PublishDate), 'AxxTaxFilePBATaxRegimeEntity.PublishDate', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PublishDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, RegimeType), 'AxxTaxFilePBATaxRegimeEntity.RegimeType', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, RegimeType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, Member), 'AxxTaxFilePBATaxRegimeEntity.Member', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Member), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ContributorType), 'AxxTaxFilePBATaxRegimeEntity.ContributorType', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ContributorType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, FromDate), 'AxxTaxFilePBATaxRegimeEntity.FromDate', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, ToDate), 'AxxTaxFilePBATaxRegimeEntity.ToDate', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, VatNum), 'AxxTaxFilePBATaxRegimeEntity.VatNum', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFilePBATaxRegimeEntity, fieldnum(AxxTaxFilePBATaxRegimeEntity, UpdateDate), 'AxxTaxFilePBATaxRegimeEntity.UpdateDate', _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFilePBATaxRegimeEntity, _dataSourceCtx, _axxTaxFilePBATaxRegime) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFilePBATaxRegime _axxTaxFilePBATaxRegime, AxxTaxFilePBATaxRegime _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Aliquot), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, AliquotChange), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, AliquotChange), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PerceptionGroupNum), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, PublishDate), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, RegimeType), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, RegimeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, Member), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, Member), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ContributorType), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, ContributorType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, FromDate), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, ToDate), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, VatNum), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFilePBATaxRegime, fieldnum(AxxTaxFilePBATaxRegime, UpdateDate), _matchingRecord, fieldnum(AxxTaxFilePBATaxRegime, UpdateDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFilePBATaxRegimeEntity), _axxTaxFilePBATaxRegime, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFilePBATaxRegime_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFilePBATaxRegime', m_AxxTaxFilePBATaxRegime, this.getDataSourceId('AxxTaxFilePBATaxRegime'), this.getDataSourceRuntimeId('AxxTaxFilePBATaxRegime'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFilePBATaxRegime LookForUniqueKeyMatch_DS1(AxxTaxFilePBATaxRegimeEntity _axxTaxFilePBATaxRegimeEntity, AxxTaxFilePBATaxRegime _axxTaxFilePBATaxRegime)
+    {
+        AxxTaxFilePBATaxRegime axxTaxFilePBATaxRegime_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFilePBATaxRegime_
+        where
+            axxTaxFilePBATaxRegime_.VatNum == _axxTaxFilePBATaxRegime.VatNum && axxTaxFilePBATaxRegime_.FromDate == _axxTaxFilePBATaxRegime.FromDate && axxTaxFilePBATaxRegime_.ToDate == _axxTaxFilePBATaxRegime.ToDate
+        ;
+        
+        if (axxTaxFilePBATaxRegime_)
+        {
+            return axxTaxFilePBATaxRegime_;
+        }
+        
+        return axxTaxFilePBATaxRegime_;
+    }
+
+}
+

@@ -1,0 +1,108 @@
+
+/// <summary>
+/// Setea el query
+/// </summary>
+public class GRWAutomaticJournalsSetQuery
+{
+    GRWAutomaticJournals automaticJournal;
+    
+    protected void new ()
+    {
+        ;
+    }
+
+    public static GRWAutomaticJournalsSetQuery construct()
+    {
+        return new GRWAutomaticJournalsSetQuery();
+    }
+
+    protected boolean validate()
+    {
+        boolean ret = true;
+
+        if (!automaticJournal)
+        {
+            ret = checkFailed(strFmt("@SYS134996", tablePName(GRWAutomaticJournals)));
+        }
+
+        return ret;
+    }
+
+    public void setQuery(GRWAutomaticJournals _automaticJournal)
+    {
+        this.setRecord(_automaticJournal);
+   
+        if (this.validate())
+        {
+            this.setQueryInternal();
+        }
+    }
+
+    protected void setRecord(GRWAutomaticJournals _automaticJournal)
+    {
+        automaticJournal = _automaticJournal;
+    }
+
+    protected void setQueryInternal()
+    {
+        SysQueryRun queryRun;
+        
+        if (automaticJournal.VendTransOpenQuery)
+        {
+            queryRun = new SysQueryRun(automaticJournal.VendTransOpenQuery);
+        }
+        else
+        {
+
+            queryRun = new SysQueryRun(new Query(queryStr(GRWVendPaymProposal)));
+            
+        }
+        
+        queryRun.promptLoadLastUsedQuery(false);
+        if (queryRun.prompt())
+        {
+            automaticJournal.VendTransOpenQuery = queryRun.pack();
+
+            ttsbegin;
+            automaticJournal.selectForUpdate(true);
+            automaticJournal.update();
+            ttscommit;
+        }
+    }
+
+    /// <summary>
+    /// Runs the class with the specified arguments.
+    /// </summary>
+    /// <param name = "_args">The specified arguments.</param>
+    public static void main(Args _args)
+    {
+        GRWAutomaticJournalsSetQuery        controller;
+        GRWAutomaticJournals                automaticJournals;
+        FormDataSource                      formDS;
+
+        if (_args && _args.dataset() == tableNum(GRWAutomaticJournals))
+        {
+            automaticJournals = _args.record() as GRWAutomaticJournals;
+        }
+        else
+        {
+            throw error(Error::missingParameter(null));
+        }
+
+        controller  = GRWAutomaticJournalsSetQuery::construct();
+        
+        controller.setQuery(automaticJournals);
+
+        if (FormDataUtil::isFormDataSource(automaticJournals))
+        {
+            formDS = FormDataUtil::getFormDataSource(automaticJournals);
+
+            if (formDS)
+            {
+                formDS.reread();
+                formDS.refresh();
+            }
+        }
+    }
+
+}

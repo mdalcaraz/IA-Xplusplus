@@ -1,0 +1,139 @@
+[SRSReportParameterAttribute(classStr(TadPackingListContainerReportContract))]
+class TadPackingListContainerReportDP extends SRSReportDataProviderBase
+{
+
+    TadPackingListContainerReportTmp  tadPackingListContainerReportTmp;
+    
+    [SRSReportDataSetAttribute(tablestr(TadPackingListContainerReportTmp))]
+    public TadPackingListContainerReportTmp getTadPackingListContainerReportTmp()
+    {
+        select tadPackingListContainerReportTmp;
+        return tadPackingListContainerReportTmp;
+    }
+
+    public void processReport()
+    {
+        TadPackingListContainerReportContract contract;
+        //WMSBillOfLading wMSBillOfLading;
+        wMSBillOfLadingOrder wMSBillOfLadingOrder;
+
+        contract = this.parmDataContract() as TadPackingListContainerReportContract;
+
+        //wMSBillOfLading=WMSBillOfLading::findRecId(contract.parmWMSBillOfLadingRecId());
+
+        select wMSBillOfLadingOrder where wMSBillOfLadingOrder.RecId==contract.parmWMSBillOfLadingRecId();
+        
+        //if (wMSBillOfLading)
+        if(wMSBillOfLadingOrder)
+        {
+            //this.populateTadPackingListContainerReportTmp(wMSBillOfLading);
+            this.populateTadPackingListContainerReportTmp(wMSBillOfLadingOrder);
+        }
+    }
+
+    public void populateTadPackingListContainerReportTmp(WMSBillOfLadingOrder _wMSBillOfLadingOrder)
+    {
+
+        WMSBillOfLadingCarrier wMSBillOfLadingCarrier;
+        TadPackingListContainerHead tadPackingListContainerHead;
+        TadPackingListContainerItems tadPackingListContainerItems;
+        TadPackingListItems tadPackingListItems;
+        TadPackingListHead tadPackingListHead;
+        WMSBillOfLadingOrder wMSBillOfLadingOrder;
+        TadGuaranteedDataTable tadGuaranteedDataTable;
+        SalesTable salesTable;
+        SalesLine salesLine;
+        InventTransferLine inventTransferLine;
+        InventTable inventTable;
+
+        //while select wMSBillOfLadingOrder
+        //    where wMSBillOfLadingOrder.billOfLadingId==_wMSBillOfLadingOrder.billOfLadingId
+        //    && wMSBillOfLadingOrder.WMSReferenceType==WMSReferenceType::Sales
+
+        while select wMSBillOfLadingOrder
+            where wMSBillOfLadingOrder.RecId==_wMSBillOfLadingOrder.RecId
+        join salesTable 
+            where salesTable.SalesId==wMSBillOfLadingOrder.inventTransRefId 
+            && salesTable.TadCreateFromRemEspFlag==NoYes::Yes
+        join tadGuaranteedDataTable
+            where tadGuaranteedDataTable.SalesIdRemEsp==salesTable.SalesId
+        //join salesLine
+        //    where salesLine.RecId==tadGuaranteedDataTable.OriSalesLineRecId
+        {
+
+            if(tadGuaranteedDataTable.OriSalesLineRecId)
+            {
+                salesLine=SalesLine::findRecId(tadGuaranteedDataTable.OriSalesLineRecId);
+            }
+            else
+            {
+                inventTransferLine=InventTransferLine::findRecId(tadGuaranteedDataTable.OriInventTransferLineRecId);
+            }
+
+            while select tadPackingListHead 
+                where tadPackingListHead.SalesIdRemEsp==salesTable.SalesId
+                && tadPackingListHead.IsUsed==NoYes::Yes
+            join tadPackingListContainerItems
+                where tadPackingListContainerItems.TadPackingListHeadRecId==tadPackingListHead.RecId
+            join tadPackingListContainerHead
+                where tadPackingListContainerHead.RecId==tadPackingListContainerItems.TadPackingListContainerHeadRecId
+            {
+
+                while select tadPackingListItems where tadPackingListItems.TadPackingListHeadRecId==tadPackingListHead.RecId
+                {
+
+                    tadPackingListContainerReportTmp.clear();
+
+                    tadPackingListContainerReportTmp.SalesIdRemEsp=wMSBillOfLadingCarrier.TadSalesIdRemEsp;
+                    tadPackingListContainerReportTmp.WMSBillOfLadingRefRecId=_wMSBillOfLadingOrder.RecId;
+                    tadPackingListContainerReportTmp.ContainerId=tadPackingListContainerHead.ContainerId;
+                    tadPackingListContainerReportTmp.GrossWeight=tadPackingListContainerHead.GrossWeight;
+                    tadPackingListContainerReportTmp.NetWeight=tadPackingListContainerHead.NetWeight;
+                    tadPackingListContainerReportTmp.ApilableFlag=tadPackingListContainerHead.ApilableFlag;
+                    tadPackingListContainerReportTmp.PackingListName=tadPackingListHead.ItemName;
+
+                    if(tadGuaranteedDataTable.OriSalesLineRecId)
+                    {
+                        tadPackingListContainerReportTmp.TransformadorItemId=salesLine.ItemId;
+                    }
+                    else
+                    {
+                        tadPackingListContainerReportTmp.TransformadorItemId=inventTransferLine.ItemId;
+                    }
+
+                    tadPackingListContainerReportTmp.PackingListRefRecId=tadPackingListHead.RecId;
+
+
+                    if(tadGuaranteedDataTable.OriSalesLineRecId)
+                    {
+                        inventTable=InventTable::find(salesLine.ItemId);
+                    }
+                    else
+                    {
+                        inventTable=InventTable::find(inventTransferLine.ItemId);
+                    }
+
+                    if(inventTable)
+                    {
+                        tadPackingListContainerReportTmp.TransformadorName=inventTable.productName(SystemParameters::getSystemLanguageId());
+                    }
+
+                    inventTable=InventTable::find(tadPackingListItems.ItemId);
+
+                    if(inventTable)
+                    {
+                        tadPackingListContainerReportTmp.PackingListItemName=inventTable.productName(SystemParameters::getSystemLanguageId());
+                        tadPackingListContainerReportTmp.Dimensions=strFmt("@Tadeo:Tad_RemEsp_088",inventTable.grossWidth,inventTable.grossHeight,inventTable.grossDepth);
+                    }
+
+                    tadPackingListContainerReportTmp.Qty=tadPackingListItems.Qty;
+
+                    tadPackingListContainerReportTmp.insert();
+                }
+
+            }
+
+        }
+
+    }
+

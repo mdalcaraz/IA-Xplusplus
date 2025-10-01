@@ -1,0 +1,116 @@
+[Extensionof(formStr(SalesEditLines))]
+final class TadSalesEditLinesForm_Extension
+{
+
+    public SalesFormLetter tadSalesFormLetter;
+
+    [FormControlEventHandler(formControlStr(SalesEditLines, OK), FormControlEventType::Clicked)]
+    public static void OK_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        FormCommandButtonControl  callerButton = sender as FormCommandButtonControl;
+        FormRun form = sender.formRun(); 
+        FormDataSource salesParmTable_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmTable)) as FormDataSource;
+        SalesParmTable salesParmTable = salesParmTable_ds.cursor();
+        FormDataSource salesParmUpdate_ds = form.dataSource(formDataSourceStr(SalesEditLines, SalesParmUpdate)) as FormDataSource;
+        SalesParmUpdate salesParmUpdate = salesParmUpdate_ds.cursor();
+        AxxDocumentType tadAxxDocumentType;
+        AxxDocTypeId axxDocTypeId;
+        AxxDocTypeTable axxDocTypeTable;
+        SalesTable salesTable=SalesTable::find(salesParmTable.SalesId);
+        
+        //Controlo para los pedidos generados desde un remito especial si el valor declarado
+        //supera el importe parametrizado
+        if(salesTable.TadCreateFromRemEspFlag)
+        {
+            smmParametersTable smmParametersTable=smmParametersTable::find();
+
+            if(salesTable.TadRemEspDeclaredValue>smmParametersTable.TadRemMaxAmountMST)
+            {
+                Box::info("@Tadeo:Tad_RemEsp_029");
+            }
+
+        }
+
+        axxDocTypeId=AxxDocSalesStructureSegmentSetup::find(salesParmUpdate.AxxDocCombinationId).DocTypeId;
+        axxDocTypeTable=AxxDocTypeTable::find(axxDocTypeId);
+
+        //Controlo si existe un documento relacionado, por un desarrollo de Tadeo fue necesario poner el parámetro
+        //DocRelatedDocumentRequired en no para algunos comprobantes que deben tener un documento relacionado
+        if(axxDocTypeTable.DocRelatedDocumentRequired==NoYes::No 
+            && (axxDocTypeTable.AxxDocumentType==AxxDocumentType::CreditCreditNote
+            || axxDocTypeTable.AxxDocumentType==AxxDocumentType::CreditNote))
+        {
+
+            TableId citID = tableNum(SalesParmTable);
+            AxxDocCustVendInvoiceJournalLink link;
+
+            if(!AxxDocCustVendInvoiceJournalLink::findLinkIfExists(citID,SalesParmTable.Recid))
+            {
+                throw error("@Tadeo:Tad_InvoiceJournalLink_007");
+            }
+
+        }
+
+
+    }
+
+    void closeOk()
+    {
+        
+        if(tadSalesFormLetter.name()=="SalesFormLetter_PackingSlip" || tadSalesFormLetter.name()=="AxxSalesFormLetter_PackingSlip")
+        {
+
+            //Controlo si la patente adicional es obligatoria
+            if(salesParmTable.TadCarrierServiceCode)
+            {
+            
+                if(TMSCarrierService::findByServiceCode(salesParmTable.TadCarrierServiceCode).TadPatenteAdicionalFlag
+                && !salesParmTable.TadPatenteAdicional)
+                {
+                    throw error("@Tadeo:Tad_ImpresionRemitos_015");
+                }
+
+            }
+
+            //Controlo los campos del transportista
+            if(!salesParmTable.TadPatente || !salesParmTable.TadWHSLoadTemplateId || !salesParmTable.TadDriverDNI
+            || !salesParmTable.TadDriverName || !salesParmTable.TadCarrierServiceCode || !salesParmTable.TadCarrierCode
+            || !salesParmTable.TadCarrierVATNum)
+            {
+                throw error("@Tadeo:Tad_ImpresionRemitos_027");
+            }
+
+            //Si el transportista de resdespacho está activo controlo 
+            if(salesParmTable.TadRedispatchTransportIsActive && (!salesParmTable.TadRedispatchCarrierCode 
+            || !salesParmTable.TadRedispatchCarrierVATNum || !salesParmTable.TadRedispatchCarrierDeliveryPostalAddress))
+            {
+                throw error("@Tadeo:Tad_ImpresionRemitos_044");
+            }
+
+        }
+
+        next closeOk();
+
+    }
+
+    void  init()
+    {
+
+        tadSalesFormLetter=this.args().caller();
+
+        next init();
+
+        if(TadRedispatchTransportIsActive)
+        {
+            TadRedispatchCarrierCode.enabled(true);
+            TadRedispatchCarrierDeliveryPostalAddress.enabled(true);
+        }
+        else
+        {
+            TadRedispatchCarrierCode.enabled(false);
+            TadRedispatchCarrierDeliveryPostalAddress.enabled(false);
+        }
+
+    }
+
+}

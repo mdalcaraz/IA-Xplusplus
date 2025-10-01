@@ -1,0 +1,385 @@
+//Clase para crear de forma automática el diario de pago 2 al registrar un diario de pago
+class TadCreateJournal2
+{
+    public static void main(Args _args)
+    {
+
+        LedgerJournalTable          ledgerJournalTable;
+        LedgerJournalTable          ledgerJournalTableOri=_args.record();
+        LedgerJournalTrans          ledgerJournalTrans;
+        LedgerJournalTrans          ledgerJournalTransOri;
+        AmountCur                   amountLineDifference;
+        LedgerJournalNameId         ledgerJournalNameId;
+
+        TadCreateJournal2 tadCreateJournal2= new TadCreateJournal2();
+
+        ttsbegin;
+
+        while select ledgerJournalTransOri
+                where ledgerJournalTransOri.JournalNum==ledgerJournalTableOri.JournalNum && ledgerJournalTransOri.CurrencyCode==Ledger::accountingCurrency(CompanyInfo::current())
+        {
+
+            amountLineDifference=tadCreateJournal2.markAmountDifference(ledgerJournalTransOri,ledgerJournalTableOri.JournalType);
+
+            if(!ledgerJournalTable && amountLineDifference)
+            {
+
+                if(ledgerJournalTableOri.JournalType==LedgerJournalType::CustPayment)
+                {
+                    //Creo el recibo
+                    ledgerJournalNameId=TadCustJournalNameMapping::findByLedgerJournalNameId(ledgerJournalTableOri.JournalName).LedgerJournal2NameId;
+
+                    if(ledgerJournalNameId)
+                    {
+                        ledgerJournalTable = tadCreateJournal2.createJournalTable(ledgerJournalNameId,ledgerJournalTableOri);
+                    }
+                    //else
+                    //{
+                    //    throw error("@Tadeo:Tad_Recibo2_010");
+                    //}
+
+                }
+                else if(ledgerJournalTableOri.JournalType==LedgerJournalType::Payment)
+                {
+                    //Creo la cabecera del pago
+                    ledgerJournalNameId=TadVendJournalNameMapping::findByLedgerJournalNameId(ledgerJournalTableOri.JournalName).LedgerJournal2NameId;
+
+                    if(ledgerJournalNameId)
+                    {
+                        ledgerJournalTable = tadCreateJournal2.createJournalTable(ledgerJournalNameId,ledgerJournalTableOri);
+                    }
+                    //else
+                    //{
+                    //    throw error("@Tadeo:Tad_Ordendepago2_010");
+                    //}
+
+                }
+
+            }
+
+            if(ledgerJournalTable && amountLineDifference)
+            {
+
+                //Creo las líneas
+                ledgerJournalTrans=tadCreateJournal2.createLedgerJournalTrans(ledgerJournalTable,ledgerJournalTransOri,ledgerJournalTableOri.JournalType);
+
+                if(ledgerJournalTrans)
+                {
+
+                    //Hago la liquidación automática
+                    if(ledgerJournalTableOri.JournalType==LedgerJournalType::CustPayment)
+                    {
+                        tadCreateJournal2.markCustTransaction(ledgerJournalTransOri,ledgerJournalTrans);
+                    }
+                    else if(ledgerJournalTableOri.JournalType==LedgerJournalType::Payment)
+                    {
+                        tadCreateJournal2.markVendTransaction(ledgerJournalTransOri,ledgerJournalTrans);
+                    }
+
+                }
+
+            }
+
+        }
+
+        ttscommit;
+
+    }
+
+    public LedgerJournalTable createJournalTable(LedgerJournalNameId _ledgerJournalNameId, LedgerJournalTable _ledgerJournalTableOri)
+    {
+
+        LedgerJournalName ledgerJournalName = LedgerJournalName::find(_ledgerJournalNameId);
+        LedgerJournalTable ledgerJournalTable;
+      
+        ledgerJournalTable.clear();
+
+        ledgerJournalTable.initValue(); //agregado ver si cambia algo
+        ledgerJournalTable.JournalName = ledgerJournalName.JournalName;
+        ledgerJournalTable.initFromLedgerJournalName();
+        ledgerJournalTable.JournalNum = JournalTableData::newTable(ledgerJournalTable).nextJournalId();
+        ledgerJournalTable.Name = ledgerJournalName.Name;
+        ledgerJournalTable.JournalType = ledgerJournalName.JournalType;
+        ledgerJournalTable.ReportingCurrencyExchRate=_ledgerJournalTableOri.ReportingCurrencyExchRate;
+        ledgerJournalTable.TadLedgerJournal2ParentRecId=_ledgerJournalTableOri.RecId;
+
+        ledgerJournalTable.insert();
+
+        return ledgerJournalTable;
+
+    }
+
+    public LedgerJournalTrans createLedgerJournalTrans(LedgerJournaltable _ledgerJournalTable, LedgerJournalTrans _ledgerJournalTransOri,LedgerJournalType _ledgerJournalType)
+    {
+        LedgerJournalTrans ledgerJournalTrans;
+        LedgerJournalName ledgerJournalName=LedgerJournalName::find(_ledgerJournalTable.JournalName);
+        LedgerJournalAC account=DimensionAttributeValueCombination::find(ledgerJournalName.OffsetLedgerDimension).DisplayValue;
+        DimensionDynamicAccount offsetLedgerDim;
+
+        if(ledgerJournalName.OffsetAccountType==LedgerJournalACType::Ledger)
+        {
+            offsetLedgerDim=LedgerDimensionFacade::serviceCreateLedgerDimension(ledgerJournalName.OffsetLedgerDimension);
+        }
+        else
+        {
+            offsetLedgerDim=LedgerDynamicAccountHelper::getDynamicAccountFromAccountNumber(account, ledgerJournalName.OffsetAccountType);
+        }
+
+        ledgerJournalTrans.clear();
+        ledgerJournalTrans.initValue();
+
+        ledgerJournalTrans.JournalNum             =_ledgerJournalTable.JournalNum;
+        //ledgerJournalTrans.TransDate              =DateTimeUtil::getSystemDate(DateTimeUtil::getUserPreferredTimeZone());
+        ledgerJournalTrans.TransDate              =_ledgerJournalTransOri.TransDate;
+        ledgerJournalTrans.AccountType            =_ledgerJournalTransOri.AccountType;
+        ledgerJournalTrans.LedgerDimension        =_ledgerJournalTransOri.LedgerDimension;
+        ledgerJournalTrans.DefaultDimension       =_ledgerJournalTransOri.DefaultDimension;
+        ledgerJournalTrans.OffsetLedgerDimension = offsetLedgerDim;
+        ledgerJournalTrans.OffsetAccountType      =ledgerJournalName.OffsetAccountType;
+        ledgerJournalTrans.CurrencyCode           =_ledgerJournalTransOri.CurrencyCode;
+
+        //addition fields
+        ledgerJournalTrans.Approver           =HcmWorker::userId2Worker(curuserid());
+        ledgerJournalTrans.Approved           =NoYes::Yes;
+        ledgerJournalTrans.Txt                =_ledgerJournalTransOri.Txt;
+        ledgerJournalTrans.SkipBlockedForManualEntryCheck=true;
+        ledgerJournalTrans.ExchRate=_ledgerJournalTransOri.ExchRate;
+        ledgerJournalTrans.ReportingCurrencyExchRate=_ledgerJournalTransOri.ReportingCurrencyExchRate;
+        ledgerJournalTrans.TaxWithholdGroup="";
+        ledgerJournalTrans.TadExchDiffPaymentOriVoucher=_ledgerJournalTransOri.Voucher;
+        ledgerJournalTrans.TransactionType=_ledgerJournalTransOri.TransactionType;
+
+        if(_ledgerJournalType==LedgerJournalType::CustPayment)
+        {
+
+            CustParameters custParameters=CustParameters::find();
+
+            ledgerJournalTrans.AxxDocPaymCollectorBookId=custParameters.TadAxxDocPaymCollectorBookId;
+
+            if(ledgerJournalTrans.AxxDocPaymCollectorBookId)
+            {
+                ledgerJournalTrans.AxxDocPaymCollectorId=AxxDocPaymCollectorBookTable::find(ledgerJournalTrans.AxxDocPaymCollectorBookId).DocPaymCollectorId;
+            }
+
+        }
+        else
+        {
+            ledgerJournalTrans.PostingProfile=_ledgerJournalTransOri.PostingProfile;
+        }
+
+        ledgerJournalTrans.defaultRow();
+        ledgerJournalTrans.insert();
+
+        return ledgerJournalTrans;
+  
+    }
+
+    // Marca automáticamente los comprobantes que hay que liquidar
+    public void markVendTransaction(LedgerJournalTrans _ledgerJournalTransOri,LedgerJournalTrans _ledgerJournalTrans)
+    {
+        VendTransOpen vendTransOpen;
+        SpecTrans specTransOri;
+        SpecTrans specTrans;
+        CustVendOpenTransManager custVendOpenTransManager;
+        ExchangeRateHelper exchangeRateHelper;
+        AmountCur totalSettlement;
+
+        // Seleccionamos la transacción abierta que queremos liquidar
+        while select specTransOri
+            where specTransOri.SpecCompany==_ledgerJournalTransOri.dataAreaId
+            && specTransOri.SpecRecId==_ledgerJournalTransOri.RecId
+            && specTransOri.SpecTableId==_ledgerJournalTransOri.TableId
+        join vendTransOpen
+            where vendTransOpen.dataAreaId==specTransOri.RefCompany
+            && vendTransOpen.TableId==specTransOri.RefTableId
+            && vendTransOpen.RecId==specTransOri.RefRecId
+            && vendTransOpen.TadPartialPayments==NoYes::No
+        {
+
+            if(TadPaymentDiffExchangeCurrency::findByCurrencyCode(specTransOri.Code)
+                && abs(vendTransOpen.AmountCur-specTransOri.Balance01))
+            {
+
+                // Marcar transacción
+                custVendOpenTransManager=CustVendOpenTransManager::construct(_ledgerJournalTrans);
+                custVendOpenTransManager.updateTransMarked(vendTransOpen, true);
+                
+                specTrans=specTrans::find(_ledgerJournalTrans.dataAreaId,_ledgerJournalTrans.TableId,_ledgerJournalTrans.RecId,
+                    vendTransOpen.dataAreaId,vendTransOpen.TableId,vendTransOpen.RecId,true);
+
+                specTrans.CrossRate=specTransOri.CrossRate;
+                specTrans.update();
+
+
+                exchangeRateHelper = ExchangeRateHelper::newCurrency(Ledger::primaryLedger(CompanyInfo::findDataArea(_ledgerJournalTrans.Company).RecId),_ledgerJournalTrans.CurrencyCode);
+                totalSettlement    = SpecTransManager::getTotalSettleAmountForSpecReference(
+                                    _ledgerJournalTrans.Company,
+                                    _ledgerJournalTrans.TableId,
+                                    _ledgerJournalTrans.RecId,
+                                    _ledgerJournalTrans.CurrencyCode,
+                                    _ledgerJournalTrans.Company,
+                                    _ledgerJournalTrans.TransDate,
+                                    exchangeRateHelper.prepareExchangeRateForStorage(_ledgerJournalTrans.crossrate()));
+  
+                // Actualizar linea de diario para indicar que está marcada
+                // Esta parte de código exclusiva para Diarios
+                _ledgerJournalTrans.selectForUpdate(true);
+                _ledgerJournalTrans.AmountCurDebit   = abs(totalSettlement);
+                _ledgerJournalTrans.SettleVoucher   = SettlementType::SelectedTransact;
+                _ledgerJournalTrans.update();
+
+            }
+
+        }
+       
+    }
+
+    // Marca automáticamente los comprobantes que hay que liquidar
+    public void markCustTransaction(LedgerJournalTrans _ledgerJournalTransOri,LedgerJournalTrans _ledgerJournalTrans)
+    {
+        CustTransOpen custTransOpen;
+        SpecTrans specTransOri;
+        SpecTrans specTrans;
+        CustVendOpenTransManager custVendOpenTransManager;
+        ExchangeRateHelper exchangeRateHelper;
+        AmountCur totalSettlement;
+
+        // Seleccionamos la transacción abierta que queremos liquidar
+        while select specTransOri
+            where specTransOri.SpecCompany==_ledgerJournalTransOri.dataAreaId
+            && specTransOri.SpecRecId==_ledgerJournalTransOri.RecId
+            && specTransOri.SpecTableId==_ledgerJournalTransOri.TableId
+        join custTransOpen
+            where custTransOpen.dataAreaId==specTransOri.RefCompany
+            && custTransOpen.TableId==specTransOri.RefTableId
+            && custTransOpen.RecId==specTransOri.RefRecId
+            && custTransOpen.TadPartialPayments==NoYes::No
+        {
+
+            if(TadReceiptDiffExchangeCurrency::findByCurrencyCode(specTransOri.Code)
+                && abs(custTransOpen.AmountCur-specTransOri.Balance01))
+            {
+
+                // Marcar transacción
+                custVendOpenTransManager=CustVendOpenTransManager::construct(_ledgerJournalTrans);
+                custVendOpenTransManager.updateTransMarked(custTransOpen, true);
+
+                specTrans=specTrans::find(_ledgerJournalTrans.dataAreaId,_ledgerJournalTrans.TableId,_ledgerJournalTrans.RecId,
+                    custTransOpen.dataAreaId,custTransOpen.TableId,custTransOpen.RecId,true);
+
+                specTrans.CrossRate=specTransOri.CrossRate;
+                specTrans.update();
+
+                exchangeRateHelper = ExchangeRateHelper::newCurrency(Ledger::primaryLedger(CompanyInfo::findDataArea(_ledgerJournalTrans.Company).RecId),_ledgerJournalTrans.CurrencyCode);
+                totalSettlement    = SpecTransManager::getTotalSettleAmountForSpecReference(
+                                    _ledgerJournalTrans.Company,
+                                    _ledgerJournalTrans.TableId,
+                                    _ledgerJournalTrans.RecId,
+                                    _ledgerJournalTrans.CurrencyCode,
+                                    _ledgerJournalTrans.Company,
+                                    _ledgerJournalTrans.TransDate,
+                                    exchangeRateHelper.prepareExchangeRateForStorage(_ledgerJournalTrans.crossrate()));
+
+                // Actualizar linea de diario para indicar que está marcada
+                // Esta parte de código exclusiva para Diarios
+                _ledgerJournalTrans.selectForUpdate(true);
+                _ledgerJournalTrans.AmountCurCredit=abs(totalSettlement);
+
+                _ledgerJournalTrans.SettleVoucher   = SettlementType::SelectedTransact;
+                _ledgerJournalTrans.update();
+
+            }
+
+        }
+
+    }
+
+    //Método para identificar si es necesario crear un diario de pago 2
+    public AmountCur markAmountDifference(LedgerJournalTrans _ledgerJournalTrans, LedgerJournalType _ledgerJournalType)
+    {
+
+        SpecTrans specTrans;
+        AmountCur amountDifference;
+
+        if(_ledgerJournalType==LedgerJournalType::CustPayment)
+        {
+            CustTransOpen transOpen;
+
+            while select specTrans
+                where specTrans.SpecCompany==_ledgerJournalTrans.dataAreaId
+                && specTrans.SpecRecId==_ledgerJournalTrans.RecId
+                && specTrans.SpecTableId==_ledgerJournalTrans.TableId
+            join transOpen
+                where transOpen.dataAreaId==specTrans.RefCompany
+                && transOpen.TableId==specTrans.RefTableId
+                && transOpen.RecId==specTrans.RefRecId
+                && transOpen.TadPartialPayments==NoYes::No
+            {
+
+                if(TadReceiptDiffExchangeCurrency::findByCurrencyCode(specTrans.Code))
+                {
+                    amountDifference+=abs(transOpen.AmountCur-specTrans.Balance01);
+                }
+
+            }
+
+        }
+        else if(_ledgerJournalType==LedgerJournalType::Payment)
+        {
+            VendTransOpen transOpen;
+
+            while select specTrans
+                where specTrans.SpecCompany==_ledgerJournalTrans.dataAreaId
+                && specTrans.SpecRecId==_ledgerJournalTrans.RecId
+                && specTrans.SpecTableId==_ledgerJournalTrans.TableId
+            join transOpen
+                where transOpen.dataAreaId==specTrans.RefCompany
+                && transOpen.TableId==specTrans.RefTableId
+                && transOpen.RecId==specTrans.RefRecId
+                && transOpen.TadPartialPayments==NoYes::No
+            {
+
+                if(TadPaymentDiffExchangeCurrency::findByCurrencyCode(specTrans.Code))
+                {
+                    amountDifference+=abs(transOpen.AmountCur-specTrans.Balance01);
+                }
+
+            }
+
+        }
+
+        return amountDifference;
+    }
+
+    static void tadLedgerJournal2CheckPost(RefRecId _refRecIdOri,LedgerJournalType _ledgerJournalType)
+    {
+
+        LedgerJournalTable ledgerJournalTable;
+        LedgerJournalCheckPost ledgerJournalCheckPost;
+
+        select ledgerJournalTable where ledgerJournalTable.TadLedgerJournal2ParentRecId==_refRecIdOri;
+
+        if(ledgerJournalTable)
+        {
+
+            if(_ledgerJournalType==LedgerJournalType::CustPayment) //agregado
+            {
+
+                Common record;
+
+                //Inicio: CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+                if(LedgerJournalName::find(ledgerJournalTable.JournalName).TadNotGenerateExchangeDiff==NoYes::No)
+                {
+                    LedgerJournalPost::tadExchangeDifference(record,ledgerJournalTable.JournalNum);
+                }
+                //Fin: CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+            }
+
+            ledgerJournalCheckPost = ledgerJournalCheckPost::newLedgerJournalTable(ledgerJournalTable, NoYes::Yes);
+            ledgerJournalCheckPost.run();
+
+        }
+
+    }
+
+}

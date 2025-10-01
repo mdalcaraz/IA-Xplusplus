@@ -1,0 +1,40 @@
+class TadPrintMgmtDocTypeHandler
+{
+    [SubscribesTo(classstr(PrintMgmtDocType), delegatestr(PrintMgmtDocType, getDefaultReportFormatDelegate))]
+    public static void getDefaultReportFormatDelegate(PrintMgmtDocumentType _docType, EventHandlerResult _result)
+    {
+        
+        switch (_docType)
+        {
+            case 11 :
+                //case PrintMgmtDocumentType::PurchaseOrderConfirmationRequest:
+                _result.result(ssrsReportStr(TadPurchPurchaseOrder, Report));
+                break;
+            case PrintMgmtDocumentType::PurchAgreementConfirmation:
+                _result.result(ssrsReportStr(TadAgreementConfirmation, Report));
+                break;
+            case PrintMgmtDocumentType::PurchRFQ:
+                _result.result(ssrsReportStr(TadRFQSend, Report));
+                break;
+            case PrintMgmtDocumentType::ProjectQuotation:
+                
+                if(curExt()=="TAD")
+                {
+                    _result.result(ssrsReportStr(TadPSAQuotationsTAD, Report));
+                }
+                else if(curExt()=="TES")
+                {
+                    _result.result(ssrsReportStr(TadPSAQuotationsTES, Report));
+                }
+                else
+                {
+                    _result.result(ssrsReportStr(PSAQuotations, Report));
+                }
+
+                break;
+
+        }
+
+    }
+
+}

@@ -1,0 +1,71 @@
+
+[SRSReportParameterAttribute(classStr(GRWDollarizedBalanceContract))]
+class GRWDollarizedBalanceDP extends SRSReportDataProviderBase
+{
+    GRWDollarizedBalanceTmp reportTmp;
+
+    [SRSReportDataSetAttribute(tableStr(GRWDollarizedBalanceTmp))]
+    public GRWDollarizedBalanceTmp getTmp()
+    {
+        select reportTmp;
+        return reportTmp;
+    }
+
+    public void processReport()
+    {
+        GRWDollarizedBalanceContract contract = this.parmDataContract() as GRWDollarizedBalanceContract;
+
+        GRWDollarizedBalanceParameters gRWDollarizedBalanceParameters;
+        GRWDollarizedBalanceList gRWDollarizedBalanceList;
+        
+        MainAccount              mainAccount;
+        boolean                  insertRecords;
+        
+        select firstonly1 gRWDollarizedBalanceParameters;
+
+       
+        while select GRWDollarizedBalanceList
+        {
+            while select MainAccount where GRWDollarizedBalanceList.InitialAccount <= MainAccount.MainAccountId
+                && GRWDollarizedBalanceList.FinalAccount >= MainAccount.MainAccountId
+            {
+                reportTmp.clear();
+                reportTmp.MainAccountId = MainAccount.MainAccountId;
+                reportTmp.AmountCredit = 0;
+                reportTmp.AmountCreditTrans = 0;
+                reportTmp.AmountDebit = 0;
+                reportTmp.AmountDebitTrans = 0;
+                reportTmp.insert();
+            }
+        }
+
+    }
+
+    public static void insertRecords()
+    {
+        
+        GRWDollarizedBalanceTmp     gRWDollarizedBalanceTmp;
+        GRWDollarizedBalanceParameters gRWDollarizedBalanceParameters;
+        GRWDollarizedBalanceList gRWDollarizedBalanceList;
+        
+        MainAccount              mainAccount;
+        boolean                  insertRecords;
+        
+        select firstonly1 gRWDollarizedBalanceParameters;
+
+       
+        while select GRWDollarizedBalanceList 
+        {
+            while select MainAccount where GRWDollarizedBalanceList.InitialAccount <= MainAccount.MainAccountId 
+                && GRWDollarizedBalanceList.FinalAccount >= MainAccount.MainAccountId
+            {
+                gRWDollarizedBalanceTmp.clear();
+                gRWDollarizedBalanceTmp.MainAccountId = MainAccount.MainAccountId;
+                gRWDollarizedBalanceTmp.insert();
+            }
+        }
+
+        
+    }
+
+}

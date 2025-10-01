@@ -1,0 +1,53 @@
+/// <summary>
+/// The <c>ExtensionOf ProdJournalCheckPost</c> prevent register on ptseries empty.
+/// </summary>
+/// <remarks>
+/// </remarks>
+[ExtensionOf(classStr(ProdJournalCheckPost))]
+final class TADProdJournalCheckPost_Extension
+{
+
+    /// <summary>
+    /// The newFromForm prevent register on ptseries empty.
+    /// </summary>
+    /// <param name="_args">.</param>
+    /// <param name="_journalForm">Usado para obtener JorunalTable</param>
+    /// <returns>Devuelve dato usador para llamar Next</returns>
+    public static ProdJournalCheckPost newFromForm(Args _args,JournalForm _journalForm)
+    {
+        ProdParameters                          prodParameters=ProdParameters::find();                                                  //Configuracion de produccion
+        ProdJournalTable                        journalTable = _journalForm.journalTableData().journalTable();
+        EcoResTrackingDimensionGroupItem        ecoResTrackingDimensionGroupItem;                                   //Tabla donde se guardan datos de los items
+        EcoResTrackingDimensionGroupFldSetup    ecoResTrackingDimensionGroupFldSetup;                               //Tabla donde esta la configuracion de las series
+        ProdJournalTable                        prodJournalTable;
+        Prodtable                               prodtable;
+
+        /* Leo prodTable.ITEMID */
+        select firstonly prodJournalTable join prodtable where
+            prodtable.PRODID == prodJournalTable.PRODID &&
+            prodJournalTable.JOURNALID == journalTable.JournalId;
+        /*Fin prodTable */
+
+        /* Lectura de series de articulo*/
+        select firstonly ecoResTrackingDimensionGroupItem join ecoResTrackingDimensionGroupFldSetup
+        where ecoResTrackingDimensionGroupItem.ItemId == prodTable.ItemId &&
+            ecoResTrackingDimensionGroupItem.TrackingDimensionGroup == ecoResTrackingDimensionGroupFldSetup.TrackingDimensionGroup &&
+            EcoResTrackingDimensionGroupFldSetup.DimensionFieldId == 21;
+        /*Fin lectura de series de articulo*/
+        
+        //if(prodParameters.TADStartProdPerUnit == NoYes::Yes && EcoResTrackingDimensionGroupFldSetup.IsActive == NoYes::Yes && prodParameters.TADPTMandatory == NoYes::Yes)
+        if(EcoResTrackingDimensionGroupFldSetup.IsActive == NoYes::Yes && prodParameters.TADPTMandatory == NoYes::Yes && prodJournalTable.JournalType == ProdJournalType::Picklist)
+        {
+            if(journalTable.TADPTSeries == '')
+            {
+                throw error("@Tadeo:Tad_SeriesNotificadoComoTerminado_008");
+            }
+        }
+        
+        ProdJournalCheckPost prodJournalCheckPost = next newFromForm(_args,_journalForm);
+
+        return prodJournalCheckPost;
+            
+    }
+
+}

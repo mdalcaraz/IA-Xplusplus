@@ -1,0 +1,24 @@
+[Extensionof(tableStr(SalesLine))]
+final class TadSalesLineTable_Extension
+{
+
+    public void  update(boolean  _dropInvent,
+                        Common   _childBuffer,
+                        boolean  _updateOrderLineOfDeliverySchedule,
+                        boolean  _mcrAutoallocate,
+                        boolean  _cameFromCreate,
+                        boolean  _promptSuppItem
+                        )
+    {
+
+        if(this.TadCreateFromRemEspFlag)
+        {
+            throw error("@Tadeo:Tad_RemEsp_097");
+        }
+
+        next update(_dropInvent,_childBuffer,_updateOrderLineOfDeliverySchedule,
+                    _mcrAutoallocate,_cameFromCreate,_promptSuppItem);
+
+    }
+
+}

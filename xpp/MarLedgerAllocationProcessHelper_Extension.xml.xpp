@@ -1,0 +1,31 @@
+
+[ExtensionOf(classStr(LedgerAllocationProcessHelper))]
+public static class MarLedgerAllocationProcessHelper_Extension
+{
+    public static void createDimensionRanges(QueryBuildDataSource _qbdsDavc, MapEnumerator _dimensionRangeEnumerator, Set _dimensionRangeIncludeEmpty)
+    {
+        while (_dimensionRangeEnumerator.moveNext())
+        {
+            DimensionAttributeRecId keyValue = _dimensionRangeEnumerator.currentKey();
+            str queryValueStr = _dimensionRangeEnumerator.currentValue();
+
+            if(queryValueStr != "\"\"")
+            {
+                DimensionRefFieldName dimensionValueColumnName = DimensionAttribute::find(keyValue).DimensionValueColumnName;
+
+                QueryBuildRange qbr = _qbdsDavc.addRange(fieldName2Id(tableNum(DimensionAttributeValueCombination), dimensionValueColumnName));
+                qbr.value(queryValueStr);
+
+                if (_dimensionRangeIncludeEmpty.in(keyValue))
+                {
+                    // A range exists but empty is also valid, so add an additional range for the empty value that gets added as an OR condition
+                    qbr = _qbdsDavc.addRange(fieldName2Id(tableNum(DimensionAttributeValueCombination), dimensionValueColumnName));
+                    qbr.value(SysQuery::valueEmptyString());
+                }
+            }
+        }
+        next createDimensionRanges(_qbdsDavc, _dimensionRangeEnumerator, _dimensionRangeIncludeEmpty);
+
+    }
+
+}

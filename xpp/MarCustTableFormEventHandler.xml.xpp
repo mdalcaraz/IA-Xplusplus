@@ -1,0 +1,164 @@
+
+// ADD NBERG 20240221 - INTEG-0003-IntegracionMaestroClientes
+internal final class MarCustTableFormEventHandler
+{
+
+        [FormControlEventHandler(formControlStr(CustTable, MarEBillingArea_DimensionAttributeValueRecId), FormControlEventType::Lookup)]
+    public static void MarEBillingArea_DimensionAttributeValueRecId_OnLookup(FormControl sender, FormControlEventArgs e)
+    {
+        SysReferenceTableLookup sysReferenceTableLookup;
+        Query query;
+        QueryBuildDataSource queryBuildDataSource,qbdsDimAttributeOMCostCenter;
+
+        DimensionAttribute      dimAttribute = DimensionAttribute::findByName("Area");
+     
+        
+        // Add the fields that we want to display in the lookup form.
+        sysReferenceTableLookup = SysReferenceTableLookup::newParameters(tableNum(DimensionAttributeValue), sender);
+        sysReferenceTableLookup.addLookupfield(fieldNum(DimensionAttributeValue, DisplayValue));        
+        sysReferenceTableLookup.addLookupMethod(tableMethodStr(DimensionAttributeValue, getName));
+     
+        query = new query();
+     
+        // Build the query that we want to execute for the lookup.
+        queryBuildDataSource = query.addDataSource(tableNum(DimensionAttributeValue));
+        queryBuildDataSource.addRange(fieldNum(DimensionAttributeValue, DimensionAttribute)).value(queryValue(dimAttribute.RecId));
+     
+        sysReferenceTableLookup.parmQuery(query);
+     
+        sysReferenceTableLookup.performFormLookup();
+
+        FormControlCancelableSuperEventArgs event = e;
+        event.CancelSuperCall();
+    }
+
+    [FormDataSourceEventHandler(formDataSourceStr(CustTable, CustTable), FormDataSourceEventType::Activated)]
+    public static void CustTable_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        CustTable custTable = sender.cursor();
+
+        sender.formRun().design().controlName(formControlStr(CustTable, MarSetup_MarEBillingUrl)).visible(custTable.MarEBilling);
+        sender.formRun().design().controlName(formControlStr(CustTable, TabMarEBillingArea)).visible(custTable.MarEBilling);
+    }
+
+    [FormControlEventHandler(formControlStr(CustTable, MarSetup_MarEBilling), FormControlEventType::Modified)]
+    public static void CustTable_MarEBilling_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        FormRun formRun = sender.formRun();
+
+        CustTable custTable = formRun.dataSource(formDataSourceStr(CustTable, CustTable)).cursor();
+
+        formRun.design().controlName(formControlStr(CustTable, MarSetup_MarEBillingUrl)).visible(custTable.MarEBilling);
+        formRun.design().controlName(formControlStr(CustTable, TabMarEBillingArea)).visible(custTable.MarEBilling);
+    }
+
+    [FormControlEventHandler(formControlStr(CustTable, NewMarEBillingArea), FormControlEventType::Clicked)]
+    public static void NewMarEBillingArea_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        FormButtonControl                       callerButton = sender as FormButtonControl;
+        FormRun                                 form = callerButton.formRun();
+        FormObjectSet                           formData = form.dataSource();
+        CustTable                               custTable;
+        MarEBillingArea                         marEBillingArea;
+
+        FormDataSource custTable_ds = form.dataSource(formDataSourceStr(CustTable, CustTable)) as FormDataSource;
+        custTable = custTable_ds.cursor();
+
+        marEBillingArea.initValue();
+        marEBillingArea.CustAccount =  custTable.AccountNum;
+        marEBillingArea.insert();
+
+        formData.positionToRecord(marEBillingArea);
+        formData.research(true);
+
+        /*FormRun formRun = sender.formRun();
+
+        formRun.dataSource(formDataSourceStr(CustTable, MarEBillingArea)).create();*/
+    }
+
+    [FormControlEventHandler(formControlStr(CustTable, DeleteMarEBillingArea), FormControlEventType::Clicked)]
+    public static void DeleteMarEBillingArea_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        FormRun formRun = sender.formRun();
+
+        formRun.dataSource(formDataSourceStr(CustTable, MarEBillingArea)).delete();
+    }
+
+    [FormControlEventHandler(formControlStr(CustTable, MarEBillingArea_DimensionAttributeValueRecId), FormControlEventType::Modified)]
+    public static void MarEBillingArea_DimensionAttributeValueRecId_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        FormRun formRun = sender.formRun();
+
+        MarEBillingArea marEBillingArea = formRun.dataSource(formDataSourceStr(CustTable, MarEBillingArea)).cursor();
+
+        marEBillingArea.DimensionValue = DimensionAttributeValue::find(marEBillingArea.DimensionAttributeValueRecId).DisplayValue;
+    }
+
+    [FormControlEventHandler(formControlStr(CustTable, Org_Name), FormControlEventType::Modified)]
+    public static void Org_Name_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        
+        FormRun formRun = sender.formRun();
+
+        CustTable custTable = formRun.dataSource(formDataSourceStr(CustTable, CustTable)).cursor();
+        DirPartyTable dirPartyTable = formRun.dataSource(formDataSourceStr(CustTable, DirPartyTable)).cursor();
+        CustGroup custGroup=CustGroup::find(custTable.CustGroup);
+
+        if(custGroup && custGroup.AxxDocCustForeign==NoYes::No)
+        {
+
+            MarInhibitedLegalEntity marInhibitedLegalEntity;
+            int wordCounter;
+            Notes errorText;
+
+            while select marInhibitedLegalEntity
+            {
+
+                List inhibitedLegalEntity=strSplit(marInhibitedLegalEntity.FullTextSearch, "|");
+                ListEnumerator enumerator=inhibitedLegalEntity.getEnumerator();
+                str currentValue;
+
+                while (enumerator.moveNext())
+                {
+
+                    currentValue=strUpr(enumerator.current());
+
+                    if(strScan(strUpr(DirPartyTable.Name),strUpr(currentValue),1,strLen(DirPartyTable.Name)))
+                    {
+
+                        if(!errorText)
+                        {
+                            errorText=currentValue;
+                        }
+                        else
+                        {
+                            errorText=errorText+", "+currentValue;
+                        }
+
+                        wordCounter++;
+
+                    }
+
+                }
+
+            }
+
+            if(wordCounter)
+            {
+
+                DialogButton dialogButton;
+
+                dialogButton= Box::okCancel(strFmt("@Marval_BUG1641:BUG_1641_012", errorText), DialogButton::Ok);
+
+                if (dialogButton != DialogButton::Ok)
+                {
+                    throw error(strFmt("@Marval_BUG1641:BUG_1641_010", errorText));
+                }
+
+            }
+
+        }
+
+    }
+
+}

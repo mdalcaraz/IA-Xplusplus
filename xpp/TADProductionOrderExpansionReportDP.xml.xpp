@@ -1,0 +1,124 @@
+
+[SRSReportQueryAttribute (querystr(TADReqTrans)),
+SRSReportParameterAttribute(classStr(TADProductionOrderExpansionReportContract))]
+class TADProductionOrderExpansionReportDP extends SRSReportDataProviderBase
+{
+    TADProductionOrderExpansionReportTmp reportDP;
+    Types RecIdType = typeName2Type(extendedtypestr(recId));
+    Set recIdsProcessed = new Set(Types::Int64); // Usa un Set para almacenar RecIds únicos y evitar duplicados
+
+    [SRSReportDataSetAttribute(tableStr(TADProductionOrderExpansionReportTmp))]
+    public TADProductionOrderExpansionReportTmp getTmp()
+    {
+        select reportDp;
+        return reportDp;
+    }
+
+    public void processReport()
+    {
+        TADProductionOrderExpansionReportContract contract = this.parmDataContract() as TADProductionOrderExpansionReportContract;
+        ReqExplodeType direction = contract.parmDirection();
+        QueryRun queryRun = new QueryRun(this.parmQuery());
+
+        while (queryRun.next())
+        {
+            ReqTrans reqTrans = queryRun.get(tableNum(ReqTrans));
+            this.insertReportData(reqTrans, direction);
+        }
+
+
+        //ReqTrans reqTrans;
+        //ListIterator reqTransIterator = new ListIterator(contract.parmRefIds());
+        //if (reqTransIterator != null)
+        //{
+        //    while (reqTransIterator.more())
+        //    {
+        //        select firstonly reqTrans where reqTrans.RefId == reqTransIterator.value();
+        //        this.insertReportData(reqTrans);
+        //        reqTransIterator.next();
+        //    }
+        //}
+    }
+
+    private void insertReportData(ReqTrans _recTrans,ReqExplodeType _direction)
+    {
+        InventDim inventDim;
+        select inventDim where inventDim.inventDimId == _recTrans.CovInventDimId;
+        //Set                         setTopRecId;
+        //Map                         mapDerived;
+        Map                         mapReqTrans;
+        //Map                         mapReqTransPO;
+        //Map                         mapParent;
+        //Map                         mapReqTransSettled;
+
+        container conSetTopRecId;
+        container conMapDerived;
+        container conMapReqTrans;
+        container conMapReqTransPO;
+        container conMapParent;
+        container conMapReqTransSettled;
+
+        [conSetTopRecId,conMapDerived,conMapReqTrans,conMapReqTransPO,conMapParent,conMapReqTransSettled] = ReqTransExplode::packRunReqTrans(_recTrans, _direction);
+
+        //setTopRecId          = (conSetTopRecId)          ? Set::create(conSetTopRecId)           : new Set(Types::Integer);
+        //mapDerived           = (conMapDerived)           ? Map::create(conMapDerived)            : new Map(RecIdType, Types::Container);
+        mapReqTrans          = (conMapReqTrans)          ? Map::create(conMapReqTrans)           : new Map(RecIdType, Types::Record);
+        //mapReqTransPO        = (conMapReqTransPO)        ? Map::create(conMapReqTransPO)         : new Map(RecIdType, Types::Record);
+        //mapParent            = (conMapParent)            ? Map::create(conMapParent)             : new Map(RecIdType, RecIdType);
+        //mapReqTransSettled   = (conMapReqTransSettled)   ? Map::create(conMapReqTransSettled)    : new Map(RecIdType, Types::Class);
+
+        //if (recIdsProcessed.in(_recTrans.RecId))
+        //{
+        //    return;
+        //}
+
+        
+        ReqTrans                reqTransTmp;
+        MapIterator             mi;
+
+        if (mapReqTrans)
+        {
+            mi = new MapIterator(mapReqTrans);
+
+
+            mi.begin();
+            while (mi.more())
+            {
+                reqTransTmp = mapReqTrans.lookup(mi.key());
+
+                //if (recIdsProcessed.in(reqTransTmp.RecId))
+                //{
+                //    continue;
+                //}
+                if(
+                    reqTransTmp.RefType == ReqRefType::Purch        || reqTransTmp.RefType == ReqRefType::ItemPlannedOrder ||
+                    reqTransTmp.RefType == ReqRefType::Production   || reqTransTmp.RefType == ReqRefType::BOMPlannedOrder  
+                    )
+                {
+                    reportDP.clear();
+                    reportDP.Level          = reqTransTmp.Level;
+                    reportDP.RefType        = reqTransTmp.RefType;
+                    reportDP.RefId          = reqTransTmp.RefId;
+                    reportDP.Qty            = reqTransTmp.Qty;
+                    reportDP.CovQty         = reqTransTmp.CovQty;
+                    reportDP.ReqDate        = reqTransTmp.ReqDate;
+                    reportDP.ReqDateDlvOrig = reqTransTmp.ReqDateDlvOrig;
+                    reportDP.FuturesDays    = reqTransTmp.FuturesDays;
+                    reportDP.ActionType     = reqTransTmp.ActionType;
+                    reportDP.RefIdParent    = _recTrans.RefId;
+                    reportDP.InventLocationId = inventDim.InventLocationId;
+                    reportDP.ItemId         = reqTransTmp.ItemId;
+                    reportDP.ItemName       = reqTransTmp.itemName();
+
+                    reportDP.insert();
+                }
+                //recIdsProcessed.add(reqTransTmp.RecId);
+
+                //this.insertReportData(reqTransTmp,_direction);
+
+                mi.next();
+            }
+        }
+    }
+
+}

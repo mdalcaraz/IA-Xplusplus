@@ -1,0 +1,228 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxDocPaymCollectorTable_ID(1)
+    
+    // Data source buffers
+    AxxDocPaymCollectorTable m_AxxDocPaymCollectorTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxDocPaymCollectorTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocPaymCollectorTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocPaymCollectorTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocPaymCollectorTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxDocPaymCollectorTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocPaymCollectorTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocPaymCollectorTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocPaymCollectorTable');
+            // deletes data source [AxxDocPaymCollectorTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPaymCollectorTable _axxDocPaymCollectorTable, AxxDocPaymCollectorTableEntity _axxDocPaymCollectorTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorId), _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorName), _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorName), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxDocPaymCollectorTable, _axxDocPaymCollectorTableEntity);
+        _axxDocPaymCollectorTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPaymCollectorTable _axxDocPaymCollectorTable, AxxDocPaymCollectorTableEntity _axxDocPaymCollectorTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorId), _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorName), _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorName), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxDocPaymCollectorTable, _axxDocPaymCollectorTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxDocPaymCollectorTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxDocPaymCollectorTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxDocPaymCollectorTableEntity _axxDocPaymCollectorTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxDocPaymCollectorTableEntity.isFieldSet(fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorId)))
+        {
+            return true;
+        }
+        if(_axxDocPaymCollectorTableEntity.isFieldSet(fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorName)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxDocPaymCollectorTableEntity, 'AxxDocPaymCollectorTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxDocPaymCollectorTableEntity _axxDocPaymCollectorTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPaymCollectorTable _axxDocPaymCollectorTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorId), 'AxxDocPaymCollectorTableEntity.DocPaymCollectorId', _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPaymCollectorTableEntity, fieldnum(AxxDocPaymCollectorTableEntity, DocPaymCollectorName), 'AxxDocPaymCollectorTableEntity.DocPaymCollectorName', _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxDocPaymCollectorTableEntity, _dataSourceCtx, _axxDocPaymCollectorTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPaymCollectorTable _axxDocPaymCollectorTable, AxxDocPaymCollectorTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorId), _matchingRecord, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPaymCollectorTable, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorName), _matchingRecord, fieldnum(AxxDocPaymCollectorTable, DocPaymCollectorName), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxDocPaymCollectorTableEntity), _axxDocPaymCollectorTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPaymCollectorTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxDocPaymCollectorTable', m_AxxDocPaymCollectorTable, this.getDataSourceId('AxxDocPaymCollectorTable'), this.getDataSourceRuntimeId('AxxDocPaymCollectorTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxDocPaymCollectorTable LookForUniqueKeyMatch_DS1(AxxDocPaymCollectorTableEntity _axxDocPaymCollectorTableEntity, AxxDocPaymCollectorTable _axxDocPaymCollectorTable)
+    {
+        AxxDocPaymCollectorTable axxDocPaymCollectorTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxDocPaymCollectorTable_
+        where
+            axxDocPaymCollectorTable_.DocPaymCollectorId == _axxDocPaymCollectorTable.DocPaymCollectorId
+        ;
+        
+        if (axxDocPaymCollectorTable_)
+        {
+            return axxDocPaymCollectorTable_;
+        }
+        
+        return axxDocPaymCollectorTable_;
+    }
+
+}
+

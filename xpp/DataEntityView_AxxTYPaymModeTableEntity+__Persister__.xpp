@@ -1,0 +1,438 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTYPaymModeTable_ID(1)
+    #define.LedgerDimensionDAVC_ID(2)
+    #define.TmpLedgerDimensionDAVC_ID(3)
+    
+    // Data source buffers
+    AxxTYPaymModeTable m_AxxTYPaymModeTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTYPaymModeTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTYPaymModeTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTYPaymModeTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTYPaymModeTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTYPaymModeTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTYPaymModeTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTYPaymModeTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTYPaymModeTable');
+            // deletes data source [AxxTYPaymModeTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeTable _axxTYPaymModeTable, AxxTYPaymModeTableEntity _axxTYPaymModeTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, AccountType), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, AccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GenerateCheque), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GenerateCheque), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PrintCheque), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PrintCheque), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymMode), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankTransType), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, CurrencyCode), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeType), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeGroup), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, Name), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, LedgerDimension), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, LedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpAccountType), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpLedgerDimension), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ChequeOwner), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ChequeOwner), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryBankId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryBankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryClearingId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentDate), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentNum), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentVATNum), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDueDate), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryJurisdictionId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryJurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHCertNum), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHCertNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHRegimeId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ClearingId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, JurisdictionId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TaxType), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TaxType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, WHRegimeId), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, WHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GetPayToFromMaster), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GetPayToFromMaster), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTYPaymModeTable, _axxTYPaymModeTableEntity);
+        _axxTYPaymModeTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeTable _axxTYPaymModeTable, AxxTYPaymModeTableEntity _axxTYPaymModeTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, AccountType), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, AccountType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GenerateCheque), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GenerateCheque), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PrintCheque), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PrintCheque), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymMode), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankTransType), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankTransType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, CurrencyCode), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeType), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeGroup), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, Name), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, LedgerDimension), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, LedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpAccountType), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpAccountType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpLedgerDimension), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpLedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ChequeOwner), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ChequeOwner), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryBankId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryBankId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryClearingId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryClearingId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentDate), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentNum), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentVATNum), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentVATNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDueDate), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDueDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryJurisdictionId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryJurisdictionId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHCertNum), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHCertNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHRegimeId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHRegimeId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ClearingId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ClearingId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, JurisdictionId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, JurisdictionId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TaxType), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TaxType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, WHRegimeId), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, WHRegimeId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GetPayToFromMaster), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GetPayToFromMaster), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTYPaymModeTable, _axxTYPaymModeTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTYPaymModeTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTYPaymModeTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTYPaymModeTableEntity _axxTYPaymModeTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, AccountType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, GenerateCheque)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, PrintCheque)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, PaymMode)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, BankTransType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, PaymModeType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, PaymModeGroup)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, LedgerDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, TmpAccountType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, TmpLedgerDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, ChequeOwner)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryBankId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryClearingId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentDate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentVATNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDueDate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryJurisdictionId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHCertNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHRegimeId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, BankId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, ClearingId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, JurisdictionId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, TaxType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, WHRegimeId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeTableEntity.isFieldSet(fieldnum(AxxTYPaymModeTableEntity, GetPayToFromMaster)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTYPaymModeTableEntity, 'AxxTYPaymModeTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTYPaymModeTableEntity _axxTYPaymModeTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeTable _axxTYPaymModeTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, AccountType), 'AxxTYPaymModeTableEntity.AccountType', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, AccountType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GenerateCheque), 'AxxTYPaymModeTableEntity.GenerateCheque', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GenerateCheque), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PrintCheque), 'AxxTYPaymModeTableEntity.PrintCheque', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PrintCheque), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymMode), 'AxxTYPaymModeTableEntity.PaymMode', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymMode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankTransType), 'AxxTYPaymModeTableEntity.BankTransType', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankTransType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, CurrencyCode), 'AxxTYPaymModeTableEntity.CurrencyCode', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, CurrencyCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeType), 'AxxTYPaymModeTableEntity.PaymModeType', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, PaymModeGroup), 'AxxTYPaymModeTableEntity.PaymModeGroup', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, Name), 'AxxTYPaymModeTableEntity.Name', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, LedgerDimension), 'AxxTYPaymModeTableEntity.LedgerDimension', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, LedgerDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpAccountType), 'AxxTYPaymModeTableEntity.TmpAccountType', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpAccountType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TmpLedgerDimension), 'AxxTYPaymModeTableEntity.TmpLedgerDimension', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpLedgerDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ChequeOwner), 'AxxTYPaymModeTableEntity.ChequeOwner', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ChequeOwner), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryBankId), 'AxxTYPaymModeTableEntity.IsMandatoryBankId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryBankId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryClearingId), 'AxxTYPaymModeTableEntity.IsMandatoryClearingId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryClearingId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentDate), 'AxxTYPaymModeTableEntity.IsMandatoryDocumentDate', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentNum), 'AxxTYPaymModeTableEntity.IsMandatoryDocumentNum', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDocumentVATNum), 'AxxTYPaymModeTableEntity.IsMandatoryDocumentVATNum', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentVATNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryDueDate), 'AxxTYPaymModeTableEntity.IsMandatoryDueDate', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDueDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryJurisdictionId), 'AxxTYPaymModeTableEntity.IsMandatoryJurisdictionId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryJurisdictionId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHCertNum), 'AxxTYPaymModeTableEntity.IsMandatoryWHCertNum', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHCertNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, IsMandatoryWHRegimeId), 'AxxTYPaymModeTableEntity.IsMandatoryWHRegimeId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHRegimeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, BankId), 'AxxTYPaymModeTableEntity.BankId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, ClearingId), 'AxxTYPaymModeTableEntity.ClearingId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ClearingId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, JurisdictionId), 'AxxTYPaymModeTableEntity.JurisdictionId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, JurisdictionId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, TaxType), 'AxxTYPaymModeTableEntity.TaxType', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TaxType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, WHRegimeId), 'AxxTYPaymModeTableEntity.WHRegimeId', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, WHRegimeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeTableEntity, fieldnum(AxxTYPaymModeTableEntity, GetPayToFromMaster), 'AxxTYPaymModeTableEntity.GetPayToFromMaster', _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GetPayToFromMaster), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTYPaymModeTableEntity, _dataSourceCtx, _axxTYPaymModeTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeTable _axxTYPaymModeTable, AxxTYPaymModeTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, AccountType), _matchingRecord, fieldnum(AxxTYPaymModeTable, AccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GenerateCheque), _matchingRecord, fieldnum(AxxTYPaymModeTable, GenerateCheque), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PrintCheque), _matchingRecord, fieldnum(AxxTYPaymModeTable, PrintCheque), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymMode), _matchingRecord, fieldnum(AxxTYPaymModeTable, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankTransType), _matchingRecord, fieldnum(AxxTYPaymModeTable, BankTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, CurrencyCode), _matchingRecord, fieldnum(AxxTYPaymModeTable, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeType), _matchingRecord, fieldnum(AxxTYPaymModeTable, PaymModeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, PaymModeGroup), _matchingRecord, fieldnum(AxxTYPaymModeTable, PaymModeGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, Name), _matchingRecord, fieldnum(AxxTYPaymModeTable, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, LedgerDimension), _matchingRecord, fieldnum(AxxTYPaymModeTable, LedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpAccountType), _matchingRecord, fieldnum(AxxTYPaymModeTable, TmpAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TmpLedgerDimension), _matchingRecord, fieldnum(AxxTYPaymModeTable, TmpLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ChequeOwner), _matchingRecord, fieldnum(AxxTYPaymModeTable, ChequeOwner), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryBankId), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryBankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryClearingId), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentDate), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentNum), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentVATNum), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryDocumentVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryDueDate), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryDueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryJurisdictionId), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryJurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHCertNum), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryWHCertNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, IsMandatoryWHRegimeId), _matchingRecord, fieldnum(AxxTYPaymModeTable, IsMandatoryWHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, BankId), _matchingRecord, fieldnum(AxxTYPaymModeTable, BankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, ClearingId), _matchingRecord, fieldnum(AxxTYPaymModeTable, ClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, JurisdictionId), _matchingRecord, fieldnum(AxxTYPaymModeTable, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, TaxType), _matchingRecord, fieldnum(AxxTYPaymModeTable, TaxType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, WHRegimeId), _matchingRecord, fieldnum(AxxTYPaymModeTable, WHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeTable, fieldnum(AxxTYPaymModeTable, GetPayToFromMaster), _matchingRecord, fieldnum(AxxTYPaymModeTable, GetPayToFromMaster), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTYPaymModeTableEntity), _axxTYPaymModeTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTYPaymModeTable', m_AxxTYPaymModeTable, this.getDataSourceId('AxxTYPaymModeTable'), this.getDataSourceRuntimeId('AxxTYPaymModeTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTYPaymModeTable LookForUniqueKeyMatch_DS1(AxxTYPaymModeTableEntity _axxTYPaymModeTableEntity, AxxTYPaymModeTable _axxTYPaymModeTable)
+    {
+        AxxTYPaymModeTable axxTYPaymModeTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTYPaymModeTable_
+        where
+            axxTYPaymModeTable_.PaymMode == _axxTYPaymModeTable.PaymMode
+        ;
+        
+        if (axxTYPaymModeTable_)
+        {
+            return axxTYPaymModeTable_;
+        }
+        
+        return axxTYPaymModeTable_;
+    }
+
+}
+

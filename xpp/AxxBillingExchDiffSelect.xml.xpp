@@ -1,0 +1,241 @@
+
+public class AxxBillingExchDiffSelect
+{
+    AxxBillingExchDiffParameters  parameters;
+    public static void main(Args _args)
+    {
+        AxxBillingExchDiffSelect billingExchDiffSelect = AxxBillingExchDiffSelect::construct();
+
+        if (_args.dataset() != tableNum(AxxBillingExchDiffHeader))
+        {
+            throw error("Parameters Missing");
+            
+        }
+        
+        billingExchDiffSelect.run(_args);
+
+    }
+
+    public void run(Args _args)
+    {
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            this.parameters = AxxBillingExchDiffParameters::find();
+            this.preProcess(_args);
+            this.updateCaller(_args);
+        }
+    }
+
+    public void preProcess(Args _args)
+    {
+        RecordSortedList    journalList;
+        AxxBillingExchDiffHeader header = _args.record();
+
+        journalList = _args.record() ? FormLetter::createJournalListCopy(_args.record()) : _args.object();
+
+        if (journalList.len() > 0)
+        {
+            journalList.first(header);
+
+            boolean newline = journalList.first(header);
+            while (newline)
+            {
+
+                if(header.AxxBillingExchDiffProcessed == NoYes::No)
+                    this.process(header);
+                else
+                    if(this.validateDeleteTable(header))
+                        this.process(header);
+                    else
+                        info(strFmt("@Axxon:US534_050",header.DocPaymCollectorReceiptId));
+
+                newline = journalList.next(header);
+            }
+        }
+
+    }
+
+    public boolean validateDeleteTable(AxxBillingExchDiffHeader _header)
+    {
+        boolean ret = true;
+
+        ret = CustInvoiceTable::findRecId(_header.CustInvoiceTableRefRecId).RecId == 0;
+
+        return ret;
+
+    }
+
+    public void process(AxxBillingExchDiffHeader _header)
+    {
+        try
+        {
+            ttsbegin;
+            this.createHeader(_header);
+            this.updateHeader(_header);
+            ttscommit;
+        }
+        catch (Exception::Error)
+        {
+            throw error(strFmt("@Axxon:US534_041", _header.DocPaymCollectorReceiptId));
+        }
+
+    }
+
+    public void updateHeader(AxxBillingExchDiffHeader _header)
+    {
+        AxxBillingExchDiffHeader headerUpd;
+
+        select forupdate headerUpd
+            where headerUpd.RecId == _header.RecId;
+
+        if(headerUpd)
+        {
+            headerUpd.AxxBillingExchDiffProcessed = NoYes::Yes;
+            headerUpd.CustInvoiceTableRefRecId = _header.CustInvoiceTableRefRecId;
+            headerUpd.update();
+        }
+
+    }
+
+    public static AxxBillingExchDiffSelect construct()
+    {
+        return new AxxBillingExchDiffSelect();
+    }
+
+    public void createHeader(AxxBillingExchDiffHeader _header)
+    {
+        custInvoiceTable custInvoiceTable;
+        custInvoiceLine custInvoiceLine;
+        custTable custTable;
+        int lineNum;
+
+        custInvoiceTable.clear();
+        custTable = CustTable::find(_header.AccountNum);
+
+        if(_header.AmountDiff > 0 )
+        {
+            custInvoiceTable.AxxDocCombinationId = parameters.PositiveDocCombinationId;
+        }
+        else
+        {
+            custInvoiceTable.AxxDocCombinationId = parameters.NegativeDocCombinationId;
+        }
+        
+        custInvoiceTable.initFromCustTable(custTable);
+        custInvoiceTable.Payment = parameters.PaymTermId;
+        custInvoiceTable.InvoiceDate = systemDateGet();
+        custInvoiceTable.CurrencyCode = parameters.CurrencyCode;
+        custInvoiceTable.insert();
+        _header.CustInvoiceTableRefRecId = custInvoicetable.RecId;
+        this.createLines(_header, custInvoiceTable);
+
+    }
+
+    /// <summary>
+    /// create lines from invoice
+    /// </summary>
+    protected boolean createLines(AxxBillingExchDiffHeader _header, CustInvoiceTable custInvoiceTable)
+    {
+        custInvoiceLine custInvoiceLine;
+        custInvoiceTrans custInvoiceTransLocal;
+        AxxBillingExchDiffTrans  axxBillingExchDiffTrans;
+        AxxBillingExchDiffHeader header;
+        AxxDocSalesInvoiceConceptTable axxDocSalesInvoiceConceptTable;
+        
+        int lineNum;
+        boolean ret = true;
+
+        RecordInsertList custInvoiceLineInsertList = new RecordInsertList(tablenum(CustInvoiceLine));
+
+        while select * from axxBillingExchDiffTrans
+        join header
+            where header.AccountNum == axxBillingExchDiffTrans.AccountNum
+            && header.DocPaymCollectorReceiptId == axxBillingExchDiffTrans.DocPaymCollectorReceiptId
+            && header.RefRecId == axxBillingExchDiffTrans.TableRefRecId
+            && header.RecId == _header.RecId
+        {
+
+            custInvoiceLine.clear();
+            custInvoiceLine.initValue();
+            custInvoiceLine.initFromCustInvoiceTable(custInvoiceTable);
+            custInvoiceLine.UnitPrice = abs(100 * (axxBillingExchDiffTrans.AmountDiff /(100 + axxBillingExchDiffTrans.TaxValue)));
+
+            if(axxBillingExchDiffTrans.AmountDiff > 0 )
+            {
+                custInvoiceLine.Description = parameters.InvoiceText;
+                custInvoiceLine.InvoiceTxt =  parameters.InvoiceText;
+                custInvoiceLine.AxxDocSalesInvoiceConceptId = parameters.PositiveConceptId;
+                custInvoiceLine.Quantity = 1;
+            }
+            else
+            {
+                custInvoiceLine.Description = parameters.InvoiceText;
+                custInvoiceLine.InvoiceTxt = parameters.InvoiceText;
+                custInvoiceLine.AxxDocSalesInvoiceConceptId = parameters.NegativeConceptId;
+                custInvoiceLine.Quantity = -1;
+            }
+
+            custInvoiceLine.modifiedField(Fieldnum( CustInvoiceLine , UnitPrice));
+            custInvoiceLine.modifiedField(Fieldnum( CustInvoiceLine , AxxDocSalesInvoiceConceptId));
+            
+            custInvoiceLine.ParentRecId = custInvoiceTable.RecId;
+
+            //Get invoicing concept record
+            axxDocSalesInvoiceConceptTable = AxxDocSalesInvoiceConceptTable::find( custInvoiceLine.AxxDocSalesInvoiceConceptId);
+            custInvoiceLine.LedgerDimension = LedgerDefaultAccountHelper::getDefaultAccountFromLedgerDimension( axxDocSalesInvoiceConceptTable.LedgerDimension);
+            custInvoiceLine.TaxItemGroup = axxDocSalesInvoiceConceptTable.TaxItemGroup;
+            //Renew desciption, override InvoiceConceptId
+            custInvoiceLine.Description = parameters.InvoiceText;
+            custInvoiceLine.InvoiceTxt =  parameters.InvoiceText;
+            custInvoiceLine.DefaultDimension = LedgerDimensionFacade::getDefaultDimensionFromLedgerDimension(axxDocSalesInvoiceConceptTable.LedgerDimension);
+
+            if(!custInvoiceLine.TaxItemGroup)
+                custInvoiceLine.TaxItemGroup = axxBillingExchDiffTrans.TaxItemGroup;
+            
+            if(!lineNum)
+            {
+                lineNum = CustInvoiceLine::lastLineNum_W(custInvoiceLine.ParentRecId);
+            }
+
+            lineNum += 1;
+            custInvoiceLine.LineNum = lineNum;
+            
+            custInvoiceLine.SourceDocumentLine = 0;
+            
+            custInvoiceLineInsertList.add(custInvoiceLine);
+
+        }
+        custInvoiceLineInsertList.insertDatabase();
+
+        //just to be sure for proper distributions
+        SourceDocumentProcessor::submitSourceDocumentLinesForHeader(custInvoiceTable.SourceDocumentHeader);
+
+        return ret;
+    }
+
+    public void updateCaller(Args _args)
+    {
+        xArgs args = _args;
+
+        //set lookup record for caller's args.
+        //Lookup record set here will result in refreshing the caller and positioning on the newly created record
+        if (args && args.caller() is FormRun)
+        {
+            FormRun callerFormRun = args.caller() as FormRun;
+            FormDataSource rootDataSource = getFirstRootDatasourceOnFormRun(callerFormRun);
+
+            if (callerFormRun.closed() || !rootDataSource)
+            {
+                return;
+            }
+            
+            Args callerFormArgs = callerFormRun.args();
+            if (callerFormArgs)
+            {
+                rootDataSource.reread();
+                rootDataSource.research();
+            }
+        }
+    }
+
+}

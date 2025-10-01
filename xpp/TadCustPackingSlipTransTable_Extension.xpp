@@ -1,0 +1,17 @@
+[Extensionof(tableStr(CustPackingSlipTrans))]
+final class TadCustPackingSlipTransTable_Extension
+{
+
+    public void initFromSalesLine(SalesLine _salesLine, boolean _isExtensionIntrastatEnabled)
+    {
+
+        TadRemEspMaterials tadRemEspMaterials=TadRemEspMaterials::findBySalesLineRecId(_salesLine.RecId);
+
+        next initFromSalesLine(_salesLine,_isExtensionIntrastatEnabled);
+
+        this.TadInventBatchId=tadRemEspMaterials.InventBatchId;
+        this.TadInventSerialId=tadRemEspMaterials.InventSerialId;
+
+    }
+
+}

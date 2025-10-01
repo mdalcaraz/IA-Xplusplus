@@ -1,0 +1,89 @@
+/// <summary>
+///    Clase creada para modificacion del tipo de cambio en proyectos de facturas
+///    Creada el 03/23 por Mariano Alcaraz
+/// </summary>
+final class TADFacturacionDeProyectosConTipoDeCambioFijo_EventHandler
+{
+ 
+    
+    /// <summary>
+    /// Impide la escritura manual en la tabla de tipo de cambio fijo
+    /// </summary>
+    /// <param name="sender">No usado</param>
+    /// <param name="e">No Usado</param>
+    [FormDataSourceEventHandler(formDataSourceStr(ProjInvoiceCurrency, ProjInvoiceCurrency), FormDataSourceEventType::ValidatingWrite)]
+    public static void ProjInvoiceCurrency_OnValidatingWrite(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        throw error("@Tadeo:Tad_TipoDeCambioFijo002");
+    }
+
+    /// <summary>
+    /// Habilita o deshabilita los nuevos campos usados en las propuestas de factura
+    /// </summary>
+    /// <param name="sender">Usado para leer el formulario</param>
+    /// <param name="e">No usado</param>
+    [FormDataSourceEventHandler(formDataSourceStr(ProjInvoiceProposalDetail, ProjProposalJour), FormDataSourceEventType::Activated)]
+    public static void ProjProposalJour_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        
+        str currency = sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_CurrencyId)).valueStr();
+
+        if(currency == currencyCode)
+        {
+            sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRate)).enabled(false);
+            sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRateNotification)).enabled(true);
+        }
+        else
+        {
+            sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRate)).enabled(true);
+            sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRateNotification)).enabled(false);
+        }
+
+    }
+
+    ///// <summary>
+    /////
+    ///// </summary>
+    ///// <param name="sender"></param>
+    ///// <param name="e"></param>
+    //[FormControlEventHandler(formControlStr(ProjInvoiceProposalDetail, ProjProposalJour_TADFixedExchangeRateNotification), FormControlEventType::Validating)]
+    //public static void ProjProposalJour_TADFixedExchangeRateNotification_OnValidating(FormControl sender, FormControlEventArgs e)
+    //{
+
+    //    FormRun form = sender.formRun(); //Guardo los datos del formulario que se está ejecutando en una variable
+    //    FormDataSource projProposalJour_ds = form.dataSource(formDataSourceStr(ProjInvoiceProposalDetail, ProjProposalJour)) as FormDataSource;
+    //    ProjProposalJour projProposalJour = projProposalJour_ds.cursor();
+
+    //    //real ExchRate = str2Num(sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRateNotification)).valueStr());
+    //    //if(ExchRate <= 0)
+    //    //{
+    //    //    throw warning("El tipo de cambio debe ser mayor que 0.");
+    //    //}
+    //}
+
+    ///// <summary>
+    /////
+    ///// </summary>
+    ///// <param name="sender"></param>
+    ///// <param name="e"></param>
+    //[FormControlEventHandler(formControlStr(ProjInvoiceProposalDetail, ProjProposalJour_TADFixedExchangeRate), FormControlEventType::Validating)]
+    //public static void ProjProposalJour_TADFixedExchangeRate_OnValidating(FormControl sender, FormControlEventArgs e)
+    //{
+
+
+    //    FormRun form = sender.formRun(); //Guardo los datos del formulario que se está ejecutando en una variable
+    //    FormDataSource projProposalJour_ds = form.dataSource(formDataSourceStr(ProjInvoiceProposalDetail, ProjProposalJour)) as FormDataSource; 
+    //    ProjProposalJour projProposalJour = projProposalJour_ds.cursor();
+
+    //    real ExchRate = str2Num(sender.formRun().design().controlName(formControlStr(ProjInvoiceProposalDetail,ProjProposalJour_TADFixedExchangeRate)).valueStr());
+    //    if(ExchRate <= 0)
+    //    {
+    //        projProposalJour.TADFixedExchangeRate = ExchRate;
+    //        projProposalJour.update();
+    //    }
+
+
+    //}
+
+}

@@ -1,0 +1,364 @@
+
+public final class MarNewsBalancesJob
+{
+    private MarNewsBalancesJobContract contract;
+
+    private MarNewsBalancesJobContract parmContract(MarNewsBalancesJobContract _contract = contract)
+    {
+        contract = _contract;
+
+        return contract;
+    }
+
+    public static MarNewsBalancesJob construct(MarNewsBalancesJobContract _contract)
+    {
+        MarNewsBalancesJob newsBalancesJob = new MarNewsBalancesJob();
+        newsBalancesJob.parmContract(_contract);
+
+        return newsBalancesJob;
+    }
+
+    public static void main(Args _args)
+    {
+
+    }
+
+    public void run()
+    {
+        MarNewsConfiguration newsConfig = MarNewsConfiguration::findByName(contract.parmConfigName());
+        LeavePlan leavePlan = LeavePlan::findByName(newsConfig.LeavePlan);
+        if (!contract.parmConfigName())
+        {
+            leavePlan = LeavePlan::findByName(contract.parmLeavePlan());
+            select firstonly newsConfig where newsConfig.Active == NoYes::Yes    &&  newsConfig.LeavePlan == contract.parmLeavePlan();
+        }
+        
+        MarNewsConfigPartialPayment newsConfigPartialPaym;
+        MarNewsConfigTmpWorkers newsConfigTmpWorkers;
+
+        
+        if (!this.existPlanLeaveWorkersTmp(newsConfig, leavePlan))
+        {
+            MarNewsConfigTmpWorkers::loadWorkersPlan(leavePlan, newsConfig, today());
+        }
+
+        RecordInsertList newsBalancesReportList;
+        MarNewsBalancesReport newsBalancesReport;
+        newsBalancesReportList = new RecordInsertList(tableNum(MarNewsBalancesReport));
+        boolean insertRecord = false;
+
+        select firstonly newsBalancesReport
+            where newsBalancesReport.ConfigName == newsConfig.Name
+            &&  newsBalancesReport.LeavePlan == leavePlan.Name;
+
+        if (newsBalancesReport)
+        {
+            this.deleteWorkerLeavePlanReport();
+        }
+                
+        LeavePlanTier leavePlanTier;
+        select firstonly leavePlanTier where leavePlanTier.Plan == leavePlan.RecId;
+        
+        LeaveRequest leaveRequest;
+        LeaveType leaveType;
+        ttsbegin;
+        while select newsConfigTmpWorkers
+            where newsConfigTmpWorkers.NewsConfigName   == newsConfig.Name
+                &&  newsConfigTmpWorkers.LeavePlan      == leavePlan.RecId
+            join leaveRequest
+            where leaveRequest.Worker   == newsConfigTmpWorkers.Worker
+                &&  leaveRequest.Status == LeaveRequestApprovalStatus::Completed
+            join leaveType
+            where leaveType.RecId       == leavePlanTier.Type
+        {
+            Amount totalAmount = leaveRequest.getTotalAmount();
+            if (leaveRequest.getLeaveType() != leaveType.Type || leaveRequest.getTotalAmount() == 0)
+                continue;
+
+            MarNewsBalancesReport newsBalancesReport_LiquidateWorker;
+            select firstonly newsBalancesReport_LiquidateWorker
+                where newsBalancesReport_LiquidateWorker.RequestId == leaveRequest.RequestId
+                &&  newsBalancesReport_LiquidateWorker.Worker == leaveRequest.Worker
+                &&  newsBalancesReport_LiquidateWorker.WorkerLiquidated == NoYes::Yes;
+
+            if (newsBalancesReport_LiquidateWorker)
+                continue;
+
+            newsBalancesReport.clear();
+            newsBalancesReport.RequestId        = leaveRequest.RequestId;
+            newsBalancesReport.Worker           = newsConfigTmpWorkers.Worker;
+            newsBalancesReport.PersonnelNumber  = newsConfigTmpWorkers.PersonnelNumber;
+            newsBalancesReport.FirstName        = newsConfigTmpWorkers.FirstName;
+            newsBalancesReport.LastName         = newsConfigTmpWorkers.LastName;
+
+            newsBalancesReport.ConfigName           = newsConfig.Name;
+            newsBalancesReport.LeavePlan            = leavePlan.Name;
+            newsBalancesReport.LeavePlanStarDate    = leavePlan.StartDate;
+            newsBalancesReport.ExecutionDate        = contract.parmExecutionDate();
+
+            newsBalancesReport.ApprovedDays             = leaveRequest.getTotalAmount();
+            newsBalancesReport.LeaveRequestStartDate    = leaveRequest.getStartDate();
+            newsBalancesReport.LeaveRequestEndDate      = leaveRequest.getEndDate();
+
+            newsBalancesReport.NumberDaysPaid       = newsConfigTmpWorkers.NumberDaysPaid;
+            newsBalancesReport.NumberDaysUnpaid     = newsConfigTmpWorkers.NumberDaysUnpaid;
+            newsBalancesReport.TotalDays            = newsBalancesReport.NumberDaysPaid + newsBalancesReport.NumberDaysUnpaid;
+            
+            OMTeam omTeam = this.getTeam(newsConfigTmpWorkers);
+            newsBalancesReport.Team             = omTeam.Name;
+            newsBalancesReport.TeamDescription  = omTeam.Description;
+
+            HcmJob hcmJob = this.getHcmJob(newsConfigTmpWorkers);
+            newsBalancesReport.JobId = hcmJob.JobId;
+
+            HcmJobDetail hcmJobDetail = HcmJobDetail::findByJob(hcmJob.RecId);
+            newsBalancesReport.JobDescription = hcmJobDetail.Description;
+
+            OMOperatingUnit omOperatingUnit             = HcmWorkerHelper::getPrimaryDepartment(newsConfigTmpWorkers.Worker);
+            newsBalancesReport.Department               = omOperatingUnit.OMOperatingUnitNumber;
+            newsBalancesReport.DepartmentDescription    = omOperatingUnit.Name;
+                        
+            OMOperatingUnit omOperatingUnitParent       = this.getCostCenter(omOperatingUnit);
+            newsBalancesReport.CostCenter               = oMOperatingUnitParent.OMOperatingUnitNumber;
+            newsBalancesReport.CostCenterDescription    = oMOperatingUnitParent.Name;
+
+
+            HcmWorker workerManager     = HcmWorkerHelper::getManagerForWorker(newsConfigTmpWorkers.Worker);
+            DirPartyTable dirPartyTable = DirPartyTable::findRec(workerManager.Person);
+            newsBalancesReport.ManagerPersonnelNumber   = workerManager.PersonnelNumber;
+            newsBalancesReport.ManagerName              = dirPartyTable.Name;
+
+            this.splitCancelLeaveRequest(newsBalancesReportList, newsBalancesReport, newsConfigTmpWorkers);
+            insertRecord = true;
+        }
+
+        if (insertRecord)
+        {
+            newsBalancesReportList.insertDatabase();
+        }
+        ttscommit;
+    }
+
+    private void deleteWorkerLeavePlanReport()
+    {
+        MarNewsBalancesReport newsBalancesReport;
+
+        select firstonly newsBalancesReport
+            where newsBalancesReport.ConfigName == contract.parmConfigName()
+            &&  newsBalancesReport.WorkerLiquidated == NoYes::Yes;
+
+        if (newsBalancesReport)
+        {
+            ttsbegin;
+            delete_from newsBalancesReport
+                where newsBalancesReport.ConfigName  == contract.parmConfigName()
+                && newsBalancesReport.WorkerLiquidated == NoYes::No
+                &&  newsBalancesReport.MassLiquidation == NoYes::No;
+            ttscommit;
+            warning("@Marval:Mar_MarNewsConfigurationForm_089");
+        }
+        else
+        {
+            ttsbegin;
+            delete_from newsBalancesReport
+                where newsBalancesReport.ConfigName  == contract.parmConfigName();
+            ttscommit;
+        }
+    }
+
+    private boolean existPlanLeaveWorkersTmp(MarNewsConfiguration _newsConfig, LeavePlan _leavePlan)
+    {
+        MarNewsConfigTmpWorkers newsConfigTmpWorkers;
+        boolean ret = false;
+
+        select firstonly newsConfigTmpWorkers
+            where newsConfigTmpWorkers.NewsConfigName == _newsConfig.Name
+                &&  newsConfigTmpWorkers.LeavePlan == _leavePlan.RecId;
+
+        if (newsConfigTmpWorkers)
+            ret = true;
+
+        return ret;
+    }
+
+    public MarNewsConfigNumberDaysPaid getLeaveNumberDays(MarNewsConfigTmpWorkers _newsConfigTmpWorkers, MarConfigTypeLeaveDays _type)
+    {
+        MarNewsConfigNumberDaysPaid daysPaid = (_newsConfigTmpWorkers.NumberDaysPaid + _newsConfigTmpWorkers.PaymDaysAdjustment);
+        MarConfigNumberDaysUnpaid daysUnpaid = (_newsConfigTmpWorkers.NumberDaysUnpaid + _newsConfigTmpWorkers.UnpaidDaysAdjustment);
+        real availableBalance = str2num(_newsConfigTmpWorkers.AvailableBalance);
+
+        if ( availableBalance < ( daysPaid + daysUnpaid ) )
+        {
+            return 0;
+        }
+
+        if (_type == MarConfigTypeLeaveDays::NumberDaysPaid)
+        {
+            return daysPaid;
+        }
+
+        return daysUnpaid;
+    }
+
+    private OMOperatingUnit getCostCenter(OMOperatingUnit _department)
+    {
+        OMInternalOrganization oMInternalOrg;
+        select oMInternalOrg where oMInternalOrg.RecId  ==  _department.RecId;
+
+        OMExplodedOrganizationSecurityGraph oMExplodedOrganization;
+        select oMExplodedOrganization
+            where oMExplodedOrganization.Organization==oMInternalOrg.RecId
+                && DateTimeUtil::utcNow() < oMExplodedOrganization.ValidTo
+                && oMExplodedOrganization.Distance == 1;
+
+        OMOperatingUnit omOperatingUnitParent;
+        select oMOperatingUnitParent where oMOperatingUnitParent.RecId == oMExplodedOrganization.AncestorOrganization;
+
+        return omOperatingUnitParent;
+    }
+
+    private OMTeam getTeam(MarNewsConfigTmpWorkers newsConfigTmpWorkers)
+    {
+        OMTeam omTeam;
+        DirPartyTable dirPartyTable_Members;
+        DirPartyRelationship dirPartyRelationship;
+
+        HcmWorker hcmWorker = HcmWorker::find(newsConfigTmpWorkers.Worker);
+        DirPerson dirPerson = DirPerson::find(hcmWorker.Person);
+        
+        
+        select firstonly dirPartyRelationship
+            join dirPartyTable_Members
+            where dirPartyRelationship.ChildParty == dirPartyTable_Members.RecId
+            &&  dirPartyTable_Members.RecId == dirPerson.RecId
+            join omTeam
+            where omTeam.RecId == dirPartyRelationship.ParentParty;
+
+        return omTeam;
+    }
+
+    private HcmJob getHcmJob(MarNewsConfigTmpWorkers newsConfigTmpWorkers)
+    {
+        HcmJob hcmJob;
+        HcmPositionDetail hcmPositionDetail;
+        HCMPosition hcmPosition;
+        HcmPositionWorkerAssignment workerAssignment = HcmPositionWorkerAssignment::findByWorker(newsConfigTmpWorkers.Worker);
+        utcdatetime dateNow = DateTimeUtil::utcNow();
+
+        select firstonly hcmPositionDetail order by RecId desc
+            where dateNow < hcmPositionDetail.ValidTo
+            join hcmPosition
+            where hcmPositionDetail.Position == hcmPosition.RecId
+                && hcmPosition.RecId == workerAssignment.Position
+            join hcmJob
+            where hcmJob.RecId == hcmPositionDetail.Job;
+
+        return hcmJob;
+    }
+
+    private void splitCancelLeaveRequest(RecordInsertList _recordInsertList, MarNewsBalancesReport _newsBalancesReport, MarNewsConfigTmpWorkers _newsConfigTmpWorkers)
+    {
+        LeaveRequest leaveRequest;
+        LeaveRequestDetail leaveRequestDetail;
+        LeaveBankTransaction leaveBankTransaction;
+        LeaveType leaveType;
+        boolean existCancelRequest = false;
+
+        LeavePlan leavePlan = LeavePlan::findByName(_newsBalancesReport.LeavePlan);
+        LeaveRequest leaveRequestOrig = LeaveRequest::findByRequestId(_newsBalancesReport.RequestId);
+        date startDateRequest = leaveRequestOrig.getStartDate();
+        date cutOffDateRequest;
+
+        LeavePlanTier leavePlanTier;
+        select firstonly leavePlanTier where leavePlanTier.Plan == leavePlan.RecId;
+
+        while select leaveBankTransaction
+            order by TransactionDate asc
+            where leaveBankTransaction.Amount > 0
+                && leaveBankTransaction.TransactionType  == LeaveTransactionType::Request
+            join leaveRequestDetail
+            where leaveRequestDetail.LeaveDate  == leaveBankTransaction.TransactionDate
+                && leaveRequestDetail.LeaveType == leaveBankTransaction.LeaveType
+                && leaveRequestDetail.Amount    == leaveBankTransaction.Amount
+            join leaveRequest
+            where leaveRequest.RecId        == leaveRequestDetail.Request
+                && leaveRequest.Worker      == leaveBankTransaction.Worker
+                && leaveRequest.RequestId   == _newsBalancesReport.RequestId
+                && leaveRequest.Worker      == _newsBalancesReport.Worker
+                && leaveRequest.Status      == LeaveRequestApprovalStatus::Completed
+            join leaveType
+            where leaveType.RecId   == leaveBankTransaction.LeaveType
+                && leaveType.RecId  == leavePlanTier.Type
+        {
+            //leavePlanTier leavePlanTier;
+            //select firstonly leavePlanTier
+            //    where leavePlanTier.Plan == leavePlan.RecId
+            //    && leavePlanTier.Type == leaveBankTransaction.LeaveType;
+            //if (!leavePlanTier)
+            //    continue;
+
+            if (leaveBankTransaction.TransactionDate == startDateRequest)
+            {
+                startDateRequest = DateTimeUtil::date(DateTimeUtil::addDays(startDateRequest, leaveBankTransaction.Amount));
+            }
+            else if (leaveBankTransaction.TransactionDate > startDateRequest
+                &&  leaveBankTransaction.TransactionDate <= leaveRequestOrig.getEndDate())
+            {
+                Amount daysRequestSplitEnd = this.getDaysRequest(startDateRequest, (leaveBankTransaction.TransactionDate-1), leaveRequestOrig.RequestId, leaveRequestOrig.Worker, leavePlanTier.Type);
+                
+                if (daysRequestSplitEnd > 0)
+                {
+                    _newsBalancesReport.ApprovedDays            = daysRequestSplitEnd;
+                    _newsBalancesReport.LeaveRequestStartDate   = startDateRequest;
+                    _newsBalancesReport.LeaveRequestEndDate     = leaveBankTransaction.TransactionDate -1;
+                                
+                    _recordInsertList.add(_newsBalancesReport);
+                }                
+
+                startDateRequest = leaveBankTransaction.TransactionDate +1;
+            }
+
+            cutOffDateRequest = leaveBankTransaction.TransactionDate;
+            existCancelRequest = true;
+        }
+
+        if (existCancelRequest)
+        {
+            if (cutOffDateRequest < leaveRequestOrig.getEndDate())
+            {
+                Amount daysRequestSplitEnd = this.getDaysRequest(cutOffDateRequest, leaveRequestOrig.getEndDate(), leaveRequestOrig.RequestId, leaveRequestOrig.Worker, leavePlanTier.Type);
+                                
+                if (daysRequestSplitEnd > 0)
+                {
+                    _newsBalancesReport.ApprovedDays            = daysRequestSplitEnd;
+                    _newsBalancesReport.LeaveRequestStartDate   = cutOffDateRequest +1;
+                    _newsBalancesReport.LeaveRequestEndDate     = leaveRequestOrig.getEndDate();
+
+                    _recordInsertList.add(_newsBalancesReport);
+                }                
+            }
+        }
+        else
+        {
+            _recordInsertList.add(_newsBalancesReport);
+        }
+    }
+
+    private Amount getDaysRequest(date _from, date _to, LeaveRequestId _requestId, HcmWorkerRecId _worker, LeaveTypeRecId _LeaveType)
+    {
+        LeaveRequest leaveRequest;
+        LeaveRequestDetail leaveRequestDetail;
+
+        select sum(Amount) from leaveRequestDetail
+            where leaveRequestDetail.LeaveType  == _LeaveType
+            &&  leaveRequestDetail.LeaveDate    >= _from
+            && leaveRequestDetail.LeaveDate     <= _to
+            join leaveRequest
+            where leaveRequest.RecId    == leaveRequestDetail.Request
+            && leaveRequest.RequestId   == _requestId
+            && leaveRequest.Worker      == _worker;
+
+        return leaveRequestDetail.Amount;
+    }
+
+}

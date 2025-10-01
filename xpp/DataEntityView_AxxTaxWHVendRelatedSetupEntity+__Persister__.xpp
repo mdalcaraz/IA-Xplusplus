@@ -1,0 +1,244 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxWHVendRelatedSetup_ID(1)
+    
+    // Data source buffers
+    AxxTaxWHVendRelatedSetup m_AxxTaxWHVendRelatedSetup;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxWHVendRelatedSetup'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHVendRelatedSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHVendRelatedSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHVendRelatedSetup');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxWHVendRelatedSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHVendRelatedSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHVendRelatedSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHVendRelatedSetup');
+            // deletes data source [AxxTaxWHVendRelatedSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHVendRelatedSetup _axxTaxWHVendRelatedSetup, AxxTaxWHVendRelatedSetupEntity _axxTaxWHVendRelatedSetupEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, AccountNum), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWHPerGroup), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWHPerGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWithholdGroup), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWithholdGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxAgreementTypeId), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxAgreementTypeId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxWHVendRelatedSetup, _axxTaxWHVendRelatedSetupEntity);
+        _axxTaxWHVendRelatedSetup.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHVendRelatedSetup _axxTaxWHVendRelatedSetup, AxxTaxWHVendRelatedSetupEntity _axxTaxWHVendRelatedSetupEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, AccountNum), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, AccountNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWHPerGroup), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWHPerGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWithholdGroup), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWithholdGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxAgreementTypeId), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxAgreementTypeId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxWHVendRelatedSetup, _axxTaxWHVendRelatedSetupEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHVendRelatedSetupEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxWHVendRelatedSetup);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxWHVendRelatedSetupEntity _axxTaxWHVendRelatedSetupEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHVendRelatedSetupEntity.isFieldSet(fieldnum(AxxTaxWHVendRelatedSetupEntity, AccountNum)))
+        {
+            return true;
+        }
+        if(_axxTaxWHVendRelatedSetupEntity.isFieldSet(fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWHPerGroup)))
+        {
+            return true;
+        }
+        if(_axxTaxWHVendRelatedSetupEntity.isFieldSet(fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWithholdGroup)))
+        {
+            return true;
+        }
+        if(_axxTaxWHVendRelatedSetupEntity.isFieldSet(fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxAgreementTypeId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHVendRelatedSetupEntity, 'AxxTaxWHVendRelatedSetup', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHVendRelatedSetupEntity _axxTaxWHVendRelatedSetupEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHVendRelatedSetup _axxTaxWHVendRelatedSetup)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, AccountNum), 'AxxTaxWHVendRelatedSetupEntity.AccountNum', _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, AccountNum), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWHPerGroup), 'AxxTaxWHVendRelatedSetupEntity.TaxWHPerGroup', _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWHPerGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxWithholdGroup), 'AxxTaxWHVendRelatedSetupEntity.TaxWithholdGroup', _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWithholdGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTaxWHVendRelatedSetupEntity, fieldnum(AxxTaxWHVendRelatedSetupEntity, TaxAgreementTypeId), 'AxxTaxWHVendRelatedSetupEntity.TaxAgreementTypeId', _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxAgreementTypeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxWHVendRelatedSetupEntity, _dataSourceCtx, _axxTaxWHVendRelatedSetup) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHVendRelatedSetup _axxTaxWHVendRelatedSetup, AxxTaxWHVendRelatedSetup _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, AccountNum), _matchingRecord, fieldnum(AxxTaxWHVendRelatedSetup, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWHPerGroup), _matchingRecord, fieldnum(AxxTaxWHVendRelatedSetup, TaxWHPerGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxWithholdGroup), _matchingRecord, fieldnum(AxxTaxWHVendRelatedSetup, TaxWithholdGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHVendRelatedSetup, fieldnum(AxxTaxWHVendRelatedSetup, TaxAgreementTypeId), _matchingRecord, fieldnum(AxxTaxWHVendRelatedSetup, TaxAgreementTypeId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHVendRelatedSetupEntity), _axxTaxWHVendRelatedSetup, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHVendRelatedSetup_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxWHVendRelatedSetup', m_AxxTaxWHVendRelatedSetup, this.getDataSourceId('AxxTaxWHVendRelatedSetup'), this.getDataSourceRuntimeId('AxxTaxWHVendRelatedSetup'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxWHVendRelatedSetup LookForUniqueKeyMatch_DS1(AxxTaxWHVendRelatedSetupEntity _axxTaxWHVendRelatedSetupEntity, AxxTaxWHVendRelatedSetup _axxTaxWHVendRelatedSetup)
+    {
+        AxxTaxWHVendRelatedSetup axxTaxWHVendRelatedSetup_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxWHVendRelatedSetup_
+        where
+            axxTaxWHVendRelatedSetup_.AccountNum == _axxTaxWHVendRelatedSetup.AccountNum
+        ;
+        
+        if (axxTaxWHVendRelatedSetup_)
+        {
+            return axxTaxWHVendRelatedSetup_;
+        }
+        
+        return axxTaxWHVendRelatedSetup_;
+    }
+
+}
+

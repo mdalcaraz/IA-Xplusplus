@@ -1,0 +1,326 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileParameters_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileParameters m_AxxTaxFileParameters;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileParameters'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileParameters');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileParameters');
+            // deletes data source [AxxTaxFileParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileParameters _axxTaxFileParameters, AxxTaxFileParametersEntity _axxTaxFileParametersEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Apocryph), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Apocryph), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Contributors), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Contributors), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExclusionProfit), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExclusionProfit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHExclusionSUSS), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHExclusionSUSS), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExemptProfit), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExemptProfit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHVATExclusion), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHVATExclusion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATIncomeAgents), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATIncomeAgents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Key), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, OverwriteTaxGroup), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, OverwriteTaxGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, EquivalenceCode), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, EquivalenceCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ReprowebOnline), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ReprowebOnline), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATGoodContributor), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATGoodContributor), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATWHAgents), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATWHAgents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, NoFound), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, NoFound), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Undomiciled), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Undomiciled), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileParameters, _axxTaxFileParametersEntity);
+        _axxTaxFileParameters.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileParameters _axxTaxFileParameters, AxxTaxFileParametersEntity _axxTaxFileParametersEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Apocryph), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Apocryph), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Contributors), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Contributors), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExclusionProfit), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExclusionProfit), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHExclusionSUSS), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHExclusionSUSS), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExemptProfit), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExemptProfit), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHVATExclusion), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHVATExclusion), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATIncomeAgents), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATIncomeAgents), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Key), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Key), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, OverwriteTaxGroup), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, OverwriteTaxGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, EquivalenceCode), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, EquivalenceCode), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ReprowebOnline), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ReprowebOnline), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATGoodContributor), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATGoodContributor), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATWHAgents), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATWHAgents), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, NoFound), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, NoFound), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Undomiciled), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Undomiciled), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileParameters, _axxTaxFileParametersEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileParametersEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileParameters);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileParametersEntity _axxTaxFileParametersEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, Apocryph)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, Contributors)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, ExclusionProfit)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, WHExclusionSUSS)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, ExemptProfit)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, WHVATExclusion)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, VATIncomeAgents)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, Key)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, OverwriteTaxGroup)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, EquivalenceCode)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, ReprowebOnline)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, VATGoodContributor)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, VATWHAgents)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, NoFound)))
+        {
+            return true;
+        }
+        if(_axxTaxFileParametersEntity.isFieldSet(fieldnum(AxxTaxFileParametersEntity, Undomiciled)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileParametersEntity, 'AxxTaxFileParameters', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileParametersEntity _axxTaxFileParametersEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileParameters _axxTaxFileParameters)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Apocryph), 'AxxTaxFileParametersEntity.Apocryph', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Apocryph), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Contributors), 'AxxTaxFileParametersEntity.Contributors', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Contributors), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExclusionProfit), 'AxxTaxFileParametersEntity.ExclusionProfit', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExclusionProfit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHExclusionSUSS), 'AxxTaxFileParametersEntity.WHExclusionSUSS', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHExclusionSUSS), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ExemptProfit), 'AxxTaxFileParametersEntity.ExemptProfit', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExemptProfit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, WHVATExclusion), 'AxxTaxFileParametersEntity.WHVATExclusion', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHVATExclusion), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATIncomeAgents), 'AxxTaxFileParametersEntity.VATIncomeAgents', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATIncomeAgents), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Key), 'AxxTaxFileParametersEntity.Key', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Key), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, OverwriteTaxGroup), 'AxxTaxFileParametersEntity.OverwriteTaxGroup', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, OverwriteTaxGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, EquivalenceCode), 'AxxTaxFileParametersEntity.EquivalenceCode', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, EquivalenceCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, ReprowebOnline), 'AxxTaxFileParametersEntity.ReprowebOnline', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ReprowebOnline), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATGoodContributor), 'AxxTaxFileParametersEntity.VATGoodContributor', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATGoodContributor), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, VATWHAgents), 'AxxTaxFileParametersEntity.VATWHAgents', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATWHAgents), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, NoFound), 'AxxTaxFileParametersEntity.NoFound', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, NoFound), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxFileParametersEntity, fieldnum(AxxTaxFileParametersEntity, Undomiciled), 'AxxTaxFileParametersEntity.Undomiciled', _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Undomiciled), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileParametersEntity, _dataSourceCtx, _axxTaxFileParameters) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileParameters _axxTaxFileParameters, AxxTaxFileParameters _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Apocryph), _matchingRecord, fieldnum(AxxTaxFileParameters, Apocryph), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Contributors), _matchingRecord, fieldnum(AxxTaxFileParameters, Contributors), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExclusionProfit), _matchingRecord, fieldnum(AxxTaxFileParameters, ExclusionProfit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHExclusionSUSS), _matchingRecord, fieldnum(AxxTaxFileParameters, WHExclusionSUSS), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ExemptProfit), _matchingRecord, fieldnum(AxxTaxFileParameters, ExemptProfit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, WHVATExclusion), _matchingRecord, fieldnum(AxxTaxFileParameters, WHVATExclusion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATIncomeAgents), _matchingRecord, fieldnum(AxxTaxFileParameters, VATIncomeAgents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Key), _matchingRecord, fieldnum(AxxTaxFileParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, OverwriteTaxGroup), _matchingRecord, fieldnum(AxxTaxFileParameters, OverwriteTaxGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, EquivalenceCode), _matchingRecord, fieldnum(AxxTaxFileParameters, EquivalenceCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, ReprowebOnline), _matchingRecord, fieldnum(AxxTaxFileParameters, ReprowebOnline), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATGoodContributor), _matchingRecord, fieldnum(AxxTaxFileParameters, VATGoodContributor), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, VATWHAgents), _matchingRecord, fieldnum(AxxTaxFileParameters, VATWHAgents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, NoFound), _matchingRecord, fieldnum(AxxTaxFileParameters, NoFound), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileParameters, fieldnum(AxxTaxFileParameters, Undomiciled), _matchingRecord, fieldnum(AxxTaxFileParameters, Undomiciled), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileParametersEntity), _axxTaxFileParameters, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileParameters_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileParameters', m_AxxTaxFileParameters, this.getDataSourceId('AxxTaxFileParameters'), this.getDataSourceRuntimeId('AxxTaxFileParameters'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileParameters LookForUniqueKeyMatch_DS1(AxxTaxFileParametersEntity _axxTaxFileParametersEntity, AxxTaxFileParameters _axxTaxFileParameters)
+    {
+        AxxTaxFileParameters axxTaxFileParameters_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileParameters_
+        where
+            axxTaxFileParameters_.Key == _axxTaxFileParameters.Key
+        ;
+        
+        if (axxTaxFileParameters_)
+        {
+            return axxTaxFileParameters_;
+        }
+        
+        return axxTaxFileParameters_;
+    }
+
+}
+

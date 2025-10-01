@@ -1,0 +1,39 @@
+[ExtensionOf(classStr(PrintMgmtReportFormatPopulator))]
+final class TadPrintMgmtReportFormatPopulatorClass_Extension
+{
+
+    #PrintMgmtSetup
+
+    protected void addDocuments()
+    {
+        // Add new customized reports
+        this.addOther(PrintMgmtDocumentType::PurchaseOrderConfirmationRequest, ssrsReportStr(TadPurchPurchaseOrder, Report), ssrsReportStr(TadPurchPurchaseOrder, Report), #NoCountryRegionId);
+        this.addOther(PrintMgmtDocumentType::PurchAgreementConfirmation, ssrsReportStr(TadAgreementConfirmation, Report), ssrsReportStr(TadAgreementConfirmation, Report), #NoCountryRegionId);
+        this.addOther(PrintMgmtDocumentType::PurchRFQ, ssrsReportStr(TadRFQSend, Report), ssrsReportStr(TadRFQSend, Report), #NoCountryRegionId);
+
+        if(curExt()=="TAD")
+        {
+            this.addOther(PrintMgmtDocumentType::ProjectQuotation, ssrsReportStr(TadPSAQuotationsTAD, Report), ssrsReportStr(TadPSAQuotationsTAD, Report), #NoCountryRegionId);
+            this.addOther(PrintMgmtDocumentType::ProjectQuotation, ssrsReportStr(TadPSAQuotationsTAD, ReportServ), ssrsReportStr(TadPSAQuotationsTAD, ReportServ), #NoCountryRegionId);
+        }
+        else if(curExt()=="TES")
+        {
+            this.addOther(PrintMgmtDocumentType::ProjectQuotation, ssrsReportStr(TadPSAQuotationsTES, Report), ssrsReportStr(TadPSAQuotationsTES, Report), #NoCountryRegionId);
+            this.addOther(PrintMgmtDocumentType::ProjectQuotation, ssrsReportStr(TadPSAQuotationsTES, ReportServ), ssrsReportStr(TadPSAQuotationsTES, ReportServ), #NoCountryRegionId);
+        }
+
+        this.addOther(PrintMgmtDocumentType::SalesOrderPackingSlip, ssrsReportStr(TadAxxDocSalesPackingSlipRptV2_AR, Report), ssrsReportStr(TadAxxDocSalesPackingSlipRptV2_AR, Report), #NoCountryRegionId);
+        this.addOther(PrintMgmtDocumentType::PurchaseOrderPackingSlip, ssrsReportStr(TadAxxDocPurchPackingSlipRpt_AR, Report), ssrsReportStr(TadAxxDocPurchPackingSlipRpt_AR, Report), #NoCountryRegionId);
+        this.addOther(PrintMgmtDocumentType::Quotation, ssrsReportStr(TadSalesQuotation, Report), ssrsReportStr(TadSalesQuotation, Report), #NoCountryRegionId);
+
+        //AgregadoMariano Alcaraz 24/4/23
+
+        this.addOther(PrintMgmtDocumentType::SIProjInvoice, ssrsReportStr(TADAxxDocPSAProjInvoice_AR, TaxIncluded), ssrsReportStr(TADAxxDocPSAProjInvoice_AR, TaxIncluded), #NoCountryRegionId);
+        this.addOther(PrintMgmtDocumentType::SIProjInvoice, ssrsReportStr(TADAxxDocPSAProjInvoice_AR, DiscTax), ssrsReportStr(TADAxxDocPSAProjInvoice_AR, DiscTax), #NoCountryRegionId);
+
+        //AgregadoMariano Alcaraz 24/4/23
+
+        next addDocuments();
+    }
+
+}

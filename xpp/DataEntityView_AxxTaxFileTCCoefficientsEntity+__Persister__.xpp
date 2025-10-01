@@ -1,0 +1,260 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileTCCoefficients_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileTCCoefficients m_AxxTaxFileTCCoefficients;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileTCCoefficients'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileTCCoefficients]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileTCCoefficients'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileTCCoefficients');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileTCCoefficients].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileTCCoefficients]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileTCCoefficients'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileTCCoefficients');
+            // deletes data source [AxxTaxFileTCCoefficients].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileTCCoefficients _axxTaxFileTCCoefficients, AxxTaxFileTCCoefficientsEntity _axxTaxFileTCCoefficientsEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Aliquot), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Excluded), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Excluded), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Name), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, VatNum), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, FromDate), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, UpdateDate), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, UpdateDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileTCCoefficients, _axxTaxFileTCCoefficientsEntity);
+        _axxTaxFileTCCoefficients.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileTCCoefficients _axxTaxFileTCCoefficients, AxxTaxFileTCCoefficientsEntity _axxTaxFileTCCoefficientsEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Aliquot), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Aliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Excluded), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Excluded), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Name), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, VatNum), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, FromDate), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, UpdateDate), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, UpdateDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileTCCoefficients, _axxTaxFileTCCoefficientsEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileTCCoefficientsEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileTCCoefficients);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileTCCoefficientsEntity _axxTaxFileTCCoefficientsEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, Aliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, Excluded)))
+        {
+            return true;
+        }
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileTCCoefficientsEntity.isFieldSet(fieldnum(AxxTaxFileTCCoefficientsEntity, UpdateDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileTCCoefficientsEntity, 'AxxTaxFileTCCoefficients', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileTCCoefficientsEntity _axxTaxFileTCCoefficientsEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileTCCoefficients _axxTaxFileTCCoefficients)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Aliquot), 'AxxTaxFileTCCoefficientsEntity.Aliquot', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Aliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Excluded), 'AxxTaxFileTCCoefficientsEntity.Excluded', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Excluded), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, Name), 'AxxTaxFileTCCoefficientsEntity.Name', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, VatNum), 'AxxTaxFileTCCoefficientsEntity.VatNum', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, FromDate), 'AxxTaxFileTCCoefficientsEntity.FromDate', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileTCCoefficientsEntity, fieldnum(AxxTaxFileTCCoefficientsEntity, UpdateDate), 'AxxTaxFileTCCoefficientsEntity.UpdateDate', _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileTCCoefficientsEntity, _dataSourceCtx, _axxTaxFileTCCoefficients) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileTCCoefficients _axxTaxFileTCCoefficients, AxxTaxFileTCCoefficients _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Aliquot), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Excluded), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, Excluded), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, Name), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, VatNum), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, FromDate), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileTCCoefficients, fieldnum(AxxTaxFileTCCoefficients, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileTCCoefficients, UpdateDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileTCCoefficientsEntity), _axxTaxFileTCCoefficients, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileTCCoefficients_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileTCCoefficients', m_AxxTaxFileTCCoefficients, this.getDataSourceId('AxxTaxFileTCCoefficients'), this.getDataSourceRuntimeId('AxxTaxFileTCCoefficients'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileTCCoefficients LookForUniqueKeyMatch_DS1(AxxTaxFileTCCoefficientsEntity _axxTaxFileTCCoefficientsEntity, AxxTaxFileTCCoefficients _axxTaxFileTCCoefficients)
+    {
+        AxxTaxFileTCCoefficients axxTaxFileTCCoefficients_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileTCCoefficients_
+        where
+            axxTaxFileTCCoefficients_.VatNum == _axxTaxFileTCCoefficients.VatNum && axxTaxFileTCCoefficients_.FromDate == _axxTaxFileTCCoefficients.FromDate
+        ;
+        
+        if (axxTaxFileTCCoefficients_)
+        {
+            return axxTaxFileTCCoefficients_;
+        }
+        
+        return axxTaxFileTCCoefficients_;
+    }
+
+}
+

@@ -1,0 +1,325 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.GRWPurchReqLine_ID(1)
+    
+    // Data source buffers
+    GRWPurchReqLine m_GRWPurchReqLine;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWPurchReqLine'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWPurchReqLine _gRWPurchReqLine, GRWPurchReqEntity _gRWPurchReqEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendName), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, DeliveryTxt), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, DeliveryTxt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, OriginatorName), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, OriginatorName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchIdDataArea), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchIdDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchPlacerName), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchPlacerName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqLineCreatedDateTime), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqCreatedDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqName), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchRFQCaseId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchRFQCaseIdDataArea), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseIdDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchTableCreatedDateTime), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableCreatedDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, ReceiptsNum), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, ReceiptsNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, RequisitionerName), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, RequisitionerName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendAccount), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendAccountDataArea), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccountDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqRecId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, LastPurchReceiptDate), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, LastPurchReceiptDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchTableRecId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqLineRecId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqLineRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchStatus), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, CurrencyCode), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PackingSlipId), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PackingSlipId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWPurchReqLine, _gRWPurchReqEntity);
+        _gRWPurchReqLine.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWPurchReqLine_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWPurchReqLine _gRWPurchReqLine, GRWPurchReqEntity _gRWPurchReqEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendName), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendName), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, DeliveryTxt), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, DeliveryTxt), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, OriginatorName), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, OriginatorName), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchIdDataArea), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchIdDataArea), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchPlacerName), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchPlacerName), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqCreatedDateTime), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqLineCreatedDateTime), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqName), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqName), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchRFQCaseId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseIdDataArea), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchRFQCaseIdDataArea), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableCreatedDateTime), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchTableCreatedDateTime), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, ReceiptsNum), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, ReceiptsNum), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, RequisitionerName), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, RequisitionerName), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccount), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendAccount), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccountDataArea), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, VendAccountDataArea), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqRecId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqRecId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, LastPurchReceiptDate), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, LastPurchReceiptDate), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableRecId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchTableRecId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqLineRecId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchReqLineRecId), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchStatus), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PurchStatus), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, CurrencyCode), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_gRWPurchReqLine, fieldnum(GRWPurchReqLine, PackingSlipId), _gRWPurchReqEntity, fieldnum(GRWPurchReqEntity, PackingSlipId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWPurchReqLine, _gRWPurchReqEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWPurchReqEntity.fromViewDataSource(_dataSourceCtx.id(), _gRWPurchReqLine);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWPurchReqLine_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWPurchReqLine_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWPurchReqEntity _gRWPurchReqEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, VendName)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, DeliveryTxt)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, OriginatorName)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchIdDataArea)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchPlacerName)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchReqId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchReqLineCreatedDateTime)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchReqName)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchRFQCaseId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchRFQCaseIdDataArea)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchTableCreatedDateTime)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, ReceiptsNum)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, RequisitionerName)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, VendAccount)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, VendAccountDataArea)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchReqRecId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, LastPurchReceiptDate)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchTableRecId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchReqLineRecId)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PurchStatus)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWPurchReqEntity.isFieldSet(fieldnum(GRWPurchReqEntity, PackingSlipId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWPurchReqEntity, 'GRWPurchReqLine', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWPurchReqLine_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWPurchReqLine _gRWPurchReqLine, GRWPurchReqLine _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendName), _matchingRecord, fieldnum(GRWPurchReqLine, VendName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, DeliveryTxt), _matchingRecord, fieldnum(GRWPurchReqLine, DeliveryTxt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, OriginatorName), _matchingRecord, fieldnum(GRWPurchReqLine, OriginatorName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchIdDataArea), _matchingRecord, fieldnum(GRWPurchReqLine, PurchIdDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchPlacerName), _matchingRecord, fieldnum(GRWPurchReqLine, PurchPlacerName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchReqId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqCreatedDateTime), _matchingRecord, fieldnum(GRWPurchReqLine, PurchReqCreatedDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqName), _matchingRecord, fieldnum(GRWPurchReqLine, PurchReqName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchRFQCaseId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchRFQCaseIdDataArea), _matchingRecord, fieldnum(GRWPurchReqLine, PurchRFQCaseIdDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableCreatedDateTime), _matchingRecord, fieldnum(GRWPurchReqLine, PurchTableCreatedDateTime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, ReceiptsNum), _matchingRecord, fieldnum(GRWPurchReqLine, ReceiptsNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, RequisitionerName), _matchingRecord, fieldnum(GRWPurchReqLine, RequisitionerName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccount), _matchingRecord, fieldnum(GRWPurchReqLine, VendAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, VendAccountDataArea), _matchingRecord, fieldnum(GRWPurchReqLine, VendAccountDataArea), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqRecId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchReqRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, LastPurchReceiptDate), _matchingRecord, fieldnum(GRWPurchReqLine, LastPurchReceiptDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchTableRecId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchTableRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchReqLineRecId), _matchingRecord, fieldnum(GRWPurchReqLine, PurchReqLineRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PurchStatus), _matchingRecord, fieldnum(GRWPurchReqLine, PurchStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, CurrencyCode), _matchingRecord, fieldnum(GRWPurchReqLine, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchReqLine, fieldnum(GRWPurchReqLine, PackingSlipId), _matchingRecord, fieldnum(GRWPurchReqLine, PackingSlipId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWPurchReqEntity), _gRWPurchReqLine, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GRWPurchReqLine_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'GRWPurchReqLine', m_GRWPurchReqLine, this.getDataSourceId('GRWPurchReqLine'), this.getDataSourceRuntimeId('GRWPurchReqLine'), false/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private GRWPurchReqLine LookForUniqueKeyMatch_DS1(GRWPurchReqEntity _gRWPurchReqEntity, GRWPurchReqLine _gRWPurchReqLine)
+    {
+        GRWPurchReqLine gRWPurchReqLine_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWPurchReqLine_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                VendName, DeliveryTxt, OriginatorName, PurchId, PurchIdDataArea, PurchPlacerName, PurchReqId, PurchReqCreatedDateTime, PurchReqName, PurchRFQCaseId, PurchRFQCaseIdDataArea, PurchTableCreatedDateTime, ReceiptsNum, RequisitionerName, VendAccount, VendAccountDataArea, PurchReqRecId, LastPurchReceiptDate, PurchTableRecId, PurchReqLineRecId, PurchStatus, CurrencyCode, PackingSlipId
+            from
+                gRWPurchReqLine_
+        where
+            gRWPurchReqLine_.RecId == _gRWPurchReqLine.RecId
+        ;
+        
+        if (gRWPurchReqLine_)
+        {
+            return gRWPurchReqLine_;
+        }
+        
+        return gRWPurchReqLine_;
+    }
+
+}
+

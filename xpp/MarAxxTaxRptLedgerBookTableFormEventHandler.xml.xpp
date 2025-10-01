@@ -1,0 +1,60 @@
+
+internal final class MarAxxTaxRptLedgerBookTableFormEventHandler
+{
+
+    [FormDataSourceEventHandler(formDataSourceStr(AxxTaxRptLedgerBookTable, AxxTaxRptLedgerBookTable), FormDataSourceEventType::Activated)]
+    public static void AxxTaxRptLedgerBookTable_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+
+        FormDataSource axxTaxRptLedgerBookTable_ds=sender.formRun().dataSource(formDataSourceStr(AxxTaxRptLedgerBookTable, AxxTaxRptLedgerBookTable));
+        FormRun formRun = sender.formRun();
+        FormControl axxTaxRptValidationLedgerBook=formRun.design(0).controlName(formControlStr(AxxTaxRptLedgerBookTable, AxxTaxRptValidationLedgerBook));
+        FormControl marConfirmSubdiary=formRun.design(0).controlName(formControlStr(AxxTaxRptLedgerBookTable, MarConfirmSubdiary));
+        FormControl marAddSInvoices=formRun.design(0).controlName(formControlStr(AxxTaxRptLedgerBookTable, MarAddSInvoices));
+        AxxTaxRptLedgerBookTable axxTaxRptLedgerBookTable=axxTaxRptLedgerBookTable_ds.cursor();
+
+        if(axxTaxRptLedgerBookTable.Module==AxxTaxRptModule::Cust)
+        {
+
+            if(axxTaxRptLedgerBookTable.MarIncludesSInvoices)
+            {
+                axxTaxRptValidationLedgerBook.enabled(true);
+                marAddSInvoices.enabled(false);
+            }
+            else
+            {
+                axxTaxRptValidationLedgerBook.enabled(false);
+                marAddSInvoices.enabled(true);
+            }
+
+            if(axxTaxRptLedgerBookTable.MarLedgerJournalTableRecId)
+            {
+
+                LedgerJournalTable ledgerJournalTable=LedgerJournalTable::findByRecId(axxTaxRptLedgerBookTable.MarLedgerJournalTableRecId);
+
+                if(ledgerJournalTable && !ledgerJournalTable.Posted)
+                {
+                    marConfirmSubdiary.enabled(true);
+                }
+                else
+                {
+                    marConfirmSubdiary.enabled(false);
+                }
+
+            }
+            else
+            {
+                marConfirmSubdiary.enabled(false);
+            }
+
+        }
+        else
+        {
+            axxTaxRptValidationLedgerBook.enabled(true);
+            marConfirmSubdiary.enabled(false);
+            marAddSInvoices.enabled(false);
+        }
+
+    }
+
+}

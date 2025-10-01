@@ -1,0 +1,226 @@
+
+// GRW JN 11.09.2024 -- SFTP PowerAutomate.
+public class GRWH2HJournalTableUpdateStatus extends RunBase
+{
+    private DialogField dialogErrors;
+    private NoYesId errors;
+    Args args;
+
+    /// <summary>
+    ///     Constructs a new instance of the class using the default constructor.
+    /// </summary>
+    /// <returns>
+    ///     A new instance of the <c>GRWH2HJournalTableUpdateStatus</c> class.
+    /// </returns>
+    public static GRWH2HJournalTableUpdateStatus construct()
+    {
+        return new GRWH2HJournalTableUpdateStatus();
+    }
+
+    /// <summary>
+    /// Returns a class that contains the methods that are described by the <c>RunBaseDialogable</c>
+    /// </summary>
+    /// <returns>
+    /// A class that contains the methods that are described by the <c>RunBaseDialogable</c> interface.
+    /// </returns>
+    public Object dialog()
+    {
+        Dialog dialogLoc = super();
+
+        //dialogLoc.caption("@SYS32754");
+
+        dialogErrors = dialogLoc.addField(extendedtypestr(NoYesId), "@SYS8500");
+
+        return dialogLoc;
+    }
+
+    /// <summary>
+    /// getFromDialog
+    /// </summary>
+    /// <returns>
+    /// True if the current work can be added to a work cluster used for cluster picking;
+    /// otherwise, false.
+    /// </returns>
+    public boolean getFromDialog()
+    {
+        errors = dialogErrors.value();
+
+        return super();
+    }
+
+    /// <summary>
+    /// validate
+    /// </summary>
+    /// <param name = "_calledFrom">_calledFrom</param>
+    /// <returns>
+    /// True if the validation is successful; otherwise false.
+    /// </returns>
+    [Hookable(false)]
+    public boolean validate(Object _calledFrom = null)
+    {
+        boolean ret;
+
+        ret = super(_calledFrom);
+
+        if (!args || args.dataset() != tableNum(GRWH2HJournalTable))
+        {
+            ret = checkFailed(strFmt("@SPS1272", funcName()));
+        }
+
+        return ret;
+    }
+
+    /// <summary>
+    /// Update
+    /// </summary>
+    /// <param name = "_journalTable">Header</param>
+    /// <returns>Number of records</returns>
+    protected RefRecId updateLines(GRWH2HJournalTable _journalTable)
+    {
+        #OCCRetryCount
+        GRWH2HJournalLines  journalLine;
+
+        if (!_journalTable)
+        {
+            return 0;
+        }
+
+        try
+        {
+            journalLine.skipEvents(true);
+            
+            if (errors)
+            {
+                update_recordset journalLine
+                    setting Errors = true
+                    where journalLine.H2HJournalRecId == _journalTable.RecId &&
+                        !journalLine.Errors;
+            }
+            else
+            {
+                update_recordset journalLine
+                    setting Status = GRWH2HStatus::Processed
+                    where journalLine.H2HJournalRecId == _journalTable.RecId &&
+                        journalLine.Status != GRWH2HStatus::Processed;
+            }
+        }
+        catch (Exception::Deadlock)
+        {
+            retry;
+        }
+        catch (Exception::UpdateConflict)
+        {
+            if (xSession::currentRetryCount() >= #RetryNum)
+            {
+                throw Exception::UpdateConflictNotRecovered;
+            }
+            else
+            {
+                retry;
+            }
+        }
+
+        return journalLine.RowCount();
+    }
+
+    /// <summary>
+    /// Contains the code that does the actual job of the class.
+    /// </summary>
+    public void run()
+    {
+        #OCCRetryCount
+        GRWH2HJournalTable  journalTable;
+        FormDataSource      formDS;
+        RefRecId            rowCount;
+
+        if (!this.validate())
+        {
+            throw error("@SYS21628");
+        }
+
+        try
+        {
+            journalTable = args.record();
+            formDS = FormDataUtil::getFormDataSource(journalTable);
+            
+            if (formDS)
+            {
+                for (journalTable = formDS.getFirst(true) ? formDS.getFirst(true) : formDS.cursor();
+                    journalTable;
+                    journalTable = formDS.getNext())
+                {
+                    rowCount += this.updateLines(journalTable);
+                }
+
+                if (rowCount)
+                {
+                    formDS.research();
+                }
+            }
+            else
+            {
+                this.updateLines(journalTable);
+            }
+        }
+        catch (Exception::Deadlock)
+        {
+            retry;
+        }
+        catch (Exception::UpdateConflict)
+        {
+            if (xSession::currentRetryCount() >= #RetryNum)
+            {
+                throw Exception::UpdateConflictNotRecovered;
+            }
+            else
+            {
+                retry;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Class entry point. The system will call this method when a designated menu 
+    /// is selected or when execution starts and this class is set as the startup class.
+    /// </summary>
+    /// <param name = "_args">The specified arguments.</param>
+    public static void main(Args _args)
+    {
+        GRWH2HJournalTableUpdateStatus   h2hUpdateStatus;
+
+        if (!_args || _args.dataset() != tableNum(GRWH2HJournalTable))
+        {
+            throw error(strFmt("@SPS1272", funcName()));
+        }
+
+        h2hUpdateStatus = GRWH2HJournalTableUpdateStatus::construct();
+        h2hUpdateStatus.args = _args;
+
+        if (h2hUpdateStatus.prompt())
+        {
+            h2hUpdateStatus.args = _args;
+            h2hUpdateStatus.run();
+        }
+    }
+
+    /// <summary>
+    /// CanRunInNewSession
+    /// </summary>
+    /// <returns>Always true</returns>
+    protected boolean canRunInNewSession()
+    {
+        return true;
+    }
+
+    /// <summary>
+    /// Returns label - description of <c>RunBase</c>
+    /// </summary>
+    /// <returns>
+    /// Returns string value
+    /// </returns>
+    public static Name description()
+    {
+        return "@GRWH2H:UpdateH2HStatus";
+    }
+
+}

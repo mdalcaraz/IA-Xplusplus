@@ -1,0 +1,244 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxRptLedgerBookSetup_ID(1)
+    
+    // Data source buffers
+    AxxTaxRptLedgerBookSetup m_AxxTaxRptLedgerBookSetup;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxRptLedgerBookSetup'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxRptLedgerBookSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxRptLedgerBookSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxRptLedgerBookSetup');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxRptLedgerBookSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxRptLedgerBookSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxRptLedgerBookSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxRptLedgerBookSetup');
+            // deletes data source [AxxTaxRptLedgerBookSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxRptLedgerBookSetup _axxTaxRptLedgerBookSetup, AxxTaxRptLedgerBookSetupEntity _axxTaxRptLedgerBookSetupEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookSetup), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookSetup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Description), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Module), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Module), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookCurrency), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookCurrency), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxRptLedgerBookSetup, _axxTaxRptLedgerBookSetupEntity);
+        _axxTaxRptLedgerBookSetup.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxRptLedgerBookSetup _axxTaxRptLedgerBookSetup, AxxTaxRptLedgerBookSetupEntity _axxTaxRptLedgerBookSetupEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookSetup), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookSetup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Description), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Module), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Module), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookCurrency), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookCurrency), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxRptLedgerBookSetup, _axxTaxRptLedgerBookSetupEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxRptLedgerBookSetupEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxRptLedgerBookSetup);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxRptLedgerBookSetupEntity _axxTaxRptLedgerBookSetupEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxRptLedgerBookSetupEntity.isFieldSet(fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookSetup)))
+        {
+            return true;
+        }
+        if(_axxTaxRptLedgerBookSetupEntity.isFieldSet(fieldnum(AxxTaxRptLedgerBookSetupEntity, Description)))
+        {
+            return true;
+        }
+        if(_axxTaxRptLedgerBookSetupEntity.isFieldSet(fieldnum(AxxTaxRptLedgerBookSetupEntity, Module)))
+        {
+            return true;
+        }
+        if(_axxTaxRptLedgerBookSetupEntity.isFieldSet(fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookCurrency)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxRptLedgerBookSetupEntity, 'AxxTaxRptLedgerBookSetup', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxRptLedgerBookSetupEntity _axxTaxRptLedgerBookSetupEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxRptLedgerBookSetup _axxTaxRptLedgerBookSetup)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookSetup), 'AxxTaxRptLedgerBookSetupEntity.LedgerBookSetup', _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookSetup), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Description), 'AxxTaxRptLedgerBookSetupEntity.Description', _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, Module), 'AxxTaxRptLedgerBookSetupEntity.Module', _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Module), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxRptLedgerBookSetupEntity, fieldnum(AxxTaxRptLedgerBookSetupEntity, LedgerBookCurrency), 'AxxTaxRptLedgerBookSetupEntity.LedgerBookCurrency', _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookCurrency), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxRptLedgerBookSetupEntity, _dataSourceCtx, _axxTaxRptLedgerBookSetup) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxRptLedgerBookSetup _axxTaxRptLedgerBookSetup, AxxTaxRptLedgerBookSetup _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookSetup), _matchingRecord, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookSetup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Description), _matchingRecord, fieldnum(AxxTaxRptLedgerBookSetup, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, Module), _matchingRecord, fieldnum(AxxTaxRptLedgerBookSetup, Module), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxRptLedgerBookSetup, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookCurrency), _matchingRecord, fieldnum(AxxTaxRptLedgerBookSetup, LedgerBookCurrency), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxRptLedgerBookSetupEntity), _axxTaxRptLedgerBookSetup, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxRptLedgerBookSetup_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxRptLedgerBookSetup', m_AxxTaxRptLedgerBookSetup, this.getDataSourceId('AxxTaxRptLedgerBookSetup'), this.getDataSourceRuntimeId('AxxTaxRptLedgerBookSetup'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxRptLedgerBookSetup LookForUniqueKeyMatch_DS1(AxxTaxRptLedgerBookSetupEntity _axxTaxRptLedgerBookSetupEntity, AxxTaxRptLedgerBookSetup _axxTaxRptLedgerBookSetup)
+    {
+        AxxTaxRptLedgerBookSetup axxTaxRptLedgerBookSetup_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxRptLedgerBookSetup_
+        where
+            axxTaxRptLedgerBookSetup_.LedgerBookSetup == _axxTaxRptLedgerBookSetup.LedgerBookSetup
+        ;
+        
+        if (axxTaxRptLedgerBookSetup_)
+        {
+            return axxTaxRptLedgerBookSetup_;
+        }
+        
+        return axxTaxRptLedgerBookSetup_;
+    }
+
+}
+

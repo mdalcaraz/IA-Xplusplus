@@ -1,0 +1,12 @@
+[ExtensionOf(tableStr(SalesLine))]
+final class TADSalesLine_Extension
+{
+    [SysClientCacheDataMethodAttribute(true)]
+    public display NoYes displayTadSaleUSDFlag()
+    {
+        SalesTable salesTable;
+        select salesTable where salesTable.SalesId == this.SalesId;
+        return salesTable.TadSaleUSDFlag;
+    }
+
+}

@@ -1,0 +1,199 @@
+
+/// <summary>
+/// The <c>TadVendInvoiceSpecDP</c> class is the report data provider class for the <c>TadVendInvoiceSpec</c>
+/// report.
+/// </summary>
+[SRSReportQueryAttribute(querystr(TadVendInvoiceSpec)), SRSReportParameterAttribute(classstr(TadVendInvoiceSpecContract))]
+public class TadVendInvoiceSpecDP extends SRSReportDataProviderBase
+{
+    TadVendInvoiceSpecTmp tadVendInvoiceSpecTmp;
+    Boolean newPage;
+    Boolean printDimensions;
+    DefaultDimensionView defaultDimensionView;
+
+    /// <summary>
+    /// Gets the data from the <c>TadVendInvoiceSpecTmp</c> temporary table.
+    /// </summary>
+    /// <returns>
+    /// The data from the <c>TadVendInvoiceSpecTmp</c> table.
+    /// </returns>
+    [SRSReportDataSetAttribute(tablestr(TadVendInvoiceSpecTmp))]
+    public TadVendInvoiceSpecTmp getTadVendInvoiceSpecTmp()
+    {
+        select tadVendInvoiceSpecTmp;
+        return tadVendInvoiceSpecTmp;
+    }
+
+    /// <summary>
+    /// Inserts data into the <c>TadVendInvoiceSpecTmp</c> temporary table.
+    /// </summary>
+    /// <param name="_cursor">
+    /// The table ID to use when you insert the records.
+    /// </param>
+    /// <param name="_taxSpec">
+    /// A <c>TaxSpec</c> object.
+    /// </param>
+    private void insertIntoTempTable(Common _cursor, TaxSpec _taxSpec = null)
+    {
+        VendInvoiceJour vendInvoiceJour;        
+        VendInvoiceTrans vendInvoiceTrans;
+        TaxTrans taxTrans;
+        TaxSpec taxSpec = _taxSpec;
+
+        if (defaultDimensionView)
+        {
+            tadVendInvoiceSpecTmp.DisplayValue = defaultDimensionView.DisplayValue;
+            tadVendInvoiceSpecTmp.ReportColumnName = defaultDimensionView.ReportColumnName;
+            tadVendInvoiceSpecTmp.DimensionDescription = defaultDimensionView.dimensionDiscription();
+            tadVendInvoiceSpecTmp.DefaultDimensionName = defaultDimensionView.Name;
+            tadVendInvoiceSpecTmp.DimensionAttributeId = defaultDimensionView.DimensionAttributeId;
+        }
+
+        switch (_cursor.TableId)
+        {
+            case tablenum(vendInvoiceJour):
+                vendInvoiceJour = _cursor as VendInvoiceJour;
+                tadVendInvoiceSpecTmp.InvoiceAccount = vendInvoiceJour.InvoiceAccount;
+                tadVendInvoiceSpecTmp.OrderAccount = vendInvoiceJour.OrderAccount;
+                tadVendInvoiceSpecTmp.PurchId = vendInvoiceJour.PurchId;
+                tadVendInvoiceSpecTmp.InvoiceId = vendInvoiceJour.InvoiceId;
+                tadVendInvoiceSpecTmp.InvoiceDate = vendInvoiceJour.InvoiceDate;
+                tadVendInvoiceSpecTmp.DueDate = vendInvoiceJour.DueDate;
+                tadVendInvoiceSpecTmp.InvoiceAccountName = vendInvoiceJour.vendTable_InvoiceAccount().Name();
+                tadVendInvoiceSpecTmp.OrderAccountName = vendInvoiceJour.vendTable_OrderAccount().Name();
+                tadVendInvoiceSpecTmp.PurchName = vendInvoiceJour.purchTable().PurchName;
+                tadVendInvoiceSpecTmp.ItemBuyerGroupId = vendInvoiceJour.ItemBuyerGroupId;
+                tadVendInvoiceSpecTmp.DocumentNum = vendInvoiceJour.DocumentNum;
+                tadVendInvoiceSpecTmp.DocumentDate = vendInvoiceJour.DocumentDate;
+                tadVendInvoiceSpecTmp.CurrencyCode = vendInvoiceJour.CurrencyCode;
+                tadVendInvoiceSpecTmp.ExchRate = vendInvoiceJour.ExchRate;
+                tadVendInvoiceSpecTmp.SalesBalance = vendInvoiceJour.SalesBalance;
+                tadVendInvoiceSpecTmp.EndDisc = vendInvoiceJour.EndDisc;
+                tadVendInvoiceSpecTmp.SumMarkup = vendInvoiceJour.SumMarkup;
+                tadVendInvoiceSpecTmp.SumTax = vendInvoiceJour.SumTax;
+                tadVendInvoiceSpecTmp.InvoiceRoundOff = vendInvoiceJour.InvoiceRoundOff;
+                tadVendInvoiceSpecTmp.InvoiceAmount = vendInvoiceJour.InvoiceAmount;
+                tadVendInvoiceSpecTmp.VendInvJourRecId = vendInvoiceJour.RecId;
+                break;
+
+            case tablenum(vendInvoiceTrans):
+                vendInvoiceTrans = _cursor as VendInvoiceTrans;
+                tadVendInvoiceSpecTmp.ItemId = vendInvoiceTrans.ItemId;
+                tadVendInvoiceSpecTmp.Name = vendInvoiceTrans.Name;
+                tadVendInvoiceSpecTmp.Qty = vendInvoiceTrans.Qty;
+                tadVendInvoiceSpecTmp.PurchPrice = vendInvoiceTrans.PurchPrice;
+                tadVendInvoiceSpecTmp.GrossAmount = vendInvoiceTrans.grossAmount();
+                tadVendInvoiceSpecTmp.DiscAmount = vendInvoiceTrans.DiscAmount;
+                tadVendInvoiceSpecTmp.LineAmountInclTax = vendInvoiceTrans.lineAmountInclTax();
+                tadVendInvoiceSpecTmp.TaxWriteCode = vendInvoiceTrans.TaxWriteCode;
+                tadVendInvoiceSpecTmp.VendInvTransRecId = vendInvoiceTrans.RecId;
+                //CAS23113 RC Begin
+                AccountingDistribution accountingDistribution;
+                DimensionAttributeValueCombination dimCombination;
+                MainAccount mainAccount;
+
+                select firstonly accountingDistribution 
+                    where accountingDistribution.SourceDocumentLine == vendInvoiceTrans.SourceDocumentLine 
+                    join dimCombination where dimCombination.RecId == accountingDistribution.LedgerDimension
+                    join mainAccount where mainAccount.RecId == dimCombination.MainAccount;
+
+                int dashPos;
+                str financialDimCode = "";
+
+                dashPos = strFind(dimCombination.DisplayValue, '-', 1, 30); 
+                if (dashPos > 0)
+                {
+                    financialDimCode = subStr(dimCombination.DisplayValue, dashPos + 1, strLen(dimCombination.DisplayValue) - dashPos);
+                }
+
+                tadVendInvoiceSpecTmp.AccountName = mainAccount.Name;
+                tadVendInvoiceSpecTmp.CostCenterName = financialDimCode;
+                //CAS23113 RC End
+                break;
+                
+            case tablenum(TaxTrans):
+                taxTrans = _cursor as TaxTrans;
+                tadVendInvoiceSpecTmp.TaxCode = taxSpec.taxCode();
+                tadVendInvoiceSpecTmp.TaxBaseQty = taxSpec.taxBaseQty();
+                tadVendInvoiceSpecTmp.TaxBaseAmount = -taxSpec.taxBaseAmount();
+                tadVendInvoiceSpecTmp.TaxAmount = -taxSpec.taxAmount();
+                tadVendInvoiceSpecTmp.PrintCode = taxSpec.taxWriteCode();
+                break;
+        }
+
+        tadVendInvoiceSpecTmp.insert();
+    }
+
+    /// <summary>
+    /// Processes the report business logic.
+    /// </summary>
+    /// <remarks>
+    /// This method provides the ability to write the report business logic. This method will be called by
+    /// Microsoft SQL Server Reporting Services at runtime. The method should compute data and populate the
+    /// data tables that will be returned to Reporting Services.
+    /// </remarks>
+    public void processReport()
+    {
+        QueryRun queryRun;
+        QueryRun queryRunVendInvoiceTrans;
+        VendInvoiceJour vendInvoiceJour;
+        VendInvoiceTrans vendInvoiceTrans;
+        LedgerJournalVoucherChanged ledgerJournalVoucherChanged;
+        TaxSpec taxSpec;
+        TaxTrans taxTrans;
+        boolean blInsert;
+
+        TadVendInvoiceSpecContract contract = this.parmDataContract() as TadVendInvoiceSpecContract;
+        newPage = contract.parmNewPage();
+        printDimensions = contract.parmPrintDimensions();
+
+        queryRun = new QueryRun(this.parmQuery());
+
+        while (queryRun.next())
+        {
+            vendInvoiceJour = queryRun.get(tablenum(VendInvoiceJour));
+            defaultDimensionView = queryRun.get(tablenum(DefaultDimensionView));
+
+            if (vendInvoiceJour)
+            {
+                tadVendInvoiceSpecTmp.clear();
+                ledgerJournalVoucherChanged.clear();
+                this.insertIntoTempTable(vendInvoiceJour);
+                queryRunVendInvoiceTrans = new TradeLoopTrans(vendInvoiceJour, tablenum(VendInvoiceTrans)).buildQueryRun();
+
+                while (queryRunVendInvoiceTrans.next())
+                {
+                    vendInvoiceTrans = queryRunVendInvoiceTrans.get(tablenum(VendInvoiceTrans));
+                    blInsert = true;
+                    this.insertIntoTempTable(vendInvoiceTrans);
+                }
+
+                if (!vendInvoiceJour.PurchId)
+                {
+                    select firstOnly ToVoucher, ToDate from ledgerJournalVoucherChanged
+                        where ledgerJournalVoucherChanged.FromVoucher == vendinvoicejour.ledgervoucher &&
+                              ledgerJournalVoucherChanged.FromDate == vendinvoicejour.InvoiceDate;
+                }
+
+                taxSpec = TaxSpec::construct(ledgerJournalVoucherChanged.ToVoucher ? ledgerJournalVoucherChanged.ToVoucher : vendInvoiceJour.LedgerVoucher,
+                                             ledgerJournalVoucherChanged.ToDate ? ledgerJournalVoucherChanged.ToDate : vendInvoiceJour.InvoiceDate, vendInvoiceJour.RecId);
+
+                taxSpec.parmLanguageId(vendInvoiceJour.LanguageId);
+
+                while (taxSpec.parmTaxSpec())
+                {
+                    blInsert = true;
+                    this.insertIntoTempTable(taxTrans,taxSpec);
+                }
+
+                if (!blInsert)
+                {
+                    this.insertIntoTempTable(defaultDimensionView);
+                }
+
+                blInsert = false;
+            }
+        }
+    }
+
+}

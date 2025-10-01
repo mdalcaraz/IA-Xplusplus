@@ -1,0 +1,306 @@
+lass TadTaxTmpWorkTransForm_EventHandler
+{
+
+    
+
+    //Guarda los impuestos en ARS en la tabla TadARSPendingVendInvoiceInfoTaxAmount, los importes se utilizarán
+    //durante la creación de la factura en ARS
+    [FormControlEventHandler(formControlStr(TaxTmpWorkTrans, OKButton), FormControlEventType::GotFocus)]
+    public static void OKButton_OnGotFocus(FormControl sender, FormControlEventArgs e)
+    {
+
+        FormRun form = sender.formRun() as FormRun;
+        FormButtonControl callerButton = sender as FormButtonControl;
+        FormDataSource tmpTaxRegulation_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxRegulation)) as FormDataSource;
+        FormDataSource tmpTaxWorkTrans_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxWorkTrans)) as FormDataSource;
+        TmpTaxWorkTrans tmpTaxWorkTransLocal=tmpTaxWorkTrans_ds.cursor();
+        VendParameters vendParametersLocal = VendParameters::find();
+        container taxes;
+
+        if(vendParametersLocal.TadAutARSInvoiceIsActive)
+        {
+
+            ttsbegin;
+
+            //Desde facturas pendientes de proveedores
+            if(tmpTaxWorkTransLocal.SourceTableId==tableNum(VendInvoiceInfoLine))
+            {
+                TadARSPendingVendInvoiceInfoTaxAmount tadTaxAmount;
+                VendInvoiceInfoLine tadVendInvoiceInfoLine=VendInvoiceInfoLine::findRecId(tmpTaxWorkTransLocal.Sourcerecid);
+                VendInvoiceInfoTable tadVendInvoiceInfoTable=VendInvoiceInfoTable::findTableRefId(tadVendInvoiceInfoLine.TableRefId);
+
+                if(tadVendInvoiceInfoTable.TadSaleUSDFlag
+                 && tadVendInvoiceInfoTable.CurrencyCode!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+
+                    TmpTaxRegulation tmpTaxRegulationLocal=tmpTaxRegulation_ds.getFirst();
+
+                    while(tmpTaxRegulationLocal)
+                    {
+
+                        taxes+=tmpTaxRegulationLocal.TaxCode;
+
+                        select tadTaxAmount where tadTaxAmount.VendInvoiceInfoTableRecId==tmpTaxWorkTransLocal.HeadingRecId
+                            && tadTaxAmount.TaxCode==tmpTaxRegulationLocal.TaxCode;
+
+                        if(!tadTaxAmount)
+                        {
+                            tadTaxAmount.clear();
+                            tadTaxAmount.VendInvoiceInfoTableRecId=tmpTaxWorkTransLocal.HeadingRecId;
+                            tadTaxAmount.TaxCode=tmpTaxRegulationLocal.TaxCode;
+                            tadTaxAmount.TaxRegulationAmountCur=tmpTaxRegulationLocal.TadSourceRegulateAmountARS;
+                            tadTaxAmount.insert();
+                        }
+
+                        tmpTaxRegulationLocal = tmpTaxRegulation_ds.getNext();
+
+                    }
+
+                    //Borro los impuestos que no deberían estar en la tabla TadARSPendingVendInvoiceInfoTaxAmount
+                    TadARSPendingVendInvoiceInfoTaxAmount::tadDeleteTaxes(taxes,tadVendInvoiceInfoTable.RecId);
+
+                }
+
+            }
+            //Desde registro de facturas de proveedores
+            else if(tmpTaxWorkTransLocal.SourceTableId==tableNum(LedgerJournalTrans))
+            {
+                TadARSPendingLedgerJournalTableTaxAmount tadTaxAmount;
+                LedgerJournalTable tadLedgerJournalTable=LedgerJournalTable::findByRecId(tmpTaxWorkTransLocal.HeadingRecId);
+                LedgerJournalTrans tadLedgerJournalTrans;
+
+                select tadLedgerJournalTrans where tadLedgerJournalTrans.Voucher==tmpTaxWorkTransLocal.Voucher
+                    && tadLedgerJournalTrans.JournalNum==tadLedgerJournalTable.JournalNum
+                    && tadLedgerJournalTrans.AccountType==LedgerJournalACType::Vend;
+
+                if(tadLedgerJournalTrans.TadSaleUSDFlag
+                 && tadLedgerJournalTrans.CurrencyCode!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+
+                    TmpTaxRegulation tmpTaxRegulationLocal=tmpTaxRegulation_ds.getFirst();
+
+                    while(tmpTaxRegulationLocal)
+                    {
+
+                        taxes+=tmpTaxRegulationLocal.TaxCode;
+
+                        select tadTaxAmount where tadTaxAmount.OriLedgerJournalTransRecId==tmpTaxWorkTransLocal.SourceRecId
+                            && tadTaxAmount.TaxCode==tmpTaxRegulationLocal.TaxCode
+                            && tadTaxAmount.OriLedgerJournalTransJournalNum==tadLedgerJournalTrans.JournalNum
+                            && tadTaxAmount.OriLedgerJournalTransVoucher==tadLedgerJournalTrans.Voucher;
+
+                        if(!tadTaxAmount)
+                        {
+                            tadTaxAmount.clear();
+                            tadTaxAmount.OriLedgerJournalTransJournalNum=tadLedgerJournalTrans.JournalNum;
+                            tadTaxAmount.OriLedgerJournalTransVoucher=tadLedgerJournalTrans.Voucher;
+                            tadTaxAmount.OriLedgerJournalTransRecId=tmpTaxWorkTransLocal.SourceRecId;
+                            tadTaxAmount.TaxCode=tmpTaxRegulationLocal.TaxCode;
+                            tadTaxAmount.TaxRegulationAmountCur=tmpTaxRegulationLocal.TadSourceRegulateAmountARS;
+                            tadTaxAmount.insert();
+                        }
+
+                        tmpTaxRegulationLocal = tmpTaxRegulation_ds.getNext();
+
+                    }
+
+                    //Borro los impuestos que no deberían estar en la tabla TadARSPendingVendInvoiceInfoTaxAmount
+                    TadARSPendingLedgerJournalTableTaxAmount::tadDeleteTaxes(taxes,tmpTaxWorkTransLocal.SourceRecId,tadLedgerJournalTrans.JournalNum,tadLedgerJournalTrans.Voucher);
+
+                }
+
+            }
+
+            ttscommit;
+        }
+        
+
+    }
+
+    [FormControlEventHandler(formControlStr(TaxTmpWorkTrans, TmpTaxRegulation_TadSourceRegulateAmountARS), FormControlEventType::Modified)]
+    public static void TmpTaxRegulation_TadSourceRegulateAmountARS_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        FormRun form = sender.formRun() as FormRun;
+        FormDataSource tmpTaxRegulation_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxRegulation)) as FormDataSource;
+        TmpTaxRegulation tmpTaxRegulationLocal=tmpTaxRegulation_ds.cursor();
+        FormDataSource tmpTaxWorkTrans_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans,TmpTaxWorkTrans)) as FormDataSource;
+        TmpTaxWorkTrans tmpTaxWorkTransLocal=tmpTaxWorkTrans_ds.cursor();
+        TaxRegulationAmountCur tadTaxRegulationAmountARS;
+        TaxRegulationAmountCur tadTaxRegulationAmountCur;
+        FormRealControl TmpTaxRegulation_SourceRegulateAmountCur = form.design().controlName(formControlStr(TaxTmpWorkTrans, TmpTaxRegulation_SourceRegulateAmountCur));
+        VendParameters vendParametersLocal = VendParameters::find();
+
+        if(vendParametersLocal.TadAutARSInvoiceIsActive)
+        {
+
+            //Desde facturas pendientes de proveedores
+            if(tmpTaxWorkTransLocal.SourceTableId==tableNum(VendInvoiceInfoLine))
+            {
+                VendInvoiceInfoLine tadVendInvoiceInfoLine=VendInvoiceInfoLine::findRecId(tmpTaxWorkTransLocal.Sourcerecid);
+                VendInvoiceInfoTable tadVendInvoiceInfoTable=VendInvoiceInfoTable::findTableRefId(tadVendInvoiceInfoLine.TableRefId);
+
+                if(tadVendInvoiceInfoTable.TadSaleUSDFlag
+                 && tadVendInvoiceInfoTable.CurrencyCode!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+
+                    tadTaxRegulationAmountCur=(tmpTaxRegulationLocal.TadSourceRegulateAmountARS/(tmpTaxWorkTransLocal.ExchRate/100));
+
+                    TaxTable tadTaxTable=TaxTable::find(tmpTaxRegulationLocal.TaxCode);
+                    tadTaxRegulationAmountCur=tadTaxTable.roundedOffTax(tadTaxRegulationAmountCur);
+
+                    form.datasource().object(fieldNum(TmpTaxRegulation, SourceRegulateAmountCur)).setValue(tadTaxRegulationAmountCur);
+
+                    tadTaxRegulationAmountARS=tmpTaxRegulationLocal.TadSourceRegulateAmountARS;
+
+                    TmpTaxRegulation_SourceRegulateAmountCur.modified();
+
+                    form.datasource().object(fieldNum(TmpTaxRegulation, TadSourceRegulateAmountARS)).setValue(tadTaxRegulationAmountARS);
+
+                }
+
+            }
+
+            //Desde registro de facturas de proveedores
+            else if(tmpTaxWorkTransLocal.SourceTableId==tableNum(LedgerJournalTrans))
+            {
+
+                LedgerJournalTable tadLedgerJournalTable=LedgerJournalTable::findByRecId(tmpTaxWorkTransLocal.HeadingRecId);
+                LedgerJournalTrans tadLedgerJournalTrans;
+
+                select tadLedgerJournalTrans where tadLedgerJournalTrans.Voucher==tmpTaxWorkTransLocal.Voucher
+                    && tadLedgerJournalTrans.JournalNum==tadLedgerJournalTable.JournalNum
+                    && tadLedgerJournalTrans.AccountType==LedgerJournalACType::Vend;
+
+                if(tadLedgerJournalTrans.TadSaleUSDFlag
+                 && tadLedgerJournalTrans.CurrencyCode!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+
+                    tadTaxRegulationAmountCur=(tmpTaxRegulationLocal.TadSourceRegulateAmountARS/(tmpTaxWorkTransLocal.ExchRate/100));
+
+                    TaxTable tadTaxTable=TaxTable::find(tmpTaxRegulationLocal.TaxCode);
+                    tadTaxRegulationAmountCur=tadTaxTable.roundedOffTax(tadTaxRegulationAmountCur);
+
+                    form.datasource().object(fieldNum(TmpTaxRegulation, SourceRegulateAmountCur)).setValue(tadTaxRegulationAmountCur);
+
+                    tadTaxRegulationAmountARS=tmpTaxRegulationLocal.TadSourceRegulateAmountARS;
+
+                    TmpTaxRegulation_SourceRegulateAmountCur.modified();
+
+                    form.datasource().object(fieldNum(TmpTaxRegulation, TadSourceRegulateAmountARS)).setValue(tadTaxRegulationAmountARS);
+
+                }
+
+            }
+
+        }
+
+    }
+
+    [FormControlEventHandler(formControlStr(TaxTmpWorkTrans, Reset), FormControlEventType::Clicked)]
+    public static void Reset_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+
+        FormRun form = sender.formRun() as FormRun;
+        FormDataSource tmpTaxWorkTrans_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxWorkTrans)) as FormDataSource;
+        TmpTaxWorkTrans tmpTaxWorkTransLocal=tmpTaxWorkTrans_ds.cursor();
+
+        //Desde facturas pendientes de proveedores
+        if(tmpTaxWorkTransLocal.SourceTableId==tableNum(VendInvoiceInfoLine))
+        {
+            TadARSPendingVendInvoiceInfoTaxAmount tadTaxAmount;
+            delete_from tadTaxAmount where tadTaxAmount.VendInvoiceInfoTableRecId==tmpTaxWorkTransLocal.HeadingRecId;
+        }
+
+        //Desde registro de facturas de proveedores
+        else if(tmpTaxWorkTransLocal.SourceTableId==tableNum(LedgerJournalTrans))
+        {        
+            TadARSPendingLedgerJournalTableTaxAmount tadTaxAmount;
+            LedgerJournalTrans tadLedgerJournalTrans;
+
+            select tadLedgerJournalTrans where tadLedgerJournalTrans.RecId==tmpTaxWorkTransLocal.SourceRecId;
+
+            delete_from tadTaxAmount where tadTaxAmount.OriLedgerJournalTransRecId==tmpTaxWorkTransLocal.SourceRecId
+                && tadTaxAmount.OriLedgerJournalTransVoucher==tmpTaxWorkTransLocal.Voucher
+                && tadTaxAmount.OriLedgerJournalTransJournalNum==tadLedgerJournalTrans.JournalNum;
+        }
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(TaxTmpWorkTrans, TADTaxAdjustment), FormControlEventType::Clicked)]
+    public static void TADTaxAdjustment_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        VendInvoiceInfoLine vendInvoiceInfoLine;
+        
+        FormRun form = sender.formRun() as FormRun;
+        FormDataSource tmpTaxWorkTrans_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxWorkTrans)) as FormDataSource;
+        FormDataSource tmpTaxRegulation_ds = form.dataSource(formDataSourceStr(TaxTmpWorkTrans, TmpTaxRegulation)) as FormDataSource;
+        TmpTaxWorkTrans tmpTaxWorkTransLocal=tmpTaxWorkTrans_ds.cursor();
+        TmpTaxRegulation tmpTaxRegulation = tmpTaxRegulation_ds.cursor();
+        AxxTaxPCVendJurisdictionData axxTaxPCVendJurisdictionData;
+        if(!tmpTaxWorkTransLocal)
+        {
+            select firstonly tmpTaxWorkTransLocal;
+        }
+
+        select firstonly vendInvoiceInfoLine where vendInvoiceInfoLine.RecId==tmpTaxWorkTransLocal.SourceRecId;
+
+        VendInvoiceInfoTable vendInvoiceInfoTable = vendInvoiceInfoLine.vendInvoiceInfoTable();
+        LedgerJournalTrans ledgerJournalTrans;
+        TaxTrans taxTrans;
+
+        select firstonly ledgerJournalTrans where ledgerJournalTrans.RecId == vendInvoiceInfoTable.PoolRecId;
+        while select forupdate tmpTaxRegulation
+        {
+            tmpTaxRegulation.SourceRegulateAmountCur = 0;
+            tmpTaxRegulation.update();
+            select firstonly taxTrans where taxTrans.Voucher == ledgerJournalTrans.Voucher && taxTrans.TaxCode == tmpTaxRegulation.TaxCode;
+            if(!taxTrans)
+            {
+                Info(strFmt("@Tadeo:Tad_AjusteDeImpuestos002", tmpTaxRegulation.TaxCode));
+
+            }
+        }
+
+        tmpTaxRegulation.clear();
+
+        while select axxTaxPCVendJurisdictionData  where axxTaxPCVendJurisdictionData.VendAccount == vendInvoiceInfoLine.InvoiceAccount && axxTaxPCVendJurisdictionData.GrossIncomePerceptionSubject == NoYes::Yes
+        {
+            select taxTrans where taxTrans.Voucher == ledgerJournalTrans.Voucher && taxTrans.AxxJurisdictionId ==  axxTaxPCVendJurisdictionData.JurisdictionId;
+            if(!taxTrans)
+            {
+                Info(strFmt("@Tadeo:Tad_AjusteDeImpuestos004", axxTaxPCVendJurisdictionData.JurisdictionId));
+            }
+        }
+
+
+        while select taxTrans where taxTrans.Voucher == ledgerJournalTrans.Voucher
+        {
+            select forupdate tmpTaxRegulation where tmpTaxRegulation.TaxCode == taxTrans.TaxCode;
+            if(!tmpTaxRegulation)
+            {
+                Info(strFmt("@Tadeo:Tad_AjusteDeImpuestos003", taxTrans.TaxCode));
+            }
+            else
+            {
+                select firstonly axxTaxPCVendJurisdictionData  where axxTaxPCVendJurisdictionData.VendAccount == vendInvoiceInfoLine.InvoiceAccount && axxTaxPCVendJurisdictionData.JurisdictionId == taxTrans.AxxJurisdictionId;
+
+                if(axxTaxPCVendJurisdictionData && !axxTaxPCVendJurisdictionData.GrossIncomePerceptionSubject)
+                {
+                    Info(strFmt("@Tadeo:Tad_AjusteDeImpuestos002", taxTrans.TaxCode));
+                }
+                else
+                {
+                    tmpTaxRegulation.SourceRegulateAmountCur += taxTrans.SourceRegulateAmountCur;
+                    tmpTaxRegulation.update();
+                }
+            }
+        }
+        tmpTaxRegulation_ds.research();
+    }
+
+}

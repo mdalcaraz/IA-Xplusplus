@@ -1,0 +1,35 @@
+
+internal final class MarVendEditInvoiceFormEventHandler
+{
+
+    [FormControlEventHandler(formControlStr(VendEditInvoice, VendInvoiceInfoTable_MarAreaApproverRecId), FormControlEventType::Lookup)]
+    public static void VendInvoiceInfoTable_MarAreaApproverRecId_OnLookup(FormControl sender, FormControlEventArgs e)
+    {
+
+        SysReferenceTableLookup sysReferenceTableLookup;
+        Query query;
+        QueryBuildDataSource queryBuildDataSource,qbdsDimAttributeOMCostCenter;
+        DimensionAttribute dimAttribute=DimensionAttribute::findByName("Area");
+        
+        // Add the fields that we want to display in the lookup form.
+        sysReferenceTableLookup = SysReferenceTableLookup::newParameters(tableNum(DimensionAttributeValue), sender);
+        sysReferenceTableLookup.addLookupfield(fieldNum(DimensionAttributeValue, DisplayValue));
+        sysReferenceTableLookup.addLookupMethod(tableMethodStr(DimensionAttributeValue, getName));
+     
+        query = new query();
+     
+        // Build the query that we want to execute for the lookup.
+        queryBuildDataSource = query.addDataSource(tableNum(DimensionAttributeValue));
+        queryBuildDataSource.addRange(fieldNum(DimensionAttributeValue, MarIsApproverArea)).value(queryValue(NoYes::Yes));
+        queryBuildDataSource.addRange(fieldNum(DimensionAttributeValue, DimensionAttribute)).value(queryValue(dimAttribute.RecId));
+     
+        sysReferenceTableLookup.parmQuery(query);
+     
+        sysReferenceTableLookup.performFormLookup();
+
+        FormControlCancelableSuperEventArgs event = e;
+        event.CancelSuperCall();
+
+    }
+
+}

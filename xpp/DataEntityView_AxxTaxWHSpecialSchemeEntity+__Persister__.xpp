@@ -1,0 +1,236 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxWHSpecialScheme_ID(1)
+    
+    // Data source buffers
+    AxxTaxWHSpecialScheme m_AxxTaxWHSpecialScheme;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxWHSpecialScheme'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHSpecialScheme]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHSpecialScheme'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHSpecialScheme');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxWHSpecialScheme].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHSpecialScheme]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHSpecialScheme'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHSpecialScheme');
+            // deletes data source [AxxTaxWHSpecialScheme].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHSpecialScheme _axxTaxWHSpecialScheme, AxxTaxWHSpecialSchemeEntity _axxTaxWHSpecialSchemeEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, SpecialScheme), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, SpecialScheme), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, PlaceProvisionPercent), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, PlaceProvisionPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, JurisdictionPercent), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, JurisdictionPercent), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxWHSpecialScheme, _axxTaxWHSpecialSchemeEntity);
+        _axxTaxWHSpecialScheme.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHSpecialScheme _axxTaxWHSpecialScheme, AxxTaxWHSpecialSchemeEntity _axxTaxWHSpecialSchemeEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, SpecialScheme), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, SpecialScheme), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, PlaceProvisionPercent), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, PlaceProvisionPercent), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, JurisdictionPercent), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, JurisdictionPercent), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxWHSpecialScheme, _axxTaxWHSpecialSchemeEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHSpecialSchemeEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxWHSpecialScheme);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxWHSpecialSchemeEntity _axxTaxWHSpecialSchemeEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHSpecialSchemeEntity.isFieldSet(fieldnum(AxxTaxWHSpecialSchemeEntity, SpecialScheme)))
+        {
+            return true;
+        }
+        if(_axxTaxWHSpecialSchemeEntity.isFieldSet(fieldnum(AxxTaxWHSpecialSchemeEntity, PlaceProvisionPercent)))
+        {
+            return true;
+        }
+        if(_axxTaxWHSpecialSchemeEntity.isFieldSet(fieldnum(AxxTaxWHSpecialSchemeEntity, JurisdictionPercent)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHSpecialSchemeEntity, 'AxxTaxWHSpecialScheme', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHSpecialSchemeEntity _axxTaxWHSpecialSchemeEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHSpecialScheme _axxTaxWHSpecialScheme)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, SpecialScheme), 'AxxTaxWHSpecialSchemeEntity.SpecialScheme', _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, SpecialScheme), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, PlaceProvisionPercent), 'AxxTaxWHSpecialSchemeEntity.PlaceProvisionPercent', _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, PlaceProvisionPercent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHSpecialSchemeEntity, fieldnum(AxxTaxWHSpecialSchemeEntity, JurisdictionPercent), 'AxxTaxWHSpecialSchemeEntity.JurisdictionPercent', _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, JurisdictionPercent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxWHSpecialSchemeEntity, _dataSourceCtx, _axxTaxWHSpecialScheme) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHSpecialScheme _axxTaxWHSpecialScheme, AxxTaxWHSpecialScheme _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, SpecialScheme), _matchingRecord, fieldnum(AxxTaxWHSpecialScheme, SpecialScheme), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, PlaceProvisionPercent), _matchingRecord, fieldnum(AxxTaxWHSpecialScheme, PlaceProvisionPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHSpecialScheme, fieldnum(AxxTaxWHSpecialScheme, JurisdictionPercent), _matchingRecord, fieldnum(AxxTaxWHSpecialScheme, JurisdictionPercent), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHSpecialSchemeEntity), _axxTaxWHSpecialScheme, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHSpecialScheme_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxWHSpecialScheme', m_AxxTaxWHSpecialScheme, this.getDataSourceId('AxxTaxWHSpecialScheme'), this.getDataSourceRuntimeId('AxxTaxWHSpecialScheme'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxWHSpecialScheme LookForUniqueKeyMatch_DS1(AxxTaxWHSpecialSchemeEntity _axxTaxWHSpecialSchemeEntity, AxxTaxWHSpecialScheme _axxTaxWHSpecialScheme)
+    {
+        AxxTaxWHSpecialScheme axxTaxWHSpecialScheme_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxWHSpecialScheme_
+        where
+            axxTaxWHSpecialScheme_.SpecialScheme == _axxTaxWHSpecialScheme.SpecialScheme
+        ;
+        
+        if (axxTaxWHSpecialScheme_)
+        {
+            return axxTaxWHSpecialScheme_;
+        }
+        
+        return axxTaxWHSpecialScheme_;
+    }
+
+}
+

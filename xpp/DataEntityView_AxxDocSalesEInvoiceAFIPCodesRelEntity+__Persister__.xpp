@@ -1,0 +1,334 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxDocSalesEInvoiceAFIPCodesRel_ID(1)
+    
+    // Data source buffers
+    AxxDocSalesEInvoiceAFIPCodesRel m_AxxDocSalesEInvoiceAFIPCodesRel;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxDocSalesEInvoiceAFIPCodesRel'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocSalesEInvoiceAFIPCodesRel]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocSalesEInvoiceAFIPCodesRel'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocSalesEInvoiceAFIPCodesRel');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxDocSalesEInvoiceAFIPCodesRel].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocSalesEInvoiceAFIPCodesRel]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocSalesEInvoiceAFIPCodesRel'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocSalesEInvoiceAFIPCodesRel');
+            // deletes data source [AxxDocSalesEInvoiceAFIPCodesRel].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesEInvoiceAFIPCodesRel _axxDocSalesEInvoiceAFIPCodesRel, AxxDocSalesEInvoiceAFIPCodesRelEntity _axxDocSalesEInvoiceAFIPCodesRelEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, AddressCountryRegionId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, AddressCountryRegionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Code), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Code), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CodeType), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CodeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CurrencyCode), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DlvTermId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DlvTermId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocLetterId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocLetterId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocTypeId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocTypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, FiscalIdentificationTypeId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, FiscalIdentificationTypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, ItemType), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, ItemType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, LanguageId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, LanguageId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, PersonType), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, PersonType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxCode), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxTypeCardId), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxTypeCardId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Type), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, UnitID), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, UnitID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, WHTaxCode), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, WHTaxCode), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxDocSalesEInvoiceAFIPCodesRel, _axxDocSalesEInvoiceAFIPCodesRelEntity);
+        _axxDocSalesEInvoiceAFIPCodesRel.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesEInvoiceAFIPCodesRel _axxDocSalesEInvoiceAFIPCodesRel, AxxDocSalesEInvoiceAFIPCodesRelEntity _axxDocSalesEInvoiceAFIPCodesRelEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, AddressCountryRegionId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, AddressCountryRegionId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Code), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Code), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CodeType), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CodeType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CurrencyCode), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DlvTermId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DlvTermId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocLetterId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocLetterId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocTypeId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocTypeId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, FiscalIdentificationTypeId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, FiscalIdentificationTypeId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, ItemType), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, ItemType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, LanguageId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, LanguageId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, PersonType), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, PersonType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxCode), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxCode), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxTypeCardId), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxTypeCardId), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Type), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Type), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, UnitID), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, UnitID), false);
+        this.mapDataSourceFieldToEntityField(_axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, WHTaxCode), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, WHTaxCode), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxDocSalesEInvoiceAFIPCodesRel, _axxDocSalesEInvoiceAFIPCodesRelEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxDocSalesEInvoiceAFIPCodesRelEntity.fromViewDataSource(_dataSourceCtx.id(), _axxDocSalesEInvoiceAFIPCodesRel);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxDocSalesEInvoiceAFIPCodesRelEntity _axxDocSalesEInvoiceAFIPCodesRelEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, AddressCountryRegionId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Code)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CodeType)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DlvTermId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocLetterId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocTypeId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, FiscalIdentificationTypeId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, ItemType)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, LanguageId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, PersonType)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxCode)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxTypeCardId)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Type)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, UnitID)))
+        {
+            return true;
+        }
+        if(_axxDocSalesEInvoiceAFIPCodesRelEntity.isFieldSet(fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, WHTaxCode)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxDocSalesEInvoiceAFIPCodesRelEntity, 'AxxDocSalesEInvoiceAFIPCodesRel', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxDocSalesEInvoiceAFIPCodesRelEntity _axxDocSalesEInvoiceAFIPCodesRelEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesEInvoiceAFIPCodesRel _axxDocSalesEInvoiceAFIPCodesRel)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, AddressCountryRegionId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.AddressCountryRegionId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, AddressCountryRegionId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Code), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.Code', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Code), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CodeType), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.CodeType', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CodeType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, CurrencyCode), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.CurrencyCode', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CurrencyCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DlvTermId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.DlvTermId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DlvTermId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocLetterId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.DocLetterId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocLetterId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, DocTypeId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.DocTypeId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocTypeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, FiscalIdentificationTypeId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.FiscalIdentificationTypeId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, FiscalIdentificationTypeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, ItemType), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.ItemType', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, ItemType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, LanguageId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.LanguageId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, LanguageId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, PersonType), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.PersonType', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, PersonType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxCode), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.TaxCode', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, TaxTypeCardId), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.TaxTypeCardId', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxTypeCardId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, Type), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.Type', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Type), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, UnitID), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.UnitID', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, UnitID), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocSalesEInvoiceAFIPCodesRelEntity, fieldnum(AxxDocSalesEInvoiceAFIPCodesRelEntity, WHTaxCode), 'AxxDocSalesEInvoiceAFIPCodesRelEntity.WHTaxCode', _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, WHTaxCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxDocSalesEInvoiceAFIPCodesRelEntity, _dataSourceCtx, _axxDocSalesEInvoiceAFIPCodesRel) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocSalesEInvoiceAFIPCodesRel _axxDocSalesEInvoiceAFIPCodesRel, AxxDocSalesEInvoiceAFIPCodesRel _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, AddressCountryRegionId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, AddressCountryRegionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Code), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Code), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CodeType), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CodeType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CurrencyCode), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DlvTermId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DlvTermId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocLetterId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocLetterId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocTypeId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, DocTypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, FiscalIdentificationTypeId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, FiscalIdentificationTypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, ItemType), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, ItemType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, LanguageId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, LanguageId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, PersonType), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, PersonType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxCode), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxTypeCardId), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, TaxTypeCardId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Type), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, UnitID), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, UnitID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocSalesEInvoiceAFIPCodesRel, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, WHTaxCode), _matchingRecord, fieldnum(AxxDocSalesEInvoiceAFIPCodesRel, WHTaxCode), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxDocSalesEInvoiceAFIPCodesRelEntity), _axxDocSalesEInvoiceAFIPCodesRel, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocSalesEInvoiceAFIPCodesRel_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxDocSalesEInvoiceAFIPCodesRel', m_AxxDocSalesEInvoiceAFIPCodesRel, this.getDataSourceId('AxxDocSalesEInvoiceAFIPCodesRel'), this.getDataSourceRuntimeId('AxxDocSalesEInvoiceAFIPCodesRel'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxDocSalesEInvoiceAFIPCodesRel LookForUniqueKeyMatch_DS1(AxxDocSalesEInvoiceAFIPCodesRelEntity _axxDocSalesEInvoiceAFIPCodesRelEntity, AxxDocSalesEInvoiceAFIPCodesRel _axxDocSalesEInvoiceAFIPCodesRel)
+    {
+        AxxDocSalesEInvoiceAFIPCodesRel axxDocSalesEInvoiceAFIPCodesRel_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxDocSalesEInvoiceAFIPCodesRel_
+        where
+            axxDocSalesEInvoiceAFIPCodesRel_.WHTaxCode == _axxDocSalesEInvoiceAFIPCodesRel.WHTaxCode && axxDocSalesEInvoiceAFIPCodesRel_.AddressCountryRegionId == _axxDocSalesEInvoiceAFIPCodesRel.AddressCountryRegionId && axxDocSalesEInvoiceAFIPCodesRel_.Code == _axxDocSalesEInvoiceAFIPCodesRel.Code && axxDocSalesEInvoiceAFIPCodesRel_.CodeType == _axxDocSalesEInvoiceAFIPCodesRel.CodeType && axxDocSalesEInvoiceAFIPCodesRel_.CurrencyCode == _axxDocSalesEInvoiceAFIPCodesRel.CurrencyCode && axxDocSalesEInvoiceAFIPCodesRel_.DlvTermId == _axxDocSalesEInvoiceAFIPCodesRel.DlvTermId && axxDocSalesEInvoiceAFIPCodesRel_.DocLetterId == _axxDocSalesEInvoiceAFIPCodesRel.DocLetterId && axxDocSalesEInvoiceAFIPCodesRel_.DocTypeId == _axxDocSalesEInvoiceAFIPCodesRel.DocTypeId && axxDocSalesEInvoiceAFIPCodesRel_.FiscalIdentificationTypeId == _axxDocSalesEInvoiceAFIPCodesRel.FiscalIdentificationTypeId && axxDocSalesEInvoiceAFIPCodesRel_.ItemType == _axxDocSalesEInvoiceAFIPCodesRel.ItemType && axxDocSalesEInvoiceAFIPCodesRel_.LanguageId == _axxDocSalesEInvoiceAFIPCodesRel.LanguageId && axxDocSalesEInvoiceAFIPCodesRel_.PersonType == _axxDocSalesEInvoiceAFIPCodesRel.PersonType && axxDocSalesEInvoiceAFIPCodesRel_.TaxCode == _axxDocSalesEInvoiceAFIPCodesRel.TaxCode && axxDocSalesEInvoiceAFIPCodesRel_.TaxTypeCardId == _axxDocSalesEInvoiceAFIPCodesRel.TaxTypeCardId && axxDocSalesEInvoiceAFIPCodesRel_.Type == _axxDocSalesEInvoiceAFIPCodesRel.Type && axxDocSalesEInvoiceAFIPCodesRel_.UnitID == _axxDocSalesEInvoiceAFIPCodesRel.UnitID && axxDocSalesEInvoiceAFIPCodesRel_.PaymModeType == _axxDocSalesEInvoiceAFIPCodesRel.PaymModeType
+        ;
+        
+        if (axxDocSalesEInvoiceAFIPCodesRel_)
+        {
+            return axxDocSalesEInvoiceAFIPCodesRel_;
+        }
+        
+        return axxDocSalesEInvoiceAFIPCodesRel_;
+    }
+
+}
+

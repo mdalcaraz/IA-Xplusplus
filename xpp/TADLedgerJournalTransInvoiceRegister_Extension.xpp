@@ -1,0 +1,109 @@
+/// <summary>
+///        MAlcaraz 6/23
+/// </summary>
+[ExtensionOf(formStr(LedgerJournalTransInvoiceRegister))]
+final class TADLedgerJournalTransInvoiceRegister_Extension
+{
+
+    ///<summary>
+    ///        Calculate total in Ars Value
+    ///        MAlcaraz 6/23
+    ///</summary>
+    ///<returns> Absolute value of calc </returns>
+    [SysClientCacheDataMethod]
+    display real totalInArs()
+    {
+        LedgerJournalTrans ledgerJournalTrans;
+        LedgerJournalId journalNum = this.journalNum;
+        TadARSPendingLedgerJournalTableTaxAmount    tadARSPendingLedgerJournalTableTaxAmount;
+        Amount acumulated = 0, taxAcumulated = 0;
+
+        while select ledgerJournalTrans
+            where ledgerJournalTrans.JournalNum == journalNum &&
+            ledgerJournalTrans.AccountType == LedgerJournalACType::Ledger
+        {
+            taxAcumulated = 0;
+            while select tadARSPendingLedgerJournalTableTaxAmount 
+                where tadARSPendingLedgerJournalTableTaxAmount.OriLedgerJournalTransRecId == ledgerJournalTrans.RecId
+            {
+                taxAcumulated += tadARSPendingLedgerJournalTableTaxAmount.TaxRegulationAmountCur;
+            }
+            acumulated += ledgerJournalTrans.TadLineAmountARS+taxAcumulated;
+        }
+        // TODO: Sumar los importes de las líneas de la tabla TmpTaxRegulation, Campo TadSourceRegulateAmountARS
+       
+        return abs(acumulated);
+    }
+
+    ///<summary>
+    ///        Calculate accounting total
+    ///        MAlcaraz 6/23
+    ///</summary
+    ///<returns> Absolute value of calc </returns>
+    [SysClientCacheDataMethod]
+    display real accountingCurrency()
+    {
+        TaxUncommitted taxUncommitted;
+        LedgerJournalTrans ledgerJournalTrans;
+        LedgerJournalId journalNum = this.journalNum;
+        Amount amount = 0, taxAcumulated = 0;
+
+     
+     while select ledgerJournalTrans
+            where ledgerJournalTrans.JournalNum == journalNum &&
+            ledgerJournalTrans.AccountType == LedgerJournalACType::Ledger
+        {
+            taxAcumulated = 0;
+            while select taxUncommitted where
+                taxUncommitted.InvoiceId == ledgerJournalTrans.Invoice &&
+                taxUncommitted.Voucher == ledgerJournalTrans.Voucher &&
+                taxUncommitted.TaxItemGroup == ledgerJournalTrans.TaxItemGroup &&
+                taxUncommitted.SourceRecId == ledgerJournalTrans.RecId
+            {
+                taxAcumulated += (taxUncommitted.SourceRegulateAmountCur);
+            }
+            Amount dif = ledgerJournalTrans.AmountCurDebit -ledgerJournalTrans.AmountCurCredit;
+            amount += (dif + taxAcumulated) * ledgerJournalTrans.ExchRate/100;
+        }
+       
+        
+        //AmountMST ammount = ledgerJournalEngine.voucherDebit(ledgerJournalTrans);
+            
+        return abs(amount);
+    }
+
+    ///<summary>
+    ///        Calculate final total
+    ///        MAlcaraz 6/23
+    ///</summary
+    ///<returns> Absolute value of calc </returns>
+    [SysClientCacheDataMethod]
+    display real finalTotal()
+    {
+        LedgerJournalTrans ledgerJournalTrans;
+        LedgerJournalId journalNum = this.journalNum;
+        TaxUncommitted taxUncommitted;
+        Amount acumulated = 0, taxAcumulated = 0;
+
+        while select ledgerJournalTrans
+            where ledgerJournalTrans.JournalNum == journalNum &&
+            ledgerJournalTrans.AccountType == LedgerJournalACType::Ledger
+        {
+            taxAcumulated = 0;
+            while select taxUncommitted where
+                taxUncommitted.InvoiceId == ledgerJournalTrans.Invoice &&
+                taxUncommitted.Voucher == ledgerJournalTrans.Voucher &&
+                taxUncommitted.TaxItemGroup == ledgerJournalTrans.TaxItemGroup &&
+                taxUncommitted.SourceRecId == ledgerJournalTrans.RecId
+            {
+                taxAcumulated += (taxUncommitted.SourceRegulateAmountCur);
+            }
+            Amount dif = ledgerJournalTrans.AmountCurDebit -ledgerJournalTrans.AmountCurCredit;
+            acumulated += (dif +  taxAcumulated );
+        }
+        // TODO: sumarle el importe de las líneas de la tabla TmpTaxRegulation
+       
+        return abs(acumulated);
+    }
+
+}

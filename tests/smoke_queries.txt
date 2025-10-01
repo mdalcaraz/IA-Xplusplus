@@ -1,0 +1,5 @@
+¿Cómo obtener phoneticName en el formulario CustTable?
+Obtener BusinessUnit desde una LedgerDimension (account structure).
+Agrupar por cliente con saldo vencido > 30 días y calcular días de mora.
+Ejemplo de EventHandler para CustTable/FormDataSource active()
+Patrón para usar QueryBuildDataSource con rango por fecha de vencimiento.

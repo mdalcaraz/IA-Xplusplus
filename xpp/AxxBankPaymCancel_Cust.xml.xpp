@@ -1,0 +1,1630 @@
+
+/// <summary>
+///    The <c>BankPaymCancel</c> class cancels a deposit slip or customer payment transaction and all its
+///    related information in the system.
+/// </summary>
+public  class AxxBankPaymCancel_Cust extends AxxBankPaymCancel
+{
+    map intercompanyDebitReversalMap;
+    map intercompanyCreditReversalMap;
+
+    const Version currentVersionCust = 1;
+
+    /// <summary>
+    ///    Updates the settlements created from the customer transactions so that they cannot be reversed.
+    /// </summary>
+    protected void closeCancellingSettlements()
+    {
+        CustSettlement custSettlementToClose;
+
+        custSettlementToClose.skipDataMethods(true);
+
+        // Update status of settlement records to prevent subsequent settlement reversals
+        update_recordset custSettlementToClose
+            setting CanBeReversed = NoYes::No
+            where (custSettlementToClose.TransRecId == custTransToCancel.RecId ||
+                (custSettlementToClose.OffsetRecid == custTransToCancel.RecId &&
+                 custSettlementToClose.OffsetCompany == custTransToCancel.company())) &&
+                custSettlementToClose.CanBeReversed == NoYes::Yes;
+    }
+
+    /// <summary>
+    ///    Creates a <c>LedgerVoucher</c> object for the intercompany transactions that will be created for
+    ///    the customer transaction company and adds it to the current <c>LedgerVoucherGroup</c> object.
+    /// </summary>
+    protected void createCancelInterCompanyLedgerVoucher()
+    {
+        AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+
+        axxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+
+        changecompany(axxDocPaymReceiptJour.ForeignCompany)
+        {
+            // Create LedgerVoucher for customer transaction company
+            cancelInterCompanyLedgerVoucher = LedgerVoucher::newLedgerPost(DetailSummary::Detail, SysModule::Cust, interCompanyCancelNumberSeqCode);
+
+            cancelInterCompanyLedgerVoucher.parmCompanyId(axxDocPaymReceiptJour.ForeignCompany);
+            cancelInterCompanyLedgerVoucher.parmCheckBlockedDimensions(false);
+
+            // Initialize LedgerVoucherObject & set parms
+            cancelInterCompanyLedgerVoucherObject = LedgerVoucherObject::newVoucher(
+                                                    cancelInterCompanyTransVoucher,
+                                                    cancelDate,
+                                                    SysModule::Cust,
+                                                    LedgerTransType::Cust);
+
+            if (LedgerParameters::find().TransactionReversalCorrection)
+            {
+                cancelInterCompanyLedgerVoucherObject.parmCorrection(true);
+            }
+
+            cancelInterCompanyLedgerVoucherObject.lastTransTxt(cancelInterCompanyTransTxt);
+
+            // Add LedgerVoucherObject to cancelling LedgerVoucher
+            cancelInterCompanyLedgerVoucher.addVoucher(cancelInterCompanyLedgerVoucherObject);
+        }
+
+        // Add cancelling LedgerVoucher to LedgerVoucherGroup
+        cancelLedgerVoucherGroup.addLedgerVoucher(cancelInterCompanyLedgerVoucher);
+    }
+
+    /// <summary>
+    ///    Creates a <c>LedgerVoucher</c> object for the transactions that will be created for the deposit or
+    ///    customer transaction company and adds it to the current <c>LedgerVoucherGroup</c> object.
+    /// </summary>
+    protected void createCancelLedgerVoucher()
+    {
+        // Create LedgerVoucher for deposit/customer transaction company
+        cancelLedgerVoucher = LedgerVoucher::newLedgerPost(DetailSummary::Detail, SysModule::Cust, paymentCancelNumberSeqRef.numberSequenceTable().NumberSequence);
+
+        cancelLedgerVoucher.parmCompanyId(depositToCancel.RecId != 0 ? depositToCancel.company() : custTransToCancel.company());
+        cancelLedgerVoucher.parmCheckBlockedDimensions(false);
+
+        // Initialize LedgerVoucherObject & set parms
+        cancelLedgerVoucherObject = LedgerVoucherObject::newVoucher(cancelTransVoucher, cancelDate, SysModule::Cust, LedgerTransType::Cust);
+
+        if (LedgerParameters::find().TransactionReversalCorrection)
+        {
+            cancelLedgerVoucherObject.parmCorrection(true);
+        }
+
+        cancelLedgerVoucherObject.lastTransTxt(cancelTransTxt);
+
+        // Add LedgerVoucherObject to cancelling LedgerVoucher
+        cancelLedgerVoucher.addVoucher(cancelLedgerVoucherObject);
+
+        // Add cancelling LedgerVoucher to LedgerVoucherGroup
+        cancelLedgerVoucherGroup.addLedgerVoucher(cancelLedgerVoucher);
+    }
+
+    /// <summary>
+    ///    Creates the bank account transaction that cancels the bank account transaction for the deposit or
+    ///    offsets the customer transaction.
+    /// </summary>
+    protected void createCancellingBankAccountTrans()
+    {
+        BankAccountTrans cancellingBankAccountTrans;
+        BankPaymFeeCancel bankPaymFee;
+
+        cancellingBankAccountTrans = bankPaymCancelType.createCancellingBankTrans();
+
+        bankPaymFee = BankPaymFeeCancel::construct(cancelLedgerVoucher,
+            cancelLedgerVoucherObject,
+            bankAccountTransToCancel,
+            cancellingBankAccountTrans.ReasonRefRecID,
+            custTransToCancel,
+            reasonComment);
+
+        bankPaymFee.cancelCustPaymentBankFees();
+    }
+
+    /// <summary>
+    ///    Adds a new transaction to the current <c>LedgerVoucher</c> object that cancels the cash account
+    ///    posting.
+    /// </summary>
+    protected void createCancellingCashLedgerTrans()
+    {
+        bankPaymCancelType.createCancellingPaymentLedgerTrans(cashGeneralJournalAccountEntryToCancel, bankAccountTransToCancel.PaymReference);
+    }
+
+    /// <summary>
+    ///    Creates the transactions that cancel the transactions that correspond to the deposit or customer
+    ///    transaction.
+    /// </summary>
+    protected void createCancellingCustTrans()
+    {
+        CustVoucher cancellingCustVoucher = this.constructCancellingCustVoucher();
+
+        this.initCancellingCustVoucher(cancellingCustVoucher);
+
+        this.initCancellingCustTrans();
+
+        //// Post cancelling customer transaction
+        //if (isPaymentInterCompany)
+        //{
+        //    // Change to ref company to post
+        //    changecompany(depositToCancel.RefCompany)
+        //    {
+        //        cancellingCustVoucher.post(cancelInterCompanyLedgerVoucher, cancellingCustTrans);
+        //    }
+        //}
+        //else
+        //{
+            cancellingCustVoucher.post(cancelLedgerVoucher, cancellingCustTrans);
+        
+            if ( cancelInterCompanyLedgerVoucher)
+            {
+                AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+
+                axxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+                changecompany(axxDocPaymReceiptJour.ForeignCompany)
+                {
+                    cancelInterCompanyLedgerVoucher.createVoucherLinks(cancellingCustTrans.Voucher,cancellingCustTrans.TransDate,cancellingCustTrans.dataAreaId);
+                }
+            }
+        // terminal is fixed for cancel transaction
+        //if (CashRegisterProcessingBase::isEnabledForTerminal(terminalRecId)
+        //    && CashRegisterPaymMode_W::existsPaymMode(cancellingCustTrans.PaymMode))
+        //{
+        //    CashRegisterProcessingBase cashRegisterProcessing = CashRegisterProcessingBase::construct(terminalRecId);
+        //    cashRegisterProcessing.newFromPaymentTrans(cancellingCustTrans)
+        //        .withCustTransToCancel(custTransToCancel)
+        //        .cashRegisterOperator(CashRegisterOperator_W::find(operatorRecId))
+        //        .cashRegisterTerminal(CashRegisterTerminal_W::find(terminalRecId))
+        //        .validate()
+        //        .initFiscalTrans();
+        //}
+    }
+
+    /// <summary>
+    /// Constructs the cancelling customer voucher.
+    /// </summary>
+    /// <returns>The cancelling customer voucher.</returns>
+    protected CustVoucher constructCancellingCustVoucher()
+    {
+        CustVoucher cancellingCustVoucher;
+
+        cancellingCustVoucher = CustVendVoucher::construct(
+                                SysModule::Cust,
+                                custTransToCancel.AccountNum,
+                                -custTransToCancel.AmountCur,
+                                custTransToCancel.CurrencyCode,
+                                LedgerTransTxt::None,
+                                custTransToCancel.DefaultDimension,
+                                custTransToCancel.PostingProfile,
+                                LedgerPostingType::CustBalance);
+
+        return cancellingCustVoucher;
+    }
+
+    /// <summary>
+    /// Initalize the cancelling customer voucher.
+    /// </summary>
+    /// <param name = "_cancellingCustVoucher">The cancelling customer voucher.</param>
+    protected void initCancellingCustVoucher(CustVoucher _cancellingCustVoucher)
+    {
+        _cancellingCustVoucher.parmPaymMode(custTransToCancel.PaymMode);
+        _cancellingCustVoucher.parmPaymSpec(custTransToCancel.PaymSpec);
+        _cancellingCustVoucher.parmPrePayment(custTransToCancel.Prepayment);
+        _cancellingCustVoucher.parmTransTxt(isPaymentInterCompany ? cancelInterCompanyTransTxt : cancelTransTxt);
+        _cancellingCustVoucher.parmTransDate(cancelDate);
+        _cancellingCustVoucher.parmExchRate(exchRate);
+        _cancellingCustVoucher.parmExchRateSecondary(exchRateSecond);
+        _cancellingCustVoucher.parmReportingCurrencyExchRate(reportingCurrencyExchRate);
+        _cancellingCustVoucher.parmReportingCurrencyExchRateSecondary(reportingCurrencyExchRateSecondary);
+        _cancellingCustVoucher.parmReportingCurrencyCrossRate(reportingExchRate);
+        _cancellingCustVoucher.parmTriangulation(triangulation);
+        _cancellingCustVoucher.parmCancelledPayment(true);
+        //_cancellingCustVoucher.parmTransRefId(isPaymentInterCompany ? cancelInterCompanyTransVoucher : cancelTransVoucher);
+        //_cancellingCustVoucher.parmTransRefType(CustTransRefType::Other);
+        _cancellingCustVoucher.parmReasonRefRecID(cancelReasonRef);
+    }
+
+    /// <summary>
+    /// Initialize the cancelling customer transaction.
+    /// </summary>
+    protected void initCancellingCustTrans()
+    {
+        // Copy cancelled to cancelling to maintain references to both for subsequent updates
+        cancellingCustTrans = custTransToCancel.data();
+    }
+
+    /// <summary>
+    ///    Adds new transactions to the current <c>LedgerVoucher</c> objects that cancel the intercompany
+    ///    account postings.
+    /// </summary>
+    protected void createCancellingInterCompanyTrans()
+    {
+        GeneralJournalAccountEntry generalJournalAccountEntry;
+        LedgerEntry ledgerEntry;
+        LedgerEntryJournal ledgerEntryJournal;
+        GeneralJournalEntry generalJournalEntry;
+        CurrencyExchangeHelper exchangeRateHelper;
+        LedgerVoucherObject postingReference;
+        LedgerVoucherTransObject postingTransaction;
+
+        AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+
+        axxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+        
+
+        changecompany(axxDocPaymReceiptJour.ForeignCompany)
+        {
+            MapEnumerator intercoCreditReversalMapEnum = intercompanyCreditReversalMap.getEnumerator();
+            MapEnumerator intercoDebitReversalMapEnum = intercompanyDebitReversalMap.getEnumerator();
+
+            while (intercoCreditReversalMapEnum.moveNext())
+            {
+                interCompanyCreditGeneralJournalAccountEntryToCancel = intercoCreditReversalMapEnum.currentKey();
+
+                [ generalJournalAccountEntry, ledgerEntryJournal, generalJournalEntry, ledgerEntry] =
+                    GeneralLedgerExtension::findRelated(interCompanyCreditGeneralJournalAccountEntryToCancel);
+
+                postingReference = cancelInterCompanyLedgerVoucher.findLedgerVoucherObject(cancelInterCompanyTransVoucher, cancelDate);
+
+                exchangeRateHelper = CurrencyExchangeHelper::newExchangeDate(
+                    Ledger::primaryLedger(CompanyInfo::findDataArea(generalJournalAccountEntry.company()).RecId),
+                    postingReference.parmAccountingDate());
+
+                exchangeRateHelper.parmExchangeRate1(generalJournalAccountEntry.getAccountingExchangeRate());
+                exchangeRateHelper.parmReportingExchangeRate1(generalJournalAccountEntry.getReportingExchangeRate());
+
+                postingTransaction = LedgerVoucherTransObject::newTransactionAmountDefault(
+                    postingReference,
+                    LedgerPostingType::InterCompany,
+                    generalJournalAccountEntry.LedgerDimension,
+                    generalJournalAccountEntry.TransactionCurrencyCode,
+                    -generalJournalAccountEntry.TransactionCurrencyAmount,
+                    exchangeRateHelper);
+
+                postingTransaction.parmSourceTableId(generalJournalAccountEntry.TableId);
+                postingTransaction.parmSourceRecId(generalJournalAccountEntry.RecId);
+                postingTransaction.parmQuantity(-generalJournalAccountEntry.Quantity);
+
+                postingTransaction.parmSkipDimensionValidation(true);
+
+                // Add transaction to LedgerVoucher to offset cash transaction
+                cancelInterCompanyLedgerVoucher.addTrans(postingTransaction);
+
+                
+            }
+        
+       
+            while (intercoDebitReversalMapEnum.moveNext())
+            {
+                interCompanyDebitGeneralJournalAccountEntryToCancel = intercoDebitReversalMapEnum.currentKey();
+
+                [generalJournalAccountEntry, ledgerEntryJournal, generalJournalEntry, ledgerEntry] =
+                    GeneralLedgerExtension::findRelated(interCompanyDebitGeneralJournalAccountEntryToCancel);
+
+                postingReference =
+                    cancelInterCompanyLedgerVoucher.findLedgerVoucherObject(cancelInterCompanyTransVoucher, cancelDate);
+
+                exchangeRateHelper = CurrencyExchangeHelper::newExchangeDate(
+                    Ledger::primaryLedger(CompanyInfo::findDataArea(generalJournalAccountEntry.company()).RecId),
+                    postingReference.parmAccountingDate());
+
+                exchangeRateHelper.parmExchangeRate1(generalJournalAccountEntry.getAccountingExchangeRate());
+                exchangeRateHelper.parmReportingExchangeRate1(generalJournalAccountEntry.getReportingExchangeRate());
+
+                postingTransaction = LedgerVoucherTransObject::newTransactionAmountDefault(
+                    postingReference,
+                    generalJournalAccountEntry.postingType,
+                    generalJournalAccountEntry.LedgerDimension,
+                    generalJournalAccountEntry.TransactionCurrencyCode,
+                    -generalJournalAccountEntry.TransactionCurrencyAmount,
+                    exchangeRateHelper);
+
+                postingTransaction.parmSourceTableId(generalJournalAccountEntry.TableId);
+                postingTransaction.parmSourceRecId(generalJournalAccountEntry.RecId);
+                postingTransaction.parmQuantity(-generalJournalAccountEntry.Quantity);
+
+                postingTransaction.parmSkipDimensionValidation(true);
+
+                cancelInterCompanyLedgerVoucher.addTrans(postingTransaction);
+
+                if (generalJournalAccountEntry.PostingType == LedgerPostingType::Bank)
+                {
+                    BankAccountTrans bankAccountTransToCancelInterco = this.findBankAccountTranByVoucherDateReference(  generalJournalEntry.SubledgerVoucher,
+                                                                                                generalJournalEntry.AccountingDate,
+                                                                                                generalJournalAccountEntry.PaymentReference);
+                    BankAccountTrans cancellingBankAccountTrans;
+                    BankDeposit depositToCancelLocal;
+                    CustVendPaymJournalFee custVendPaymJournalFee;
+
+                    BankPaymCancelType bankPaymCancelTypeInterco = BankPaymCancelType::construct(   custTransToCancel,
+                                                                                                    depositToCancel,
+                                                                                                    custVendPaymJournalFee,
+                                                                                                    bankAccountTransToCancelInterco,
+                                                                                                    cancelReasonRef,
+                                                                                                    cancelInterCompanyLedgerVoucher,
+                                                                                                    postingReference);
+                    //bankPaymCancelTypeInterco.createCancellingBankTrans();
+                    cancellingBankAccountTrans = bankPaymCancelTypeInterco.createCancellingBankTrans();
+
+                    ttsbegin;
+                    cancellingBankAccountTrans.BankTransType = bankAccountTransToCancelInterco.BankTransType;
+                    cancellingBankAccountTrans.update();
+                    ttscommit;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    ///    Creates the transactions that cancel the transactions that correspond to the deposit or customer
+    ///    transaction.
+    /// </summary>
+    protected void createCancellingTrans(AxxTYPaymModeJour _axxTYPaymModeJour)
+    {
+        #ISOCountryRegionCodes
+        boolean countryRegion_RU = SysCountryRegionCode::isLegalEntityInCountryRegion([#isoRU]);
+        GeneralJournalAccountEntry generalJournalAccountEntry;
+        CustVendPaymJournalFee custVendPaymJournalFee;
+
+        // Create LedgerVoucherGroup
+        if ( !cancelLedgerVoucherGroup)
+        {
+            cancelLedgerVoucherGroup = LedgerVoucherGroup::construct();
+
+            // Create LedgerVoucher & LedgerVoucherObject for deposit/customer transaction company
+            this.createCancelLedgerVoucher();
+        }
+        
+
+        // determine exchange rates to use for conversion
+        if (custTransToCancel)
+        {
+            // if reversing a customer transaction use exchange rate from customer record
+            exchRate            = custTransToCancel.ExchRate;
+            exchRateSecond      = custTransToCancel.ExchRateSecond;
+            reportingExchRate   = custTransToCancel.ReportingCurrencyCrossRate;
+            reportingCurrencyExchRate           = custTransToCancel.ReportingCurrencyExchRate;
+            reportingCurrencyExchRateSecondary  = custTransToCancel.ReportingCurrencyExchRateSecondary;
+            triangulation       = custTransToCancel.euroTriangulation;
+        }
+        else if (bankAccountTransToCancel)
+        {
+            // no cust trans but is bank trans, get exchange rate from ledger trans with posting or bank
+            generalJournalAccountEntry = GeneralJournalAccountEntry::find(cashGeneralJournalAccountEntryToCancel);
+
+            exchRate = generalJournalAccountEntry.getAccountingExchangeRate();
+            exchRateSecond = 0;
+            reportingCurrencyExchRate   = generalJournalAccountEntry.getReportingExchangeRate();
+            reportingExchRate           = reportingCurrencyExchRate;
+            reportingCurrencyExchRateSecondary = 0;
+            triangulation = NoYes::No;
+        }
+        else
+        {
+            // get exchange rate from offsetLedgerTransToCancel
+            generalJournalAccountEntry = GeneralJournalAccountEntry::find(offsetGeneralJournalAccountEntryToCancel);
+
+            exchRate = generalJournalAccountEntry.getAccountingExchangeRate();
+            exchRateSecond = 0;
+            reportingCurrencyExchRate   = generalJournalAccountEntry.getReportingExchangeRate();
+            reportingExchRate           = reportingCurrencyExchRate;
+            reportingCurrencyExchRateSecondary = 0;
+            triangulation = NoYes::No;
+        }
+
+
+        bankPaymCancelType = BankPaymCancelType::construct( custTransToCancel,
+                                                            depositToCancel,
+                                                            custVendPaymJournalFee,
+                                                            bankAccountTransToCancel,
+                                                            cancelReasonRef,
+                                                            cancelLedgerVoucher,
+                                                            cancelLedgerVoucherObject);
+
+        // Create cancelling bank account transaction, if needed
+        if (bankAccountTransToCancel)
+        {
+            this.createCancellingBankAccountTrans();
+
+            // Create cancelling cash transaction as cancelling does not use BankVoucher
+            if ( bankPaymCancelType is bankPaymCancelType_CustTrans) 
+            {
+                bankPaymCancelType_CustTrans  bankPaymCancelType_CustTrans = bankPaymCancelType;
+                bankPaymCancelType_CustTrans.axxPaymModeExchRate(_axxTYPaymModeJour.ExchRate); // Treasury paym mode ExchRate
+                //ExchRate relate to ReportingCurrencyExchRate from LedgerJournaTrans
+                ExchRate    reportingExchangeRate   = LedgerJournalTrans::findRecId( AxxTYPaymModeTrans::find( _axxTYPaymModeJour.TransId).JournalTransRefRecId, false).ReportingCurrencyExchRate;
+                bankPaymCancelType_CustTrans.axxPaymModeReportingExchangeRate( reportingExchangeRate);
+            }
+            this.createCancellingCashLedgerTrans();
+        }
+        else
+        {
+            // Otherwise create cancelling offset ledger transaction
+            this.createCancellingOffsetLedgerTrans();
+        }
+
+        // If deposit was intercompany, create LedgerVoucher for intercompany transactions
+        if (isPaymentInterCompany)
+        {
+            this.createCancelInterCompanyLedgerVoucher();
+        }
+
+        // If deposit was intercompany, create cancelling IC ledger transactions for both companies
+        if (isPaymentInterCompany)
+        {
+            this.createCancellingInterCompanyTrans();
+        }
+    }
+
+    /// <summary>
+    ///    Returns a class that contains the methods that are described by the <c>RunBaseDialogable</c>
+    ///    interface.
+    /// </summary>
+    /// <returns>
+    ///    A class that contains the methods that are described by the <c>RunBaseDialogable</c> interface.
+    /// </returns>
+    /// <remarks>
+    ///    A dialog can be either built by using the <c>Dialog</c> class or by using a class that is created
+    ///    in the Application Object Tree (AOT).
+    /// </remarks>
+    public Object dialog()
+    {
+        DialogRunbase dialog = Dialog::newFormnameRunbase(formStr(AxxBankPaymCancel),this);
+
+        dialog.caption("@SYS24593");
+        dialog = this.dialogInternal(dialog);
+
+        return dialog;
+    }
+
+    /// <summary>
+    /// Checks if Cash Register functionality is enabled for current Cancel payment.
+    /// </summary>
+    /// <returns>True if functionality is enabled, otherwise - false.</returns>
+    public boolean enableCashRegister_W()
+    {
+        boolean enableCashRegister = false;
+
+        if(CashRegisterPaymMode_W::existsPaymMode(custTransToCancel.PaymMode))
+        {
+            CashRegisterFiscalTrans_W cashRegisterFiscalTrans = CashRegisterFiscalTrans_W::findCustTrans(this.parmCustTrans());
+        
+            if (cashRegisterFiscalTrans.RecId)
+            {
+                // Cash transaction has been already selected.
+                ClassId cashRegisterProcessingClassId = CashRegister_W::find(cashRegisterFiscalTrans.CashRegister).ProcessingClassId;
+                enableCashRegister = CashRegisterProcessingBase::isEnabled(cashRegisterProcessingClassId);
+            }
+            else
+            {
+                enableCashRegister = CashRegisterProcessingBase::isEnabledForCurrentUser();
+            }
+        }
+
+        return enableCashRegister;
+    }
+
+    /// <summary>
+    ///    Gets the transaction text for the canceling transactions.
+    /// </summary>
+    protected void getCancelTransTxt()
+    {
+        // Get the deposit company transaction txt from the deposit slip if present, otherwise from the customer transaction
+        cancelTransTxt = strFmt('%1: %2, %3', "@SYS1068", depositToCancel.RecId != 0 ? depositToCancel.Voucher : custTransToCancel.Voucher, reasonComment);
+
+        // Get the intercompany transaction txt from the customer transaction
+        cancelInterCompanyTransTxt = strFmt('%1: %2, %3', "@SYS1068", custTransToCancel.Voucher, reasonComment);
+    }
+
+    /// <summary>
+    ///    Finds the general journal transaction that corresponds to the cash account posting for the deposit
+    ///    or bank transaction.
+    /// </summary>
+    protected void getCashGeneralJournal()
+    {
+        BankPaymCancelLedgerAcctType bankPaymCancelLedgerAcctType;
+        boolean taxWithholdParametersMarked = TaxWithholdParameters_IN::checkTaxParameters();
+        CustTrans_W custTransToCancel_W;
+
+        // If there is any withholding tax transaction then execute this code....
+        if (SysCountryRegionCode::isLegalEntityInCountryRegion([#isoIN]))
+        {
+            custTransToCancel_W = custTransToCancel.custTrans_W();
+        }
+        if (taxWithholdParametersMarked && (custTransToCancel_W.tdsAmount_IN || custTransToCancel_W.tcsAmount_IN))
+        {
+            bankPaymCancelLedgerAcctType = BankPaymCancelLedgerAcctType::construct(bankAccountTransToCancel,
+                bankAccountTransToCancel);
+        }
+        else
+        {
+            // There can be multiple cash ledger transactions if a payment journal posted multiple lines to the same bank account
+
+            // Using a deposit slip causes multiple BankAccountTrans records to be consolidated for 1 per journal per deposit
+            // slip per bank account but there is still a Bank ledger transaction for each line.
+
+            // Use the amount from the BankDeposit if it exists, otherwise use the amount from the CustTrans
+            //  In multi-company scenarios there will always be a BankDeposit.
+            if (depositToCancel)
+            {
+                bankPaymCancelLedgerAcctType = BankPaymCancelLedgerAcctType::construct(depositToCancel,
+                    bankAccountTransToCancel);
+            }
+            else
+            {
+                // There is no BankDeposit; process originated from a customer transaction to cancel.
+                // Use it to find the cash ledger transaction
+                bankPaymCancelLedgerAcctType = BankPaymCancelLedgerAcctType::construct(custTransToCancel,
+                    bankAccountTransToCancel);
+            }
+        }
+
+        if ( bankPaymCancelLedgerAcctType is bankPaymCancelLedgerAcctType_CustTrans)
+        {
+            bankPaymCancelLedgerAcctType_CustTrans bankPaymCancelLedgerAcctType_CustTrans = bankPaymCancelLedgerAcctType;
+
+            cashGeneralJournalAccountEntryToCancel = bankPaymCancelLedgerAcctType_CustTrans.axxRetrieveCashGeneralJournalAccount();
+        }
+        else
+        {
+            cashGeneralJournalAccountEntryToCancel = bankPaymCancelLedgerAcctType.retrieveCashGeneralJournalAccount();
+        }
+    }
+
+    /// <summary>
+    ///    Finds the customer of the deposit or transaction being canceled.
+    /// </summary>
+    protected void getCustTable()
+    {
+        //if (isPaymentInterCompany)
+        //{
+        //    custTable = CustTable::findByCompany(depositToCancel.RefCompany, depositToCancel.CustAccount);
+        //}
+        //else
+        //{
+            custTable = CustTable::findByCompany(custTransToCancel.company(), custTransToCancel.AccountNum);
+        //}
+    }
+
+    /// <summary>
+    ///    Finds the customer transaction to cancel.
+    /// </summary>
+    protected void getCustTransToCancel()
+    {
+        container refCompany;
+
+        if (!custTransToCancel)
+        {
+            // The CustTrans wasn't passed in when the class was initialized, find it.
+            //if (depositToCancel)
+            //{
+            //    if (isPaymentInterCompany)
+            //    {
+            //        refCompany += [depositToCancel.RefCompany];
+            //    }
+            //    else
+            //    {
+            //        refCompany += [depositToCancel.company()];
+            //    }
+
+            //    // There is a deposit slip, use it to get the CustTrans
+            //    select firstonly crossCompany:refCompany custTransToCancel
+            //        where custTransToCancel.RecId == depositToCancel.RefRecId;
+            //}
+            //else
+            //{
+                // If there isn't a deposit, the transaction can't be found if it is intercompany
+                // Search for the customer transaction based on the bank offset transaction
+                if (bankAccountTransToCancel)
+                {
+                    select firstonly custTransToCancel
+                        where custTransToCancel.Voucher == bankAccountTransToCancel.Voucher &&
+                            custTransToCancel.TransDate == bankAccountTransToCancel.TransDate &&
+                            custTransToCancel.PaymReference == bankAccountTransToCancel.PaymReference;
+                }
+           // }
+        }
+    }
+
+    /// <summary>
+    ///    Finds the general journal transactions for the intercompany account postings for the deposit.
+    /// </summary>
+    protected void getInterCompanyGeneralJournalToCancel()
+    {
+        GeneralJournalAccountEntry generalJournalAccountEntry;
+        GeneralJournalEntry generalJournalEntry;
+        SubledgerVoucherGeneralJournalEntry subledgerVoucherGeneralJournalEntry;
+        container refCompany;
+
+        if (isPaymentInterCompany)
+        {
+            AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+
+            AxxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+
+            intercompanyCreditReversalMap = new  Map(Types::Int64,Types::Int64);
+            intercompanyDebitReversalMap = new  Map(Types::Int64,Types::Int64);
+
+            select firstonly RecId from subledgerVoucherGeneralJournalEntry
+                where subledgerVoucherGeneralJournalEntry.Voucher == axxDocPaymReceiptJour.foreignVoucher
+                    && subledgerVoucherGeneralJournalEntry.AccountingDate == axxDocPaymReceiptJour.TransDate
+                    && subledgerVoucherGeneralJournalEntry.VoucherDataAreaId == axxDocPaymReceiptJour.ForeignCompany
+            join RecId from generalJournalEntry
+                where generalJournalEntry.RecId == subledgerVoucherGeneralJournalEntry.GeneralJournalEntry
+                    //&& generalJournalEntry.Ledger == Ledger::current()
+            && generalJournalEntry.Ledger == Ledger::primaryLedger(CompanyInfo::findDataArea(axxDocPaymReceiptJour.ForeignCompany).RecId)
+            join RecId from generalJournalAccountEntry
+                where generalJournalEntry.RecId == generalJournalAccountEntry.GeneralJournalEntry
+                && generalJournalAccountEntry.IsCredit == NoYes::Yes
+                    && generalJournalAccountEntry.PostingType == LedgerPostingType::InterCompany;
+
+            intercompanyCreditReversalMap.insert(generalJournalAccountEntry.RecId, generalJournalAccountEntry.RecId);
+
+            //refCompany += [depositToCancel.RefCompany];
+
+            while select  crossCompany RecId from subledgerVoucherGeneralJournalEntry
+                where subledgerVoucherGeneralJournalEntry.Voucher == axxDocPaymReceiptJour.ForeignVoucher
+                    && subledgerVoucherGeneralJournalEntry.AccountingDate == axxDocPaymReceiptJour.TransDate
+                    && subledgerVoucherGeneralJournalEntry.VoucherDataAreaId == axxDocPaymReceiptJour.ForeignCompany
+            join RecId from generalJournalEntry
+                where generalJournalEntry.RecId == subledgerVoucherGeneralJournalEntry.GeneralJournalEntry
+                    && generalJournalEntry.Ledger == Ledger::primaryLedger(CompanyInfo::findDataArea(axxDocPaymReceiptJour.ForeignCompany).RecId)
+            join RecId from generalJournalAccountEntry
+                where generalJournalEntry.RecId == generalJournalAccountEntry.GeneralJournalEntry
+                && generalJournalAccountEntry.IsCredit == NoYes::No
+                   // && generalJournalAccountEntry.PostingType == LedgerPostingType::InterCompany;
+
+                   intercompanyDebitReversalMap.insert(generalJournalAccountEntry.RecId,generalJournalAccountEntry.RecId);
+        }
+        else
+        {
+            interCompanyDebitGeneralJournalAccountEntryToCancel = 0;
+            interCompanyCreditGeneralJournalAccountEntryToCancel = 0;
+        }
+    }
+
+    /// <summary>
+    ///    Sets class values to what is stored in the <c>SysLastValues</c> table.
+    /// </summary>
+    /// <remarks>
+    ///    This method does not call the <c>super</c> method so that values are not retrieved when a new
+    ///    <c>BankPaymCancel</c> instance is created.
+    /// </remarks>
+    public void getLast()
+    {
+        return;
+    }
+
+    /// <summary>
+    ///    Finds the general journal transaction that offsets the bank transaction.
+    /// </summary>
+    protected void getOffsetToBankGeneralJournalToCancel()
+    {
+        BankPaymCancelLedgerAcctType bankPaymCancelLedgerAcctType;
+
+        bankPaymCancelLedgerAcctType = BankPaymCancelLedgerAcctType::construct(depositToCancel,
+            bankAccountTransToCancel);
+
+        offsetGeneralJournalAccountEntryToCancel = bankPaymCancelLedgerAcctType.retrieveOffsetToCancelGeneralJournal();
+    }
+
+    /// <summary>
+    ///    Finds the general journal transaction that offsets the customer transaction.
+    /// </summary>
+    protected void getOffsetToCustGeneralJournalToCancel( PaymReference _paymReferenceToCancel = "")
+    {
+        BankPaymCancelLedgerAcctType bankPaymCancelLedgerAcctType;
+        BankPaymCancelLedgerAcctType_CustTrans bankPaymCancelLedgerAcctType_CustTrans;
+
+        bankPaymCancelLedgerAcctType = BankPaymCancelLedgerAcctType::construct(custTransToCancel,
+            bankAccountTransToCancel);
+        if ( bankPaymCancelLedgerAcctType is BankPaymCancelLedgerAcctType_CustTrans)
+        {
+            bankPaymCancelLedgerAcctType_CustTrans = bankPaymCancelLedgerAcctType;
+            offsetGeneralJournalAccountEntryToCancel = bankPaymCancelLedgerAcctType_CustTrans.axxRetrieveOffsetToCancelGeneralJournal(_paymReferenceToCancel);//retrieveOffsetToCancelGeneralJournal();
+            isPaymentInterCompany = bankPaymCancelLedgerAcctType_CustTrans.isIntercompany;
+        }
+        else
+        {
+            offsetGeneralJournalAccountEntryToCancel = bankPaymCancelLedgerAcctType.retrieveOffsetToCancelGeneralJournal();
+        }
+    }
+
+    /// <summary>
+    ///    Finds the transactions to cancel that corresponds to the deposit or customer transaction.
+    /// </summary>
+    protected void getTransToCancel(PaymReference _paymReferenceToCancel = "")
+    {
+        if (depositToCancel)
+        {
+            // Set editability on BankDeposit - found when instantiated
+            depositToCancel.selectForUpdate(true);
+
+            if (depositToCancel.RefCompany != '' && depositToCancel.company() != depositToCancel.RefCompany)
+            {
+                isPaymentInterCompany = true;
+            }
+            else
+            {
+                isPaymentInterCompany = false;
+            }
+        }
+
+        // Get CustTrans
+        this.getCustTransToCancel();
+
+        if (bankAccountTransToCancel)
+        {
+            // Set editability on BankAccountTrans - found when instantiated
+            bankAccountTransToCancel.selectForUpdate(true);
+
+            // Get cash general journal - only with bank transaction
+            this.getCashGeneralJournal();
+
+            if (!custTransToCancel)
+            {
+                // If there is no CustTrans, the offset to the BankAccountTrans is Ledger
+                this.getOffsetToBankGeneralJournalToCancel();
+            }
+        }
+        else
+        {
+            // If there is no BankAccountTrans, the offset to the CustTrans is Ledger
+            this.getOffsetToCustGeneralJournalToCancel(_paymReferenceToCancel);
+        }
+
+        // Get intercompany general journal
+        this.getInterCompanyGeneralJournalToCancel();
+    }
+
+    /// <summary>
+    ///    Gets the number sequences and voucher numbers that will be used for posting the transactions that
+    ///    cancel the transaction that correspond to the deposit or customer transaction.
+    /// </summary>
+    protected void getVouchersForCancellingTrans()
+    {
+        LedgerInterCompany      interCompanySetup;
+        AxxLedgerInterCompany   axxLedgerIntercompanySetup;
+
+        LedgerJournalName interCompanyJournalSetup;
+
+        // Get voucher for cancelling deposit company transactions
+        if ( !paymentCancelNumberSeqRef && !paymentCancelVoucherSequence) // axx
+        {
+            paymentCancelNumberSeqRef = CustParameters::numRefCustCloseVoucher();
+            paymentCancelVoucherSequence = NumberSeq::newGetVoucher(paymentCancelNumberSeqRef);
+
+            cancelTransVoucher = paymentCancelVoucherSequence.voucher();
+        }
+
+        // Get voucher for cancelling intercompany transactions, if needed
+        if (isPaymentInterCompany)
+        {
+            AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+
+            axxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+
+            changecompany(axxDocPaymReceiptJour.ForeignCompany)
+            {
+                
+                // Get the LedgerIntercompany & intercompany journal records from the ref company for the deposit company
+                //interCompanySetup = LedgerInterCompany::findCompanyPair(depositToCancel.RefCompany, depositToCancel.company());
+                //interCompanySetup = LedgerInterCompany::findCompanyPair(axxDocPaymReceiptJour.ForeignCompany, axxDocPaymReceiptJour.DataAreaId);
+                axxLedgerIntercompanySetup = AxxLedgerInterCompany::find(axxDocPaymReceiptJour.DataAreaId, axxDocPaymReceiptJour.ForeignCompany,LedgerJournalType::CustPayment);
+                interCompanyJournalSetup = LedgerJournalName::find(axxLedgerIntercompanySetup.JournalName);
+
+                // Get voucher number for cancelling ref company transactions
+                interCompanyCancelNumberSeqCode = NumberSequenceTable::find(interCompanyJournalSetup.NumberSequenceTable).NumberSequence;
+                interCompanyCancelVoucherSequence = NumberSeq::newGetVoucherFromCode(interCompanyCancelNumberSeqCode);
+
+                cancelInterCompanyTransVoucher = interCompanyCancelVoucherSequence.voucher();
+                
+            }
+        }
+    }
+
+    /// <summary>
+    /// Sets up fields devoted to Cash Register functionality based on input
+    /// <c>CashRegisterFiscalTrans_W</c> objects.
+    /// </summary>
+    /// <param name = "_cashRegisterFiscalTrans">Current <c>CashRegisterFiscalTrans_W</c>.</param>
+    public void initFromCashRegisterFiscalTrans_W(CashRegisterFiscalTrans_W _cashRegisterFiscalTrans)
+    {
+        if(_cashRegisterFiscalTrans)
+        {
+            locationRecId = CashRegisterTerminal_W::find(_cashRegisterFiscalTrans.Terminal).Location;
+            terminalRecId = _cashRegisterFiscalTrans.Terminal;
+            operatorRecId = _cashRegisterFiscalTrans.Operator;
+        }
+        else
+        {
+            CashRegisterOperator_W currentOperator = CashRegisterOperator_W::currentOperator();
+            if (currentOperator)
+            {
+                locationRecId = currentOperator.Location;
+                terminalRecId = currentOperator.Terminal;
+                operatorRecId = currentOperator.RecId;
+            }
+        }
+    }
+
+    /// <summary>
+    ///    Sets fields on the class that are presented to the user on the <c>BankPaymCancel</c> form.
+    /// </summary>
+    /// <param name="_transDate">
+    ///    The date of the payment reversal.
+    /// </param>
+    /// <param name="_reason">
+    ///    A <c>ReasonCode</c> for why the deposit slip payment was canceled.
+    /// </param>
+    /// <param name="_reasonComment">
+    ///    A description of why the deposit slip payment was canceled.
+    /// </param>
+    /// <param name="_journalName">
+    ///    A name of a journal.
+    /// </param>
+    /// <remarks>
+    ///    The <c>BankPaymCancel</c> form calls this method to tell the class what the user has entered on the
+    ///    form.
+    /// </remarks>
+    [SysObsolete('This method has been deprecated. Please directly utilize the parm methods present on the object moving forward.', false)]
+    public void initParms(TransDate _transDate,
+        ReasonCode _reason,
+        ReasonComment _reasonComment,
+        LedgerJournalNameId _journalName)
+    {
+        this.parmTransDate(_transDate);
+        this.parmReason(_reason);
+        this.parmReasonComment(_reasonComment);
+        this.parmJournalName(_journalName);
+    }
+
+    /// <summary>
+    /// Reads the table buffer.
+    /// </summary>
+    /// <param name="_custTrans">
+    /// The table buffer used to find the record.
+    /// </param>
+    /// <returns>
+    /// returns the boolean value.
+    /// </returns>
+    public boolean isSettlementProcessRun_IN(CustTrans  _custTrans)
+    {
+        TaxWithholdSettleTrans_IN   taxSettleTrans;
+
+        select taxSettleTrans
+            where taxSettleTrans.OrigVoucher    == _custTrans.Voucher
+               && taxSettleTrans.TransDate      == _custTrans.TransDate;
+
+        if (taxSettleTrans)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public container pack()
+    {
+        return [currentVersionCust, accountID, depositNum, cancelDate, reason, reasonComment,
+            journalName,isPortfolioTransaction,isPortfolioIntercompanyTransaction];
+    }
+
+    /// <summary>
+    /// Reverses settlements corresponding to transactions paid by the deposit or customer transaction.
+    /// </summary>
+    protected void reverseSettlement()
+    {
+        CustSettlement reverseCustSettlement;
+        SpecTransManager specTransManager;
+        CompanyId refCompany;
+
+        Debug::assert(custTable.RecId);
+
+        //if (isPaymentInterCompany)
+        //{
+        //    refCompany = depositToCancel.RefCompany;
+        //}
+        //else
+        //{
+            refCompany = custTransToCancel.company();
+        //}
+
+        changecompany(refCompany)
+        {
+            // Create SpecTransManager
+            specTransManager = SpecTransManager::construct(custTable);
+
+            this.markSettlementsForReversal(specTransManager);
+          
+            // Create SpecTransManager
+            specTransManager = SpecTransManager::construct(custTable);
+
+            this.markSettlementsForReversal(specTransManager);
+
+            if (specTransManager.getSpecTransCount() > 0)
+            {
+               
+                // Reverse settlements
+                custTrans::reverseTransact(custTable,
+                                        isPaymentInterCompany ? cancelInterCompanyLedgerVoucher : cancelLedgerVoucher,
+                                        SettleDatePrinc::SelectDate,
+                                        this.parmTransDate(),
+                                        false,
+                                        '');
+                
+                // Clean up SpecTrans records for reversal
+                specTransManager.deleteAll();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Mark settlements for reversal.
+    /// </summary>
+    /// <param name = "_specTransManager">Used to interact with <c>SpecTrans</c> records.</param>
+    protected void markSettlementsForReversal(SpecTransManager _specTransManager)
+    {
+        CustSettlement reverseCustSettlement;
+
+        while select reverseCustSettlement
+            where reverseCustSettlement.TransCompany == custTransToCancel.DataAreaId
+                && reverseCustSettlement.TransRecId == custTransToCancel.RecId
+                && reverseCustSettlement.CanBeReversed == NoYes::Yes
+        {
+            this.markSettlementForReversal(_specTransManager, reverseCustSettlement);
+        }
+    }
+
+    /// <summary>
+    /// Mark a single settlement for reversal.
+    /// </summary>
+    /// <param name = "_specTransManager">Used to interact with <c>SpecTrans</c> records.</param>
+    /// <param name = "_reverseCustSettlement">The <c>CustSettlement</c> that will be reversed.</param>
+    protected void markSettlementForReversal(SpecTransManager _specTransManager, CustSettlement _reverseCustSettlement)
+    {
+        _reverseCustSettlement.CustVendSettlement::markThisAndRelatedOffsets(_specTransManager, custTransToCancel.CurrencyCode);
+    }
+
+    /// <summary>
+    ///    Reverses taxes corresponding to a canceled transaction.
+    /// </summary>
+    protected void reverseTaxes()
+    {
+        GeneralJournalAccountEntry generalJournalAccountEntry;
+        SubledgerVoucherGeneralJournalEntry subledgerVoucherGeneralJournalEntry;
+        LedgerEntry ledgerEntry;
+        LedgerEntryJournal ledgerEntryJournal;
+        GeneralJournalEntry generalJournalEntry;
+        TaxReverseTax reverseTax;
+        LedgerPostingController controller;
+
+        if (!custTransToCancel || custTransToCancel.Prepayment == NoYes::No)
+        {
+            reverseTax = new TaxReverseTax(
+                            isPaymentInterCompany ? cancelInterCompanyTransVoucher : cancelTransVoucher,
+                            cancelDate,
+                            reasonComment);
+
+            reverseTax.setExchRates(custTransToCancel.CurrencyCode, exchRate, exchRateSecond, Currency::noYes2UnknownNoYes(triangulation), cancelDate);
+
+            // If customer transaction with ledger offset, there may be taxes to reverse - use the ledger offset
+            if (custTransToCancel && offsetGeneralJournalAccountEntryToCancel)
+            {
+                [ generalJournalAccountEntry, ledgerEntryJournal, generalJournalEntry, ledgerEntry] =
+                    GeneralLedgerExtension::findRelated(offsetGeneralJournalAccountEntryToCancel);
+            }
+
+            // If ledger transaction with bank offset, there may be taxes to reverse - use the bank offset
+            if (bankAccountTransToCancel && offsetGeneralJournalAccountEntryToCancel)
+            {
+                [ generalJournalAccountEntry, ledgerEntryJournal, generalJournalEntry, ledgerEntry] =
+                    GeneralLedgerExtension::findRelated(cashGeneralJournalAccountEntryToCancel);
+            }
+
+            changecompany(generalJournalAccountEntry.company())
+            {
+                if (isPaymentInterCompany)
+                {
+                    controller = LedgerPostingController::newForLedgerPostingJournal(cancelInterCompanyLedgerVoucher);
+                }
+                else
+                {
+                    controller = LedgerPostingController::newForLedgerPostingJournal(cancelLedgerVoucher);
+                }
+
+                while select Voucher, AccountingDate from subledgerVoucherGeneralJournalEntry
+                    where subledgerVoucherGeneralJournalEntry.GeneralJournalEntry == generalJournalEntry.RecId
+                {
+                    reverseTax.calcAndPost(controller, subledgerVoucherGeneralJournalEntry.Voucher, subledgerVoucherGeneralJournalEntry.AccountingDate);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    ///    Contains the code that does the actual job of the class.
+    /// </summary>
+    public void run()
+    {
+        
+        if (journalName != "")
+        {
+            // The process will occur through a bank deposit cancellation journal.
+            //BankDepositCreateCancelJour bankDepositCreateCancelJour = BankDepositCreateCancelJour::newBankDepositCreateCancelJour(this);
+            //bankDepositCreateCancelJour.createDepositCancelJournal();
+        }
+        else
+        {
+            AxxTYPaymModeSettlement axxTYPaymModeSettlement; 
+            LedgerJournalTrans      paymentLedgerJournalTrans; 
+            AxxTYPaymModeJour       axxTYPatmModeJour;
+            AxxDocPaymReceiptJour   axxDocPaymReceiptJour;
+
+            if ( !custTransToCancel || !this.canBeReversed())
+            {
+                return;
+            }
+
+            ttsbegin;
+
+            if ( this.isPortfolioTransaction)
+            {
+                while select axxTYPatmModeJour
+                    join axxTYPaymModeSettlement 
+                    join paymentLedgerJournalTrans
+                    where   paymentLedgerJournalTrans.CustTransId == custTransToCancel.RecId
+                        &&  axxTYPaymModeSettlement.JournalTransRefRecId == paymentLedgerJournalTrans.recid
+                        &&  axxTYPatmModeJour.RecId == axxTYPaymModeSettlement.PaymModeJourRefRecId
+                        &&  axxTYPatmModeJour.canBeReversed // 1853 
+                {
+                    // Get The bankAccount Trans using Payment Reference 
+                    this.parmBankAccountTransToCancel(this.findBankAccountTransByCustTrans(this.parmCustTrans(),
+                                                      paymentLedgerJournalTrans.PaymReference + axxTYPatmModeJour.TransId));
+
+                    this.parmAccountId(this.parmBankAccountTransToCancel().AccountId);
+                    this.parmDepositNum(this.parmBankAccountTransToCancel().DepositNum);
+
+                    // Get records to be cancelled
+                    this.getTransToCancel(paymentLedgerJournalTrans.PaymReference+axxTYPatmModeJour.TransId);
+
+                    // Validate records to be cancelled
+                    if (this.validateToCancelPayment())
+                    {
+                        this.cancelPayment(axxTYPatmModeJour);
+                    }
+                    else
+                    {
+                        throw error("@SYS21628");
+                    }
+                }
+            }
+            else
+            {
+                this.parmBankAccountTransToCancel(this.findBankAccountTransByCustTrans(this.parmCustTrans(),
+                                                                                       LedgerJournalTrans::findJournalForVoucher(
+                                                                                                                this.parmCustTrans().Voucher,
+                                                                                                                this.parmCustTrans().TransDate).PaymReference));
+
+                this.parmAccountId(this.parmBankAccountTransToCancel().AccountId);
+                this.parmDepositNum(this.parmBankAccountTransToCancel().DepositNum);
+
+                // Get records to be cancelled
+                this.getTransToCancel(LedgerJournalTrans::findJournalForVoucher(this.parmCustTrans().Voucher,
+                                                                                this.parmCustTrans().TransDate).PaymReference);
+
+                // Validate records to be cancelled
+                if (this.validateToCancelPayment())
+                {
+                    this.cancelPayment(axxTYPatmModeJour);
+                }
+                else
+                {
+                    throw error("@SYS21628");
+                }
+
+            }
+
+            // Create & post cancelling customer transaction - ledger transaction will be included
+            if (custTransToCancel )
+            {
+                this.createCancellingCustTrans();
+            }
+            else
+            {
+                // Otherwise create cancelling ledger transaction
+                this.createCancellingOffsetLedgerTrans();
+            }
+
+            // Update related records
+            this.updateRelatedRecords();
+
+            // Finalize cancellation - post cancelling transactions
+            this.postCancellingTrans();
+
+            TransactionLog::create(TransactionLogType::PaymReversal, "@SYS82247");
+
+            // create audit trail records for other companies.
+            cancelLedgerVoucherGroup.createTransactionLog(TransactionLogType::PaymReversal, "@SYS82247");
+
+            // Update collections status for the cancelled payment.
+            this.updateCollectionsStatusAutomation();
+            ttscommit;
+
+            if (cancellingCustTrans)
+            {
+                CashRegisterProcessingBase::sendFromCancellingCustTrans(cancellingCustTrans);
+            }
+    
+            // Update Treasury Payment Modes as canceled
+ 
+            //axxTYPatmModeJour.skipDataMethods(true);
+            if ( isPortfolioIntercompanyTransaction)
+            {
+                axxDocPaymReceiptJour = AxxDocPaymReceiptJour::find( custTransToCancel.AxxDocPaymCollectorReceiptId);
+                Voucher  foreignVoucher = axxDocPaymReceiptJour.ForeignVoucher;
+                changecompany(axxDocPaymReceiptJour.ForeignCompany)
+                {
+                    LedgerJournalTrans paymentLedgerJournalTransToUpd;
+                    AxxTYPaymModeSettlement axxTYPaymModeSettlementToUpd;
+                    AxxTYPaymModeJour axxTYPatmModeJourToUpd;
+
+                    axxTYPatmModeJourToUpd.skipDataMethods(true);
+			   
+                    update_recordset axxTYPatmModeJourToUpd
+                        setting Status = AxxTYPaymModeStatus::Canceled
+                        join axxTYPaymModeSettlementToUpd
+                        join paymentLedgerJournalTransToUpd
+                        where   paymentLedgerJournalTransToUpd.voucher == foreignVoucher
+                        &&  paymentLedgerJournalTransToUpd.accountType == LedgerJournalACType::Cust
+                            &&  axxTYPaymModeSettlementToUpd.JournalTransRefRecId == paymentLedgerJournalTransToUpd.recid
+                            &&  axxTYPatmModeJourToUpd.RecId == axxTYPaymModeSettlementToUpd.PaymModeJourRefRecId;
+                }
+            }
+            else
+            {
+                axxTYPatmModeJour.skipDataMethods(true);
+
+                update_recordset axxTYPatmModeJour
+                    setting Status = AxxTYPaymModeStatus::Canceled
+                    join axxTYPaymModeSettlement
+                    join paymentLedgerJournalTrans
+                    where   paymentLedgerJournalTrans.CustTransId == custTransToCancel.RecId
+                        &&  axxTYPaymModeSettlement.JournalTransRefRecId == paymentLedgerJournalTrans.recid
+                        &&  axxTYPatmModeJour.RecId == axxTYPaymModeSettlement.PaymModeJourRefRecId;
+            }
+
+            // Update receipt status as canceled
+            axxDocPaymReceiptJour.skipDataMethods(true);
+
+            Update_recordset axxDocPaymReceiptJour
+                    setting DocPaymStatus = AxxDocPaymStatus::Canceled
+                    join paymentLedgerJournalTrans
+                    where   paymentLedgerJournalTrans.CustTransId == custTransToCancel.RecId
+                        && axxDocPaymReceiptJour.DocPaymJournalTransRecId == paymentLedgerJournalTrans.RecId;
+            // Add message to the infolog
+            info("@SYS26915");
+            
+
+        }
+    }
+
+    /// <summary>
+    ///    Settles the customer transaction that corresponds to the deposit or the customer transaction that
+    ///    canceled the deposit.
+    /// </summary>
+    /// <exception cref="M:Exception::Error">
+    ///    The open transactions for the customer transactions were not found.
+    /// </exception>
+    protected void settleCancellingCustTrans()
+    {
+        SpecTransManager specTransManager;
+        container refCompany;
+        CustTransOpen custTransOpenToSettle;
+
+        Debug::assert(custTable.RecId != 0);
+
+        refCompany += [custTransToCancel.company()];
+
+        specTransManager = SpecTransManager::construct(custTable);
+
+        // Get open record for cancelled payment & mark for settlement
+        while select crossCompany:refCompany custTransOpenToSettle
+            where custTransOpenToSettle.RefRecId == custTransToCancel.RecId
+        {
+            specTransManager.insert(
+                custTransOpenToSettle.company(),
+                custTransOpenToSettle.TableId,
+                custTransOpenToSettle.RecId,
+                custTransOpenToSettle.AmountCur,
+                custTransToCancel.CurrencyCode);
+        }
+
+        // Get open record for cancelling transaction & mark for settlement
+        while select crossCompany:refCompany custTransOpenToSettle
+            where custTransOpenToSettle.RefRecId == cancellingCustTrans.RecId
+        {
+            specTransManager.insert(
+                custTransOpenToSettle.company(),
+                custTransOpenToSettle.TableId,
+                custTransOpenToSettle.RecId,
+                custTransOpenToSettle.AmountCur,
+                cancellingCustTrans.CurrencyCode);
+        }
+
+        if (specTransManager.getSpecTransCount() == 0)
+        {
+            throw error("@SYS25612");
+        }
+
+        // Settle transactions & close cancelling settlements
+        changecompany(custTransToCancel.company())
+        {
+            CustTrans::settleTransact(custTable,
+                isPaymentInterCompany ? cancelInterCompanyLedgerVoucher : cancelLedgerVoucher);
+
+            this.closeCancellingSettlements();
+        }
+    }
+
+    /// <summary>
+    /// Removes the bridge posting record
+    /// </summary>
+    protected void updateBridgePosting()
+    {
+        LedgerTransFurtherPosting   ledgerTransFurtherPosting;
+        LedgerEntry                 ledgerEntry;
+
+        delete_from ledgerTransFurtherPosting
+            where ledgerTransFurtherPosting.AccountNum == custTransToCancel.AccountNum
+                && ledgerTransFurtherPosting.AccountType == LedgerJournalACType::Cust
+            exists join ledgerEntry
+                where ledgerEntry.RecId == ledgerTransFurtherPosting.RefRecId
+                    && ledgerEntry.GeneralJournalAccountEntry == offsetGeneralJournalAccountEntryToCancel;
+    }
+
+    /// <summary>
+    ///    Updates the status of the canceled bank account transaction.
+    /// </summary>
+    protected void updateChequeStatus()
+    {
+        BankChequeTable chequeToCancel;
+
+        select firstonly  chequeToCancel
+            where chequeToCancel.Voucher == custTransToCancel.Voucher &&
+                chequeToCancel.TransDate == custTransToCancel.TransDate &&
+                chequeToCancel.ChequeNum == custTransToCancel.PaymReference &&
+                chequeToCancel.RecipientType == BankChequeRecipientType::Cust &&
+                chequeToCancel.AmountCur == custTransToCancel.AmountCur;
+
+        if (chequeToCancel)
+        {
+            //chequeToCancel.updateChequeStatusToCancelled(cancelReasonRef, chequeToCancel.DataAreaId);
+            chequeToCancel.axxUpdateChequeStatusToCancelled(cancelReasonRef, chequeToCancel.DataAreaId);
+        }
+    }
+
+    /// <summary>
+    ///    Updates records related to the canceled deposit or payment.
+    /// </summary>
+    protected void updateRelatedRecords()
+    {
+        if (custTransToCancel.RecId)
+        {
+            // Get customer - will be used for reversals & settlements
+            this.getCustTable();
+
+            // Reverse settlements involving the payment being cancelled
+            this.reverseSettlement();
+
+            // Settle cancelled & cancelling transactions
+            this.settleCancellingCustTrans();
+
+            // Set the reason on the cancelled customer transaction
+            this.updateCustTransCancelReason();
+
+            // Update the check status - if one was associated to the customer transaction
+            this.updateChequeStatus();
+
+            // Remove any bridge posting records
+            this.deleteLedgerTransFurtherPosting();
+        }
+
+        // Reverse taxes
+        this.reverseTaxes();
+
+        // Update status on cancelled deposit
+        if (depositToCancel.RecId)
+        {
+            this.updateDepositStatus();
+        }
+
+        // Update status on cancelled bank transaction
+        if (bankAccountTransToCancel)
+        {
+            this.updateBankAccountTransStatus();
+        }
+    }
+
+    /// <summary>
+    ///    Validates that the payment can be canceled.
+    /// </summary>
+    /// <returns>
+    ///    true if the payment can be canceled; otherwise, false.
+    /// </returns>
+    protected boolean validateToCancelPayment()
+    {
+        boolean isValid = true;
+        TransDate originalTransDate;
+        BankAccountTable bankAccountTable;
+
+        bankAccountTable = BankAccountTable::find(this.parmAccountId());
+
+        if (bankAccountTable.BankAccountStatus == BankAccountHoldStatus::InactiveForNewTransactions
+            || bankAccountTable.BankAccountStatus == BankAccountHoldStatus::InactiveForAllTransactions)
+        {
+            isValid = checkFailed(strFmt("@SYS304049", this.parmAccountId()));
+        }
+        else if (bankAccountTable.BankAccountStatus == BankAccountHoldStatus::ActiveForAllTransactions)
+        {
+            isValid = BankAccountTable::isActive(this.parmAccountId(), this.parmTransDate());
+
+            if (!isValid)
+            {
+                isValid = checkFailed(strFmt("@SYS304049", this.parmAccountId()));
+            }
+        }
+
+        if (!bankAccountTransToCancel)
+        {
+            if (offsetGeneralJournalAccountEntryToCancel == 0 ||
+                ((intercompanyCreditReversalMap && intercompanyCreditReversalMap.elements() == 0)
+                && (intercompanyDebitReversalMap && intercompanyDebitReversalMap.elements() == 0)))
+            {
+                // The offset to the customer transaction can't be found - bank or ledger
+                isValid = checkFailed("@SYS120320");
+                isValid = checkFailed("@SYS120350");
+            }
+        }
+        else
+        {
+            if (cashGeneralJournalAccountEntryToCancel == 0)
+            {
+                // The ledger posting for the bank transaction can't be found
+                isValid = checkFailed("@SYS120316");
+            }
+        }
+
+        if (!custTransToCancel)
+        {
+            if (offsetGeneralJournalAccountEntryToCancel == 0)
+            {
+                // The offset to the bank transaction can't be found - customer or ledger
+                isValid = checkFailed("@SYS120326");
+                isValid = checkFailed("@SYS120350");
+            }
+        }
+
+        // If payment is intercompany, there must be a deposit and the intercompany transactions must be found
+        if (isPaymentInterCompany)
+        {
+            //if (interCompanyDebitGeneralJournalAccountEntryToCancel == 0 || interCompanyCreditGeneralJournalAccountEntryToCancel == 0)
+            if (intercompanyCreditReversalMap.elements() == 0 && intercompanyDebitReversalMap.elements() == 0)
+            {
+                isValid = checkFailed("@SYS120325");
+            }
+        }
+
+        originalTransDate = depositToCancel ? depositToCancel.TransDate : custTransToCancel.TransDate;
+
+        // Cancellation date must not be before latest posting date
+        if (originalTransDate > cancelDate)
+        {
+            isValid = checkFailed(strFmt("@SYS91506", date2StrUsr(cancelDate, DateFlags::FormatAll), date2StrUsr(originalTransDate, DateFlags::FormatAll)));
+        }
+
+        // Bank deposit must not be cancelled
+        if (depositToCancel && depositToCancel.Canceled == NoYes::Yes)
+        {
+            isValid = checkFailed(strFmt("@SYS26849", depositToCancel.DepositNum));
+        }
+
+        // Bank transaction must not be reconciled
+        if (bankAccountTransToCancel && bankAccountTransToCancel.Reconciled == NoYes::Yes)
+        {
+            if (bankAccountTransToCancel.PaymReference)
+            {
+                isValid = checkFailed(strFmt("@SYS24084", bankAccountTransToCancel.PaymReference));
+            }
+            else
+            {
+                isValid = checkFailed("@GLS222233");
+            }
+        }
+
+        return isValid;
+    }
+
+    public static void main(Args args)
+    {
+        AxxBankPaymCancel  bankPaymCancel;
+        Args    localArgs = new Args();
+        CustVendPDCManager  custVendPDCManager;
+
+        LedgerJournalTrans ledgerJournalTransForeign;
+
+   
+        CustTrans custTrans = args.record();
+        LedgerJournalTrans ledgerJournalTrans;
+  
+        select * from ledgerJournalTrans where ledgerJournalTrans.CustTransId == custTrans.RecId; 
+
+        if (ledgerJournalTrans.ForeignCompany)
+        {
+            select crossCompany:[ledgerJournalTrans.ForeignCompany] * from ledgerJournalTransForeign
+                where ledgerJournalTransForeign.voucher == ledgerJournalTrans.ForeignVoucher;
+        }
+        
+
+        if ( LedgerJournalTrans.OffsetAccountType == LedgerJournalACType::Bank
+            && BankAccountTable::findByLedgerDimension(ledgerJournalTrans.OffsetLedgerDimension).AxxTYIsPortfolio)
+        {
+            bankPaymCancel = AxxBankPaymCancel::newBankPaymCancel(args.record());
+            bankPaymCancel.isPortfolioTransaction = true;
+            if (bankPaymCancel.prompt())
+            {
+                localArgs.caller(bankPaymCancel);
+                localArgs.record(args.record());
+                AxxBankPaymCancel_Cust::serverRun(localArgs);
+
+                custVendPDCManager = args.parmObject();
+                if (custVendPDCManager)
+                {
+                    custVendPDCManager.parmCheckCancelStatus(true);
+                }
+            }
+            return;
+        }
+        else if ( ledgerJournalTransForeign.OffsetAccountType == LedgerJournalACType::Bank)
+        {
+            bankPaymCancel = AxxBankPaymCancel::newBankPaymCancel(args.record());
+            changecompany(ledgerJournalTrans.ForeignCompany)
+            {
+                if(BankAccountTable::findByLedgerDimension(ledgerJournalTransForeign.OffsetLedgerDimension).AxxTYIsPortfolio)
+                {
+                    bankPaymCancel.isPortfolioIntercompanyTransaction = true;
+                }
+            }
+            
+            if (bankPaymCancel.prompt())
+            {
+                localArgs.caller(bankPaymCancel);
+                localArgs.record(args.record());
+                AxxBankPaymCancel_Cust::serverRun(localArgs);
+
+                custVendPDCManager = args.parmObject();
+                if (custVendPDCManager)
+                {
+                    custVendPDCManager.parmCheckCancelStatus(true);
+                }
+            }
+        }
+        else 
+        {
+            if ( ledgerJournalTrans.ForeignCompany) 
+            {
+                
+                bankPaymCancel = AxxBankPaymCancel::newBankPaymCancel(args.record());
+
+                if (bankPaymCancel.prompt())
+                {
+                    localArgs.caller(bankPaymCancel);
+                    localArgs.record(args.record());
+                    AxxBankPaymCancel_Cust::serverRun(localArgs);
+
+                    custVendPDCManager = args.parmObject();
+                    if (custVendPDCManager)
+                    {
+                        custVendPDCManager.parmCheckCancelStatus(true);
+                    }
+                }
+                
+            }
+            else
+            {
+                LedgerJournalTrans      paymentLedgerJournalTrans;
+                AxxDocPaymReceiptJour   axxDocPaymReceiptJour;
+
+                //BankPaymCancel::main( args);
+                BankPaymCancel  bankPaymCancelLocal;
+                //Args    localArgs = new Args();
+                //CustVendPDCManager  custVendPDCManager;
+
+                if (args && args.record())
+                {
+                    bankPaymCancelLocal = BankPaymCancel::newBankPaymCancel(args.record());
+
+                    if (bankPaymCancelLocal.prompt())
+                    {
+                        localArgs.caller(bankPaymCancelLocal);
+                        localArgs.record(args.record());
+                        BankPaymCancel::serverRun(localArgs);
+
+                        custVendPDCManager = args.parmObject();
+                        if (custVendPDCManager)
+                        {
+                            custVendPDCManager.parmCheckCancelStatus(true);
+                        }
+
+                        // Update receipt status as canceled
+                        Update_recordset axxDocPaymReceiptJour
+                                setting DocPaymStatus = AxxDocPaymStatus::Canceled
+                                join paymentLedgerJournalTrans
+                                where   paymentLedgerJournalTrans.CustTransId == custTrans.RecId
+                                && axxDocPaymReceiptJour.DocPaymJournalTransRecId == paymentLedgerJournalTrans.RecId;
+                    }
+                }
+        
+                // Update receipt status as canceled
+                //Update_recordset axxDocPaymReceiptJour
+                //        setting DocPaymStatus = AxxDocPaymStatus::Canceled
+                //        join paymentLedgerJournalTrans
+                //        where   paymentLedgerJournalTrans.CustTransId == custTrans.RecId
+                //        && axxDocPaymReceiptJour.DocPaymJournalTransRecId == paymentLedgerJournalTrans.RecId;
+            }
+        }
+    }
+
+    /// <summary>
+    ///    Creates an instance of the <c>BankPaymCancel</c> class from a pack and calls its <c>Run</c> method
+    ///    on the server tier.
+    /// </summary>
+    /// <param name="args">
+    ///    The arguments that contain the calling record and an instance of the <c>BankPaymCancel</c> class.
+    /// </param>
+    public static void serverRun(Args args)
+    {
+        AxxBankPaymCancel    paymCancel;
+
+        paymCancel = AxxBankPaymCancel::newBankPaymCancel(args.record());
+        paymCancel.unpack(args.caller().pack());
+        paymCancel.runOperation();
+    }
+
+    protected boolean canRunInNewSession()
+    {
+        return false;
+    }
+
+    /// <summary>
+    /// Update collection status.
+    /// </summary>
+    protected void updateCollectionsStatusAutomation()
+    {
+        if (CustDisputeHistoryAutomation::doesDisputeExist(cancellingCustTrans.RecId, true))
+        {
+            CustDisputeHistoryAutomationPayment::updateCollectionsStatus(cancellingCustTrans.RecId, CustDisputeHistoryAutomationAction::PaymentCancel);
+        }
+    }
+
+    protected  boolean canBeReversed()
+    {
+        AxxTYPaymModeJour axxTYPaymModeJour;
+        AxxTYPaymModeSettlement axxTYPaymModeSettlement;
+        LedgerJournalTrans      paymentLedgerJournalTrans;
+        boolean ret = true;
+
+        select firstonly1 * from axxTYPaymModeJour
+                exists join axxTYPaymModeSettlement
+                exists join paymentLedgerJournalTrans
+                where   paymentLedgerJournalTrans.CustTransId == custTransToCancel.RecId
+                    &&  axxTYPaymModeSettlement.JournalTransRefRecId == paymentLedgerJournalTrans.recid
+                    &&  axxTYPaymModeJour.RecId == axxTYPaymModeSettlement.PaymModeJourRefRecId
+                    &&  !axxTYPaymModeJour.canBeReversed;
+  
+        if (axxTYPaymModeJour.recid != 0)
+        {
+            checkfailed("@Axxon:LD_Payment7") ;
+            throw Exception::Error;
+        }
+
+        return ret;
+    }
+
+}

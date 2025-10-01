@@ -1,0 +1,144 @@
+
+[ExtensionOf(ClassStr(RequisitionReleaseStrategy))]
+final class GRWRequisitionReleaseStrategy_Extension
+{
+    static void main(Args _args)
+    {
+        next main(_args);
+
+        //@ALL 08/06/2024
+        FormDataSource       purchReqLine_ds = _args.record().dataSource();
+        MultiSelectionHelper selectionHelper = MultiSelectionHelper::construct();
+        PurchReqLine         purchReqLineCurrent;
+        SourceDocumentLine   sourceDocumentLine;
+
+        selectionHelper.parmDataSource(purchReqLine_ds);
+        purchReqLineCurrent = selectionHelper.getFirst();
+
+        while (purchReqLineCurrent.RecId != 0)
+        {
+            
+            update_recordset sourceDocumentLine
+                        setting
+                        AccountingStatus = SourceDocumentLineAccountingStatus::Completed
+                        where sourceDocumentLine.ParentSourceDocumentLine == purchReqLineCurrent.SourceDocumentLine;
+
+            
+
+            purchReqLineCurrent = selectionHelper.getNext();
+        }
+        // @ALL
+
+        PurchReqTable                   purchReqTable;
+        RecId                           currentHeader;
+        WorkflowWorkItemTable           workflowWorkItemTable;
+        SourceDocumentHeader            sourceDocumentHeader;
+        WorkflowWorkItemActionType      actionType;
+        WorkflowUser                    workflowUser;
+        str                             menuItemName, comment;
+        FormDataSource                  fds = FormDataUtil::getFormDataSource(_args.record());
+        for (PurchReqLine purchReqLine = fds.getFirst(true) ? fds.getFirst(true) : _args.record(); purchReqLine; purchReqLine = fds.getNext())
+        {
+            if(currentHeader != purchReqLine.PurchReqTable)
+            {
+                purchReqTable = PurchReqTable::find(purchReqLine.PurchReqTable);
+
+                RequisitionReleaseStrategy::changeHeaderRequisitionStatus(purchReqLine, purchReqTable);
+
+                select firstonly workflowWorkItemTable
+                    order by RecId desc
+                    where workflowWorkItemTable.RefTableId  == tableNum(PurchReqLine)
+                    && workflowWorkItemTable.RefRecId   == purchReqLine.RecId
+                    && workflowWorkItemTable.Status     == WorkFlowWorkItemStatus::Pending
+                    && workflowWorkItemTable.Type       == WorkflowWorkItemType::WorkItem;
+
+                actionType      = WorkflowWorkItemActionType::Complete;
+                workflowUser    = curUserId();
+                menuItemName    = menuItemActionStr(PurchReqCreatePurch_Action);
+                
+                if (workflowWorkItemTable)
+                {
+                    WorkflowWorkItemActionManager::dispatchWorkItemAction(workflowWorkItemTable
+                                                                    , comment
+                                                                    , workflowUser
+                                                                    , actionType
+                                                                    , menuItemName);
+                }
+            }  
+        }
+
+
+    }
+
+        public static void changeHeaderRequisitionStatus(PurchReqLine _purchReqLine, PurchReqTable _purchReqTable)
+        {
+            PurchReqLine            purchReqLine;
+            PurchReqTable           purchReqTable;
+            SourceDocumentHeader    sourceDocumentHeader;
+            
+            //In Review
+
+            purchReqLine.clear();
+            select firstonly1 purchReqLine
+                    where purchReqLine.PurchReqTable == _purchReqLine.PurchReqTable
+                    && purchReqLine.RequisitionStatus == PurchReqRequisitionStatus::InReview;
+
+            if(purchReqLine)
+            {
+                purchReqTable.clear();
+                update_recordset purchReqTable
+                        setting
+                        RequisitionStatus = PurchReqRequisitionStatus::InReview
+                        where purchReqTable.RecId == purchReqLine.PurchReqTable;
+                return; //Si hay al menos una en revision, cabecera en revision
+            }
+
+            //Approved
+
+            purchReqLine.clear();
+            select firstonly1 purchReqLine
+                    where purchReqLine.PurchReqTable == _purchReqLine.PurchReqTable
+                    && purchReqLine.RequisitionStatus == PurchReqRequisitionStatus::InReview
+                    || purchReqLine.RequisitionStatus == PurchReqRequisitionStatus::Draft;
+
+            if(!purchReqLine)
+            {
+                purchReqTable.clear();
+                update_recordset purchReqTable
+                        setting
+                        RequisitionStatus = PurchReqRequisitionStatus::Approved
+                        where purchReqTable.RecId == purchReqLine.PurchReqTable;
+            }
+
+            //Closed
+
+            purchReqLine.clear();
+            select firstonly1 purchReqLine
+                    where purchReqLine.PurchReqTable == _purchReqLine.PurchReqTable
+                    && purchReqLine.RequisitionStatus != PurchReqRequisitionStatus::Closed
+                    || purchReqLine.RequisitionStatus != PurchReqRequisitionStatus::Cancelled;
+
+            if(!purchReqLine)
+            {
+                purchReqTable.clear();
+                update_recordset purchReqTable
+                        setting
+                        RequisitionStatus = PurchReqRequisitionStatus::Closed
+                        where purchReqTable.RecId == purchReqLine.PurchReqTable;
+            }
+        
+                purchReqTable.clear();
+                purchReqTable = PurchReqTable::find(_purchReqTable.RecId);  
+
+                if(purchReqTable.RequisitionStatus == PurchReqRequisitionStatus::Approved 
+                    ||purchReqTable.RequisitionStatus == PurchReqRequisitionStatus::Closed)
+                {
+                    update_recordset sourceDocumentHeader
+                    setting
+                    AccountingStatus = SourceDocumentAccountingStatus::Completed
+                    where sourceDocumentHeader.RecId == purchReqTable.SourceDocumentHeader;
+                }
+
+        }
+
+}

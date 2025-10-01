@@ -1,0 +1,78 @@
+//Modificaciones en los datos de los reportes de los recibos - 14/09/2021 - DCarrera
+[ExtensionOf(ClassStr(AxxDocPaymReceiptRptDP))]
+final class TadAxxDocPaymReceiptRptDPClass_Extension
+{
+
+    public void createData()
+    {
+
+        ttsbegin;
+
+        next createData();
+
+        this.tadLoadJournal(docPaymReceiptJourTmp.Recid);
+        this.tadLoadSettledDocuments(docPaymReceiptInvoiceTransTmp);
+
+        ttscommit;
+
+    }
+
+    public void tadLoadJournal(RecId _axxDocPaymReceiptJourTmpRecId)
+    {
+
+        AxxDocPaymReceiptJourTmp axxDocPaymReceiptJourTmpAux;
+        axxDocPaymReceiptJourTmpAux.setTmpData(docPaymReceiptJourTmp);
+
+        CustTable custTable=CustTable::find(docPaymReceiptjour.CustAccount);
+        CompanyInfo companyInfo = CompanyInfo::find();
+
+        LogisticsPostalAddress logisticsPostalAddress=CustTable.InvoiceAddress();
+        LogisticsPostalAddress logisticsPostalAddressCompany=companyInfo.InvoiceAddress();
+
+        select forupdate axxDocPaymReceiptJourTmpAux
+            where axxDocPaymReceiptJourTmpAux.RecId==_axxDocPaymReceiptJourTmpRecId;
+
+        if(axxDocPaymReceiptJourTmpAux)
+        {
+            axxDocPaymReceiptJourTmpAux.CompanyAddress=TadFactPrint::findInvoiceAddress(logisticsPostalAddressCompany.RecId);
+            axxDocPaymReceiptJourTmpAux.CustAddress=TadFactPrint::findInvoiceAddress(logisticsPostalAddress.RecId);
+            axxDocPaymReceiptJourTmpAux.TadAxxDocBasicGrossIncNum=companyInfo.AxxDocBasicGrossIncNum;
+            axxDocPaymReceiptJourTmpAux.TadAxxDocBasicVATInitialDate=companyInfo.AxxDocBasicVATInitialDate;
+            axxDocPaymReceiptJourTmpAux.TadCustGroup=custTable.CustGroup;
+            axxDocPaymReceiptJourTmpAux.TadCurrencyName=strFmt("@Tadeo:Tad_RecImp_007",Currency::find(axxDocPaymReceiptJourTmpAux.CurrencyCode).Txt);
+            axxDocPaymReceiptJourTmpAux.TadReceiptSignature1=AxxCustParameters::find().TadReceiptSignature1;
+            axxDocPaymReceiptJourTmpAux.TadIsApproved=docPaymReceiptjour.TadIsApproved;
+            axxDocPaymReceiptJourTmpAux.update();
+        }
+
+    }
+
+    public void tadLoadSettledDocuments(AxxDocPaymReceiptInvoiceTransTmp _axxDocPaymReceiptInvoiceTransTmp)
+    {
+
+        CustInvoiceJour tadCustInvoiceJour;
+        AxxDocPaymReceiptInvoiceTrans tadDocPaymReceiptInvoicetrans; 
+
+        while select forupdate _axxDocPaymReceiptInvoiceTransTmp
+        {
+
+            select tadCustInvoiceJour
+                join tadDocPaymReceiptInvoicetrans
+                    where tadCustInvoiceJour.RecId==tadDocPaymReceiptInvoicetrans.CustInvoiceJourRefRecId
+                    && tadDocPaymReceiptInvoicetrans.Voucher==_axxDocPaymReceiptInvoiceTransTmp.Voucher
+                    && tadDocPaymReceiptInvoicetrans.Num==_axxDocPaymReceiptInvoiceTransTmp.Num
+                && tadDocPaymReceiptInvoicetrans.DocPaymCollectorReceiptId==_axxDocPaymReceiptInvoiceTransTmp.DocPaymCollectorReceiptId;
+
+            if(tadCustInvoiceJour.CurrencyCode==_axxDocPaymReceiptInvoiceTransTmp.CompanyCurrencyCode
+                && tadCustInvoiceJour.TadSaleUSDFlag==NoYes::Yes)
+            {
+                _axxDocPaymReceiptInvoiceTransTmp.CurrencyCode="USD";
+                _axxDocPaymReceiptInvoiceTransTmp.AmountCur=_axxDocPaymReceiptInvoiceTransTmp.AmountCur/(1/(tadCustInvoiceJour.ReportingCurrencyExchangeRate/100));
+                _axxDocPaymReceiptInvoiceTransTmp.update();
+            }
+
+        }
+
+    }
+
+}

@@ -1,0 +1,44 @@
+/// <summary>
+///    Clase creada para modificacion del tipo de cambio en proyectos de facturas
+///    Creada el 03/23 por Mariano Alcaraz
+/// </summary>
+[ExtensionOf(classStr(TaxTmpWorkTransForm))]
+final class TadTaxTmpWorkTransFormClass_Extension
+{
+    /// <summary>
+    ///Calcula el importe de impuestos 
+    /// </summary>
+    /// <param name="_tmpTaxWorkTrans"> Se reemplaza por el calculado</param>
+    /// <return>Devuelve los Impuestos calculados</return>
+    public TaxAmountCur getTaxAmount(TmpTaxWorkTrans _tmpTaxWorkTrans)
+    {
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        TaxAmountCur tmpTaxWorkTrans =  next getTaxAmount(_tmpTaxWorkTrans);
+        ProjProposalJour projProposalJour=ProjProposalJour::findRecid(tax.headingRecId());
+        if(projProposalJour.TADFixedExchangeRate > 0  && projProposalJour.CurrencyId != currencyCode)
+        {
+            tmpTaxWorkTrans  = CurrencyExchangeHelper::mstAmount(_tmpTaxWorkTrans.SourceRegulateAmountCur * -1, projProposalJour.CurrencyId, DateTimeUtil::getSystemDate(DateTimeUtil::getUserPreferredTimeZone()), UnknownNoYes::No, projProposalJour.TADFixedExchangeRate * 100, 0);
+
+        }
+        return tmpTaxWorkTrans;
+    }
+
+    /// <summary>
+    ///Calcula el importe de impuestos
+    /// </summary>
+    /// <param name="_tmpTaxWorkTrans"> Se reemplaza por el calculado</param>
+    /// <return>Devuelve los Impuestos calculados</return>
+    public TaxAmountCur getTaxBaseAmount(TmpTaxWorkTrans _tmpTaxWorkTrans)
+    {
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        TaxAmountCur tmpTaxWorkTrans = next getTaxBaseAmount(_tmpTaxWorkTrans);
+        ProjProposalJour projProposalJour=ProjProposalJour::findRecid(tax.headingRecId());
+        if(projProposalJour.TADFixedExchangeRate > 0  && projProposalJour.CurrencyId != currencyCode)
+        {
+            tmpTaxWorkTrans  = CurrencyExchangeHelper::mstAmount(_tmpTaxWorkTrans.SourceBaseAmountCur * -1, projProposalJour.CurrencyId, DateTimeUtil::getSystemDate(DateTimeUtil::getUserPreferredTimeZone()), UnknownNoYes::No, projProposalJour.TADFixedExchangeRate * 100, 0);
+        }
+
+        return tmpTaxWorkTrans;
+    }
+
+}

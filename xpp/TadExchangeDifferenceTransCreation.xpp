@@ -1,0 +1,1241 @@
+//CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+//Clase para la creación automática de ND y NC de servicios 
+class TadExchangeDifferenceTransCreation
+{
+
+    //Crea los registros de diferencia de cambio en la tabla tadCustExchDifferenceTrans desde facturas de proyectos
+    static void completeTadCustNDExchDifferenceTransFromProj(Common  _record, LedgerJournalTrans _ledgerJournalTrans)
+    {
+
+        specTrans tadspecTrans;
+        CustTransOpen tadCustTransOpen;
+        Custtrans tadCusttrans;
+        ProjInvoiceJour tadProjInvoiceJour;
+        CurrencyCode tadCurrency=Ledger::accountingCurrency(CompanyInfo::current());
+        ExchRate exchRateInvoice;
+        ExchRate exchRatePayment;
+        TadCustNDExchDifferenceParameters tadCustNDExchDifferenceParameters=TadCustNDExchDifferenceParameters::find();
+        TadCustExchDifferenceTrans tadCustExchDifferenceTransDuplicate;
+        AxxDocPaymCollectorBookTable axxDocPaymCollectorBookTable;
+
+        ttsbegin;
+
+        while select tadspecTrans
+            where tadspecTrans.SpecRecId==_ledgerJournalTrans.RecId
+            && tadspecTrans.SpecCompany==_ledgerJournalTrans.dataAreaId
+            && tadspecTrans.SpecTableId==_ledgerJournalTrans.TableId
+            join tadCustTransOpen
+            where tadCustTransOpen.RecId==tadspecTrans.RefRecId
+            && tadCustTransOpen.dataAreaId==tadspecTrans.RefCompany
+            && tadCustTransOpen.TableId==tadspecTrans.RefTableId
+            join tadCusttrans
+            where tadCusttrans.AccountNum==tadCustTransOpen.AccountNum
+            && tadCusttrans.RecId==tadCustTransOpen.RefRecId
+            && tadCusttrans.dataAreaId==tadspecTrans.SpecCompany
+            join tadProjInvoiceJour
+            where tadProjInvoiceJour.ProjInvoiceId==tadCusttrans.Invoice
+            && tadProjInvoiceJour.InvoiceAccount==tadCusttrans.AccountNum
+            && tadProjInvoiceJour.InvoiceDate==tadCusttrans.TransDate
+            && tadProjInvoiceJour.LedgerVoucher==tadCusttrans.Voucher
+            && tadProjInvoiceJour.dataAreaId==tadspecTrans.SpecCompany
+        {
+            TadCustNDExchDifferenceExcludedLedgerTransType borrar = TadCustNDExchDifferenceExcludedLedgerTransType::findByLedgerTransType(tadCusttrans.TransType);
+            //Si es un comprobante en ars controlo que el pedido tenga el tilde
+            //de venta pautada en usd   
+            if(!TadCustNDExchDifferenceExcludedLedgerTransType::findByLedgerTransType(tadCusttrans.TransType))
+            {
+                if(tadProjInvoiceJour.CurrencyId!=tadCurrency)
+                {
+                    //Defino el tipo de cambio que hay que de la factura y pago, si coinciden
+                    //no hay que generar un movimiento por tipo de cambio
+                    if(tadProjInvoiceJour.CurrencyId==tadCurrency)
+                    {
+                        exchRateInvoice=decRound(1/(tadCusttrans.ReportingCurrencyExchRate/100),5);
+                    }
+                    else
+                    {
+                        exchRateInvoice=decRound(tadCusttrans.ExchRate/100,5);
+                    }
+
+                    if(_ledgerJournalTrans.CurrencyCode==tadCurrency)
+                    {
+                        exchRatePayment=decRound((1/_ledgerJournalTrans.ReportingCurrencyExchRate)*100,5);
+                    }
+                    else
+                    {
+                        exchRatePayment=decRound(_ledgerJournalTrans.ExchRate/100,5);
+                    }
+
+                    if(exchRateInvoice!=exchRatePayment)
+                    {
+
+                        axxDocPaymCollectorBookTable=AxxDocPaymCollectorBookTable::find(_ledgerJournalTrans.AxxDocPaymCollectorBookId);
+
+                        if(axxDocPaymCollectorBookTable.TadInternalReceipt==NoYes::Yes)
+                        {
+                            //Controlo si ya existe una transacción por diferencia de cambio pendiente de procesar para la misma factura
+                            tadCustExchDifferenceTransDuplicate=TadExchangeDifferenceTransCreation::existsDifference(tadProjInvoiceJour.RecId,tadCusttrans.Invoice,TadDifferenceOrig::ProjInvoice);
+
+                            if(tadCustExchDifferenceTransDuplicate)
+                            {
+                                //Controlo si el tipo de cambio de los pagos de la misma factura coinciden, si no coinciden no se pueden unificar
+                                if(exchRatePayment==tadCustExchDifferenceTransDuplicate.ExchRatePayment)
+                                {
+                                    TadExchangeDifferenceTransCreation::updateDifferenceTrans(tadCustExchDifferenceTransDuplicate,tadspecTrans,tadCustTransOpen,tadCusttrans
+                                ,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                                }
+                                else
+                                {
+                                    throw error(strFmt("@Tadeo:Tad_CUS004_061",tadCustExchDifferenceTransDuplicate.InvoiceOrig));
+                                }
+                            }
+                            else
+                            {
+                                TadExchangeDifferenceTransCreation::createDifferenceTransFromProj(tadspecTrans,tadCustTransOpen,tadCusttrans
+                            ,tadProjInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                            }
+
+                        }
+                        else
+                        {
+                            TadExchangeDifferenceTransCreation::createDifferenceTransFromProj(tadspecTrans,tadCustTransOpen,tadCusttrans
+                            ,tadProjInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                        }
+
+                    }
+
+                }
+                else
+                {
+
+
+                    if(tadProjInvoiceJour.TadSaleUSDFlag)
+                    {
+                        if(tadProjInvoiceJour.CurrencyId==tadCurrency)
+                        {
+                            exchRateInvoice=decRound(1/(tadCusttrans.ReportingCurrencyExchRate/100),5);
+                        }
+                        else
+                        {
+                            exchRateInvoice=decRound(tadCusttrans.ExchRate/100,5);
+                        }
+
+                        if(_ledgerJournalTrans.CurrencyCode==tadCurrency)
+                        {
+                            exchRatePayment=decRound((1/_ledgerJournalTrans.ReportingCurrencyExchRate)*100,5);
+                        }
+                        else
+                        {
+                            exchRatePayment=decRound(_ledgerJournalTrans.ExchRate/100,5);
+                        }
+                        TadExchangeDifferenceTransCreation::createDifferenceTransFromProj(tadspecTrans,tadCustTransOpen,tadCusttrans
+                            ,tadProjInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                    }
+                }
+            }
+        }
+        ttscommit;
+
+    }
+
+    //Crea los registros de diferencia de cambio en la tabla tadCustExchDifferenceTrans para los clientes
+    //static void completeTadCustNDExchDifferenceTrans(Common  _record)
+    static void completeTadCustNDExchDifferenceTrans(Common  _record, LedgerJournalTrans _ledgerJournalTrans)
+    {
+
+        specTrans tadspecTrans;
+        CustTransOpen tadCustTransOpen;
+        Custtrans tadCusttrans;
+        CustInvoiceJour tadCustInvoiceJour;
+        CurrencyCode tadCurrency=Ledger::accountingCurrency(CompanyInfo::current());
+        ExchRate exchRateInvoice;
+        ExchRate exchRatePayment;
+        TadCustNDExchDifferenceParameters tadCustNDExchDifferenceParameters=TadCustNDExchDifferenceParameters::find();
+        TadCustExchDifferenceTrans tadCustExchDifferenceTransDuplicate;
+        AxxDocPaymCollectorBookTable axxDocPaymCollectorBookTable;
+
+        ttsbegin;
+
+        while select tadspecTrans
+            where tadspecTrans.SpecRecId==_ledgerJournalTrans.RecId
+            && tadspecTrans.SpecCompany==_ledgerJournalTrans.dataAreaId
+            && tadspecTrans.SpecTableId==_ledgerJournalTrans.TableId
+            join tadCustTransOpen
+            where tadCustTransOpen.RecId==tadspecTrans.RefRecId
+            && tadCustTransOpen.dataAreaId==tadspecTrans.RefCompany
+            && tadCustTransOpen.TableId==tadspecTrans.RefTableId
+            join tadCusttrans
+            where tadCusttrans.AccountNum==tadCustTransOpen.AccountNum
+            && tadCusttrans.RecId==tadCustTransOpen.RefRecId
+            && tadCusttrans.dataAreaId==tadspecTrans.SpecCompany
+            join tadCustInvoiceJour
+            where tadCustInvoiceJour.InvoiceId==tadCusttrans.Invoice
+            && tadCustInvoiceJour.InvoiceAccount==tadCusttrans.AccountNum
+            && tadCustInvoiceJour.InvoiceDate==tadCusttrans.TransDate
+            && tadCustInvoiceJour.LedgerVoucher==tadCusttrans.Voucher
+            && tadCustInvoiceJour.dataAreaId==tadspecTrans.SpecCompany
+        {
+
+            //Si es un comprobante en ars controlo que el pedido tenga el tilde
+            //de venta pautada en usd
+            if(!TadCustNDExchDifferenceExcludedLedgerTransType::findByLedgerTransType(tadCusttrans.TransType)
+                && ((tadCustInvoiceJour.SalesId && tadCustInvoiceJour.CurrencyCode==tadCurrency
+                && SalesTable::find(tadCustInvoiceJour.SalesId).TadSaleUSDFlag==NoYes::Yes)
+                || tadCustInvoiceJour.CurrencyCode!=tadCurrency))
+            {
+
+                //Defino el tipo de cambio que hay que de la factura y pago, si coinciden
+                //no hay que generar un movimiento por tipo de cambio
+                if(tadCustInvoiceJour.CurrencyCode==tadCurrency)
+                {
+                    exchRateInvoice=decRound(1/(tadCusttrans.ReportingCurrencyExchRate/100),5);
+                }
+                else
+                {
+                    exchRateInvoice=decRound(tadCusttrans.ExchRate/100,5);
+                }
+
+                if(_ledgerJournalTrans.CurrencyCode==tadCurrency)
+                {
+                    exchRatePayment=decRound((1/_ledgerJournalTrans.ReportingCurrencyExchRate)*100,5);
+                }
+                else
+                {
+                    exchRatePayment=decRound(_ledgerJournalTrans.ExchRate/100,5);
+                }
+
+                if(exchRateInvoice!=exchRatePayment)
+                {
+
+                    axxDocPaymCollectorBookTable=AxxDocPaymCollectorBookTable::find(_ledgerJournalTrans.AxxDocPaymCollectorBookId);
+
+                    if(axxDocPaymCollectorBookTable.TadInternalReceipt==NoYes::Yes)
+                    {
+                        //Controlo si ya existe una transacción por diferencia de cambio pendiente de procesar para la misma factura
+                        //tadCustExchDifferenceTransDuplicate=TadExchangeDifferenceTransCreation::existsDifference(tadCustInvoiceJour.RecId,tadCusttrans.Invoice);
+                        tadCustExchDifferenceTransDuplicate=TadExchangeDifferenceTransCreation::existsDifference(tadCustInvoiceJour.RecId,tadCusttrans.Invoice,TadDifferenceOrig::CustInvoice); //Cambio
+
+                        if(tadCustExchDifferenceTransDuplicate)
+                        {
+                            //Controlo si el tipo de cambio de los pagos de la misma factura coinciden, si no coinciden no se pueden unificar
+                            if(exchRatePayment==tadCustExchDifferenceTransDuplicate.ExchRatePayment)
+                            {
+                                /*Cambio
+                                TadExchangeDifferenceTransCreation::updateDifferenceTrans(tadCustExchDifferenceTransDuplicate,tadspecTrans,tadCustTransOpen,tadCusttrans
+                                ,tadCustInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                                */
+
+                                TadExchangeDifferenceTransCreation::updateDifferenceTrans(tadCustExchDifferenceTransDuplicate,tadspecTrans,tadCustTransOpen,tadCusttrans
+                                ,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                            }
+                            else
+                            {
+                                throw error(strFmt("@Tadeo:Tad_CUS004_061",tadCustExchDifferenceTransDuplicate.InvoiceOrig));
+                            }
+                        }
+                        else
+                        {
+                            TadExchangeDifferenceTransCreation::createDifferenceTransFromCust(tadspecTrans,tadCustTransOpen,tadCusttrans
+                            ,tadCustInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                        }
+
+                    }
+                    else
+                    {
+                        TadExchangeDifferenceTransCreation::createDifferenceTransFromCust(tadspecTrans,tadCustTransOpen,tadCusttrans
+                            ,tadCustInvoiceJour,tadCustNDExchDifferenceParameters,_ledgerJournalTrans,tadCurrency,exchRateInvoice,exchRatePayment);
+                    }
+
+                }
+
+            }
+
+        }
+
+        ttscommit;
+
+    }
+
+    static AmountMSTDebCred calcDifferenceSinImp(RefRecId _parentRecId)
+    {
+
+        AmountMSTDebCred difference;
+        CustInvoiceLine custInvoiceLine;
+
+        while select custInvoiceLine
+            where custInvoiceLine.ParentRecId==_parentRecId
+        {
+            difference+=custInvoiceLine.UnitPrice*custInvoiceLine.Quantity;
+        }
+
+        return difference;
+    }
+
+    //Cancela de forma completa o parcial un registro de diferencia de cambio utilizando una de las líneas del detalle de la diferencia
+    static boolean tadFreeTextInvoiceCancellation(TadCustExchDifferenceTransLines _tadCustExchDifferenceTransLines, TadNDNCStatus _tadNDNCStatus)
+    {
+        
+        TadCustExchDifferenceTrans tadCustExchDifferenceTrans;
+        CustInvoiceTable custInvoiceTable;
+        TadCustNDExchDifferenceParameters tadCustNDExchDifferenceParameters=TadCustNDExchDifferenceParameters::find();
+        boolean cancel;
+
+        TadExchangeDifferenceTransCreation tadExchangeDifferenceTransCreation = new tadExchangeDifferenceTransCreation();
+        ttsbegin;
+
+        if(_tadCustExchDifferenceTransLines)
+        {
+        
+            select forupdate tadCustExchDifferenceTrans
+            where tadCustExchDifferenceTrans.Recid==_tadCustExchDifferenceTransLines.TadCustExchDifferenceTransId;
+
+            if(tadCustExchDifferenceTrans)
+            {
+ 
+                custInvoiceTable=CustInvoiceTable::findRecId(tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+
+                if(!custInvoiceTable.Posted)
+                {
+
+                    if(tadCustExchDifferenceTrans.AmountMSTDifference-_tadCustExchDifferenceTransLines.AmountMSTDifference!=0)
+                    {
+                        //Cancelación parcial
+                        tadCustExchDifferenceTrans.AmountMSTDifference=tadCustExchDifferenceTrans.AmountMSTDifference-_tadCustExchDifferenceTransLines.AmountMSTDifference;
+
+                        tadExchangeDifferenceTransCreation.tadFreeTextInvoicePartialCancellation(tadCustExchDifferenceTrans,_tadCustExchDifferenceTransLines);
+
+                        if(tadCustExchDifferenceTrans.TadNDNCBaseType==TadNDNCBaseType::SinImpuestos)
+                        {
+                            tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=TadExchangeDifferenceTransCreation::calcDifferenceSinImp(tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+                        }
+                        else
+                        {
+                            tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=0;
+                        }
+
+                        //Calculo los impuestos
+                        tadCustExchDifferenceTrans.AmountMSTTaxDifference=TadExchangeDifferenceTransCreation::calcTax(tadCustExchDifferenceTrans);
+
+                        if(tadCustExchDifferenceTrans.TadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+                        {
+                            tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifference+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+                        }
+                        else
+                        {
+                            tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+                        }
+
+                        tadCustExchDifferenceTrans.update();
+                    
+                    }
+                    else
+                    {
+
+                        //Cancelación total
+                        tadExchangeDifferenceTransCreation.tadFreeTextInvoiceTotalCancellation(tadCustExchDifferenceTrans.InvoiceCreatedRecid,_tadCustExchDifferenceTransLines);
+
+                        tadCustExchDifferenceTrans.TadNDNCStatus=_tadNDNCStatus;
+                        tadCustExchDifferenceTrans.update();
+
+                        cancel=true;
+
+                    }
+
+                }
+                else
+                {
+                    Info(strFmt("@Tadeo:Tad_CUS004_052",custInvoiceTable.InvoiceId));
+                    cancel=false;
+                }
+
+
+            }
+            else
+            {
+                cancel=false;
+            }
+
+        }
+        //throw error("DEBUG");
+        ttscommit;
+
+        return cancel;
+
+    }
+
+    private void tadFreeTextInvoicePartialCancellation(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans, TadCustExchDifferenceTransLines _tadCustExchDifferenceTransLines)
+    {
+
+        CustInvoiceLine custInvoiceLine;
+        TaxUncommitted taxUncommitted;
+        TadCustExchDifferenceTransLines tadCustExchDifferenceTransLines;
+
+        ttsbegin;
+
+        //Creo las líneas para la nueva diferencia
+        if(_tadCustExchDifferenceTrans.TadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+        {
+            TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(_tadCustExchDifferenceTrans,TadNDNCBaseType::ConImpuestos);
+        }
+        else
+        {
+            TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(_tadCustExchDifferenceTrans,TadNDNCBaseType::SinImpuestos);
+        }
+
+        //Modifico el estado de la línea que se está cancelando
+        select forupdate tadCustExchDifferenceTransLines where  tadCustExchDifferenceTransLines.RecId==_tadCustExchDifferenceTransLines.RecId;
+
+        if(tadCustExchDifferenceTransLines)
+        {
+            tadCustExchDifferenceTransLines.IsCanceled=NoYes::Yes;
+            tadCustExchDifferenceTransLines.update();
+        }
+
+        ttscommit;
+
+    }
+
+    private void tadFreeTextInvoiceTotalCancellation(Recid _invoiceCreatedRecid, TadCustExchDifferenceTransLines _tadCustExchDifferenceTransLines)
+    {
+
+        CustInvoiceTable custInvoiceTable;
+        CustInvoiceLine custInvoiceLine;
+        TaxUncommitted taxUncommitted;
+        TadCustExchDifferenceTransLines tadCustExchDifferenceTransLines;
+
+        ttsbegin;
+
+        delete_from custInvoiceTable where custInvoiceTable.RecId==_invoiceCreatedRecid;
+        delete_from custInvoiceLine where custInvoiceLine.ParentRecId==_invoiceCreatedRecid;
+        delete_from taxUncommitted where taxUncommitted.HeadingRecId==_invoiceCreatedRecid;
+
+        //Modifico el estado de la línea que se está cancelando
+        select forupdate tadCustExchDifferenceTransLines where  tadCustExchDifferenceTransLines.RecId==_tadCustExchDifferenceTransLines.RecId;
+
+        if(tadCustExchDifferenceTransLines)
+        {
+            tadCustExchDifferenceTransLines.IsCanceled=NoYes::Yes;
+            tadCustExchDifferenceTransLines.update();
+        }
+
+        ttscommit;
+
+    }
+
+    //Cancela de forma completa un registro de diferencia de cambio utilizando el RecId
+    static boolean tadFreeTextInvoiceCompleteCancellation(RefRecId _recId, TadNDNCStatus _tadNDNCStatus)
+    {
+        
+        TadCustExchDifferenceTrans tadCustExchDifferenceLocal;
+        TadCustExchDifferenceTransLines tadCustExchDifferenceTransLines;
+        CustInvoiceTable custInvoiceTable;
+        CustInvoiceLine custInvoiceLine;
+        TaxUncommitted taxUncommitted;
+        boolean cancel;
+
+        select forupdate tadCustExchDifferenceLocal
+            where tadCustExchDifferenceLocal.Recid==_recId;
+
+        if(tadCustExchDifferenceLocal)
+        {
+
+            //Si hay líneas creadas las borro
+            custInvoiceTable=CustInvoiceTable::findRecId(tadCustExchDifferenceLocal.InvoiceCreatedRecid);
+
+            if(!custInvoiceTable.Posted)
+            {
+                delete_from custInvoiceTable where custInvoiceTable.RecId==tadCustExchDifferenceLocal.InvoiceCreatedRecid;
+                delete_from custInvoiceLine where custInvoiceLine.ParentRecId==tadCustExchDifferenceLocal.InvoiceCreatedRecid;
+                delete_from taxUncommitted where taxUncommitted.HeadingRecId==tadCustExchDifferenceLocal.InvoiceCreatedRecid;
+
+                tadCustExchDifferenceLocal.TadNDNCStatus=_tadNDNCStatus;
+                tadCustExchDifferenceLocal.update();
+
+                //Modifico el estado de las líneas de la transacción que se está cancelando
+                while select forupdate tadCustExchDifferenceTransLines 
+                    where  tadCustExchDifferenceTransLines.TadCustExchDifferenceTransId==_recId
+                {
+                    tadCustExchDifferenceTransLines.IsCanceled=NoYes::Yes;
+                    tadCustExchDifferenceTransLines.update();
+                }
+
+                cancel=true;
+
+            }
+            else
+            {
+                Info(strFmt("@Tadeo:Tad_CUS004_052",custInvoiceTable.InvoiceId));
+                cancel=false;
+            }
+
+        }
+        else
+        {
+            cancel=false;
+        }
+
+        return cancel;
+
+    }
+
+    static CustInvoiceTable tadFreeTextHeaderCreation(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans,TadDifferenceOrig _tadDifferenceOrig)
+    {
+
+        TadCustNDExchDifferenceParameters tadCustNDExchDifferenceParameters;
+        CustInvoiceTable custInvoiceTable;
+        //CustInvoiceJour custInvoiceJour;
+        TableId citID = tableNum(CustInvoiceTable);
+        TableId cijID;
+
+        if(_tadDifferenceOrig==TadDifferenceOrig::CustInvoice)
+        {
+            cijID = tableNum(CustInvoiceJour);
+        }
+        else if(_tadDifferenceOrig==TadDifferenceOrig::ProjInvoice)
+        {
+            cijID = tableNum(ProjInvoiceJour);
+        }
+
+        AxxDocCustVendInvoiceJournalLink link;
+
+        ttsBegin;
+
+        tadCustNDExchDifferenceParameters=TadCustNDExchDifferenceParameters::find();
+
+        //Creación de la cabecera
+        custInvoiceTable.clear();
+        custInvoiceTable.initValue();
+        custInvoiceTable.OrderAccount=_tadCustExchDifferenceTrans.AccountNum;
+        custInvoiceTable.modifiedField(fieldNum(CustInvoiceTable, OrderAccount));
+        custInvoiceTable.modifiedField(fieldNum(CustInvoiceTable, DeliveryLocation));
+        custInvoiceTable.CurrencyCode=Ledger::accountingCurrency(CompanyInfo::current());
+        custInvoiceTable.modifiedField(fieldNum(CustInvoiceTable, CurrencyCode));
+
+        //El sentido del importe determina si es NC o ND
+        if(_tadCustExchDifferenceTrans.AmountMSTDifference<0)
+        {
+            custInvoiceTable.AxxDocCombinationId=tadCustNDExchDifferenceParameters.AxxDocCombinationIdNC;
+        }
+        else
+        {
+            custInvoiceTable.AxxDocCombinationId=tadCustNDExchDifferenceParameters.AxxDocCombinationIdND;
+        }
+
+        custInvoiceTable.modifiedField(fieldNum(CustInvoiceTable, AxxDocCombinationId));
+
+        custInvoiceTable.TadExchRateReporting=(1/_tadCustExchDifferenceTrans.ExchRatePayment);
+
+        custInvoiceTable.insert();
+
+        //Creo el registro con el comprobante relacionado
+        if(_tadDifferenceOrig==TadDifferenceOrig::CustInvoice)
+        {
+            link.linkRecord(custInvoiceTable.RecId,citID,_tadCustExchDifferenceTrans.CustInvoiceJourOrigRecId,cijID,NoYes::No,"",NoYes::No);
+        }
+        else if(_tadDifferenceOrig==TadDifferenceOrig::ProjInvoice)
+        {
+            link.linkRecord(custInvoiceTable.RecId,citID,_tadCustExchDifferenceTrans.ProjInvoiceJourOrigRecId,cijID,NoYes::No,"",NoYes::No);
+        }
+
+        link.insert();
+
+        ttsCommit;
+
+        return custInvoiceTable;
+
+    }
+
+    static void tadFreeTextLinesCreation(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans, TadNDNCBaseType _tadNDNCBaseType)
+    {
+
+        CustInvoiceLine custInvoiceLine;
+        CustInvoiceTable custInvoiceTableLocal;
+        CustFreeInvoiceCalcTotals custFreeInvoiceCalcTotals;
+        TaxUncommitted taxUncommitted;
+        TadExchangeDifferenceTransCreation tadExchangeDifferenceTransCreation = new TadExchangeDifferenceTransCreation();
+
+        ttsBegin;
+
+        custInvoiceTableLocal=CustInvoiceTable::findRecId(_tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+
+        if(custInvoiceTableLocal)
+        {
+
+            //Si hay líneas creadas las borro
+            delete_from custInvoiceLine where custInvoiceLine.ParentRecId==custInvoiceTableLocal.RecId;
+            delete_from taxUncommitted where taxUncommitted.HeadingRecId==custInvoiceTableLocal.RecId;
+
+            if(_tadCustExchDifferenceTrans.CustInvoiceJourOrigRecId)
+            {
+                tadExchangeDifferenceTransCreation.tadFreeTextLinesCreationFromCust(_tadCustExchDifferenceTrans,_tadNDNCBaseType,custInvoiceTableLocal);
+            }
+            else if(_tadCustExchDifferenceTrans.ProjInvoiceJourOrigRecId)
+            {
+                tadExchangeDifferenceTransCreation.tadFreeTextLinesCreationFromProj(_tadCustExchDifferenceTrans,_tadNDNCBaseType,custInvoiceTableLocal);
+            }
+
+            //Calculo los impuestos
+            custFreeInvoiceCalcTotals = new CustFreeInvoiceCalcTotals(custInvoiceTableLocal);
+            custFreeInvoiceCalcTotals.calc();
+
+        }
+
+        ttsCommit;
+
+        return;
+
+    }
+
+    static AmountCur calcTax(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans)
+    {
+    
+        TaxUncommitted taxUncommitted;
+        AmountCur taxTmp;
+        RecId recIdTmp;
+
+        while select taxUncommitted
+            where taxUncommitted.HeadingRecId==_tadCustExchDifferenceTrans.InvoiceCreatedRecid
+        {
+            taxTmp+=abs(taxUncommitted.SourceRegulateAmountCur);
+        }
+
+        if(_tadCustExchDifferenceTrans.AmountMSTDifference<0)
+        {
+            taxTmp=taxTmp*-1;
+        }
+
+        return taxTmp;
+
+    }
+
+    static real getLinePercentage(AmountCur _impOriTotal, AmountCur _lineAmount)
+    {
+    
+        Real impPorcentaje;
+
+        //impPorcentaje=round(abs((_lineAmount*100)/_impOriTotal),0.01);
+        impPorcentaje=abs((_lineAmount*100)/_impOriTotal);
+
+        return impPorcentaje;
+
+    }
+
+    static TaxValue getLineTaxPercentage(RefRecid _refRecid, TadDifferenceOrig _tadDifferenceOrig)
+    {
+    
+        TadTaxLineValue taxPorcentaje;
+        TaxTrans tadTaxTrans;
+        TaxBaseCur taxBaseCur;
+        RefTableId tadTableId;
+
+        if(_tadDifferenceOrig==TadDifferenceOrig::CustInvoice)
+        {
+            tadTableId=tableNum(CustInvoiceTrans);
+        }
+        else if(_tadDifferenceOrig==TadDifferenceOrig::ProjInvoice)
+        {
+            tadTableId=tableNum(ProjInvoiceItem);
+        }
+
+        //Busco la base y la tasa del IVA
+        while select tadTaxTrans where tadTaxTrans.SourceRecId==_refRecid && tadTaxTrans.AxxTaxType==AxxTaxType::VAT && tadTaxTrans.SourceTableId==tadTableId
+        {
+            taxBaseCur=tadTaxTrans.SourceBaseAmountCur;
+            taxPorcentaje+=tadTaxTrans.TaxValue;
+        }
+
+        //Busco la tasa de los impuestos que no son IVA
+        while select tadTaxTrans  where tadTaxTrans.SourceRecId==_refRecid && tadTaxTrans.AxxTaxType!=AxxTaxType::VAT && tadTaxTrans.SourceTableId==tadTableId
+        {
+
+            if(tadTaxTrans.SourceBaseAmountCur==taxBaseCur)
+            {
+                taxPorcentaje+=tadTaxTrans.TaxValue;
+            }
+            else
+            {
+                taxPorcentaje+=tadTaxTrans.SourceRegulateAmountCur*100/taxBaseCur;
+            }
+
+        }
+
+        return taxPorcentaje;
+
+    }
+
+    static TaxAmount getLineTaxAmount(RefRecid _refRecid, TadDifferenceOrig _tadDifferenceOrig)
+    {
+    
+        TaxAmount taxAmount;
+        TaxTrans tadTaxTrans;
+
+        if(_tadDifferenceOrig==TadDifferenceOrig::CustInvoice)
+        {
+
+            while select tadTaxTrans
+                where tadTaxTrans.SourceRecId==_refRecid && tadTaxTrans.SourceTableId==tableNum(CustInvoiceTrans)
+            {
+                taxAmount+=abs(tadTaxTrans.TaxAmount);
+            }
+
+        }
+        else if(_tadDifferenceOrig==TadDifferenceOrig::ProjInvoice)
+        {
+
+            while select tadTaxTrans
+                where tadTaxTrans.SourceRecId==_refRecid && tadTaxTrans.SourceTableId==tableNum(ProjInvoiceItem)
+            {
+                taxAmount+=abs(tadTaxTrans.TaxAmount);
+                //taxAmount+=abs(tadTaxTrans.TaxAmountRep);
+            }
+
+        }
+
+        return taxAmount;
+
+    }
+
+    static TadCustExchDifferenceTrans existsDifference(RefRecId _custInvoiceJourOrigRecId, InvoiceId _invoiceOrig,TadDifferenceOrig _tadDifferenceOrig)
+    {
+
+        TadCustExchDifferenceTrans tadCustExchDifferenceTrans;
+
+        if(_tadDifferenceOrig==TadDifferenceOrig::CustInvoice)
+        {
+        select tadCustExchDifferenceTrans where tadCustExchDifferenceTrans.CustInvoiceJourOrigRecId==_custInvoiceJourOrigRecId
+            && tadCustExchDifferenceTrans.InvoiceOrig==_invoiceOrig && tadCustExchDifferenceTrans.TadNDNCStatus==TadNDNCStatus::Pendiente;
+        }
+        else
+        {
+            select tadCustExchDifferenceTrans where tadCustExchDifferenceTrans.ProjInvoiceJourOrigRecId==_custInvoiceJourOrigRecId
+            && tadCustExchDifferenceTrans.InvoiceOrig==_invoiceOrig && tadCustExchDifferenceTrans.TadNDNCStatus==TadNDNCStatus::Pendiente;
+        }
+
+        return tadCustExchDifferenceTrans;
+
+    }
+
+    static void createDifferenceTransFromProj(specTrans _specTrans, CustTransOpen _custTransOpen, Custtrans _custtrans
+        ,ProjInvoiceJour _projInvoiceJour,TadCustNDExchDifferenceParameters _custNDExchDifferenceParameters
+        ,LedgerJournalTrans _ledgerJournalTrans,CurrencyCode _tadCurrency,ExchRate _exchRateInvoice
+        ,ExchRate _exchRatePayment)
+    {
+
+        TadCustExchDifferenceTrans tadCustExchDifferenceTrans;
+        CustInvoiceTable tadCustInvoiceTable;
+        AmountCur impInvoice;
+        AmountCur impInvoiceARS;
+        AmountCur impPayment;
+        AmountCur impOriSinTax;
+
+        //Busco el importe sin impuestos del comprobante original
+        impOriSinTax=abs(_projInvoiceJour.InvoiceAmount)-abs(_projInvoiceJour.SumTax);
+
+        //Busco el % de impuestos del movimiento que da origen a la diferencia de cambio
+        //taxOriPercentage=TadExchangeDifferenceTransCreation::getTaxOriPercentage(abs(_custInvoiceJour.InvoiceAmountMST),impOriSinTax);
+
+        tadCustExchDifferenceTrans.clear();
+
+        tadCustExchDifferenceTrans.TadNoGenDif=NoYes::No;
+        tadCustExchDifferenceTrans.TadNDNCBaseType=TadNDNCBaseType::ConImpuestos;
+        tadCustExchDifferenceTrans.AccountNum=_custtrans.AccountNum;
+        tadCustExchDifferenceTrans.InvoiceOrig=_custtrans.Invoice;
+        tadCustExchDifferenceTrans.CurrencyCode=_custtrans.CurrencyCode;
+        tadCustExchDifferenceTrans.AmountCurInvoice=abs(_custtrans.AmountCur);
+        tadCustExchDifferenceTrans.AmountMSTInvoice=abs(_custtrans.AmountMST);
+
+        if(_specTrans.Code==_tadCurrency)
+        {
+            tadCustExchDifferenceTrans.AmountCurPayment=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment=abs(_specTrans.Balance01);
+
+            //if(tadCustExchDifferenceTrans.AmountCurPayment!=tadCustExchDifferenceTrans.AmountCurInvoice)
+            //{
+            impInvoice=abs(round(tadCustExchDifferenceTrans.AmountCurPayment/_exchRateInvoice,0.01));
+            impInvoiceARS=abs(tadCustExchDifferenceTrans.AmountMSTPayment);
+            //}
+            //else
+            //{
+            //   impInvoice=abs(round(tadCustExchDifferenceTrans.AmountCurInvoice/_exchRateInvoice,0.01));
+            //   impInvoiceARS=abs(tadCustExchDifferenceTrans.AmountMSTInvoice);
+            //}
+
+            impPayment=impInvoice*_exchRatePayment;
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoiceARS;
+            //tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=round((tadCustExchDifferenceTrans.AmountMSTDifference*100)/(100+taxOriPercentage),0.01);
+
+        }
+        else
+        {
+
+            tadCustExchDifferenceTrans.AmountCurPayment=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment=abs(_specTrans.Balance01*_exchRatePayment);
+
+            //if(tadCustExchDifferenceTrans.AmountCurPayment!=tadCustExchDifferenceTrans.AmountCurInvoice)
+            //{
+            impInvoice=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRateInvoice);
+            //}
+            //else
+            //{
+            //  impInvoice=abs(tadCustExchDifferenceTrans.AmountCurInvoice*_exchRateInvoice);
+            //}
+
+            impPayment=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRatePayment);
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoice;
+            //tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=round((tadCustExchDifferenceTrans.AmountMSTDifference*100)/(100+taxOriPercentage),0.01);
+
+        }
+
+        tadCustExchDifferenceTrans.ExchRateInvoice=_exchRateInvoice;
+        tadCustExchDifferenceTrans.ExchRatePayment=_exchRatePayment;
+        tadCustExchDifferenceTrans.TadNDNCStatus=TadNDNCStatus::Pendiente;
+        tadCustExchDifferenceTrans.ProjInvoiceJourOrigRecId=_projInvoiceJour.RecId;
+
+        //Creo la cabecera de la NC/ND
+        tadCustInvoiceTable=TadExchangeDifferenceTransCreation::tadFreeTextHeaderCreation(tadCustExchDifferenceTrans,TadDifferenceOrig::ProjInvoice);
+        tadCustExchDifferenceTrans.InvoiceCreatedRecid=tadCustInvoiceTable.RecId;
+
+        //Creo las líneas de la NC/ND
+        TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(tadCustExchDifferenceTrans,_custNDExchDifferenceParameters.TadNDNCBaseType);
+
+        //Calculo la diferencia sin impuestos
+        if(_custNDExchDifferenceParameters.TadNDNCBaseType==TadNDNCBaseType::SinImpuestos)
+        {
+            tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=TadExchangeDifferenceTransCreation::calcDifferenceSinImp(tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+        }
+
+        //Calculo los impuestos
+        tadCustExchDifferenceTrans.AmountMSTTaxDifference=TadExchangeDifferenceTransCreation::calcTax(tadCustExchDifferenceTrans);
+        tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifference+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+
+        tadCustExchDifferenceTrans.insert();
+
+        //Creo las líneas con el detalle de la diferencia de cambio
+        TadCustExchDifferenceTransLines::createNewLine(tadCustExchDifferenceTrans,_ledgerJournalTrans,tadCustExchDifferenceTrans.AmountMSTDifference);
+
+        //Vinculo las líneas de la NC/ND de servicio creada con la transacción por diferencia de cambio
+        select forupdate tadCustInvoiceTable where tadCustInvoiceTable.RecId==tadCustExchDifferenceTrans.InvoiceCreatedRecid;
+
+        if(tadCustInvoiceTable)
+        {
+            tadCustInvoiceTable.TadCustExchDifferenceTransId=tadCustExchDifferenceTrans.RecId;
+            tadCustInvoiceTable.doupdate();
+        }
+
+    }
+
+    static void createDifferenceTransFromCust(specTrans _specTrans, CustTransOpen _custTransOpen, Custtrans _custtrans
+        ,CustInvoiceJour _custInvoiceJour,TadCustNDExchDifferenceParameters _custNDExchDifferenceParameters
+        ,LedgerJournalTrans _ledgerJournalTrans,CurrencyCode _tadCurrency,ExchRate _exchRateInvoice
+        ,ExchRate _exchRatePayment)
+    {
+
+        TadCustExchDifferenceTrans tadCustExchDifferenceTrans;
+        CustInvoiceTable tadCustInvoiceTable;
+        AmountCur impInvoice;
+        AmountCur impInvoiceARS;
+        AmountCur impPayment;
+        AmountCur impOriSinTax;
+
+        //Busco el importe sin impuestos del comprobante original
+        impOriSinTax=abs(_custInvoiceJour.InvoiceAmountMST)-abs(_custInvoiceJour.SumTaxMST);
+
+        //Busco el % de impuestos del movimiento que da origen a la diferencia de cambio
+        //taxOriPercentage=TadExchangeDifferenceTransCreation::getTaxOriPercentage(abs(_custInvoiceJour.InvoiceAmountMST),impOriSinTax);
+
+        tadCustExchDifferenceTrans.clear();
+
+        tadCustExchDifferenceTrans.TadNoGenDif=NoYes::No;
+        tadCustExchDifferenceTrans.TadNDNCBaseType=TadNDNCBaseType::ConImpuestos;
+        tadCustExchDifferenceTrans.AccountNum=_custtrans.AccountNum;
+        tadCustExchDifferenceTrans.InvoiceOrig=_custtrans.Invoice;
+        tadCustExchDifferenceTrans.CurrencyCode=_custtrans.CurrencyCode;
+        tadCustExchDifferenceTrans.AmountCurInvoice=abs(_custtrans.AmountCur);
+        tadCustExchDifferenceTrans.AmountMSTInvoice=abs(_custtrans.AmountMST);
+
+        if(_specTrans.Code==_tadCurrency)
+        {
+            tadCustExchDifferenceTrans.AmountCurPayment=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment=abs(_specTrans.Balance01);
+
+            //if(tadCustExchDifferenceTrans.AmountCurPayment!=tadCustExchDifferenceTrans.AmountCurInvoice)
+            //{
+                impInvoice=abs(round(tadCustExchDifferenceTrans.AmountCurPayment/_exchRateInvoice,0.01));
+                impInvoiceARS=abs(tadCustExchDifferenceTrans.AmountMSTPayment);
+            //}
+            //else
+            //{
+            //   impInvoice=abs(round(tadCustExchDifferenceTrans.AmountCurInvoice/_exchRateInvoice,0.01));
+            //   impInvoiceARS=abs(tadCustExchDifferenceTrans.AmountMSTInvoice);
+            //}
+
+            impPayment=impInvoice*_exchRatePayment;
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoiceARS;
+            //tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=round((tadCustExchDifferenceTrans.AmountMSTDifference*100)/(100+taxOriPercentage),0.01);
+
+        }
+        else
+        {
+
+            tadCustExchDifferenceTrans.AmountCurPayment=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment=abs(_specTrans.Balance01*_exchRatePayment);
+
+            //if(tadCustExchDifferenceTrans.AmountCurPayment!=tadCustExchDifferenceTrans.AmountCurInvoice)
+            //{
+                impInvoice=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRateInvoice);
+            //}
+            //else
+            //{
+            //  impInvoice=abs(tadCustExchDifferenceTrans.AmountCurInvoice*_exchRateInvoice);
+            //}
+
+            impPayment=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRatePayment);
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoice;
+            //tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=round((tadCustExchDifferenceTrans.AmountMSTDifference*100)/(100+taxOriPercentage),0.01);
+
+        }
+
+        tadCustExchDifferenceTrans.ExchRateInvoice=_exchRateInvoice;
+        tadCustExchDifferenceTrans.ExchRatePayment=_exchRatePayment;
+        tadCustExchDifferenceTrans.TadNDNCStatus=TadNDNCStatus::Pendiente;
+        tadCustExchDifferenceTrans.CustInvoiceJourOrigRecId=_custInvoiceJour.RecId;
+
+        //Creo la cabecera de la NC/ND
+        tadCustInvoiceTable=TadExchangeDifferenceTransCreation::tadFreeTextHeaderCreation(tadCustExchDifferenceTrans,TadDifferenceOrig::CustInvoice);
+        tadCustExchDifferenceTrans.InvoiceCreatedRecid=tadCustInvoiceTable.RecId;
+
+        //Creo las líneas de la NC/ND
+        TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(tadCustExchDifferenceTrans,_custNDExchDifferenceParameters.TadNDNCBaseType);
+
+        //Calculo la diferencia sin impuestos
+        if(_custNDExchDifferenceParameters.TadNDNCBaseType==TadNDNCBaseType::SinImpuestos)
+        {
+            tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=TadExchangeDifferenceTransCreation::calcDifferenceSinImp(tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+        }
+
+        //Calculo los impuestos
+        tadCustExchDifferenceTrans.AmountMSTTaxDifference=TadExchangeDifferenceTransCreation::calcTax(tadCustExchDifferenceTrans);
+        tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifference+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+
+        tadCustExchDifferenceTrans.insert();
+
+        //Creo las líneas con el detalle de la diferencia de cambio
+        TadCustExchDifferenceTransLines::createNewLine(tadCustExchDifferenceTrans,_ledgerJournalTrans,tadCustExchDifferenceTrans.AmountMSTDifference);
+
+        //Vinculo las líneas de la NC/ND de servicio creada con la transacción por diferencia de cambio
+        select forupdate tadCustInvoiceTable where tadCustInvoiceTable.RecId==tadCustExchDifferenceTrans.InvoiceCreatedRecid;
+
+        if(tadCustInvoiceTable)
+        {
+            tadCustInvoiceTable.TadCustExchDifferenceTransId=tadCustExchDifferenceTrans.RecId;
+            tadCustInvoiceTable.doupdate();
+        }
+
+    }
+
+    /*Cambio
+    static void updateDifferenceTrans(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans,specTrans _specTrans, CustTransOpen _custTransOpen, Custtrans _custtrans
+    ,CustInvoiceJour _custInvoiceJour,TadCustNDExchDifferenceParameters _custNDExchDifferenceParameters
+    ,LedgerJournalTrans _ledgerJournalTrans,CurrencyCode _tadCurrency,ExchRate _exchRateInvoice
+    ,ExchRate _exchRatePayment)
+    */
+    static void updateDifferenceTrans(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans,specTrans _specTrans, CustTransOpen _custTransOpen, Custtrans _custtrans
+        ,TadCustNDExchDifferenceParameters _custNDExchDifferenceParameters
+        ,LedgerJournalTrans _ledgerJournalTrans,CurrencyCode _tadCurrency,ExchRate _exchRateInvoice
+        ,ExchRate _exchRatePayment)
+    {
+
+        TadCustExchDifferenceTrans tadCustExchDifferenceTrans=TadCustExchDifferenceTrans::findRecId(_tadCustExchDifferenceTrans.RecId,true);
+        AmountCur impInvoice;
+        AmountCur impInvoiceARS;
+        AmountCur impPayment;
+        AmountCur impInvoiceTrans;
+        AmountCur impInvoiceARSTrans;
+        AmountCur impPaymentTrans;
+        AmountMSTDebCred AmountCurPaymentTrans;
+        AmountMSTDebCred AmountMSTPaymentTrans;
+        AmountMSTDebCred paymentAmountMSTDifference;
+        AxxDocCombinationId axxDocCombinationId;
+
+        ttsbegin;
+
+        if(_specTrans.Code==_tadCurrency)
+        {
+            //Cálculo de la diferencia acumulada de todos los pagos sobre la misma factura
+            tadCustExchDifferenceTrans.AmountCurPayment+=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment+=abs(_specTrans.Balance01);
+            impInvoice=abs(round(tadCustExchDifferenceTrans.AmountCurPayment/_exchRateInvoice,0.01));
+            impInvoiceARS=abs(tadCustExchDifferenceTrans.AmountMSTPayment);
+            impPayment=impInvoice*_exchRatePayment;
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoiceARS;
+
+            //Cálculo de la diferencia del pago
+            AmountCurPaymentTrans=abs(_specTrans.Balance01);
+            AmountMSTPaymentTrans=abs(_specTrans.Balance01);
+            impInvoiceTrans=abs(round(AmountCurPaymentTrans/_exchRateInvoice,0.01));
+            impInvoiceARSTrans=abs(AmountMSTPaymentTrans);
+            impPaymentTrans=impInvoiceTrans*_exchRatePayment;
+            paymentAmountMSTDifference=impPaymentTrans-impInvoiceARSTrans;
+
+        }
+        else
+        {
+
+            //Cálculo de la diferencia total de todos los pagos sobre la misma factura
+            tadCustExchDifferenceTrans.AmountCurPayment+=abs(_specTrans.Balance01);
+            tadCustExchDifferenceTrans.AmountMSTPayment+=abs(_specTrans.Balance01*_exchRatePayment);
+            impInvoice=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRateInvoice);
+            impPayment=abs(tadCustExchDifferenceTrans.AmountCurPayment*_exchRatePayment);
+            tadCustExchDifferenceTrans.AmountMSTDifference=impPayment-impInvoice;
+
+            //Cálculo de la diferencia del pago
+            AmountCurPaymentTrans=abs(_specTrans.Balance01);
+            impInvoiceTrans=abs(AmountCurPaymentTrans*_exchRateInvoice);
+            impPaymentTrans=abs(AmountCurPaymentTrans*_exchRatePayment);
+            paymentAmountMSTDifference=impPaymentTrans-impInvoiceTrans;
+
+        }
+
+        //Creo las líneas de la ND/NC por diferencia de cambio
+        if(tadCustExchDifferenceTrans.TadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+        {
+            TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(tadCustExchDifferenceTrans,tadCustExchDifferenceTrans.TadNDNCBaseType);
+        }
+        else
+        {
+        
+            TadExchangeDifferenceTransCreation::tadFreeTextLinesCreation(tadCustExchDifferenceTrans,tadCustExchDifferenceTrans.TadNDNCBaseType);
+
+            //Calculo la diferencia sin impuestos
+            tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp=TadExchangeDifferenceTransCreation::calcDifferenceSinImp(tadCustExchDifferenceTrans.InvoiceCreatedRecid);
+
+        }
+
+        //Calculo los impuestos
+        tadCustExchDifferenceTrans.AmountMSTTaxDifference=TadExchangeDifferenceTransCreation::calcTax(tadCustExchDifferenceTrans);
+
+        if(tadCustExchDifferenceTrans.TadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+        {
+            tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifference+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+        }
+        else
+        {
+            tadCustExchDifferenceTrans.AmountMSTotalDifference=tadCustExchDifferenceTrans.AmountMSTDifferenceSinImp+tadCustExchDifferenceTrans.AmountMSTTaxDifference;
+        }
+
+        tadCustExchDifferenceTrans.update();
+
+        //Creo las líneas con el detalle de la diferencia de cambio
+        TadCustExchDifferenceTransLines::createNewLine(_tadCustExchDifferenceTrans,_ledgerJournalTrans,paymentAmountMSTDifference);
+
+        ttscommit;
+
+    }
+
+    public void tadFreeTextLinesCreationFromCust(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans, TadNDNCBaseType _tadNDNCBaseType, CustInvoiceTable _custInvoiceTable)
+    {
+
+        CustInvoiceLine custInvoiceLine;
+        CustInvoiceTable custInvoiceTableLocal;
+        CustInvoiceTrans tadCustInvoiceTrans;
+        CustInvoiceJour custInvoiceJour;
+        AxxDocSalesInvoiceConceptTable  axxDocSalesInvoiceConceptTable;
+        CustFreeInvoiceCalcTotals custFreeInvoiceCalcTotals;
+        TaxUncommitted taxUncommitted;
+        real linePercentage;
+        real linePercentageConImp;
+        int lineNum;
+
+        ttsBegin;
+
+        custInvoiceJour=CustInvoiceJour::findRecId(_tadCustExchDifferenceTrans.CustInvoiceJourOrigRecId);
+
+        while select tadCustInvoiceTrans
+            where tadCustInvoiceTrans.SalesId==custInvoiceJour.SalesId
+            && tadCustInvoiceTrans.InvoiceId==custInvoiceJour.InvoiceId
+            && tadCustInvoiceTrans.InvoiceDate==custInvoiceJour.InvoiceDate
+            && tadCustInvoiceTrans.numberSequenceGroup==custInvoiceJour.numberSequenceGroup
+        {
+
+            custInvoiceLine.clear();
+            custInvoiceLine.initValue();
+            custInvoiceLine.ParentRecId = _custInvoiceTable.RecId;
+            custInvoiceLine.initFromCustInvoiceTable(_custInvoiceTable);
+            //custInvoiceLine.Description = "";
+
+            //El sentido del importe determina si es NC o ND
+            if(_tadCustExchDifferenceTrans.AmountMSTDifference<0)
+            {
+                custInvoiceLine.Quantity = -1;
+            }
+            else
+            {
+                custInvoiceLine.Quantity = 1;
+            }
+
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, Quantity));
+
+            if(_tadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+            {
+                //Calculo el % de la línea sobre el total de la factura
+                linePercentage=TadExchangeDifferenceTransCreation::getLinePercentage(abs(custInvoiceJour.InvoiceAmountMST)-abs(custInvoiceJour.SumTaxMST),tadCustInvoiceTrans.LineAmountMST); //Sin impuestos
+                custInvoiceLine.UnitPrice = abs(round((_tadCustExchDifferenceTrans.AmountMSTDifference*linePercentage)/100,0.01));
+            }
+            else
+            {
+                //Calculo el % de la línea sobre el total de la factura
+                linePercentageConImp=TadExchangeDifferenceTransCreation::getLinePercentage(abs(custInvoiceJour.InvoiceAmountMST),abs(tadCustInvoiceTrans.LineAmountMST)+TadExchangeDifferenceTransCreation::getLineTaxAmount(tadCustInvoiceTrans.RecId,TadDifferenceOrig::CustInvoice)); //Con impuestos
+                custInvoiceLine.UnitPrice = round((_tadCustExchDifferenceTrans.AmountMSTDifference*linePercentageConImp)/100,0.01);
+
+                //Le saco los impuestos al precio calculado
+                custInvoiceLine.UnitPrice=abs(round((custInvoiceLine.UnitPrice*100)/(100+TadExchangeDifferenceTransCreation::getLineTaxPercentage(tadCustInvoiceTrans.RecId,TadDifferenceOrig::CustInvoice)),0.01));
+            }
+
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, UnitPrice));
+            //custInvoiceLine.AxxJurisdictionId=logisticsPostalAddress::findByLocation(custInvoiceTableLocal.DeliveryLocation).State;
+            custInvoiceLine.AxxJurisdictionId=logisticsPostalAddress::findRecId(tadCustInvoiceTrans.TadCM05LogisticsPostalAddress).State;
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, AxxJurisdictionId));
+
+            //Busco el concepto para la línea
+            custInvoiceLine.AxxDocSalesInvoiceConceptId=TadCustNDExchDifferenceConceptId::findBySalesCategory(tadCustInvoiceTrans.SalesCategory).AxxDocSalesInvoiceConceptId;
+
+            if(!custInvoiceLine.AxxDocSalesInvoiceConceptId)
+            {
+                throw error(strFmt("@Tadeo:Tad_CUS004_032",EcoResCategory::find(tadCustInvoiceTrans.SalesCategory).Name)+" "+"@Tadeo:Tad_CUS004_031");
+            }
+            else
+            {
+                axxDocSalesInvoiceConceptTable = AxxDocSalesInvoiceConceptTable::find(custInvoiceLine.AxxDocSalesInvoiceConceptId);
+                custInvoiceLine.LedgerDimension = LedgerDefaultAccountHelper::getDefaultAccountFromLedgerDimension(axxDocSalesInvoiceConceptTable.LedgerDimension);
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, LedgerDimension));
+                custInvoiceLine.Description = axxDocSalesInvoiceConceptTable.Name;
+                custInvoiceLine.InvoiceTxt = axxDocSalesInvoiceConceptTable.Name;
+                custInvoiceLine.DefaultDimension = LedgerDimensionFacade::getDefaultDimensionFromLedgerDimension(axxDocSalesInvoiceConceptTable.LedgerDimension);
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, DefaultDimension));
+                //custInvoiceLine.TaxItemGroup = axxDocSalesInvoiceConceptTable.TaxItemGroup;
+                custInvoiceLine.TaxItemGroup = tadCustInvoiceTrans.TaxItemGroup;
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, TaxItemGroup));
+            }
+
+            //Modificación para informar la ciudad de entrega - CM05
+            custInvoiceLine.TadCM05County=tadCustInvoiceTrans.TadCM05County;
+            custInvoiceLine.TadCM05LogisticsPostalAddress=tadCustInvoiceTrans.TadCM05LogisticsPostalAddress;
+
+            lineNum+=1;
+            custInvoiceLine.LineNum=lineNum;
+
+            custInvoiceLine.insert();
+
+        }
+
+        ttsCommit;
+
+        return;
+
+    }
+
+    public void tadFreeTextLinesCreationFromProj(TadCustExchDifferenceTrans _tadCustExchDifferenceTrans, TadNDNCBaseType _tadNDNCBaseType, CustInvoiceTable _custInvoiceTable)
+    {
+
+        CustInvoiceLine custInvoiceLine;
+        CustInvoiceTable custInvoiceTableLocal;
+        ProjInvoiceItem projInvoiceItem;
+        ProjInvoiceJour projInvoiceJour;
+        SalesLine salesLine;
+        AxxDocSalesInvoiceConceptTable  axxDocSalesInvoiceConceptTable;
+        CustFreeInvoiceCalcTotals custFreeInvoiceCalcTotals;
+        TaxUncommitted taxUncommitted;
+        real linePercentage;
+        real linePercentageConImp;
+        int lineNum;
+        TadCustNDExchDifferenceParameters   tadCustNDExchDifferenceParameters=TadCustNDExchDifferenceParameters::find();
+        ttsBegin;
+
+        projInvoiceJour=ProjInvoiceJour::findRecId(_tadCustExchDifferenceTrans.ProjInvoiceJourOrigRecId);
+
+        while select projInvoiceItem
+            where projInvoiceItem.ProjInvoiceId==projInvoiceJour.ProjInvoiceId
+            && projInvoiceItem.InvoiceDate==projInvoiceJour.InvoiceDate
+        {
+
+            custInvoiceLine.clear();
+            custInvoiceLine.initValue();
+            custInvoiceLine.ParentRecId = _custInvoiceTable.RecId;
+            custInvoiceLine.initFromCustInvoiceTable(_custInvoiceTable);
+            //custInvoiceLine.Description = "";
+
+            //El sentido del importe determina si es NC o ND
+            if(_tadCustExchDifferenceTrans.AmountMSTDifference<0)
+            {
+                custInvoiceLine.Quantity = -1;
+            }
+            else
+            {
+                custInvoiceLine.Quantity = 1;
+            }
+
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, Quantity));
+
+            if(_tadNDNCBaseType==TadNDNCBaseType::ConImpuestos)
+            {
+                //Calculo el % de la línea sobre el total de la factura
+                linePercentage=TadExchangeDifferenceTransCreation::getLinePercentage(abs(projInvoiceJour.InvoiceAmount)-abs(projInvoiceJour.SumTax),projInvoiceItem.LineAmount); //Sin impuestos
+                custInvoiceLine.UnitPrice = abs(round((_tadCustExchDifferenceTrans.AmountMSTDifference*linePercentage)/100,0.01));
+            }
+            else
+            {
+                //Calculo el % de la línea sobre el total de la factura
+                linePercentage=TadExchangeDifferenceTransCreation::getLinePercentage(abs(projInvoiceJour.InvoiceAmount)-abs(projInvoiceJour.SumTax),projInvoiceItem.LineAmount); //Sin impuestos
+                custInvoiceLine.UnitPrice = abs(round((_tadCustExchDifferenceTrans.AmountMSTDifference*linePercentage)/100,0.01));
+
+                custInvoiceLine.UnitPrice = abs(round((custInvoiceLine.UnitPrice*100)/(100+TadExchangeDifferenceTransCreation::getLineTaxPercentage(projInvoiceItem.RecId,TadDifferenceOrig::ProjInvoice)),0.01));
+            }
+
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, UnitPrice));
+            //custInvoiceLine.AxxJurisdictionId=logisticsPostalAddress::findByLocation(custInvoiceTableLocal.DeliveryLocation).State;
+            custInvoiceLine.AxxJurisdictionId=logisticsPostalAddress::findRecId(projInvoiceJour.DeliveryPostalAddress).State;
+            custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, AxxJurisdictionId));
+
+            //Busco el concepto para la línea
+            salesLine=projInvoiceItem.salesLine();
+
+            custInvoiceLine.AxxDocSalesInvoiceConceptId=TadCustNDExchDifferenceConceptId::findBySalesCategory(salesLine.SalesCategory).AxxDocSalesInvoiceConceptId;
+
+            if(!custInvoiceLine.AxxDocSalesInvoiceConceptId)
+            {
+                throw error(strFmt("@Tadeo:Tad_CUS004_032",EcoResCategory::find(salesLine.SalesCategory).Name)+" "+"@Tadeo:Tad_CUS004_031");
+            }
+            else
+            {
+                axxDocSalesInvoiceConceptTable = AxxDocSalesInvoiceConceptTable::find(custInvoiceLine.AxxDocSalesInvoiceConceptId);
+                custInvoiceLine.LedgerDimension = LedgerDefaultAccountHelper::getDefaultAccountFromLedgerDimension(axxDocSalesInvoiceConceptTable.LedgerDimension);
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, LedgerDimension));
+                custInvoiceLine.Description = axxDocSalesInvoiceConceptTable.Name;
+                custInvoiceLine.InvoiceTxt = axxDocSalesInvoiceConceptTable.Name;
+                custInvoiceLine.DefaultDimension = LedgerDimensionFacade::getDefaultDimensionFromLedgerDimension(axxDocSalesInvoiceConceptTable.LedgerDimension);
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, DefaultDimension));
+                //custInvoiceLine.TaxItemGroup = axxDocSalesInvoiceConceptTable.TaxItemGroup;
+                custInvoiceLine.TaxItemGroup = projInvoiceItem.TaxItemGroupId;
+                custInvoiceLine.modifiedField(fieldNum(CustInvoiceLine, TaxItemGroup));
+            }
+
+            //Modificación para informar la ciudad de entrega - CM05
+            custInvoiceLine.TadCM05LogisticsPostalAddress=projInvoiceJour.DeliveryPostalAddress;
+
+            lineNum+=1;
+            custInvoiceLine.LineNum=lineNum;
+            if(tadCustNDExchDifferenceParameters)
+            {
+                custInvoiceLine.ProjCategoryId = tadCustNDExchDifferenceParameters.ProjCategoryId;
+            }
+
+            custInvoiceLine.insert();
+
+        }
+        ttsCommit;
+
+        return;
+
+    }
+
+}

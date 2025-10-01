@@ -1,0 +1,14 @@
+[ExtensionOf(TableStr(CustQuotationJour))]
+final class TadCustQuotationJourTable_Extension
+{
+
+    void  initFromSalesQuotationTable(SalesQuotationTable  _salesQuotationTable)
+    {
+
+        next initFromSalesQuotationTable(_salesQuotationTable);
+
+        this.TadRepServFlag=_salesQuotationTable.TadRepServFlag;
+
+    }
+
+}

@@ -1,0 +1,84 @@
+
+using Microsoft.Dynamics365.LocalizationFramework;
+
+class AxxERFormatMappingRunByFormatMappingId  extends RunBase
+{
+
+    DialogField         formatMappingIdToUpdateDialog;
+    DialogField         fileNameDialog;
+    ERIFileDestination  fileDestiation;
+    RefRecId            formatMappingId;
+    str                 filename;
+    /// <summary>
+    /// Runs the class with the specified arguments.
+    /// </summary>
+    /// <param name = "_args">The specified arguments.</param>
+    public static void main(Args _args)
+    {
+        AxxERFormatMappingRunByFormatMappingId axxERFormatMappingRunByFormatMappingId = new AxxERFormatMappingRunByFormatMappingId();
+
+        if (axxERFormatMappingRunByFormatMappingId.prompt())
+        {
+            axxERFormatMappingRunByFormatMappingId.run();
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <returns></returns>
+    public Object dialog()
+    {
+        Dialog ret;
+    
+        ret = super();
+        formatMappingIdToUpdateDialog = ret.addField(extendedTypeStr(RefRecId),"Format","Format");
+        fileNameDialog = ret.addField(extendedTypeStr(Filename), "File Name", "FileName");
+
+                
+        formatMappingIdToUpdateDialog.registerOverrideMethod(   methodStr(FormInt64Control, lookup),
+                                                MethodStr(AxxERFormatMappingRunByFormatMappingId, lookupFormatMappingId),
+                                                this);
+
+        return ret;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void run()
+    {
+        fileDestiation  = ERObjectsFactory::createFileDestinationBrowser();
+
+        ERObjectsFactory::createFormatMappingRunByFormatMappingId(formatMappingId, filename, true, true)
+                .withFileDestination(fileDestiation)
+                .run();
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <returns></returns>
+    public  void lookupFormatMappingId(  FormInt64Control    _ctrl)
+    {
+
+        AxxERDataHelper::lookupFormatMappingId( _ctrl);
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <returns></returns>
+    public boolean getFromDialog()
+    {
+        boolean ret;
+    
+        ret = super();
+        filename = fileNameDialog.value();
+        formatMappingId = formatMappingIdToUpdateDialog.value();
+
+        return ret;
+    }
+
+}

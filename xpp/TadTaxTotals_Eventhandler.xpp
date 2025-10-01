@@ -1,0 +1,63 @@
+class TadTaxTotals_Eventhandler
+{
+    
+    /// <summary>
+    /// Oculta los campos crreados si la factura ya esta registrada.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(TaxTotals, TmpTaxTotals), FormDataSourceEventType::Initialized)]
+    public static void TmpTaxTotals_OnInitialized(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormRun             formrun       = sender.formRun(); 
+        FormControl         TadSourceBaseAmountCur   = formrun.design(0).controlName(formControlStr(TaxTotals, TmpTaxTotals_TadSourceBaseAmountCur)); 
+        FormControl         TadSourceRegulateAmountARS   = formrun.design(0).controlName(formControlStr(TaxTotals,TmpTaxTotals_TadSourceRegulateAmountARS)); 
+
+        LedgerJournalTable ledgerJournalTable = formrun.args().caller().ledgerJournalTable();
+
+        if(ledgerJournalTable && ledgerJournalTable.Posted == NoYes::No)
+        {
+            TadSourceBaseAmountCur.visible(true); 
+            TadSourceRegulateAmountARS.visible(true); 
+        }
+        else
+        {
+            TadSourceBaseAmountCur.visible(false); 
+            TadSourceRegulateAmountARS.visible(false); 
+        }
+      
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(LedgerJournalTransInvoiceRegister, LedgerJournalTrans), FormDataSourceEventType::QueryExecuted)]
+    public static void LedgerJournalTrans_OnQueryExecuted(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        int a = 42;
+        FormRun form = sender.formRun();
+        FormDataSource ledgerJournalTrans_ds = form.dataSource(formDataSourceStr(LedgerJournalTransInvoiceRegister, LedgerJournalTrans));
+        LedgerJournalTrans ledgerJournalTrans = ledgerJournalTrans_ds.cursor();
+        LedgerJournalTable ledgerJournalTable = ledgerJournalTrans.ledgerJournalTable();
+
+        FormRealControl finalTotal = form.design().controlName(formControlStr(LedgerJournalTransInvoiceRegister, TADFinalTotal));
+        FormRealControl arsTotal = form.design().controlName(formControlStr(LedgerJournalTransInvoiceRegister, TADArsTotal));
+        FormRealControl AccountingCurrency = form.design().controlName(formControlStr(LedgerJournalTransInvoiceRegister, TADAccountingCurrency));
+        
+        if(ledgerJournalTable && ledgerJournalTable.Posted == NoYes::No)
+        {
+            finalTotal.visible(true);
+            arsTotal.visible(true);
+            AccountingCurrency.visible(true);
+        }
+        else
+        {
+            finalTotal.visible(false);
+            arsTotal.visible(false);
+            AccountingCurrency.visible(false);
+        }
+    }
+
+}

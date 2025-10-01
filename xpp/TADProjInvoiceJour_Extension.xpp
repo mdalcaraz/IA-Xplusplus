@@ -1,0 +1,68 @@
+[ExtensionOf(tableStr(ProjInvoiceJour))]
+final class TADProjInvoiceJour_Extension
+{
+    //Copiado de TadCustInvoiceJourTable_Extension
+    public void insert()
+    {
+        //throw error("DEBUG");
+        ProjProposalJour projProposalJour = ProjProposalJour::find(this.ProposalId);;
+        this.TadCurrencyRate=TadFactPrint::findCurrencyRate(this.DataAreaId,this.InvoiceDate,this.CurrencyId);
+
+        if(projProposalJour)
+        {
+            this.TadSaleUSDFlag = projProposalJour.TadSaleUSDFlag;
+        }
+        next insert();
+
+        BankAccountTable bankAccountTable;
+        SalesTable       tadSalesTable;
+        AxxDocumentType  tadAxxDocumentType;
+
+
+        this.TadCurrencyRate=TadFactPrint::findCurrencyRate(this.DataAreaId,this.InvoiceDate,this.CurrencyId);
+
+        if(this.AXXDOCCOMBINATIONID)
+        {
+
+            tadAxxDocumentType=AxxDocTypeTable::find(this.AxxDocTypeId,false).AxxDocumentType;
+
+            if(tadAxxDocumentType==AxxDocumentType::CreditCreditNote
+               || tadAxxDocumentType==AxxDocumentType::CreditDebitNote
+               || tadAxxDocumentType==AxxDocumentType::CreditInvoice)
+            {
+
+                bankAccountTable=TadFactPrint::findBankAccount(this.AXXDOCCOMBINATIONID);
+
+                this.TadCBU=bankAccountTable.AXXDOCBANKCBU;
+                this.TadBankAccountAlias=bankAccountTable.Name;
+
+            }
+
+            if(!this.TadAutoNotesFlag)
+            {
+                this.TadAutoNotesFlag=NoYes::Yes;
+
+                TadFactNotesProy::createNoteLatePaymentRate(this.TadCurrencyRate,this.ProjInvoiceId,this.RecId,this.TableId);
+
+                if(TadFactPrint::bonoFiscalFlg(this.AXXDOCCOMBINATIONID))
+                {
+                    TadFactNotesProy::createNoteNoExport(this.ProjInvoiceId,this.RecId,this.TableId);
+                }
+
+                if(this.CurrencyId!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+                    TadFactNotesProy::createNoteCancelacionDivisa(this.ProjInvoiceId,this.RecId,this.TableId,this.CurrencyId);
+                }
+                else
+                {
+                    if((this.AxxDocLetterId=="A" || this.AxxDocLetterId=="B"))
+                    {
+                        TadFactNotesProy::createNoteCancelacionDivisa(this.ProjInvoiceId,this.RecId,this.TableId,this.CurrencyId);
+                    }
+                }
+            }
+        }
+        this.update();
+    }
+
+}

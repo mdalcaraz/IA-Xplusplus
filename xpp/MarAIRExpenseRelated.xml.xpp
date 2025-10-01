@@ -1,0 +1,32 @@
+
+public class MarAIRExpenseRelated extends common
+{
+    public static MarAIRExpenseRelated find(MarAirExpenseRelatedId _marAirExpenseRelatedId, boolean _update = false)
+    {
+        MarAIRExpenseRelated marAIRExpenseRelated;
+
+        if (_marAirExpenseRelatedId)
+        {
+            marAIRExpenseRelated.selectForUpdate(_update);
+
+            select firstonly marAIRExpenseRelated
+                where marAIRExpenseRelated.AirExpenseRelatedId == _marAirExpenseRelatedId;
+        }
+
+        return marAIRExpenseRelated;
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    public static Num createSeqNum()
+    {
+        if(!ProjParameters::find().MarAirExpenseRelatedSeq)
+        {
+            throw error("@MarCust0027:MAR0034");
+        }
+        NumberSeq numSeq = NumberSeq::newGetNumFromId(ProjParameters::find().MarAirExpenseRelatedSeq);
+        return numSeq.num();
+    }
+
+}

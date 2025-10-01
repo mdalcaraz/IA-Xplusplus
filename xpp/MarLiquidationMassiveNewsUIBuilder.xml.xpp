@@ -1,0 +1,63 @@
+
+public final class MarLiquidationMassiveNewsUIBuilder extends SysOperationAutomaticUIBuilder
+{
+    private DialogField configNameDF;
+
+    public void postBuild()
+    {
+        super();
+                
+        configNameDF = this.bindInfo().getDialogField(this.dataContractObject(),
+                                    methodStr(MarLiquidationMassiveNewsContract, parmConfigName));
+        configNameDF.registerOverrideMethod(methodStr(FormStringControl, lookup),
+                                    methodStr(MarNewsBalancesJobUIBuilder, lookupConfigName), this);
+        configNameDF.fieldControl().mandatory(true);
+    }
+
+    private void lookupConfigName(FormStringControl _formStringControl)
+    {
+        Query query = new Query();
+        QueryBuildDataSource qbdsLeavePlan;
+        QueryBuildDataSource qbdsNewsConfig;
+        QueryBuildRange qbrNewsConfig;
+        SysTableLookup sysTableLookup;
+
+        sysTableLookup = SysTableLookup::newParameters(tableNum(MarNewsConfiguration), _formStringControl);
+
+        qbdsNewsConfig  = query.addDataSource(tableNum(MarNewsConfiguration));
+        qbrNewsConfig = qbdsNewsConfig.addRange(fieldNum(MarNewsConfiguration, Active));
+        qbrNewsConfig.value(QueryValue(NoYes::Yes));
+
+        sysTableLookup.addLookupfield(fieldNum(MarNewsConfiguration, Name), true);
+        sysTableLookup.addLookupfield(fieldNum(MarNewsConfiguration, LeavePlan));
+        sysTableLookup.addLookupfield(fieldNum(MarNewsConfiguration, Active));
+        sysTableLookup.addLookupfield(fieldNum(MarNewsConfiguration, IsLiquidated));
+        sysTableLookup.parmQuery(query);
+        sysTableLookup.performFormLookup();
+    }
+
+    private void lookupLeavePlan(FormStringControl _formStringControl)
+    {
+        Query query = new Query();
+        QueryBuildDataSource qbdsLeavePlan;
+        QueryBuildDataSource qbdsNewsConfig;
+        SysTableLookup sysTableLookup;
+
+        sysTableLookup = SysTableLookup::newParameters(tableNum(LeavePlan), _formStringControl);
+            
+        qbdsLeavePlan   = query.addDataSource(tableNum(LeavePlan));
+        qbdsNewsConfig  = qbdsLeavePlan.addDataSource(tableNum(MarNewsConfiguration));
+        qbdsNewsConfig.relations(false);
+        qbdsNewsConfig.joinMode(JoinMode::InnerJoin);
+        qbdsNewsConfig.fetchmode(QueryFetchMode::One2One);
+        qbdsNewsConfig.addLink(fieldnum(LeavePlan, Name),fieldnum(MarNewsConfiguration, LeavePlan));
+
+
+        sysTableLookup.addLookupfield(fieldNum(LeavePlan, Name), true);
+        sysTableLookup.addLookupfield(fieldNum(LeavePlan, Description));
+        sysTableLookup.addLookupfield(fieldNum(LeavePlan, StartDate));
+        sysTableLookup.parmQuery(query);
+        sysTableLookup.performFormLookup();
+    }
+
+}

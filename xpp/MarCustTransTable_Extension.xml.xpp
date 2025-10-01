@@ -1,0 +1,79 @@
+
+[ExtensionOf(tableStr(CustTrans))]
+final class MarCustTransTable_Extension
+{
+    public void insert()
+    {
+
+        CustInvoiceJour marCustInvoiceJour=CustInvoiceJour::findFromCustTrans(this.Invoice,this.TransDate,this.AccountNum ,false,this.Voucher);
+      
+
+        this.MarCurrencyBill=marCustInvoiceJour.MarCurrencyBill;
+
+        //Si el tipo es Pago, obtengo el tipo seteado en el mismo pago
+        //de la ledgerJournalTrans (MarCurrencyBill::Currency = 0; MarCurrencyBill::Bill = 1)
+
+        if(this.TransType==LedgerTransType::Payment)
+        {
+            LedgerJournalTrans ledgerJournalTrans = LedgerJournalTrans::findJournalForVoucher(this.Voucher,this.TransDate);
+            this.MarCurrencyBill=ledgerJournalTrans.MarCurrencyBill;
+        }
+        
+        next insert();
+
+    }
+
+    public ProjName findMigration( boolean _migration = false )
+    {
+        ProjInvoiceJour projInvoiceJour;
+        PSAProjProposalProj psaProjProposalProj;
+        ProjTable projTable;
+        HcmWorker hcmWorker;
+        ProjName titularAsuntoMigracion;
+        ProjName workerName;
+
+        ProjParameters projParameters = ProjParameters::find();
+
+        select firstonly projInvoiceJour
+            where projInvoiceJour.LedgerVoucher == this.Voucher
+                && projInvoiceJour.InvoiceAccount == this.AccountNum
+            join psaProjProposalProj
+                where psaProjProposalProj.ProjProposalId == projInvoiceJour.ProposalId
+            join projTable
+                where projTable.ProjId == psaProjProposalProj.ProjId
+            join hcmWorker
+                where hcmWorker.RecId == projTable.WorkerResponsible;
+ 
+        workerName = hcmWorker.name();
+        
+        if(_migration && projTable.PSASchedStartDate < projParameters.MarMigrationDate && hcmWorker && psaProjProposalProj)
+        {
+            titularAsuntoMigracion = strFmt("%1 - %2", workerName, psaProjProposalProj.ProjId);
+            return titularAsuntoMigracion;
+        
+        }
+        else if(!_migration && projTable.PSASchedStartDate > projParameters.MarMigrationDate && hcmWorker && psaProjProposalProj)
+        {
+            titularAsuntoMigracion = strFmt("%1 - %2", workerName, psaProjProposalProj.ProjId);
+            return titularAsuntoMigracion;
+        }
+         
+        return titularAsuntoMigracion;
+    }
+
+    [SysClientCacheDataMethod(true)]
+    public display ProjName TitularAsuntoMigracion()
+    {
+
+        return this.findMigration(true);
+        
+    }
+
+    [SysClientCacheDataMethod(true)]
+    public display ProjName TitularAsunto()
+    {
+        
+        return this.findMigration(false);
+    }
+
+}

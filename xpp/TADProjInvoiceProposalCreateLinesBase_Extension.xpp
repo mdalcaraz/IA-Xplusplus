@@ -1,0 +1,69 @@
+[ExtensionOf(classStr(ProjInvoiceProposalCreateLinesBase))]
+final class TADProjInvoiceProposalCreateLinesBase_Extension
+{
+    protected void doSalesLine(SalesLine _salesLine, ProjInvoiceProjId _projInvoiceProjId, boolean _isCreate, PSAContractLineNum _contractLineNum)
+    {
+        SalesQuantity    salesQuantity;
+        SalesLine        salesLine;
+        ProjProposalItem projProposalItem;
+        ProjProposalJour projProposalJour;
+        SalesQty         deliverNow;
+        SalesQty         remainBefore;
+        SalesQty         remainAfter;
+        PSATmpProjProposalTrans pSATmpProjProposalTrans;
+        
+        SalesUpdate salesUpdate = proposalCreateLinesParams.parmSalesUpdate();
+        salesQuantity = SalesQuantity::construct(DocumentStatus::Invoice);
+
+        if (proposalCreateLinesParams.parmInvoiceDate())
+        {
+            salesQuantity.parmTransDate(proposalCreateLinesParams.parmInvoiceDate());
+        }
+
+        [deliverNow, remainBefore, remainAfter] = salesQuantity.qtySales(_salesLine, SalesUpdate::PackingSlip);
+
+        if((_salesLine.SalesStatus == SalesStatus::Delivered || _salesLine.SalesQty < 0) || (salesUpdate ==  SalesUpdate::PackingSlip || _salesLine.SalesQty-deliverNow > 0 && deliverNow > 0))
+        {
+            salesLine = _salesLine;
+        }
+
+        next doSalesLine( salesLine, _projInvoiceProjId, _isCreate, _contractLineNum);
+    }
+
+    protected PSATmpProjProposalTrans setProposalTransDisplayForSalesLine(SalesLine _salesLine, ProjInvoiceProjId _projInvoiceProjId, SalesQty _deliverNow, PSAContractLineNum _contractLineNum)
+    {
+        PSATmpProjProposalTrans pSATmpProjProposalTrans = next setProposalTransDisplayForSalesLine(_salesLine,_projInvoiceProjId,_deliverNow,_contractLineNum);
+
+        CustPackingSlipTrans custPackingSlipTrans;
+        SalesQuantity    salesQuantity;
+        SalesQty         deliverNow;
+        SalesQty         remainBefore;
+        SalesQty         remainAfter;
+        
+        SalesUpdate salesUpdate = proposalCreateLinesParams.parmSalesUpdate();
+        salesQuantity = SalesQuantity::construct(DocumentStatus::Invoice);
+
+        if (proposalCreateLinesParams.parmInvoiceDate())
+        {
+            salesQuantity.parmTransDate(proposalCreateLinesParams.parmInvoiceDate());
+        }
+        
+        [deliverNow, remainBefore, remainAfter] = salesQuantity.qtySales(_salesLine, SalesUpdate::PackingSlip);
+
+        if((_salesLine.SalesStatus == SalesStatus::Delivered || _salesLine.SalesQty < 0) || (salesUpdate ==  SalesUpdate::PackingSlip || _salesLine.SalesQty-deliverNow > 0 && deliverNow > 0))
+        {
+            Qty qty;
+            while select custPackingSlipTrans where custPackingSlipTrans.OrigSalesId == _salesLine.SalesId && custPackingSlipTrans.InventTransId == _salesLine.InventTransId
+            {
+                qty += custPackingSlipTrans.Qty;
+            }
+            if(qty)
+            {
+                pSATmpProjProposalTrans.Qty = qty;
+                pSATmpProjProposalTrans.LineAmount = qty * pSATmpProjProposalTrans.SalesPrice;
+            }
+        }
+        return pSATmpProjProposalTrans;
+    }
+
+}

@@ -1,0 +1,240 @@
+inal class TADTransferenciaProveedores
+{
+    
+
+ 
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, InventTransferTable_AxxDocOfficialPackingSlip), FormControlEventType::Modified)]
+    public static void InventTransferTable_AxxDocOfficialPackingSlip_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        TADTransferenciaProveedores::checkFields(sender.formRun(), false);
+        TADTransferenciaProveedores::changeAddress(sender.formRun(), true);
+        TADTransferenciaProveedores::findVendData(sender.formRun());
+        TADTransferenciaProveedores::changeVendorName(sender.formRun());
+
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, LineViewHeader_InventLocationIdTo), FormControlEventType::Modified)]
+    public static void LineViewHeader_InventLocationIdTo_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        TADTransferenciaProveedores::changeAddress(sender.formRun(), true);
+        TADTransferenciaProveedores::findVendData(sender.formRun());
+        TADTransferenciaProveedores::changeVendorName(sender.formRun());
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, InventTransferTable_TADDeliveryPostalAddress), FormControlEventType::Modified)]
+    public static void InventTransferTable_TADLocationName_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        TADTransferenciaProveedores::changeAddress(sender.formRun(), true);
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, InventTransferTable_TADOrderAccount), FormControlEventType::Modified)]
+    public static void InventTransferTable_TADOrderAccount_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        TADTransferenciaProveedores::changeVendorName(sender.formRun());
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(InventTransferOrders, InventTransferTable), FormDataSourceEventType::Activated)]
+    public static void InventTransferTable_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormStringControl address = sender.formRun().design().controlName(formControlStr(InventTransferOrders, LogisticsPostalAddress_Address));
+        address.text("");
+
+        TADTransferenciaProveedores::checkFields(sender.formRun(), true);
+        TADTransferenciaProveedores::findVendData(sender.formRun());
+        TADTransferenciaProveedores::changeAddress(sender.formRun(), false);
+        TADTransferenciaProveedores::changeVendorName(sender.formRun());
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="findVendData"></param>
+    public static void findVendData(FormRun _form)
+    {
+        VendTable vendTable;
+        DirPartyTable dirPartyTable;
+        LogisticsPostalAddress logisticsPostalAddress;
+        date currentDate = systemDateGet();
+        utcdatetime currentDateTime = DateTimeUtil::getSystemDateTime();
+        LogisticsLocation   logisticsLocation;
+
+        Inventlocation inventlocation;
+        FormDataSource inventTransferTable_ds = _form.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+
+        select firstonly inventlocation where inventlocation.InventLocationId == inventTransferTable.InventLocationIdTo;
+
+        if(inventlocation.VendAccount && inventTransferTable.AxxDocOfficialPackingSlip == NoYes::Yes)
+        {
+            FormStringControl address = _form.design().controlName(formControlStr(InventTransferOrders, LogisticsPostalAddress_Address));
+
+            inventTransferTable.TADOrderAccount = inventlocation.VendAccount;
+
+            select firstonly vendTable
+                join dirPartyTable
+                    where vendTable.Party == dirPartyTable.RecId
+                join logisticsPostalAddress
+                    where logisticsPostalAddress.Location == dirPartyTable.PrimaryAddressLocation &&
+                          vendTable.AccountNum == inventTransferTable.TADOrderAccount &&
+                          currentDateTime >= logisticsPostalAddress.ValidFrom &&
+                          currentDateTime <= logisticsPostalAddress.ValidTo
+                join logisticsLocation where
+                    logisticsPostalAddress.Location == logisticsLocation.RecId;
+                
+            inventTransferTable.TADDeliveryName = logisticsLocation.Description;
+            
+            address.text(logisticsPostalAddress.Address);
+
+            if(inventTransferTable)
+            {
+                inventTransferTable.update();
+            }
+            inventTransferTable_ds.reread();
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_form"></param>
+    /// <param name="_activated"></param>
+    public static void checkFields(FormRun _form, boolean _activated)
+    {
+        FormDataSource inventTransferTable_ds = _form.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+
+        FormStringControl TADOrderAccount = _form.design().controlName(formControlStr(InventTransferOrders, InventTransferTable_TADOrderAccount));
+        FormStringControl DeliveryName = _form.design().controlName(formControlStr(InventTransferOrders, groupDeliveryAddress_DeliveryName));
+        FormReferenceGroupControl TADDeliveryPostalAddress = _form.design().controlName(formControlStr(InventTransferOrders, InventTransferTable_TADDeliveryPostalAddress));
+        inventTransferTable_ds.object(fieldNum(InventTransferTable, TADOrderAccount)).mandatory(false);
+        if(inventTransferTable.AxxDocOfficialPackingSlip == NoYes::Yes)
+        {
+            TADOrderAccount.allowEdit(true);
+            DeliveryName.allowEdit(true);
+            TADDeliveryPostalAddress.allowEdit(true);
+        }
+        else
+        {
+            inventTransferTable.TADOrderAccount = "";
+            inventTransferTable.TADDeliveryPostalAddress = 0;
+            inventTransferTable.TADDeliveryName = "";
+            TADOrderAccount.allowEdit(false);
+            DeliveryName.allowEdit(false);
+            TADDeliveryPostalAddress.allowEdit(false);
+        }
+        if(_activated)
+        {
+            if(inventTransferTable.TransferStatus == InventTransferStatus::Shipped)
+            {
+                TADOrderAccount.allowEdit(false);
+                DeliveryName.allowEdit(false);
+                TADDeliveryPostalAddress.allowEdit(false);
+            }
+            else if(inventTransferTable.AxxDocOfficialPackingSlip == NoYes::Yes)
+            {
+                TADOrderAccount.allowEdit(true);
+                DeliveryName.allowEdit(true);
+                TADDeliveryPostalAddress.allowEdit(true);
+            }
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_form"></param>
+    /// <param name="_forUpdate"></param>
+    public static void changeAddress(FormRun _form, boolean _forUpdate)
+    {
+        VendTable vendTable;
+        LogisticsLocation   logisticsLocation;
+        LogisticsPostalAddress logisticsPostalAddress;
+
+        FormDataSource inventTransferTable_ds = _form.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+        if(inventTransferTable.AxxDocOfficialPackingSlip == NoYes::No)
+        {
+            return;
+        }
+
+        select firstonly logisticsPostalAddress join logisticsLocation where logisticsPostalAddress.RecId == inventTransferTable.TADDeliveryPostalAddress
+            && logisticsPostalAddress.Location == logisticsLocation.RecId;
+        
+        FormStringControl address = _form.design().controlName(formControlStr(InventTransferOrders, LogisticsPostalAddress_Address));
+
+        if(logisticsPostalAddress)
+        {
+            address.text(logisticsPostalAddress.Address);
+            
+            if(_forUpdate)
+            {
+                inventTransferTable.TADDeliveryName = logisticsLocation.Description;
+                if(inventTransferTable)
+                {
+                    inventTransferTable.update();
+                }
+                inventTransferTable_ds.reread();
+            }
+        }
+        else
+        {
+            address.text("");
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_form"></param>
+    public static void changeVendorName(FormRun _form)
+    {
+        VendTable vendTable;
+        DirPartyTable dirPartyTable;
+
+        FormStringControl vendorName = _form.design().controlName(formControlStr(InventTransferOrders, VendorName));
+        FormDataSource inventTransferTable_ds = _form.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+        if(inventTransferTable.AxxDocOfficialPackingSlip == NoYes::No)
+        {
+            vendorName.text("");
+            return;
+        }
+        select firstonly vendTable join dirPartyTable where vendTable.AccountNum == inventTransferTable.TADOrderAccount && vendTable.Party == dirPartyTable.RecId;
+        if(vendTable)
+        {
+            vendorName.text(dirPartyTable.Name);
+        }
+        else
+        {
+            vendorName.text("");
+        }
+    }
+
+}

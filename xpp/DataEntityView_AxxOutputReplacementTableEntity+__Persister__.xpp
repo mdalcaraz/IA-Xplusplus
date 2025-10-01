@@ -1,0 +1,230 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxOutputReplacementTable_ID(1)
+    
+    // Data source buffers
+    AxxOutputReplacementTable m_AxxOutputReplacementTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxOutputReplacementTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxOutputReplacementTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxOutputReplacementTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxOutputReplacementTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxOutputReplacementTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxOutputReplacementTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxOutputReplacementTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxOutputReplacementTable');
+            // deletes data source [AxxOutputReplacementTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxOutputReplacementTable _axxOutputReplacementTable, AxxOutputReplacementTableEntity _axxOutputReplacementTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, OutputReplacementCode), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, OutputReplacementCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, EquivalenceCode), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, EquivalenceCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, Name), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, Name), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxOutputReplacementTable, _axxOutputReplacementTableEntity);
+        _axxOutputReplacementTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxOutputReplacementTable _axxOutputReplacementTable, AxxOutputReplacementTableEntity _axxOutputReplacementTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, OutputReplacementCode), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, OutputReplacementCode), false);
+        this.mapDataSourceFieldToEntityField(_axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, EquivalenceCode), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, EquivalenceCode), false);
+        this.mapDataSourceFieldToEntityField(_axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, Name), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, Name), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxOutputReplacementTable, _axxOutputReplacementTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxOutputReplacementTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxOutputReplacementTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxOutputReplacementTableEntity _axxOutputReplacementTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxOutputReplacementTableEntity.isFieldSet(fieldnum(AxxOutputReplacementTableEntity, OutputReplacementCode)))
+        {
+            return true;
+        }
+        if(_axxOutputReplacementTableEntity.isFieldSet(fieldnum(AxxOutputReplacementTableEntity, EquivalenceCode)))
+        {
+            return true;
+        }
+        if(_axxOutputReplacementTableEntity.isFieldSet(fieldnum(AxxOutputReplacementTableEntity, Name)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxOutputReplacementTableEntity, 'AxxOutputReplacementTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxOutputReplacementTableEntity _axxOutputReplacementTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxOutputReplacementTable _axxOutputReplacementTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, OutputReplacementCode), 'AxxOutputReplacementTableEntity.OutputReplacementCode', _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, OutputReplacementCode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, EquivalenceCode), 'AxxOutputReplacementTableEntity.EquivalenceCode', _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, EquivalenceCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxOutputReplacementTableEntity, fieldnum(AxxOutputReplacementTableEntity, Name), 'AxxOutputReplacementTableEntity.Name', _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxOutputReplacementTableEntity, _dataSourceCtx, _axxOutputReplacementTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxOutputReplacementTable _axxOutputReplacementTable, AxxOutputReplacementTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, OutputReplacementCode), _matchingRecord, fieldnum(AxxOutputReplacementTable, OutputReplacementCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, EquivalenceCode), _matchingRecord, fieldnum(AxxOutputReplacementTable, EquivalenceCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxOutputReplacementTable, fieldnum(AxxOutputReplacementTable, Name), _matchingRecord, fieldnum(AxxOutputReplacementTable, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxOutputReplacementTableEntity), _axxOutputReplacementTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxOutputReplacementTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxOutputReplacementTable', m_AxxOutputReplacementTable, this.getDataSourceId('AxxOutputReplacementTable'), this.getDataSourceRuntimeId('AxxOutputReplacementTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxOutputReplacementTable LookForUniqueKeyMatch_DS1(AxxOutputReplacementTableEntity _axxOutputReplacementTableEntity, AxxOutputReplacementTable _axxOutputReplacementTable)
+    {
+        AxxOutputReplacementTable axxOutputReplacementTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxOutputReplacementTable_
+        where
+            axxOutputReplacementTable_.OutputReplacementCode == _axxOutputReplacementTable.OutputReplacementCode
+        ;
+        
+        if (axxOutputReplacementTable_)
+        {
+            return axxOutputReplacementTable_;
+        }
+        
+        return axxOutputReplacementTable_;
+    }
+
+}
+

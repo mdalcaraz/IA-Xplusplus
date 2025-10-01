@@ -1,0 +1,294 @@
+
+class MarAsignacionSaldoInicialBajasyAusenciasFilters extends Runbase
+{
+
+    Args args;
+    DialogField periodField;
+    DialogField typeField;
+    DialogField typeAbsenceField;
+ 
+    public static MarAsignacionSaldoInicialBajasyAusenciasFilters newArgs(Args _args)
+    {
+        MarAsignacionSaldoInicialBajasyAusenciasFilters ret = new MarAsignacionSaldoInicialBajasyAusenciasFilters();
+        
+        ret.args=_args;
+
+        return ret;
+    }
+
+    public Object dialog()
+    {
+        Dialog ret = super();
+
+        typeField=ret.addField(enumStr(MarAsignacionSaldoInicialType));
+        typeField.label("@Marval:Mar_AsignacionSaldoInicial_0003");
+        periodField=ret.addField(extendedTypeStr(MarPeriod));
+        periodField.label("@Marval:Mar_AsignacionSaldoInicial_0002");
+        typeAbsenceField=ret.addField(extendedTypeStr(LeaveTypeId));
+        typeAbsenceField.label("@SYS33570");
+
+
+        return ret;
+    }
+
+    static ClassDescription description()
+    {
+        return '@Marval:Mar_AsignacionSaldoInicial_0001';
+    }
+
+    public void dialogPostRun(DialogRunbase dialog)
+    {
+        super(dialog);
+
+        FormStringControl typeAbsenceFieldLookUp = typeAbsenceField.control();
+        FormComboBoxControl typeFieldModified = typeField.control();
+
+        typeAbsenceFieldLookUp.OnLookup += eventhandler(this.typeAbsenceField_OnLookup);
+        typeFieldModified.OnModified += eventhandler(this.typeField_OnModified);
+
+    }
+
+    protected void typeAbsenceField_OnLookup(FormControl _sender, FormControlEventArgs _e)
+    {
+
+        FormControlCancelableSuperEventArgs eventArgs = _e;
+        eventArgs.CancelSuperCall();
+ 
+        Query query = new Query();
+
+        QueryBuildDataSource qbds1;
+
+        SysTableLookup sysTableLookup=sysTableLookup::newParameters(tableNum(LeaveType), _sender);
+
+        qbds1=query.addDataSource(tableNum(LeaveType));
+        qbds1.addRange(fieldNum(LeaveType, MarIsSaldoInicial)).value(QueryValue(NoYes::Yes));
+
+        sysTableLookup.parmQuery(query);
+        sysTableLookup.addLookupfield(fieldNum(LeaveType, Type));
+        sysTableLookup.addLookupfield(fieldNum(LeaveType, Description));
+        sysTableLookup.performFormLookup();
+
+    }
+
+    public void dialogClosedWithOk(Object _dialog)
+    {
+        super(_dialog);
+
+        LeaveBankTransaction leaveBankTransaction;
+        LeaveBankTransaction leaveBankTransactionAux;
+        LeavePlanTypesUnionView leavePlanTypesUnionView;
+        HcmWorker hcmWorker;
+        HcmWorkerStatus status;
+        LeaveType leaveType=LeaveType::findByType(typeAbsenceField.value());
+        LeaveAbsenceParameters leaveAbsenceParameters=LeaveAbsenceParameters::find();
+        LeaveDate leaveDatePeriod=DateStartMth(periodField.value());
+        LeavePlanTier leavePlanTier;
+
+        if(typeField.value()==MarAsignacionSaldoInicialType::SaldoInicial)
+        {
+
+            if(periodField.value() && typeAbsenceField.value())
+            {
+                this.saldoInicial(periodField.value(),typeAbsenceField.value());
+            }
+            else
+            {
+                throw error("@Marval:Mar_AsignacionSaldoInicial_0012");
+            }
+
+        }
+        else if(typeField.value()==MarAsignacionSaldoInicialType::LimpiezaSaldo)
+        {
+            this.limpiezaSaldoHistorico();
+        }
+
+        info("@Marval:Mar_AsignacionSaldoInicial_0010");
+
+    }
+
+    public void typeField_OnModified(FormControl _sender, FormControlEventArgs _e)
+    {
+
+        if(typeField.value()==MarAsignacionSaldoInicialType::LimpiezaSaldo)
+        {
+            periodField.enabled(false);
+            typeAbsenceField.enabled(false);
+        }
+        else if(typeField.value()==MarAsignacionSaldoInicialType::SaldoInicial)
+        {
+            periodField.enabled(true);
+            typeAbsenceField.enabled(true);
+        }
+
+    }
+
+    public static void main(Args _args)
+    {
+
+        MarAsignacionSaldoInicialBajasyAusenciasFilters marAsignacionSaldoInicial=marAsignacionSaldoInicialBajasyAusenciasFilters::newArgs(_args);
+
+        marAsignacionSaldoInicial.init();
+
+        if (marAsignacionSaldoInicial.prompt())
+        {
+            marAsignacionSaldoInicial.run();
+        }
+
+    }
+
+    public void limpiezaSaldoHistorico()
+    {
+
+        HcmWorker hcmWorker;
+        HcmWorkerStatus status;
+        LeaveAmountSigned balanceAmount;
+        LeaveBankTransaction leaveBankTransactionAux;
+        LeaveAbsenceParameters leaveAbsenceParameters=LeaveAbsenceParameters::find();
+        LeaveType leaveType;
+        LeavePlanTypesUnionView leavePlanTypesUnionView;
+        LeaveBankTransaction leaveBankTransaction;
+        LeaveDate endLeaveDate=dateEndMth(prevMth(today()));
+
+        while select leaveType where leaveType.MarIsSaldoInicial==NoYes::Yes
+        {
+
+            select leavePlanTypesUnionView where leavePlanTypesUnionView.Type==leaveType.RecId;
+
+            if(leavePlanTypesUnionView)
+            {
+
+                while select hcmWorker
+                {
+                    
+                    balanceAmount=0;
+
+                    status=hcmWorker.workerStatus();
+
+                    if(status==hcmWorkerStatus::Employed)
+                    {
+
+                        while select leaveBankTransactionAux
+                            where leaveBankTransactionAux.Worker==hcmWorker.RecId
+                                && leaveBankTransactionAux.LeavePlan==leavePlanTypesUnionView.PlanRecId
+                                && leaveBankTransactionAux.LeaveType==leavePlanTypesUnionView.Type
+                                && leaveBankTransactionAux.TransactionDate<=endLeaveDate
+                        {
+                            balanceAmount+=leaveBankTransactionAux.Amount;
+                        }
+
+                        if(balanceAmount)
+                        {
+                            leaveBankTransaction.clear();
+                            leaveBankTransaction.Worker=hcmWorker.RecId;
+                            leaveBankTransaction.LeavePlan=leavePlanTypesUnionView.PlanRecId;
+                            leaveBankTransaction.LeaveType=leavePlanTypesUnionView.Type;
+                            leaveBankTransaction.TransactionDate=endLeaveDate;
+                            leaveBankTransaction.TransactionType=LeaveTransactionType::BalanceAdjustment;
+                            leaveBankTransaction.Amount=balanceAmount*-1;
+                            leaveBankTransaction.ReasonCode=leaveAbsenceParameters.MarReasonCode;
+                            leaveBankTransaction.insert();
+                        }
+
+                        //Recorro los registros que tienen el mismo motivo pero no tienen plan
+                        balanceAmount=0;
+
+                        while select leaveBankTransactionAux
+                            where leaveBankTransactionAux.Worker==hcmWorker.RecId
+                                && leaveBankTransactionAux.LeavePlan==0
+                                && leaveBankTransactionAux.LeaveType==leavePlanTypesUnionView.Type
+                                && leaveBankTransactionAux.TransactionDate<=endLeaveDate
+                        {
+                            balanceAmount+=leaveBankTransactionAux.Amount;
+                        }
+
+                        if(balanceAmount)
+                        {
+                            leaveBankTransaction.clear();
+                            leaveBankTransaction.Worker=hcmWorker.RecId;
+                            leaveBankTransaction.LeavePlan=0;
+                            leaveBankTransaction.LeaveType=leavePlanTypesUnionView.Type;
+                            leaveBankTransaction.TransactionDate=endLeaveDate;
+                            leaveBankTransaction.TransactionType=LeaveTransactionType::BalanceAdjustment;
+                            leaveBankTransaction.Amount=balanceAmount*-1;
+                            leaveBankTransaction.ReasonCode=leaveAbsenceParameters.MarReasonCode;
+                            leaveBankTransaction.insert();
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+    public void saldoInicial(MarPeriod _periodField,LeaveTypeId _typeAbsenceField)
+    {
+
+        LeaveBankTransaction leaveBankTransaction;
+        LeaveBankTransaction leaveBankTransactionAux;
+        LeavePlanTypesUnionView leavePlanTypesUnionView;
+        HcmWorker hcmWorker;
+        HcmWorkerStatus status;
+        LeaveType leaveType=LeaveType::findByType(_typeAbsenceField);
+        LeaveAbsenceParameters leaveAbsenceParameters=LeaveAbsenceParameters::find();
+        LeaveDate leaveDatePeriod=DateStartMth(_periodField);
+        LeavePlanTier leavePlanTier;
+
+        if(leaveType)
+        {
+        
+            select leavePlanTypesUnionView where leavePlanTypesUnionView.Type==leaveType.RecId;
+
+            if(leavePlanTypesUnionView)
+            {
+        
+                select leavePlanTier where leavePlanTier.Plan==leavePlanTypesUnionView.PlanRecId
+                    && leavePlanTier.Type==leavePlanTypesUnionView.Type;
+
+                if(leavePlanTier)
+                {
+                
+                    while select hcmWorker
+                    {
+                    
+                        status=hcmWorker.workerStatus();
+
+                        if(status==hcmWorkerStatus::Employed)
+                        {
+
+                            select leaveBankTransactionAux where leaveBankTransactionAux.Worker==hcmWorker.RecId
+                            && leaveBankTransactionAux.LeavePlan==leavePlanTypesUnionView.PlanRecId
+                            && leaveBankTransactionAux.LeaveType==leavePlanTypesUnionView.Type
+                            && leaveBankTransactionAux.TransactionDate==leaveDatePeriod
+                            && leaveBankTransactionAux.TransactionType==LeaveTransactionType::BalanceAdjustment
+                            && leaveBankTransactionAux.ReasonCode==leaveAbsenceParameters.MarReasonCode;
+
+                            if(!leaveBankTransactionAux)
+                            {
+                                leaveBankTransaction.clear();
+                                leaveBankTransaction.Worker=hcmWorker.RecId;
+                                leaveBankTransaction.LeavePlan=leavePlanTypesUnionView.PlanRecId;
+                                leaveBankTransaction.LeaveType=leavePlanTypesUnionView.Type;
+                                leaveBankTransaction.TransactionDate=leaveDatePeriod;
+                                leaveBankTransaction.TransactionType=LeaveTransactionType::BalanceAdjustment;
+                                leaveBankTransaction.Amount=leavePlanTier.Grant;
+                                leaveBankTransaction.ReasonCode=leaveAbsenceParameters.MarReasonCode;
+                                leaveBankTransaction.insert();
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+}

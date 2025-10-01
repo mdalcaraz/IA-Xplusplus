@@ -1,0 +1,43 @@
+
+[ExtensionOf(formStr(InventTransferOrders))]
+final class TADInventTransferOrders_Extension
+{
+    
+
+    public void init()
+    {
+        next init();
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, InventTransferTable_TADOrderAccount), FormControlEventType::Modified)]
+    public static void InventTransferTable_TADOrderAccount_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+        VendTable vendTable;
+        DirPartyTable dirPartyTable;
+
+        FormRun form = sender.formRun();
+        FormStringControl vendorName = form.design().controlName(formControlStr(InventTransferOrders, VendorName));
+        FormDataSource inventTransferTable_ds = form.dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable)) as FormDataSource;
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+
+        select vendTable join dirPartyTable where vendTable.AccountNum == inventTransferTable.TADOrderAccount && vendTable.Party == dirPartyTable.RecId;
+
+        //vendorName.text(dirPartyTable.Name);
+
+        
+        sender.valueStr();
+
+    }
+
+    public static void modifyField()
+    {
+        Info("TEST");
+    }
+
+}

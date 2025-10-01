@@ -1,0 +1,66 @@
+/// <summary>
+///    Clase creada para modificacion del tipo de cambio en proyectos de facturas
+///    Creada el 03/23 por Mariano Alcaraz
+/// </summary>
+[ExtensionOf(classStr(ProjFormLetter_Invoice))]
+final class TadProjFormLetter_InvoiceClass_Extension
+{
+    /// <summary>
+    ///Ejecución de la registracion.
+    ///En la pre ejecucion inserta los nuevos valores de la tabla de tipo de cambio fijo.
+    ///En la post ejecución borra los valores insertados.
+    /// </summary>
+    public void run()
+    {
+
+        ProjProposalJour projProposalJour = this.tProjProposalJour;
+        ProjInvoiceCurrency projInvoiceCurrency;
+
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        if(projProposalJour.CurrencyId != currencyCode && projProposalJour.TADFixedExchangeRate > 0) //USD
+        {
+            ttsbegin;
+
+            delete_from projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId == projProposalJour.ProjInvoiceProjId;
+            projInvoiceCurrency.clear();
+            projProposalJour.exchRate =round(projProposalJour.TADFixedExchangeRate * 100, 0);
+            projProposalJour.update();
+            projInvoiceCurrency.ExchRate = round(projProposalJour.TADFixedExchangeRate * 100, 0);
+            projInvoiceCurrency.ProjInvoiceProjId = projProposalJour.ProjInvoiceProjId;
+            projInvoiceCurrency.CurrencyId = "@Tadeo:Tad_TipoDeCambioFijo004";
+            projInvoiceCurrency.insert();
+
+            ttscommit;
+        }
+
+        if(projProposalJour.CurrencyId == currencyCode && projProposalJour.TADFixedExchangeRateNotification > 0) //ARS
+        {
+            ttsbegin;
+
+            delete_from projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId == projProposalJour.ProjInvoiceProjId;
+            projInvoiceCurrency.clear();
+            projProposalJour.exchRate =  100;
+            projProposalJour.update();
+            projInvoiceCurrency.ExchRate = round(1/(projProposalJour.TADFixedExchangeRateNotification) * 100, 0);
+            projInvoiceCurrency.ProjInvoiceProjId = projProposalJour.ProjInvoiceProjId;
+            projInvoiceCurrency.CurrencyId = "@Tadeo:Tad_TipoDeCambioFijo004";
+            projInvoiceCurrency.insert();
+
+            ttscommit;
+        }
+
+        next run();
+        //throw error("DEBUG");
+        TadCM05PrepaymentDoc::createFromProjProposalJour(projProposalJour);
+        
+        ttsbegin;
+
+        if((projProposalJour.TADFixedExchangeRate > 0 || projProposalJour.TADFixedExchangeRateNotification > 0))
+        {
+            delete_from projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId == projProposalJour.ProjInvoiceProjId;
+        }
+
+        ttscommit;
+    }
+
+}

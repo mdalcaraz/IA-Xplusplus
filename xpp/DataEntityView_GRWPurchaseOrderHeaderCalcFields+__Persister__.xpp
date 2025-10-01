@@ -1,0 +1,239 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.PurchTable_ID(1)
+    
+    // Data source buffers
+    PurchTable m_PurchTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('PurchTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, PurchTable _purchTable, GRWPurchaseOrderHeaderCalcFields _gRWPurchaseOrderHeaderCalcFields)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, OrderAccount), _purchTable, fieldnum(PurchTable, OrderAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchId), _purchTable, fieldnum(PurchTable, PurchId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _purchTable, _gRWPurchaseOrderHeaderCalcFields);
+        _purchTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, PurchTable _purchTable, GRWPurchaseOrderHeaderCalcFields _gRWPurchaseOrderHeaderCalcFields)
+    {
+        this.mapDataSourceFieldToEntityField(_purchTable, fieldnum(PurchTable, OrderAccount), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, OrderAccount), false);
+        this.mapDataSourceFieldToEntityField(_purchTable, fieldnum(PurchTable, PurchId), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchId), false);
+        this.mapDataSourceFieldToEntityField(_purchTable, fieldnum(PurchTable, CreatedDateTime), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchCreatedDateTime), true);
+        this.mapDataSourceFieldToEntityField(_purchTable, fieldnum(PurchTable, RecId), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchRecId), true);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _purchTable, _gRWPurchaseOrderHeaderCalcFields);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWPurchaseOrderHeaderCalcFields.fromViewDataSource(_dataSourceCtx.id(), _purchTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWPurchaseOrderHeaderCalcFields _gRWPurchaseOrderHeaderCalcFields, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWPurchaseOrderHeaderCalcFields.isFieldSet(fieldnum(GRWPurchaseOrderHeaderCalcFields, OrderAccount)))
+        {
+            return true;
+        }
+        if(_gRWPurchaseOrderHeaderCalcFields.isFieldSet(fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchId)))
+        {
+            return true;
+        }
+        if(_gRWPurchaseOrderHeaderCalcFields.isFieldSet(fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchCreatedDateTime)))
+        {
+            return true;
+        }
+        if(_gRWPurchaseOrderHeaderCalcFields.isFieldSet(fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchRecId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWPurchaseOrderHeaderCalcFields, 'PurchTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWPurchaseOrderHeaderCalcFields _gRWPurchaseOrderHeaderCalcFields, DataEntityDataSourceRuntimeContext _dataSourceCtx, PurchTable _purchTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, OrderAccount), 'GRWPurchaseOrderHeaderCalcFields.OrderAccount', _purchTable, fieldnum(PurchTable, OrderAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWPurchaseOrderHeaderCalcFields, fieldnum(GRWPurchaseOrderHeaderCalcFields, PurchId), 'GRWPurchaseOrderHeaderCalcFields.PurchId', _purchTable, fieldnum(PurchTable, PurchId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWPurchaseOrderHeaderCalcFields, _dataSourceCtx, _purchTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, PurchTable _purchTable, PurchTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _purchTable, fieldnum(PurchTable, OrderAccount), _matchingRecord, fieldnum(PurchTable, OrderAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _purchTable, fieldnum(PurchTable, PurchId), _matchingRecord, fieldnum(PurchTable, PurchId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWPurchaseOrderHeaderCalcFields), _purchTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #PurchTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LogisticsBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LogisticsBasic'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'PurchTable', m_PurchTable, this.getDataSourceId('PurchTable'), this.getDataSourceRuntimeId('PurchTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private PurchTable LookForUniqueKeyMatch_DS1(GRWPurchaseOrderHeaderCalcFields _gRWPurchaseOrderHeaderCalcFields, PurchTable _purchTable)
+    {
+        PurchTable purchTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                purchTable_
+        where
+            purchTable_.PurchId == _purchTable.PurchId
+        ;
+        
+        if (purchTable_)
+        {
+            return purchTable_;
+        }
+        
+        select
+            forUpdate
+            firstOnly
+                purchTable_
+        where
+            purchTable_.SourceDocumentHeader == _purchTable.SourceDocumentHeader && purchTable_.Partition == _purchTable.Partition && purchTable_.dataAreaId == _purchTable.dataAreaId
+        ;
+        
+        if (purchTable_)
+        {
+            return purchTable_;
+        }
+        
+        select
+            forUpdate
+            firstOnly
+                purchTable_
+        where
+            purchTable_.OrderAccount == _purchTable.OrderAccount && purchTable_.PurchId == _purchTable.PurchId
+        ;
+        
+        if (purchTable_)
+        {
+            return purchTable_;
+        }
+        
+        select
+            forUpdate
+            firstOnly
+                purchTable_
+        where
+            purchTable_.RecId == _purchTable.RecId
+        ;
+        
+        if (purchTable_)
+        {
+            return purchTable_;
+        }
+        
+        return purchTable_;
+    }
+
+}
+

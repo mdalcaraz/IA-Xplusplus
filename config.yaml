@@ -1,0 +1,21 @@
+# Rutas a código X++ (podés usar varias)
+source_globs:
+  - "F:/IA/xpp_rag_poc/xpp/*.xpp"
+  # - "D:/Repo/AX/*/AxClass/*.xpp"
+
+# Dónde guardar el índice
+index_dir: "./index"
+
+# Modelo de embeddings (rápido, 384 dims). Podés subir a bge-base o bge-m3 si tenés más RAM/tiempo.
+embedding_model: "BAAI/bge-small-en-v1.5"
+
+# BM25 clásico como señal adicional (combinamos con FAISS)
+use_bm25: true
+
+# LLM local (opcional). Elige UNO de los backends.
+llm:
+  backend: "ollama"          # "ollama" | "llama_cpp" | "none"
+  model: "qwen2.5-coder:7b"  # si backend=ollama, nombre del modelo en Ollama
+  # model: "./models/qwen2.5-coder-7b.Q4_K_M.gguf"  # si backend=llama_cpp, ruta al gguf
+  temperature: 0.2
+  max_tokens: 800

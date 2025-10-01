@@ -1,0 +1,40 @@
+[ExtensionOf(TableStr(SalesQuotationTable))]
+final class TadSalesQuotationTableTable_Extension
+{
+
+    public void insert(boolean _skipMarkup)
+    {
+
+        TadPSAQuotationsNotes tadPSAQuotationsNotes;
+
+        next insert(_skipMarkup);
+
+        tadPSAQuotationsNotes=tadPSAQuotationsNotes.initTadPSAQuotationsNotes(this);
+        tadPSAQuotationsNotes.insert();
+
+    }
+
+    public void update(boolean _activityHandling, boolean _isCalledFromBatch)
+    {
+
+        SalesQuotationTable tadSalesQuotationTableOrig = this.orig();
+
+        //Si se mofica la dirección y el país no es el mismo modifico las notas del presupuesto
+        if(tadSalesQuotationTableOrig.DeliveryPostalAddress!=this.DeliveryPostalAddress)
+        {
+            LogisticsAddressCountryRegionId tadCountryRegionId=LogisticsPostalAddress::findRecId(this.DeliveryPostalAddress).CountryRegionId;
+            TadPSAQuotationsNotes tadPSAQuotationsNotesAux=TadPSAQuotationsNotes::findBySalesQuotationTableRecId(this.RecId,true);
+
+            if(tadPSAQuotationsNotesAux  && tadPSAQuotationsNotesAux.CountryRegionId!=tadCountryRegionId)
+            {
+                tadPSAQuotationsNotesAux.updateTadPSAQuotationsNotes(tadPSAQuotationsNotesAux,tadCountryRegionId);
+                tadPSAQuotationsNotesAux.update();
+            }
+
+        }
+
+        next update(_activityHandling,_isCalledFromBatch);
+
+    }
+
+}

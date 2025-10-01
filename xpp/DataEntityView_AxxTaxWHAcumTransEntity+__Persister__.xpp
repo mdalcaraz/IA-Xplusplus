@@ -1,0 +1,294 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxWHAcumTrans_ID(1)
+    
+    // Data source buffers
+    AxxTaxWHAcumTrans m_AxxTaxWHAcumTrans;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxWHAcumTrans'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHAcumTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHAcumTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHAcumTrans');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxWHAcumTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHAcumTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHAcumTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHAcumTrans');
+            // deletes data source [AxxTaxWHAcumTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHAcumTrans _axxTaxWHAcumTrans, AxxTaxWHAcumTransEntity _axxTaxWHAcumTransEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccountNum), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, BaseAmountMST), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, BaseAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, LedgerJournalTransRecId), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, LedgerJournalTransRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxAmountMST), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdCode), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdValue), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TransDate), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, ReversalTransDate), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, ReversalTransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccumulatedBaseAmountMST), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccumulatedBaseAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, CancelledVoucher), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, CancelledVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, VendInvoiceJourRecId), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, VendInvoiceJourRecId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxWHAcumTrans, _axxTaxWHAcumTransEntity);
+        _axxTaxWHAcumTrans.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHAcumTrans _axxTaxWHAcumTrans, AxxTaxWHAcumTransEntity _axxTaxWHAcumTransEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccountNum), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccountNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, BaseAmountMST), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, BaseAmountMST), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, LedgerJournalTransRecId), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, LedgerJournalTransRecId), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxAmountMST), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxAmountMST), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdCode), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdCode), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdValue), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdValue), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TransDate), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, ReversalTransDate), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, ReversalTransDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccumulatedBaseAmountMST), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccumulatedBaseAmountMST), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, CancelledVoucher), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, CancelledVoucher), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, VendInvoiceJourRecId), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, VendInvoiceJourRecId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxWHAcumTrans, _axxTaxWHAcumTransEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHAcumTransEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxWHAcumTrans);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxWHAcumTransEntity _axxTaxWHAcumTransEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, AccountNum)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, BaseAmountMST)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, LedgerJournalTransRecId)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, TaxAmountMST)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdCode)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdValue)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, ReversalTransDate)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, AccumulatedBaseAmountMST)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, CancelledVoucher)))
+        {
+            return true;
+        }
+        if(_axxTaxWHAcumTransEntity.isFieldSet(fieldnum(AxxTaxWHAcumTransEntity, VendInvoiceJourRecId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHAcumTransEntity, 'AxxTaxWHAcumTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHAcumTransEntity _axxTaxWHAcumTransEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHAcumTrans _axxTaxWHAcumTrans)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccountNum), 'AxxTaxWHAcumTransEntity.AccountNum', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccountNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, BaseAmountMST), 'AxxTaxWHAcumTransEntity.BaseAmountMST', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, BaseAmountMST), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, LedgerJournalTransRecId), 'AxxTaxWHAcumTransEntity.LedgerJournalTransRecId', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, LedgerJournalTransRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxAmountMST), 'AxxTaxWHAcumTransEntity.TaxAmountMST', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxAmountMST), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdCode), 'AxxTaxWHAcumTransEntity.TaxWithholdCode', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TaxWithholdValue), 'AxxTaxWHAcumTransEntity.TaxWithholdValue', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdValue), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, TransDate), 'AxxTaxWHAcumTransEntity.TransDate', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TransDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, ReversalTransDate), 'AxxTaxWHAcumTransEntity.ReversalTransDate', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, ReversalTransDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, AccumulatedBaseAmountMST), 'AxxTaxWHAcumTransEntity.AccumulatedBaseAmountMST', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccumulatedBaseAmountMST), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, CancelledVoucher), 'AxxTaxWHAcumTransEntity.CancelledVoucher', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, CancelledVoucher), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHAcumTransEntity, fieldnum(AxxTaxWHAcumTransEntity, VendInvoiceJourRecId), 'AxxTaxWHAcumTransEntity.VendInvoiceJourRecId', _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, VendInvoiceJourRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxWHAcumTransEntity, _dataSourceCtx, _axxTaxWHAcumTrans) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHAcumTrans _axxTaxWHAcumTrans, AxxTaxWHAcumTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccountNum), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, BaseAmountMST), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, BaseAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, LedgerJournalTransRecId), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, LedgerJournalTransRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxAmountMST), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, TaxAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdCode), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, TaxWithholdCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TaxWithholdValue), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, TaxWithholdValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, TransDate), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, ReversalTransDate), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, ReversalTransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, AccumulatedBaseAmountMST), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, AccumulatedBaseAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, CancelledVoucher), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, CancelledVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHAcumTrans, fieldnum(AxxTaxWHAcumTrans, VendInvoiceJourRecId), _matchingRecord, fieldnum(AxxTaxWHAcumTrans, VendInvoiceJourRecId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHAcumTransEntity), _axxTaxWHAcumTrans, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHAcumTrans_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxWHAcumTrans', m_AxxTaxWHAcumTrans, this.getDataSourceId('AxxTaxWHAcumTrans'), this.getDataSourceRuntimeId('AxxTaxWHAcumTrans'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxWHAcumTrans LookForUniqueKeyMatch_DS1(AxxTaxWHAcumTransEntity _axxTaxWHAcumTransEntity, AxxTaxWHAcumTrans _axxTaxWHAcumTrans)
+    {
+        AxxTaxWHAcumTrans axxTaxWHAcumTrans_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxWHAcumTrans_
+        where
+            axxTaxWHAcumTrans_.AccountNum == _axxTaxWHAcumTrans.AccountNum && axxTaxWHAcumTrans_.LedgerJournalTransRecId == _axxTaxWHAcumTrans.LedgerJournalTransRecId && axxTaxWHAcumTrans_.TaxWithholdCode == _axxTaxWHAcumTrans.TaxWithholdCode && axxTaxWHAcumTrans_.TransDate == _axxTaxWHAcumTrans.TransDate && axxTaxWHAcumTrans_.ReversalTransDate == _axxTaxWHAcumTrans.ReversalTransDate && axxTaxWHAcumTrans_.CancelledVoucher == _axxTaxWHAcumTrans.CancelledVoucher && axxTaxWHAcumTrans_.VendInvoiceJourRecId == _axxTaxWHAcumTrans.VendInvoiceJourRecId && axxTaxWHAcumTrans_.RelatedPartnerRefRecId == _axxTaxWHAcumTrans.RelatedPartnerRefRecId
+        ;
+        
+        if (axxTaxWHAcumTrans_)
+        {
+            return axxTaxWHAcumTrans_;
+        }
+        
+        return axxTaxWHAcumTrans_;
+    }
+
+}
+

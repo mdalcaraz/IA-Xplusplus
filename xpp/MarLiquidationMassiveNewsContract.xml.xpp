@@ -1,0 +1,46 @@
+
+[DataContractAttribute]
+[SysOperationContractProcessing(classStr(MarLiquidationMassiveNewsUIBuilder))]
+public final class MarLiquidationMassiveNewsContract implements SysOperationValidatable
+{
+    private MarConfigName    configName;
+    private MarConfigLiquidationDate    liquidationDate;
+    private MarLiquidationMassiveType   liquidationMassiveType;
+
+    [DataMemberAttribute]
+    public MarConfigName parmConfigName(MarConfigName _configName = configName)
+    {
+        configName = _configName;
+
+        return configName;
+    }
+
+    [DataMemberAttribute]
+    public MarConfigLiquidationDate parmLiquidationDate(MarConfigLiquidationDate _liquidationDate = liquidationDate)
+    {
+        liquidationDate = _liquidationDate;
+
+        return liquidationDate;
+    }
+
+    [DataMemberAttribute, SysOperationControlVisibilityAttribute(false)]
+    public MarLiquidationMassiveType parmLiquidationMassiveType(MarLiquidationMassiveType _liquidationMassiveType = liquidationMassiveType)
+    {
+        liquidationMassiveType = _liquidationMassiveType;
+
+        return liquidationMassiveType;
+    }
+
+    public boolean validate()
+    {
+        boolean isValid = true;
+
+        if (!configName || !liquidationDate)
+        {
+            isValid = checkFailed("@Marval:Mar_MarLiquidationMassiveNews_005");
+        }
+
+        return isValid;
+    }
+
+}

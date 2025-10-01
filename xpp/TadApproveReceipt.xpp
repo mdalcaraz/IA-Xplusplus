@@ -1,0 +1,90 @@
+class TadApproveReceipt
+{
+    static void main(Args _args)
+    {
+
+        TadApproveReceipt tadApproveReceipt= new TadApproveReceipt();
+
+        switch (_args.menuItemName())
+        {
+            case 'TadApproveReceipt':
+                tadApproveReceipt.approveReceipt(_args.caller().dataSource());
+                break;
+            case 'TadDisapproveReceipt':
+                tadApproveReceipt.disApproveReceipt(_args.caller().dataSource());
+                break;
+        }
+
+    }
+
+    public void approveReceipt(FormDataSource _dataSource)
+    {
+
+        AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+        AxxDocPaymReceiptJour axxDocPaymReceiptJourAux;
+        int cantMod;
+        MultiSelectionHelper helper = MultiSelectionHelper::construct();
+        
+        ttsbegin;
+
+        helper.parmDatasource(_dataSource);
+        axxDocPaymReceiptJour = helper.getFirst();
+            
+        while(axxDocPaymReceiptJour.RecId && axxDocPaymReceiptJour.TadIsApproved==NoYes::No)
+        {
+
+            select forupdate axxDocPaymReceiptJourAux where axxDocPaymReceiptJourAux.RecId==axxDocPaymReceiptJour.RecId;
+
+            if(axxDocPaymReceiptJourAux)
+            {
+                axxDocPaymReceiptJourAux.TadIsApproved=NoYes::Yes;
+                axxDocPaymReceiptJourAux.doupdate();
+                cantMod+=1;
+            }
+
+            axxDocPaymReceiptJour=helper.getNext();
+
+        }
+
+        info(strFmt("@Tadeo:TadAprobacionRC_005",cantMod));
+
+        ttscommit;
+
+    }
+
+    public void disApproveReceipt(FormDataSource _dataSource)
+    {
+
+        AxxDocPaymReceiptJour axxDocPaymReceiptJour;
+        AxxDocPaymReceiptJour axxDocPaymReceiptJourAux;
+        int cantMod;
+        MultiSelectionHelper helper = MultiSelectionHelper::construct();
+        
+        ttsbegin;
+
+        helper.parmDatasource(_dataSource);
+        axxDocPaymReceiptJour = helper.getFirst();
+            
+        while(axxDocPaymReceiptJour.RecId && axxDocPaymReceiptJour.TadIsApproved==NoYes::Yes)
+        {
+
+            select forupdate axxDocPaymReceiptJourAux where axxDocPaymReceiptJourAux.RecId==axxDocPaymReceiptJour.RecId;
+
+            if(axxDocPaymReceiptJourAux)
+            {
+                axxDocPaymReceiptJourAux.TadIsApproved=NoYes::No;
+                axxDocPaymReceiptJourAux.doupdate();
+                cantMod+=1;
+            }
+
+            axxDocPaymReceiptJour=helper.getNext();
+
+        }
+
+        info(strFmt("@Tadeo:TadAprobacionRC_006",cantMod));
+
+        ttscommit;
+
+    }
+
+}

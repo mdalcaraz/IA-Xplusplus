@@ -1,0 +1,114 @@
+[Extensionof(tableStr(WMSBillOfLadingOrder))]
+final class TadWMSBillOfLadingOrderTable_Extension
+{
+
+
+    void modifiedField(FieldId _fieldId)
+    {
+
+        next modifiedField(_fieldId);
+
+        switch (_fieldId)
+        {
+        
+            case fieldNum(WMSBillOfLadingOrder, inventTransRefId):
+
+                if(this.WMSReferenceType==WMSReferenceType::Sales)
+                {
+
+                    SalesTable salesTable=SalesTable::find(this.inventTransRefId);
+                
+                    if(salesTable)
+                    {
+                        this.calcQtyWeight(salesTable);
+                    }
+
+                }
+
+                break;
+
+            default:
+
+                break;
+
+        }
+
+    }
+
+    public void calcQtyWeight(SalesTable _salesTable)
+    {
+
+        SalesLine salesLine;
+        TadRemEspMaterials tadRemEspMaterials;
+
+        this.qty=0;
+        this.weight=0;
+
+        while select salesLine
+                where salesLine.SalesId==_salesTable.SalesId
+        join tadRemEspMaterials
+                where tadRemEspMaterials.SalesLineRecId==salesLine.RecId
+        {
+            this.qty+=tadRemEspMaterials.Qty;
+            this.weight+=tadRemEspMaterials.Qty*tadRemEspMaterials.TadRemEspUnitWeight;
+        }
+
+    }
+
+    public void insert()
+    {
+
+        WMSBillOfLadingCarrier wMSBillOfLadingCarrier;
+
+        //Si es de un pedido de remito especial cargo automáticamente los articulos
+        if(this.WMSReferenceType==WMSReferenceType::Sales)
+        {
+            SalesTable salesTable=SalesTable::find(this.inventTransRefId);
+
+            if(salesTable.TadCreateFromRemEspFlag)
+            {
+                wMSBillOfLadingCarrier.createFromWMSBillOfLadingOrder(salesTable,this.billOfLadingId);
+            }
+        }
+
+        next insert();
+    }
+
+    public void update()
+    {
+
+        WMSBillOfLadingCarrier wMSBillOfLadingCarrier;
+
+        if(this.inventTransRefId!=this.orig().inventTransRefId)
+        {
+
+            //Si el pedido anterior era de remito especial borro las líneas de los artículos relacionados
+            if(this.orig().WMSReferenceType==WMSReferenceType::Sales)
+            {
+
+                SalesTable salesTable=SalesTable::find(this.orig().inventTransRefId);
+
+                if(salesTable.TadCreateFromRemEspFlag)
+                {
+                    wMSBillOfLadingCarrier.deleteFromWMSBillOfLadingOrder(salesTable,this.billOfLadingId);
+                }
+
+            }
+
+            //Si es de un pedido de remito especial cargo automáticamente los articulos
+            if(this.WMSReferenceType==WMSReferenceType::Sales)
+            {
+                SalesTable salesTable=SalesTable::find(this.inventTransRefId);
+
+                if(salesTable.TadCreateFromRemEspFlag)
+                {
+                    wMSBillOfLadingCarrier.createFromWMSBillOfLadingOrder(salesTable,this.billOfLadingId);
+                }
+            }
+
+        }
+
+        next update();
+    }
+
+}

@@ -1,0 +1,36 @@
+
+[DataContractAttribute]
+class GRWInsuranceReportContract
+{
+    TransDate initDate, endDate;
+    GeneralJournalEntryJournalNumber journalNumber;
+
+
+    [DataMemberAttribute('initDate'),
+     SysOperationDisplayOrderAttribute('1'),
+     SysOperationLabelAttribute(literalStr("Fecha inicio"))]
+    public TransDate parmInitDate(TransDate _initDate = initDate)
+    {
+        initDate = _initDate;
+        return initDate;
+    }
+
+    [DataMemberAttribute('endDate'),
+     SysOperationDisplayOrderAttribute('2'),
+     SysOperationLabelAttribute(literalStr("Fecha fin"))]
+    public TransDate parmEndDate(TransDate _endDate = endDate)
+    {
+        endDate = _endDate;
+        return endDate;
+    }
+
+    [DataMemberAttribute('journalNumber'),
+     SysOperationDisplayOrderAttribute('3'),
+     SysOperationLabelAttribute(literalStr("Número de asiento (Póliza)"))]
+    public GeneralJournalEntryJournalNumber parmJournalNumber(GeneralJournalEntryJournalNumber _journalNumber = journalNumber)
+    {
+        journalNumber = _journalNumber;
+        return journalNumber;
+    }
+
+}

@@ -1,0 +1,276 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileAFIPPCWHVATExclusion_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileAFIPPCWHVATExclusion m_AxxTaxFileAFIPPCWHVATExclusion;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileAFIPPCWHVATExclusion'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileAFIPPCWHVATExclusion]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileAFIPPCWHVATExclusion'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileAFIPPCWHVATExclusion');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileAFIPPCWHVATExclusion].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileAFIPPCWHVATExclusion]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileAFIPPCWHVATExclusion'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileAFIPPCWHVATExclusion');
+            // deletes data source [AxxTaxFileAFIPPCWHVATExclusion].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileAFIPPCWHVATExclusion _axxTaxFileAFIPPCWHVATExclusion, AxxTaxFileAFIPPCWHVATExclusionEntity _axxTaxFileAFIPPCWHVATExclusionEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, FromDate), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, ToDate), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Aliquot), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, VatNum), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Name), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, UpdateDate), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, UpdateDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Condition), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Condition), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Resolution), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Resolution), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileAFIPPCWHVATExclusion, _axxTaxFileAFIPPCWHVATExclusionEntity);
+        _axxTaxFileAFIPPCWHVATExclusion.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileAFIPPCWHVATExclusion _axxTaxFileAFIPPCWHVATExclusion, AxxTaxFileAFIPPCWHVATExclusionEntity _axxTaxFileAFIPPCWHVATExclusionEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, FromDate), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, ToDate), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Aliquot), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Aliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, VatNum), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Name), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, UpdateDate), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, UpdateDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Condition), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Condition), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Resolution), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Resolution), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileAFIPPCWHVATExclusion, _axxTaxFileAFIPPCWHVATExclusionEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileAFIPPCWHVATExclusionEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileAFIPPCWHVATExclusion);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileAFIPPCWHVATExclusionEntity _axxTaxFileAFIPPCWHVATExclusionEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Aliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, UpdateDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Condition)))
+        {
+            return true;
+        }
+        if(_axxTaxFileAFIPPCWHVATExclusionEntity.isFieldSet(fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Resolution)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileAFIPPCWHVATExclusionEntity, 'AxxTaxFileAFIPPCWHVATExclusion', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileAFIPPCWHVATExclusionEntity _axxTaxFileAFIPPCWHVATExclusionEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileAFIPPCWHVATExclusion _axxTaxFileAFIPPCWHVATExclusion)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, FromDate), 'AxxTaxFileAFIPPCWHVATExclusionEntity.FromDate', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, ToDate), 'AxxTaxFileAFIPPCWHVATExclusionEntity.ToDate', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Aliquot), 'AxxTaxFileAFIPPCWHVATExclusionEntity.Aliquot', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Aliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, VatNum), 'AxxTaxFileAFIPPCWHVATExclusionEntity.VatNum', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Name), 'AxxTaxFileAFIPPCWHVATExclusionEntity.Name', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, UpdateDate), 'AxxTaxFileAFIPPCWHVATExclusionEntity.UpdateDate', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Condition), 'AxxTaxFileAFIPPCWHVATExclusionEntity.Condition', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Condition), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileAFIPPCWHVATExclusionEntity, fieldnum(AxxTaxFileAFIPPCWHVATExclusionEntity, Resolution), 'AxxTaxFileAFIPPCWHVATExclusionEntity.Resolution', _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Resolution), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileAFIPPCWHVATExclusionEntity, _dataSourceCtx, _axxTaxFileAFIPPCWHVATExclusion) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileAFIPPCWHVATExclusion _axxTaxFileAFIPPCWHVATExclusion, AxxTaxFileAFIPPCWHVATExclusion _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, FromDate), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, ToDate), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Aliquot), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Aliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, VatNum), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Name), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, UpdateDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Condition), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Condition), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileAFIPPCWHVATExclusion, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Resolution), _matchingRecord, fieldnum(AxxTaxFileAFIPPCWHVATExclusion, Resolution), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileAFIPPCWHVATExclusionEntity), _axxTaxFileAFIPPCWHVATExclusion, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileAFIPPCWHVATExclusion_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileAFIPPCWHVATExclusion', m_AxxTaxFileAFIPPCWHVATExclusion, this.getDataSourceId('AxxTaxFileAFIPPCWHVATExclusion'), this.getDataSourceRuntimeId('AxxTaxFileAFIPPCWHVATExclusion'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileAFIPPCWHVATExclusion LookForUniqueKeyMatch_DS1(AxxTaxFileAFIPPCWHVATExclusionEntity _axxTaxFileAFIPPCWHVATExclusionEntity, AxxTaxFileAFIPPCWHVATExclusion _axxTaxFileAFIPPCWHVATExclusion)
+    {
+        AxxTaxFileAFIPPCWHVATExclusion axxTaxFileAFIPPCWHVATExclusion_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileAFIPPCWHVATExclusion_
+        where
+            axxTaxFileAFIPPCWHVATExclusion_.VatNum == _axxTaxFileAFIPPCWHVATExclusion.VatNum && axxTaxFileAFIPPCWHVATExclusion_.ToDate == _axxTaxFileAFIPPCWHVATExclusion.ToDate && axxTaxFileAFIPPCWHVATExclusion_.FromDate == _axxTaxFileAFIPPCWHVATExclusion.FromDate
+        ;
+        
+        if (axxTaxFileAFIPPCWHVATExclusion_)
+        {
+            return axxTaxFileAFIPPCWHVATExclusion_;
+        }
+        
+        return axxTaxFileAFIPPCWHVATExclusion_;
+    }
+
+}
+

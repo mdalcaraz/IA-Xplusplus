@@ -1,0 +1,98 @@
+
+[ExtensionOf(tableStr(DirpartyTable))]
+final class MarDirpartyTableTable_Extension
+{
+  
+    public static void updatePrimaryAddressLocation(DirPartyRecId _party, LogisticsLocationRecId _location)
+    {
+
+        MarModCollaboratorsHistory marModCollaboratorsHistory;
+
+        marModCollaboratorsHistory.createFromDirpartyTable(_party,_location);
+
+        next updatePrimaryAddressLocation(_party,_location);
+    }
+
+    // ADD NBERG 20240221 - INTEG-0003-IntegracionMaestroClientes
+    public static boolean inhibitedLegalEntityFullTextSearch(MarFullTextSearch _fullTextSearch)
+    {
+        boolean ret = false;
+
+        Query query = new Query();
+
+        QueryBuildDataSource queryBuildDataSource = query.addDataSource(tableNum(MarInhibitedLegalEntity));
+
+        QueryBuildRange queryBuildRange = queryBuildDataSource.addRange(fieldNum(MarInhibitedLegalEntity, FullTextSearch));
+        queryBuildRange.rangeType(QueryRangeType::FullText);
+        queryBuildRange.value(SysQuery::value(_fullTextSearch));
+
+        QueryRun queryRun = new QueryRun(query);
+        queryRun.recordLevelSecurity(true);
+
+        while (queryRun.next())
+        {
+            MarInhibitedLegalEntity inhibitedLegalEntity = queryRun.get(tableNum(MarInhibitedLegalEntity));
+
+            if (inhibitedLegalEntity)
+            {
+                ret = true;
+                break;
+            }
+        }
+
+        return ret;
+    }
+
+    public void insert()
+    {
+
+        VendTable marVendTable;
+        CustTable marCustTable;
+        MarVendTableDateMod marVendTableDateMod;
+        MarCustTableDateMod marCustTableDateMod;
+
+        next insert();
+
+        select marVendTable where marVendTable.Party==this.RecId;
+
+        if(marVendTable)
+        {
+            marVendTableDateMod.updateMarVendTableDateMod(marVendTable);
+        }
+
+        select marCustTable where marCustTable.Party==this.RecId;
+
+        if(marCustTable)
+        {
+            marCustTableDateMod.updateMarCustTableDateMod(marCustTable);
+        }
+
+    }
+
+    public void update()
+    {
+
+        VendTable marVendTable;
+        CustTable marCustTable;
+        MarVendTableDateMod marVendTableDateMod;
+        MarCustTableDateMod marCustTableDateMod;
+
+        next update();
+
+        select marVendTable where marVendTable.Party==this.RecId;
+
+        if(marVendTable)
+        {
+            marVendTableDateMod.updateMarVendTableDateMod(marVendTable);
+        }
+
+        select marCustTable where marCustTable.Party==this.RecId;
+
+        if(marCustTable)
+        {
+            marCustTableDateMod.updateMarCustTableDateMod(marCustTable);
+        }
+
+    }
+
+}

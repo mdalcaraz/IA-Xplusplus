@@ -1,0 +1,45 @@
+class TadPackingListContainerReportController extends SrsReportRunController
+{
+    public static TadPackingListContainerReportController construct()
+    {
+        return new TadPackingListContainerReportController();
+    }
+
+    public static void main(Args _args)
+    {
+        TadPackingListContainerReportController tadPackingListContainerReportController;
+        tadPackingListContainerReportController=TadPackingListContainerReportController::construct();
+
+        tadPackingListContainerReportController.parmReportName(ssrsReportStr(TadPackingListContainerReport, Report));
+        tadPackingListContainerReportController.parmArgs(_args);
+        tadPackingListContainerReportController.parmDialogCaption("@Tadeo:Tad_RemEsp_079");
+        tadPackingListContainerReportController.startOperation();
+    }
+
+    protected void prePromptModifyContract()
+    {
+        
+        TadPackingListContainerReportContract contract = this.parmReportContract().parmRdpContract();
+
+        // Set the hidden parameter value.
+        contract.parmWMSBillOfLadingRecId(args.record().RecId);
+
+        // Set the report design name.
+        this.parmReportContract().parmReportName(ssrsReportStr(TadPackingListContainerReport, Report));
+
+        boolean isPreview = args.menuItemName() == menuItemOutputStr(TadPackingListContainerReport);
+
+        // Set the target print destination to Screen if we are previewing the report.
+        if (isPreview)
+        {
+            this.parmReportContract().parmPrintSettings().printMediumType(SRSPrintMediumType::Screen);
+        }
+
+        // Don't show the report dialog if the report menu item is DocAgreementDocumentPreview
+        // and don't save to SysLastValue either.
+        this.parmShowDialog(!isPreview);
+        this.parmLoadFromSysLastValue(!isPreview);
+        
+    }
+
+}

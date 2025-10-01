@@ -1,0 +1,34 @@
+
+[DataContractAttribute]
+[SysOperationContractProcessing(classStr(MarNewsBalancesJobUIBuilder))]
+public final class MarNewsBalancesJobContract
+{
+    private MarConfigName           configName;
+    private MarConfigExecutionDate  executionDate;
+    private MarConfigLeavePlan      leavePlan;
+
+    [DataMemberAttribute]
+    public MarConfigName parmConfigName(MarConfigName _configName = configName)
+    {
+        configName = _configName;
+
+        return configName;
+    }
+
+    [DataMemberAttribute, SysOperationControlVisibilityAttribute(false)]
+    public MarConfigLeavePlan parmLeavePlan(MarConfigLeavePlan _leavePlan = leavePlan)
+    {
+        leavePlan = _leavePlan;
+
+        return leavePlan;
+    }
+
+    [DataMemberAttribute, SysOperationControlVisibilityAttribute(false)]
+    public MarConfigExecutionDate parmExecutionDate(MarConfigExecutionDate _executionDate = executionDate)
+    {
+        executionDate = _executionDate;
+
+        return executionDate;
+    }
+
+}

@@ -1,0 +1,33 @@
+public class TadsmmParametersFormExtensionOverrides
+{
+
+    protected void new()
+    {
+
+    }
+
+    public static TadsmmParametersFormExtensionOverrides construct()
+    {
+        return new TadsmmParametersFormExtensionOverrides();
+    }
+
+   // public Common TadPurchCategory_OnLookupReference(FormReferenceControl _formReferenceControl)
+    // {
+        //   return EcoResCategory::lookupCategoryHierarchyRole(_formReferenceControl, EcoResCategoryNamedHierarchyRole::Procurement);
+        // }
+
+    public Common tadRemEspSalesCategory_OnResolveReference(FormReferenceControl _formReferenceControl)
+    {
+        return EcoResCategory::resolveCategoryHierarchyRole(
+                    _formReferenceControl,
+                    EcoResCategoryNamedHierarchyRole::Sales);
+    }
+
+    public Common tadRemEspSalesCategory_OnLookupReference(FormReferenceControl _formReferenceControl)
+    {
+        return EcoResCategory::lookupCategoryHierarchyRole(
+                    _formReferenceControl,
+                    EcoResCategoryNamedHierarchyRole::Sales);
+    }
+
+}

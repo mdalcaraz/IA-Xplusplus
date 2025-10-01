@@ -1,0 +1,167 @@
+
+public class AxxDocAutSalesAuthorizationCode extends common
+{
+
+
+    /// <summary>
+    /// Get a record that matches the parameters 
+    /// </summary>
+    public static AxxDocAutSalesAuthorizationCode find(AxxDocAuthorizationCode          _docAuthorizationCode,
+                                                    AxxDocAuthorizationCodeDueDate   _docAuthorizationCodeDueDate,
+													AxxDocNumFrom _docNumFrom,
+                                                    AxxDocNumTo _docNumTo,
+                                                    boolean                          _selectForUpdate = false)
+    {
+        AxxDocAutSalesAuthorizationCode axxDocAutSalesAuthorizationCode;
+
+        if (_docAuthorizationCode 
+            && _docAuthorizationCodeDueDate != dateNull())
+        {
+            axxDocAutSalesAuthorizationCode.selectForUpdate(_selectForUpdate);
+
+            select * from axxDocAutSalesAuthorizationCode
+                where axxDocAutSalesAuthorizationCode.DocAuthorizationCode == _docAuthorizationCode
+                && axxDocAutSalesAuthorizationCode.DocAuthorizationCodeDueDate == _docAuthorizationCodeDueDate
+                && axxDocAutSalesAuthorizationCode.DocNumFrom == _docNumFrom
+                && axxDocAutSalesAuthorizationCode.DocNumTo == _docNumTo;
+        }
+        return axxDocAutSalesAuthorizationCode;
+    }
+
+    /// <summary>
+    /// Get a valid record for the stub - duedate checking that belongs to a valid number range
+    /// </summary>
+    public static AxxDocAutSalesAuthorizationCode findValid(AxxDocCombinationId              _doccombinationId,
+                                                         AxxDocAuthorizationCodeDueDate   _docAuthorizationCodeDueDate,
+                                                         AxxDocNumFrom                    _invoiceNum,
+                                                         boolean                          _selectForUpdate = false)
+    {
+        AxxDocAutSalesAuthorizationCode axxDocAutSalesAuthorizationCode;
+
+        if (_DoccombinationId
+            && _DocAuthorizationCodeDueDate != dateNull())
+        {
+            axxDocAutSalesAuthorizationCode.selectForUpdate(_selectForUpdate);
+            select * from axxDocAutSalesAuthorizationCode
+                order by DocAuthorizationCodeDueDate asc
+                where axxDocAutSalesAuthorizationCode.DocCombinationId == _DoccombinationId
+                    && axxDocAutSalesAuthorizationCode.DocAuthorizationCodeDueDate >= _DocAuthorizationCodeDueDate
+                    && (!_invoiceNum || axxDocAutSalesAuthorizationCode.DocNumFrom <= _invoiceNum
+                    && axxDocAutSalesAuthorizationCode.DocNumTo >= _invoiceNum);
+        }
+        return axxDocAutSalesAuthorizationCode;
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name = "_fieldName"></param>
+    /// <param name = "_arrayIndex"></param>
+    /// <returns></returns>
+    public boolean validateFieldValue(FieldName _fieldName, int _arrayIndex = 1)
+    {
+        boolean ret;
+        AxxDocNumFrom   axxDocNumFrom, numFrom;
+        AxxDocNumTo     axxDocNumTo, numTo;
+        AxxDocAutSalesAuthorizationCode    axxDocAutSalesAuthorizationCodeValidate;
+        int             fileIdStr;
+
+        ret = super(_fieldName, _arrayIndex);
+    
+        numFrom = this.DocNumFrom;
+        numTo   = this.DocNumTo;
+         
+        while select DocNumFrom, DocNumTo from axxDocAutSalesAuthorizationCodeValidate
+            where axxDocAutSalesAuthorizationCodeValidate.DocCombinationId == this.DocCombinationId
+               && axxDocAutSalesAuthorizationCodeValidate.RecId != this.RecId
+        {
+            if ((numFrom >= axxDocAutSalesAuthorizationCodeValidate.DocNumFrom)
+                && (numFrom <= axxDocAutSalesAuthorizationCodeValidate.DocNumTo))
+            {
+                ret = false;
+                
+            }
+            
+            if ((numTo >= axxDocAutSalesAuthorizationCodeValidate.DocNumFrom)
+                && (numTo <= axxDocAutSalesAuthorizationCodeValidate.DocNumTo))
+            {
+                ret = false;
+            }
+            
+            if ((numFrom <= axxDocAutSalesAuthorizationCodeValidate.DocNumTo)
+                && (numTo >= axxDocAutSalesAuthorizationCodeValidate.DocNumTo))
+            {
+                ret = false;
+            }
+           
+            
+       }
+        return ret;
+    }
+
+    /// <summary>
+    /// Return if exists a record by AxxDocCombinationId
+    /// </summary>
+    public static boolean exists(AxxDocCombinationId _axxDocCombinationId)
+    {
+        boolean ret;
+        AxxDocAutSalesAuthorizationCode axxDocAutSalesAuthorizationCode;
+
+        select firstonly axxDocAutSalesAuthorizationCode
+            where axxDocAutSalesAuthorizationCode.DocCombinationId == _axxDocCombinationId;
+
+        if (axxDocAutSalesAuthorizationCode)
+        {
+            ret = true;
+        }
+
+        return ret;
+    }
+
+    public static AxxDocAutSalesAuthorizationCode findActive(AxxDocCombinationId _axxDocCombinationId, boolean _forUpdate = false)
+    {
+        AxxDocAutSalesAuthorizationCode axxDocAutSalesAuthorizationCode;
+
+        if (_forUpdate)
+        {
+            axxDocAutSalesAuthorizationCode.selectForUpdate(true);
+        }
+
+        select firstonly axxDocAutSalesAuthorizationCode
+            where axxDocAutSalesAuthorizationCode.DocCombinationId == _axxDocCombinationId
+            && axxDocAutSalesAuthorizationCode.DocAuthorizationCodeActive;
+
+        return axxDocAutSalesAuthorizationCode;
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    public boolean isValid(TransDate _transDate = today(), Counter _counterInvoice = 0)
+    {
+        boolean ret;
+
+        if (this.DocAuthorizationCodeDueDate >= _transDate)
+        {
+            NumberSequenceTable numberSequenceTable = NumberSequenceTable::findByNaturalKey(this.NumberSequence);
+            NumberSequenceRange nextRec = numberSequenceTable.NextRec + _counterInvoice;
+            //if (numberSequenceTable.NextRec >= this.DocNumFrom && numberSequenceTable.NextRec <= this.DocNumTo)
+            if (nextRec >= this.DocNumFrom && nextRec <= this.DocNumTo)
+            {
+                ret = true;
+            }
+        }
+
+        return ret;
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [SysClientCacheDataMethod(true)]
+    public display NumberSequenceRange nextRec()
+    {
+        return NumberSequenceTable::findByNaturalKey(this.NumberSequence).NextRec;
+    }
+
+}

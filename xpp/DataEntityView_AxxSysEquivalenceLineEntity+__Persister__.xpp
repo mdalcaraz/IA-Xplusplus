@@ -1,0 +1,260 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxSysEquivalenceLine_ID(1)
+    
+    // Data source buffers
+    AxxSysEquivalenceLine m_AxxSysEquivalenceLine;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxSysEquivalenceLine'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysEquivalenceLine]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysEquivalenceLine'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysEquivalenceLine');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxSysEquivalenceLine].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxSysEquivalenceLine]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxSysEquivalenceLine'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxSysEquivalenceLine');
+            // deletes data source [AxxSysEquivalenceLine].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysEquivalenceLine _axxSysEquivalenceLine, AxxSysEquivalenceLineEntity _axxSysEquivalenceLineEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, Code), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, Code), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, FieldName), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, FieldName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, AXValue), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, AXValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, TableName), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, TableName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, ExternalValue), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, ExternalValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, DocEInvoiceCodeType), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, DocEInvoiceCodeType), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxSysEquivalenceLine, _axxSysEquivalenceLineEntity);
+        _axxSysEquivalenceLine.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysEquivalenceLine _axxSysEquivalenceLine, AxxSysEquivalenceLineEntity _axxSysEquivalenceLineEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, Code), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, Code), false);
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, FieldName), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, FieldName), false);
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, AXValue), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, AXValue), false);
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, TableName), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, TableName), false);
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, ExternalValue), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, ExternalValue), false);
+        this.mapDataSourceFieldToEntityField(_axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, DocEInvoiceCodeType), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, DocEInvoiceCodeType), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxSysEquivalenceLine, _axxSysEquivalenceLineEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxSysEquivalenceLineEntity.fromViewDataSource(_dataSourceCtx.id(), _axxSysEquivalenceLine);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxSysEquivalenceLineEntity _axxSysEquivalenceLineEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, Code)))
+        {
+            return true;
+        }
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, FieldName)))
+        {
+            return true;
+        }
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, AXValue)))
+        {
+            return true;
+        }
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, TableName)))
+        {
+            return true;
+        }
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, ExternalValue)))
+        {
+            return true;
+        }
+        if(_axxSysEquivalenceLineEntity.isFieldSet(fieldnum(AxxSysEquivalenceLineEntity, DocEInvoiceCodeType)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxSysEquivalenceLineEntity, 'AxxSysEquivalenceLine', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxSysEquivalenceLineEntity _axxSysEquivalenceLineEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysEquivalenceLine _axxSysEquivalenceLine)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, Code), 'AxxSysEquivalenceLineEntity.Code', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, Code), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, FieldName), 'AxxSysEquivalenceLineEntity.FieldName', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, FieldName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, AXValue), 'AxxSysEquivalenceLineEntity.AXValue', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, AXValue), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, TableName), 'AxxSysEquivalenceLineEntity.TableName', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, TableName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, ExternalValue), 'AxxSysEquivalenceLineEntity.ExternalValue', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, ExternalValue), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxSysEquivalenceLineEntity, fieldnum(AxxSysEquivalenceLineEntity, DocEInvoiceCodeType), 'AxxSysEquivalenceLineEntity.DocEInvoiceCodeType', _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, DocEInvoiceCodeType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxSysEquivalenceLineEntity, _dataSourceCtx, _axxSysEquivalenceLine) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxSysEquivalenceLine _axxSysEquivalenceLine, AxxSysEquivalenceLine _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, Code), _matchingRecord, fieldnum(AxxSysEquivalenceLine, Code), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, FieldName), _matchingRecord, fieldnum(AxxSysEquivalenceLine, FieldName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, AXValue), _matchingRecord, fieldnum(AxxSysEquivalenceLine, AXValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, TableName), _matchingRecord, fieldnum(AxxSysEquivalenceLine, TableName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, ExternalValue), _matchingRecord, fieldnum(AxxSysEquivalenceLine, ExternalValue), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxSysEquivalenceLine, fieldnum(AxxSysEquivalenceLine, DocEInvoiceCodeType), _matchingRecord, fieldnum(AxxSysEquivalenceLine, DocEInvoiceCodeType), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxSysEquivalenceLineEntity), _axxSysEquivalenceLine, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxSysEquivalenceLine_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxSysEquivalenceLine', m_AxxSysEquivalenceLine, this.getDataSourceId('AxxSysEquivalenceLine'), this.getDataSourceRuntimeId('AxxSysEquivalenceLine'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxSysEquivalenceLine LookForUniqueKeyMatch_DS1(AxxSysEquivalenceLineEntity _axxSysEquivalenceLineEntity, AxxSysEquivalenceLine _axxSysEquivalenceLine)
+    {
+        AxxSysEquivalenceLine axxSysEquivalenceLine_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxSysEquivalenceLine_
+        where
+            axxSysEquivalenceLine_.Code == _axxSysEquivalenceLine.Code && axxSysEquivalenceLine_.TableName == _axxSysEquivalenceLine.TableName && axxSysEquivalenceLine_.FieldName == _axxSysEquivalenceLine.FieldName && axxSysEquivalenceLine_.AXValue == _axxSysEquivalenceLine.AXValue
+        ;
+        
+        if (axxSysEquivalenceLine_)
+        {
+            return axxSysEquivalenceLine_;
+        }
+        
+        return axxSysEquivalenceLine_;
+    }
+
+}
+

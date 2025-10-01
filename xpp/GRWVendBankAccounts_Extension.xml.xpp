@@ -1,0 +1,49 @@
+
+/// <summary>
+/// Extensión para WF. By JN
+/// </summary>
+[ExtensionOf(formStr(VendBankAccounts))]
+public final class GRWVendBankAccounts_Extension
+{
+    public FormObservableLink workflowIconObservableLink = new FormObservableLink();
+    
+    [Replaceable]
+    public boolean canSubmitToWorkflow()
+    {
+        boolean ret = false;
+
+        next canSubmitToWorkflow();
+        ret = VendBankAccount.canSubmitToWorkflow();
+                        
+        return ret;
+    }
+
+    public void refreshWorkflowIcon()
+    {
+        VendBankAccount_ds.reread();
+        VendBankAccount_ds.refresh();
+        VendBankAccount_ds.research(true);
+
+        workflowIconObservableLink.markChanged();
+    }
+
+    public void init()
+    {
+        this.checkSecurityRights();
+        next init();
+    }
+
+    public void checkSecurityRights()
+    {
+        AccessRight     accessRight = AccessRight::NoAccess;
+        SecurityRights  securityRights = SecurityRights::construct();
+        
+        accessRight = securityRights.menuItemAccessRight(SecurableType::MenuItemDisplay, menuitemDisplayStr(VendBankAccounts));
+        
+        if (accessRight == AccessRight::NoAccess)
+        {
+            throw error("@GRWH2H:NotAccessFrm");
+        }
+    }
+
+}

@@ -1,0 +1,934 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.LedgerTrialBalanceSnapshotData_ID(1)
+    #define.LedgerTrialBalanceSnapshotHeader_ID(2)
+    #define.Ledger_ID(3)
+    #define.FiscalCalendarYear_ID(4)
+    #define.FiscalCalendarPeriod_ID(5)
+    #define.DimensionHierarchy_ID(6)
+    #define.MainAccount_ID(7)
+    
+    // Data source buffers
+    LedgerTrialBalanceSnapshotData m_LedgerTrialBalanceSnapshotData;
+    LedgerTrialBalanceSnapshotHeader m_LedgerTrialBalanceSnapshotHeader;
+    Ledger m_Ledger;
+    FiscalCalendarYear m_FiscalCalendarYear;
+    FiscalCalendarPeriod m_FiscalCalendarPeriod;
+    DimensionHierarchy m_DimensionHierarchy;
+    MainAccount m_MainAccount;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('LedgerTrialBalanceSnapshotData'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('LedgerTrialBalanceSnapshotHeader'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('Ledger'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('FiscalCalendarYear'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('FiscalCalendarPeriod'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('DimensionHierarchy'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('MainAccount'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotData _ledgerTrialBalanceSnapshotData, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountCredit), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountCredit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, OpeningBalance), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, OpeningBalance), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountDebit), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountDebit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PostingLayer), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, PostingLayer), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, SnapshotHeader), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, SnapshotHeader), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue1), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue2), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue3), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue3), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue4), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue4), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue5), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue5), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue6), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue6), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue7), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue7), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue8), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue8), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue9), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue9), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue10), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue10), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue11), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue11), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _ledgerTrialBalanceSnapshotData, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _ledgerTrialBalanceSnapshotData.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotHeader _ledgerTrialBalanceSnapshotHeader, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerRecId), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, LedgerRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FiscalCalendarYearRecId), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, FiscalCalendarYearRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, ExternalTrackingId), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, ExternalTrackingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionHierarchyId), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, DimensionHierarchyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, Status), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, Status), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _ledgerTrialBalanceSnapshotHeader, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _ledgerTrialBalanceSnapshotHeader.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS3(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, Ledger _ledger, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerName), _ledger, fieldnum(Ledger, Name), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _ledger, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _ledger.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS4(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarYear _fiscalCalendarYear, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, YearName), _fiscalCalendarYear, fieldnum(FiscalCalendarYear, Name), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _fiscalCalendarYear, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _fiscalCalendarYear.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS5(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarPeriod _fiscalCalendarPeriod, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodName), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodType), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodStartDate), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, StartDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodEndDate), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, EndDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _fiscalCalendarPeriod, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _fiscalCalendarPeriod.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS6(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionHierarchy _dimensionHierarchy, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FocusDimensionHierarchy), _dimensionHierarchy, fieldnum(DimensionHierarchy, Name), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _dimensionHierarchy, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        boolean _isAnyFieldSet_ = this.isAnyFieldSet_DS6(_dimensionHierarchy, _dataSourceCtx, _entityCtx);
+        if(_isAnyFieldSet_)
+        {
+            _dimensionHierarchy.StructureType = this.string2Enum('6', 'DimensionHierarchyType');
+        }
+        _dimensionHierarchy.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS7(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _mainAccount, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        _mainAccount.MarPerformance = this.string2Enum('1', 'NoYes');
+        _mainAccount.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #Ledger_ID:
+                this.mapToDataSource_DS3(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarYear_ID:
+                this.mapToDataSource_DS4(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarPeriod_ID:
+                this.mapToDataSource_DS5(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #DimensionHierarchy_ID:
+                this.mapToDataSource_DS6(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapToDataSource_DS7(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotData _ledgerTrialBalanceSnapshotData, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountCredit), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountCredit), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, OpeningBalance), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, OpeningBalance), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountDebit), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountDebit), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, PostingLayer), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PostingLayer), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, SnapshotHeader), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, SnapshotHeader), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue1), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue1), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue2), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue2), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue3), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue3), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue4), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue4), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue5), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue5), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue6), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue6), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue7), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue7), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue8), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue8), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue9), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue9), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue10), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue10), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue11), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue11), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, RecId), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerTrialBalanceSnapshotDataRecId), true);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _ledgerTrialBalanceSnapshotData, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _ledgerTrialBalanceSnapshotData);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotHeader _ledgerTrialBalanceSnapshotHeader, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, LedgerRecId), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerRecId), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, FiscalCalendarYearRecId), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FiscalCalendarYearRecId), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, ExternalTrackingId), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, ExternalTrackingId), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, DimensionHierarchyId), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionHierarchyId), false);
+        this.mapDataSourceFieldToEntityField(_ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, Status), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, Status), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _ledgerTrialBalanceSnapshotHeader, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _ledgerTrialBalanceSnapshotHeader);
+    }
+    private void mapFromDataSource_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, Ledger _ledger, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_ledger, fieldnum(Ledger, Name), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerName), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _ledger, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _ledger);
+    }
+    private void mapFromDataSource_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarYear _fiscalCalendarYear, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_fiscalCalendarYear, fieldnum(FiscalCalendarYear, Name), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, YearName), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _fiscalCalendarYear, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _fiscalCalendarYear);
+    }
+    private void mapFromDataSource_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarPeriod _fiscalCalendarPeriod, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Name), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodName), false);
+        this.mapDataSourceFieldToEntityField(_fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Type), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodType), false);
+        this.mapDataSourceFieldToEntityField(_fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, StartDate), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodStartDate), false);
+        this.mapDataSourceFieldToEntityField(_fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, EndDate), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodEndDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _fiscalCalendarPeriod, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _fiscalCalendarPeriod);
+    }
+    private void mapFromDataSource_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionHierarchy _dimensionHierarchy, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_dimensionHierarchy, fieldnum(DimensionHierarchy, Name), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FocusDimensionHierarchy), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _dimensionHierarchy, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _dimensionHierarchy);
+    }
+    private void mapFromDataSource_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity)
+    {
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _mainAccount, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marLedgerTrialBalanceFiscalYearSnapshotDataEntity.fromViewDataSource(_dataSourceCtx.id(), _mainAccount);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #Ledger_ID:
+                this.mapFromDataSource_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarYear_ID:
+                this.mapFromDataSource_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarPeriod_ID:
+                this.mapFromDataSource_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #DimensionHierarchy_ID:
+                this.mapFromDataSource_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapFromDataSource_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #Ledger_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS3(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #FiscalCalendarYear_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS4(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #FiscalCalendarPeriod_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS5(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #DimensionHierarchy_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS6(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS7(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountCredit)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, OpeningBalance)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountDebit)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PostingLayer)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, SnapshotHeader)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue1)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue2)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue3)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue4)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue5)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue6)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue7)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue8)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue9)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue10)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue11)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerTrialBalanceSnapshotDataRecId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'LedgerTrialBalanceSnapshotData', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerRecId)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FiscalCalendarYearRecId)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, ExternalTrackingId)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionHierarchyId)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, Status)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'LedgerTrialBalanceSnapshotHeader', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS3(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerName)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'Ledger', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS4(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, YearName)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'FiscalCalendarYear', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS5(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodName)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodType)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodStartDate)))
+        {
+            return true;
+        }
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PeriodEndDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'FiscalCalendarPeriod', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS6(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity.isFieldSet(fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, FocusDimensionHierarchy)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'DimensionHierarchy', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS7(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marLedgerTrialBalanceFiscalYearSnapshotDataEntity, 'MainAccount', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            case #Ledger_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarYear_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS4(_entityCtx.getEntityRecord());
+                break;
+            case #FiscalCalendarPeriod_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS5(_entityCtx.getEntityRecord());
+                break;
+            case #DimensionHierarchy_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS6(_entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS7(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotData _ledgerTrialBalanceSnapshotData)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountCredit), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.AmountCredit', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountCredit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, OpeningBalance), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.OpeningBalance', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, OpeningBalance), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, AmountDebit), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.AmountDebit', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountDebit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, PostingLayer), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.PostingLayer', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, PostingLayer), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue1), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue1', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue1), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue2), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue2', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue2), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue3), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue3', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue3), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue4), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue4', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue4), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue5), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue5', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue5), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue6), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue6', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue6), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue7), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue7', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue7), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue8), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue8', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue8), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue9), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue9', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue9), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue10), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue10', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue10), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, fieldnum(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionValue11), 'MarLedgerTrialBalanceFiscalYearSnapshotDataEntity.DimensionValue11', _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue11), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, _dataSourceCtx, _ledgerTrialBalanceSnapshotData) ? rtrn : false;
+        return rtrn;
+    }
+    private boolean validateDataSource_DS7(DataEntityRuntimeContext _entityCtx, MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, _dataSourceCtx, _mainAccount) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.validateDataSource_DS7(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotData _ledgerTrialBalanceSnapshotData, LedgerTrialBalanceSnapshotData _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountCredit), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, AmountCredit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, OpeningBalance), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, OpeningBalance), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, AmountDebit), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, AmountDebit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, PostingLayer), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, PostingLayer), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, SnapshotHeader), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, SnapshotHeader), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue1), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue2), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue3), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue3), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue4), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue4), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue5), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue5), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue6), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue6), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue7), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue7), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue8), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue8), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue9), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue9), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue10), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue10), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, DimValue11), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, DimValue11), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _ledgerTrialBalanceSnapshotData, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotData, fieldnum(LedgerTrialBalanceSnapshotData, FiscalCalendarPeriodRecId), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotData, FiscalCalendarPeriodRecId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerTrialBalanceSnapshotHeader _ledgerTrialBalanceSnapshotHeader, LedgerTrialBalanceSnapshotHeader _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, LedgerRecId), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotHeader, LedgerRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, FiscalCalendarYearRecId), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotHeader, FiscalCalendarYearRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, ExternalTrackingId), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotHeader, ExternalTrackingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, DimensionHierarchyId), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotHeader, DimensionHierarchyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerTrialBalanceSnapshotHeader, fieldnum(LedgerTrialBalanceSnapshotHeader, Status), _matchingRecord, fieldnum(LedgerTrialBalanceSnapshotHeader, Status), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _ledgerTrialBalanceSnapshotHeader, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, Ledger _ledger, Ledger _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledger, fieldnum(Ledger, Name), _matchingRecord, fieldnum(Ledger, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _ledger, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarYear _fiscalCalendarYear, FiscalCalendarYear _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _fiscalCalendarYear, fieldnum(FiscalCalendarYear, Name), _matchingRecord, fieldnum(FiscalCalendarYear, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _fiscalCalendarYear, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, FiscalCalendarPeriod _fiscalCalendarPeriod, FiscalCalendarPeriod _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Name), _matchingRecord, fieldnum(FiscalCalendarPeriod, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, Type), _matchingRecord, fieldnum(FiscalCalendarPeriod, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, StartDate), _matchingRecord, fieldnum(FiscalCalendarPeriod, StartDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _fiscalCalendarPeriod, fieldnum(FiscalCalendarPeriod, EndDate), _matchingRecord, fieldnum(FiscalCalendarPeriod, EndDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _fiscalCalendarPeriod, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionHierarchy _dimensionHierarchy, DimensionHierarchy _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionHierarchy, fieldnum(DimensionHierarchy, Name), _matchingRecord, fieldnum(DimensionHierarchy, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _dimensionHierarchy, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, MainAccount _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity), _mainAccount, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _mainAccount, fieldnum(MainAccount, MainAccountId), _matchingRecord, fieldnum(MainAccount, MainAccountId), 1);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #LedgerTrialBalanceSnapshotData_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #Ledger_ID:
+                this.mapToMatchingRecord_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #FiscalCalendarYear_ID:
+                this.mapToMatchingRecord_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #FiscalCalendarPeriod_ID:
+                this.mapToMatchingRecord_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #DimensionHierarchy_ID:
+                this.mapToMatchingRecord_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #MainAccount_ID:
+                this.mapToMatchingRecord_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LedgerBasic'));
+        }
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #LedgerTrialBalanceSnapshotHeader_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS2(_originalRecord, _updatedRecord);
+                break;
+            case #Ledger_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS3(_originalRecord, _updatedRecord);
+                break;
+            case #FiscalCalendarYear_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS4(_originalRecord, _updatedRecord);
+                break;
+            case #FiscalCalendarPeriod_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS5(_originalRecord, _updatedRecord);
+                break;
+            case #DimensionHierarchy_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS6(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'LedgerTrialBalanceSnapshotData', m_LedgerTrialBalanceSnapshotData, this.getDataSourceId('LedgerTrialBalanceSnapshotData'), this.getDataSourceRuntimeId('LedgerTrialBalanceSnapshotData'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'LedgerTrialBalanceSnapshotHeader', m_LedgerTrialBalanceSnapshotHeader, this.getDataSourceId('LedgerTrialBalanceSnapshotHeader'), this.getDataSourceRuntimeId('LedgerTrialBalanceSnapshotHeader'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'Ledger', m_Ledger, this.getDataSourceId('Ledger'), this.getDataSourceRuntimeId('Ledger'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'FiscalCalendarYear', m_FiscalCalendarYear, this.getDataSourceId('FiscalCalendarYear'), this.getDataSourceRuntimeId('FiscalCalendarYear'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'FiscalCalendarPeriod', m_FiscalCalendarPeriod, this.getDataSourceId('FiscalCalendarPeriod'), this.getDataSourceRuntimeId('FiscalCalendarPeriod'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'DimensionHierarchy', m_DimensionHierarchy, this.getDataSourceId('DimensionHierarchy'), this.getDataSourceRuntimeId('DimensionHierarchy'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'MainAccount', m_MainAccount, this.getDataSourceId('MainAccount'), this.getDataSourceRuntimeId('MainAccount'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS2(LedgerTrialBalanceSnapshotHeader _originalRecord, LedgerTrialBalanceSnapshotHeader _updatedRecord)
+    {
+        if (_originalRecord.LedgerRecId != _updatedRecord.LedgerRecId)
+        {
+            return true;
+        }
+        if (_originalRecord.FiscalCalendarYearRecId != _updatedRecord.FiscalCalendarYearRecId)
+        {
+            return true;
+        }
+        if (_originalRecord.ExternalTrackingId != _updatedRecord.ExternalTrackingId)
+        {
+            return true;
+        }
+        if (_originalRecord.DimensionHierarchyId != _updatedRecord.DimensionHierarchyId)
+        {
+            return true;
+        }
+        if (_originalRecord.Status != _updatedRecord.Status)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS3(Ledger _originalRecord, Ledger _updatedRecord)
+    {
+        if (_originalRecord.Name != _updatedRecord.Name)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS4(FiscalCalendarYear _originalRecord, FiscalCalendarYear _updatedRecord)
+    {
+        if (_originalRecord.Name != _updatedRecord.Name)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS5(FiscalCalendarPeriod _originalRecord, FiscalCalendarPeriod _updatedRecord)
+    {
+        if (_originalRecord.Name != _updatedRecord.Name)
+        {
+            return true;
+        }
+        if (_originalRecord.Type != _updatedRecord.Type)
+        {
+            return true;
+        }
+        if (_originalRecord.StartDate != _updatedRecord.StartDate)
+        {
+            return true;
+        }
+        if (_originalRecord.EndDate != _updatedRecord.EndDate)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS6(DimensionHierarchy _originalRecord, DimensionHierarchy _updatedRecord)
+    {
+        if (_originalRecord.Name != _updatedRecord.Name)
+        {
+            return true;
+        }
+        return false;
+    }
+    private LedgerTrialBalanceSnapshotData LookForUniqueKeyMatch_DS1(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerTrialBalanceSnapshotData _ledgerTrialBalanceSnapshotData)
+    {
+        LedgerTrialBalanceSnapshotData ledgerTrialBalanceSnapshotData_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                ledgerTrialBalanceSnapshotData_
+        where
+            ledgerTrialBalanceSnapshotData_.PrimaryFocus == _ledgerTrialBalanceSnapshotData.PrimaryFocus && ledgerTrialBalanceSnapshotData_.RecId == _ledgerTrialBalanceSnapshotData.RecId
+        ;
+        
+        if (ledgerTrialBalanceSnapshotData_)
+        {
+            return ledgerTrialBalanceSnapshotData_;
+        }
+        
+        return ledgerTrialBalanceSnapshotData_;
+    }
+    private LedgerTrialBalanceSnapshotHeader LookForUniqueKeyMatch_DS2(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, LedgerTrialBalanceSnapshotHeader _ledgerTrialBalanceSnapshotHeader)
+    {
+        LedgerTrialBalanceSnapshotHeader ledgerTrialBalanceSnapshotHeader_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        ledgerTrialBalanceSnapshotHeader_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                LedgerRecId, FiscalCalendarYearRecId, ExternalTrackingId, DimensionHierarchyId, Status, RecId
+            from
+                ledgerTrialBalanceSnapshotHeader_
+        where
+            ledgerTrialBalanceSnapshotHeader_.LedgerRecId == _ledgerTrialBalanceSnapshotHeader.LedgerRecId && ledgerTrialBalanceSnapshotHeader_.DimensionHierarchyId == _ledgerTrialBalanceSnapshotHeader.DimensionHierarchyId && ledgerTrialBalanceSnapshotHeader_.FiscalCalendarYearRecId == _ledgerTrialBalanceSnapshotHeader.FiscalCalendarYearRecId && ledgerTrialBalanceSnapshotHeader_.ExternalTrackingId == _ledgerTrialBalanceSnapshotHeader.ExternalTrackingId
+        ;
+        
+        if (ledgerTrialBalanceSnapshotHeader_)
+        {
+            return ledgerTrialBalanceSnapshotHeader_;
+        }
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                LedgerRecId, FiscalCalendarYearRecId, ExternalTrackingId, DimensionHierarchyId, Status, RecId
+            from
+                ledgerTrialBalanceSnapshotHeader_
+        where
+            ledgerTrialBalanceSnapshotHeader_.ExternalTrackingId == _ledgerTrialBalanceSnapshotHeader.ExternalTrackingId
+        ;
+        
+        if (ledgerTrialBalanceSnapshotHeader_)
+        {
+            return ledgerTrialBalanceSnapshotHeader_;
+        }
+        
+        return ledgerTrialBalanceSnapshotHeader_;
+    }
+    private Ledger LookForUniqueKeyMatch_DS3(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, Ledger _ledger)
+    {
+        Ledger ledger_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        ledger_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, RecId
+            from
+                ledger_
+        where
+            ledger_.Name == _ledger.Name
+        ;
+        
+        if (ledger_)
+        {
+            return ledger_;
+        }
+        
+        return ledger_;
+    }
+    private FiscalCalendarYear LookForUniqueKeyMatch_DS4(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, FiscalCalendarYear _fiscalCalendarYear)
+    {
+        FiscalCalendarYear fiscalCalendarYear_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        fiscalCalendarYear_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, RecId, FiscalCalendar
+            from
+                fiscalCalendarYear_
+        where
+            fiscalCalendarYear_.FiscalCalendar == _fiscalCalendarYear.FiscalCalendar && fiscalCalendarYear_.Name == _fiscalCalendarYear.Name
+        ;
+        
+        if (fiscalCalendarYear_)
+        {
+            return fiscalCalendarYear_;
+        }
+        
+        return fiscalCalendarYear_;
+    }
+    private FiscalCalendarPeriod LookForUniqueKeyMatch_DS5(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, FiscalCalendarPeriod _fiscalCalendarPeriod)
+    {
+        FiscalCalendarPeriod fiscalCalendarPeriod_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        fiscalCalendarPeriod_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, Type, StartDate, EndDate, RecId, FiscalCalendarYear, FiscalCalendar
+            from
+                fiscalCalendarPeriod_
+        where
+            fiscalCalendarPeriod_.FiscalCalendarYear == _fiscalCalendarPeriod.FiscalCalendarYear && fiscalCalendarPeriod_.Name == _fiscalCalendarPeriod.Name
+        ;
+        
+        if (fiscalCalendarPeriod_)
+        {
+            return fiscalCalendarPeriod_;
+        }
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, Type, StartDate, EndDate, RecId, FiscalCalendarYear, FiscalCalendar
+            from
+                fiscalCalendarPeriod_
+        where
+            fiscalCalendarPeriod_.FiscalCalendar == _fiscalCalendarPeriod.FiscalCalendar && fiscalCalendarPeriod_.Name == _fiscalCalendarPeriod.Name && fiscalCalendarPeriod_.StartDate == _fiscalCalendarPeriod.StartDate
+        ;
+        
+        if (fiscalCalendarPeriod_)
+        {
+            return fiscalCalendarPeriod_;
+        }
+        
+        return fiscalCalendarPeriod_;
+    }
+    private DimensionHierarchy LookForUniqueKeyMatch_DS6(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, DimensionHierarchy _dimensionHierarchy)
+    {
+        DimensionHierarchy dimensionHierarchy_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        dimensionHierarchy_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, RecId, StructureType, IsSystemGenerated, IsDraft, DeletedVersion
+            from
+                dimensionHierarchy_
+        where
+            dimensionHierarchy_.StructureType == _dimensionHierarchy.StructureType && dimensionHierarchy_.Name == _dimensionHierarchy.Name && dimensionHierarchy_.IsSystemGenerated == _dimensionHierarchy.IsSystemGenerated && dimensionHierarchy_.IsDraft == _dimensionHierarchy.IsDraft && dimensionHierarchy_.DeletedVersion == _dimensionHierarchy.DeletedVersion
+        ;
+        
+        if (dimensionHierarchy_)
+        {
+            return dimensionHierarchy_;
+        }
+        
+        return dimensionHierarchy_;
+    }
+    private MainAccount LookForUniqueKeyMatch_DS7(MarLedgerTrialBalanceFiscalYearSnapshotDataEntity _marLedgerTrialBalanceFiscalYearSnapshotDataEntity, MainAccount _mainAccount)
+    {
+        MainAccount mainAccount_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                mainAccount_
+        where
+            mainAccount_.MainAccountId == _mainAccount.MainAccountId && mainAccount_.LedgerChartOfAccounts == _mainAccount.LedgerChartOfAccounts
+        ;
+        
+        if (mainAccount_)
+        {
+            return mainAccount_;
+        }
+        
+        return mainAccount_;
+    }
+    private boolean isAnyFieldSet_DS6(DimensionHierarchy _dimensionHierarchy, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_dimensionHierarchy.isFieldSet(fieldnum(DimensionHierarchy,Name)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _dimensionHierarchy) ? true : false;
+        return rtrn;
+    }
+
+}
+

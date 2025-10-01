@@ -1,0 +1,58 @@
+class TadAxxDocPaymReceiptJourFormEventHandler
+{
+
+    [FormDataSourceEventHandler(formDataSourceStr(AxxDocPaymReceiptJour, AxxDocPaymReceiptJour), FormDataSourceEventType::SelectionChanged)]
+    public static void AxxDocPaymReceiptJour_OnSelectionChanged(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormRun fr = sender.formRun() as FormRun;
+        FormDataSource axxDocPaymReceiptJour_ds = sender as FormDataSource;
+        AxxDocPaymReceiptJour axxDocPaymReceiptJour = axxDocPaymReceiptJour_ds.cursor();
+        boolean isNotApproved=false;
+
+        for (axxDocPaymReceiptJour = getFirstSelection(axxDocPaymReceiptJour_ds); axxDocPaymReceiptJour; axxDocPaymReceiptJour = axxDocPaymReceiptJour_ds.getNext())
+        {
+
+            if(!axxDocPaymReceiptJour.TadIsApproved)
+            {
+                isNotApproved=true;
+                break;
+            }
+
+        }
+
+        if(isNotApproved)
+        {
+            fr.design().controlname(formControlStr(AxxDocPaymReceiptJour, PaymentReceiptPrintMgmt)).enabled(false);
+            fr.design().controlname(formControlStr(AxxDocPaymReceiptJour, PrinterReceipt)).enabled(false);
+        }
+        else
+        {
+            fr.design().controlname(formControlStr(AxxDocPaymReceiptJour, PaymentReceiptPrintMgmt)).enabled(true);
+            fr.design().controlname(formControlStr(AxxDocPaymReceiptJour, PrinterReceipt)).enabled(true);
+        }
+
+    }
+
+    [FormControlEventHandler(formControlStr(AxxDocPaymReceiptJour, TadDisapproveReceiptMenuItem), FormControlEventType::Clicked)]
+    public static void TadDisapproveReceiptMenuItem_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+
+        FormRun form = sender.formRun();
+        FormDataSource axxDocPaymReceiptJour_ds = form.dataSource(formDataSourceStr(AxxDocPaymReceiptJour, AxxDocPaymReceiptJour)) as FormDataSource;
+
+        axxDocPaymReceiptJour_ds.research(true);
+
+    }
+
+    [FormControlEventHandler(formControlStr(AxxDocPaymReceiptJour, TadApproveReceiptMenuItem), FormControlEventType::Clicked)]
+    public static void TadApproveReceiptMenuItem_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+
+        FormRun form = sender.formRun();
+        FormDataSource axxDocPaymReceiptJour_ds = form.dataSource(formDataSourceStr(AxxDocPaymReceiptJour, AxxDocPaymReceiptJour)) as FormDataSource;
+
+        axxDocPaymReceiptJour_ds.research(true);
+
+    }
+
+}

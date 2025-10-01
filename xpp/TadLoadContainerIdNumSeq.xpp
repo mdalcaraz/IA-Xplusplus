@@ -1,0 +1,11 @@
+internal final class TadLoadContainerIdNumSeq
+{
+    public static void main(Args _args)
+    {
+
+        TadContainerIdNumSeq tadContainerIdNumSeq = new tadContainerIdNumSeq();
+        tadContainerIdNumSeq.load();
+
+    }
+
+}

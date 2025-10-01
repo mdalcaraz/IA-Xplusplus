@@ -1,0 +1,101 @@
+
+[ExtensionOf(formControlStr(ProjInvoiceProposalDetail, ProjFormLetter_Invoice))]
+final class ProjInvoiceProposalDetailAxxProjFormLetterAxxInvoice_Extension
+{
+    #ISOCountryRegionCodes
+    public void clicked()
+    {
+        ExchRate ExchRate = 0;
+        ExchangeRate exchangeRate;
+        ExchangeRate newExchangeRate;
+        ExchangeRate exchangeRateUpdate;
+        ExchangeRateCurrencyPair ExchangeRateCurrencyPair;
+        FormControl formButtonControl = any2Object(this) as FormControl;
+        FormDataSource formDatasource = formButtonControl.formRun().dataSource(tableStr(ProjProposalJour));
+        date systemDate;
+        ExchRate OrigExchRate = 0;
+        boolean isUpdate, isManual;
+
+        systemDate = SystemDateGet();
+        ProjProposalJour ProjProposalJour =  formDatasource.cursor();
+        if ( ProjProposalJour.InvoiceDate != SystemDateGet())
+        {
+            systemDate = ProjProposalJour.InvoiceDate;
+        }
+
+        ExchRate = ProjProposalJour.exchRate;
+        isManual = false;
+        isUpdate = false;
+
+        if (AxxSEModuleChecker::isEnabledLatamCountry()
+            && SysCountryRegionCode::isLegalEntityInCountryRegion([#isoAR]))
+        {
+            if(ProjProposalJour.exchRate != 0)
+            {
+                //select RecId from  ExchangeRateCurrencyPair
+                //where ExchangeRateCurrencyPair.FromCurrencyCode == 'USD'
+                //&& ExchangeRateCurrencyPair.ToCurrencyCode == 'ARS';
+                select RecId from  ExchangeRateCurrencyPair
+                    where ExchangeRateCurrencyPair.FromCurrencyCode == ProjProposalJour.CurrencyId
+                    && ExchangeRateCurrencyPair.ToCurrencyCode == Ledger::accountingCurrency();
+
+                if(ExchangeRateCurrencyPair)
+                {
+                    select validtimestate(systemDate) * from exchangeRate
+                        WHERE exchangeRate.ValidFrom <= systemDate
+                        && exchangeRate.ValidTo >= systemDate
+                        && exchangeRate.ExchangeRateCurrencyPair == ExchangeRateCurrencyPair.RecId;
+
+                    if(exchangeRate)
+                    {
+                        OrigExchRate = exchangeRate.AxxOriginalExchangeRate;
+                        if ( exchangeRate.AxxIsManual == false && exchangeRate.AxxIsUpdated == false)
+                        {
+                            OrigExchRate = exchangeRate.ExchangeRate;
+                        }
+                        isManual = false;
+                        isUpdate = true;
+
+                        update_recordset exchangeRate setting ExchangeRate = ExchRate, AxxOriginalExchangeRate = OrigExchRate, AxxIsUpdated = isUpdate
+                            where exchangeRate.ValidFrom <= systemDate
+                            && exchangeRate.ValidTo >= systemDate
+                            && exchangeRate.ExchangeRateCurrencyPair == ExchangeRateCurrencyPair.RecId;
+                    }
+                    else
+                    {
+                        OrigExchRate = 0;
+                        isManual = true;
+                        isUpdate = true;
+
+                        ttsbegin;
+                        insert_recordset newExchangeRate (ExchangeRate, ExchangeRateCurrencyPair, ValidFrom, ValidTo, AxxOriginalExchangeRate, AxxIsManual, AxxIsUpdated) 
+                            select ExchRate, ExchangeRateCurrencyPair, systemDate, systemDate, OrigExchRate, isManual, isUpdate from exchangeRate
+                            where exchangeRate.ValidFrom <= SystemDateGet()
+                            && exchangeRate.ValidTo >= SystemDateGet()
+                            && exchangeRate.ExchangeRateCurrencyPair == ExchangeRateCurrencyPair.RecId;
+                        ttscommit;
+                    }
+                }
+            }
+        }
+        next clicked();
+
+        if (AxxSEModuleChecker::isEnabledLatamCountry()
+            && SysCountryRegionCode::isLegalEntityInCountryRegion([#isoAR]))
+        {
+            while select * from exchangeRate
+                where exchangeRate.AxxIsUpdated == true
+            {
+                OrigExchRate = exchangeRate.AxxOriginalExchangeRate;
+                
+                ttsbegin;
+                update_recordset exchangeRateUpdate setting ExchangeRate = OrigExchRate, AxxOriginalExchangeRate = 0, AxxIsUpdated = false
+                    where exchangeRateUpdate.RecId == exchangeRate.RecId;
+                ttscommit;
+            }
+
+            delete_from exchangeRateUpdate where exchangeRateUpdate.AxxIsManual == true;
+        }
+    }
+
+}

@@ -1,0 +1,27 @@
+
+/// <summary>
+/// Event Handler H2H
+/// </summary>
+public final static class GRWLedgerJournalTransVendPaymH2H_EventHandler
+{
+    
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(LedgerJournalTransVendPaym, LedgerJournalTrans), FormDataSourceEventType::Initialized)]
+    public static void LedgerJournalTrans_OnInitialized(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        var overrides = GRWVendTableFormExtensionOverride::construct();
+ 
+        sender.object(fieldNum(LedgerJournalTrans, GRWAccountTypeH2H)).registerOverrideMethod(methodStr(FormDataObject, jumpRef),
+            methodStr(GRWVendTableFormExtensionOverride, accountTypeH2H_OnJumpRef), overrides);
+    
+        sender.object(fieldNum(LedgerJournalTrans, GRWDocumentKey)).registerOverrideMethod(methodStr(FormDataObject, jumpRef),
+            methodStr(GRWVendTableFormExtensionOverride, DocumentKeyH2H_OnJumpRef), overrides);
+        sender.object(fieldNum(LedgerJournalTrans, GRWServiceType)).registerOverrideMethod(methodStr(FormDataObject, jumpRef),
+            methodStr(GRWVendTableFormExtensionOverride, ServiceTypeH2H_OnJumpRef), overrides);
+    }
+
+}

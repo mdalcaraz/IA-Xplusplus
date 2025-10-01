@@ -1,0 +1,254 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileARBAEmbargoes_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileARBAEmbargoes m_AxxTaxFileARBAEmbargoes;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileARBAEmbargoes'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileARBAEmbargoes]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileARBAEmbargoes'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileARBAEmbargoes');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileARBAEmbargoes].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileARBAEmbargoes]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileARBAEmbargoes'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileARBAEmbargoes');
+            // deletes data source [AxxTaxFileARBAEmbargoes].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileARBAEmbargoes _axxTaxFileARBAEmbargoes, AxxTaxFileARBAEmbargoesEntity _axxTaxFileARBAEmbargoesEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, PublishDate), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, VatNum), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Name), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, FromDate), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, ToDate), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Balance), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Balance), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileARBAEmbargoes, _axxTaxFileARBAEmbargoesEntity);
+        _axxTaxFileARBAEmbargoes.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileARBAEmbargoes _axxTaxFileARBAEmbargoes, AxxTaxFileARBAEmbargoesEntity _axxTaxFileARBAEmbargoesEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, PublishDate), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, PublishDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, VatNum), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Name), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, FromDate), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, ToDate), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Balance), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Balance), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileARBAEmbargoes, _axxTaxFileARBAEmbargoesEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileARBAEmbargoesEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileARBAEmbargoes);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileARBAEmbargoesEntity _axxTaxFileARBAEmbargoesEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, PublishDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileARBAEmbargoesEntity.isFieldSet(fieldnum(AxxTaxFileARBAEmbargoesEntity, Balance)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileARBAEmbargoesEntity, 'AxxTaxFileARBAEmbargoes', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileARBAEmbargoesEntity _axxTaxFileARBAEmbargoesEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileARBAEmbargoes _axxTaxFileARBAEmbargoes)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, PublishDate), 'AxxTaxFileARBAEmbargoesEntity.PublishDate', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, PublishDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, VatNum), 'AxxTaxFileARBAEmbargoesEntity.VatNum', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Name), 'AxxTaxFileARBAEmbargoesEntity.Name', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, FromDate), 'AxxTaxFileARBAEmbargoesEntity.FromDate', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, ToDate), 'AxxTaxFileARBAEmbargoesEntity.ToDate', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileARBAEmbargoesEntity, fieldnum(AxxTaxFileARBAEmbargoesEntity, Balance), 'AxxTaxFileARBAEmbargoesEntity.Balance', _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Balance), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileARBAEmbargoesEntity, _dataSourceCtx, _axxTaxFileARBAEmbargoes) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileARBAEmbargoes _axxTaxFileARBAEmbargoes, AxxTaxFileARBAEmbargoes _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, PublishDate), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, VatNum), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Name), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, FromDate), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, ToDate), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileARBAEmbargoes, fieldnum(AxxTaxFileARBAEmbargoes, Balance), _matchingRecord, fieldnum(AxxTaxFileARBAEmbargoes, Balance), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileARBAEmbargoesEntity), _axxTaxFileARBAEmbargoes, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileARBAEmbargoes_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileARBAEmbargoes', m_AxxTaxFileARBAEmbargoes, this.getDataSourceId('AxxTaxFileARBAEmbargoes'), this.getDataSourceRuntimeId('AxxTaxFileARBAEmbargoes'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileARBAEmbargoes LookForUniqueKeyMatch_DS1(AxxTaxFileARBAEmbargoesEntity _axxTaxFileARBAEmbargoesEntity, AxxTaxFileARBAEmbargoes _axxTaxFileARBAEmbargoes)
+    {
+        AxxTaxFileARBAEmbargoes axxTaxFileARBAEmbargoes_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileARBAEmbargoes_
+        where
+            axxTaxFileARBAEmbargoes_.VatNum == _axxTaxFileARBAEmbargoes.VatNum && axxTaxFileARBAEmbargoes_.ToDate == _axxTaxFileARBAEmbargoes.ToDate && axxTaxFileARBAEmbargoes_.FromDate == _axxTaxFileARBAEmbargoes.FromDate
+        ;
+        
+        if (axxTaxFileARBAEmbargoes_)
+        {
+            return axxTaxFileARBAEmbargoes_;
+        }
+        
+        return axxTaxFileARBAEmbargoes_;
+    }
+
+}
+

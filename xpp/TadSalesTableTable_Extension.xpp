@@ -1,0 +1,34 @@
+[Extensionof(tableStr(SalesTable))]
+final class TadSalesTableTable_Extension
+{
+    public void  delete()
+    {
+
+        //Si es un pedido generado por un remito especial borro la relación para que se pueda
+        //crear otro pedido desde el remito especial
+        if(this.TadCreateFromRemEspFlag)
+        {
+            TadGuaranteedDataTable::deleteSalesIdRemEsp(this.SalesId);
+            TadPendingPackingListItems::deleteSalesIdRemEsp(this.SalesId);
+        }
+
+        next delete();
+
+    }
+
+    public void update()
+    {
+
+        next update();
+
+        //Si es un pedido generado por un remito especial borro la relación para que se pueda
+        //crear otro pedido desde el remito especial
+        if(this.TadCreateFromRemEspFlag && this.SalesStatus==SalesStatus::Canceled)
+        {
+            TadGuaranteedDataTable::deleteSalesIdRemEsp(this.SalesId);
+            TadPendingPackingListItems::deleteSalesIdRemEsp(this.SalesId);
+        }
+
+    }
+
+}

@@ -1,0 +1,18 @@
+
+public class TadsmmParametersFormEventHandler
+{
+
+    [FormDataSourceEventHandler(formDataSourceStr(smmParameters, smmParametersTable), FormDataSourceEventType::Initialized)]
+    public static void smmParametersTable_OnInitialized(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        var overrides = TadsmmParametersFormExtensionOverrides::construct();
+ 
+        _sender.object(fieldNum(smmParametersTable, TadRemEspSalesCategory)).registerOverrideMethod(methodStr(FormDataObject, lookupReference),
+            methodStr(TadsmmParametersFormExtensionOverrides, tadRemEspSalesCategory_OnLookupReference), overrides);
+    
+        _sender.object(fieldNum(smmParametersTable, TadRemEspSalesCategory)).registerOverrideMethod(methodStr(FormDataObject, resolveReference),
+            methodStr(TadsmmParametersFormExtensionOverrides, tadRemEspSalesCategory_OnResolveReference), overrides);
+
+    }
+
+}

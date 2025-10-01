@@ -1,0 +1,55 @@
+
+[ExtensionOf(classstr(AxxDocFreeTextInvoiceDP_AR))]
+final class AxxDocFreeTextInvoiceDP_AR_Mar_Extension
+{
+    public void populateFreeTextInvoiceHeaderFooterTmp(CustInvoiceJour _custInvoiceJour, CompanyInfo _companyInfo)
+    {
+        next populateFreeTextInvoiceHeaderFooterTmp(_custInvoiceJour, _companyInfo);
+
+        ttsbegin;
+        headerFooter.CompanyEmail = _companyInfo.email();
+        headerFooter.MarCompanyPhone = _companyInfo.phone();
+        headerFooter.MarNotes = this.marGetNotes(_custInvoiceJour);
+        headerFooter.update();
+        ttscommit;
+    }
+
+    public MarNotes marGetNotes(CustInvoiceJour _custInvoiceJour)
+    {
+        CustParameters custParameters = CustParameters::find();
+
+        MarNotes marNotes;
+
+        
+        switch (_custInvoiceJour.MarNoteType)
+        {
+            case MarNoteType::None:
+                marNotes = "";
+                break;
+            case MarNoteType::CreditNote:
+                marNotes = strFmt(custParameters.MarCreditNote, this.marGetRelatedInvoiceId(_custInvoiceJour));
+                break;
+            case MarNoteType::DebitNote:
+                marNotes = strFmt(custParameters.MarDebitNote, this.marGetRelatedInvoiceId(_custInvoiceJour));
+                break;
+            case MarNoteType::DesapplicationDebitNote:
+                marNotes = strFmt(custParameters.MarDesapplicationDebitNote, this.marGetRelatedInvoiceId(_custInvoiceJour));
+                break;
+            case MarNoteType::ReviewCreditNote:
+                marNotes = strFmt(custParameters.MarReviewCreditNote, this.marGetRelatedInvoiceId(_custInvoiceJour));;
+                break;
+            default: marNotes = "";
+        }
+        return marNotes;
+    }
+
+    public InvoiceId marGetRelatedInvoiceId(CustInvoiceJour _custInvoiceJour)
+    {
+        AxxDocCustProjInvoiceJournalLinkUnionView axxView;
+
+        select firstonly axxView where axxView.RecIdCaller == _custInvoiceJour.RecId;
+
+        return axxView.InvoiceId;
+    }
+
+}

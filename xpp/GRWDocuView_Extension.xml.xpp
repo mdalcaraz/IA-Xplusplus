@@ -1,0 +1,60 @@
+
+/// <summary>
+/// Extenion para DocuView
+/// </summary>
+[ExtensionOf(formStr(DocuView))]
+public final class GRWDocuView_Extension
+{
+    /// <summary>
+    /// Do a research on the form when necessary, set caption of the form,
+    /// disable or enable controls on the form.
+    /// </summary>
+    /// <param name="actualFormRun">
+    /// The form that needs research.
+    /// </param>
+    //public void doReSearch(FormRun actualFormRun )
+    //{
+    //    next doReSearch(actualFormRun);
+
+    //    if (actualFormRun)
+    //    {
+    //        this.grwEnableAccessToBankAccountTable(actualFormRun);
+    //    }
+    //}
+
+    /// <summary>
+    /// Do a research on the form when necessary, set caption of the form,
+    /// disable or enable controls on the form.
+    /// </summary>
+    /// <param name="_actualFormRun">
+    /// The form that needs research.
+    /// </param>
+    public void grwEnableAccessToBankAccountTable(FormRun _actualFormRun)
+    {
+        if (_actualFormRun.isFactBox())
+        {
+            return;
+        }
+        VendBankAccount     vendBankAccount;
+        Common              testCursor  = _actualFormRun.docCursor();
+
+        if (testCursor.TableId == tableNum(VendBankAccount) && docuRef_ds.allowDelete())
+        {
+            vendBankAccount = testCursor as VendBankAccount;
+
+            if (vendBankAccount.GRWVendBankAccountWFState == GRWVendBankAccountWFState::Submitted ||
+                vendBankAccount.GRWVendBankAccountWFState == GRWVendBankAccountWFState::Approved)
+            {
+                var deleteButtonLocal = this.design().controlName('DeleteButton');
+
+                if (deleteButtonLocal)
+                {
+                    deleteButtonLocal.allowEdit(false);
+                }
+                DocuValue_ds.allowDelete(false);
+                docuRef_ds.allowDelete(false);
+            }
+        }
+    }
+
+}

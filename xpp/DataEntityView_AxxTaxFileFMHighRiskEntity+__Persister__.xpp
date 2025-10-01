@@ -1,0 +1,324 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileFMHighRisk_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileFMHighRisk m_AxxTaxFileFMHighRisk;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileFMHighRisk'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileFMHighRisk]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileFMHighRisk'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileFMHighRisk');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileFMHighRisk].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileFMHighRisk]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileFMHighRisk'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileFMHighRisk');
+            // deletes data source [AxxTaxFileFMHighRisk].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileFMHighRisk _axxTaxFileFMHighRisk, AxxTaxFileFMHighRiskEntity _axxTaxFileFMHighRiskEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, VatNum), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Name), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCategory), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCategory), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCatDesc), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCatDesc), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, WHPercent), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, WHPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PCPercent), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PCPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Regime), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Regime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDateWH), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDateWH), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDatePC), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDatePC), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Exempt), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Exempt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PublishDate), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, FromDate), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ToDate), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, UpdateDate), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, UpdateDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileFMHighRisk, _axxTaxFileFMHighRiskEntity);
+        _axxTaxFileFMHighRisk.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileFMHighRisk _axxTaxFileFMHighRisk, AxxTaxFileFMHighRiskEntity _axxTaxFileFMHighRiskEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, VatNum), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Name), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCategory), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCategory), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCatDesc), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCatDesc), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, WHPercent), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, WHPercent), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PCPercent), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PCPercent), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Regime), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Regime), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDateWH), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDateWH), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDatePC), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDatePC), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Exempt), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Exempt), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PublishDate), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PublishDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, FromDate), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ToDate), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, UpdateDate), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, UpdateDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileFMHighRisk, _axxTaxFileFMHighRiskEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileFMHighRiskEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileFMHighRisk);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileFMHighRiskEntity _axxTaxFileFMHighRiskEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, Name)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, RiskCategory)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, RiskCatDesc)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, WHPercent)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, PCPercent)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, Regime)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDateWH)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDatePC)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, Exempt)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, PublishDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileFMHighRiskEntity.isFieldSet(fieldnum(AxxTaxFileFMHighRiskEntity, UpdateDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileFMHighRiskEntity, 'AxxTaxFileFMHighRisk', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileFMHighRiskEntity _axxTaxFileFMHighRiskEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileFMHighRisk _axxTaxFileFMHighRisk)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, VatNum), 'AxxTaxFileFMHighRiskEntity.VatNum', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Name), 'AxxTaxFileFMHighRiskEntity.Name', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCategory), 'AxxTaxFileFMHighRiskEntity.RiskCategory', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCategory), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, RiskCatDesc), 'AxxTaxFileFMHighRiskEntity.RiskCatDesc', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCatDesc), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, WHPercent), 'AxxTaxFileFMHighRiskEntity.WHPercent', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, WHPercent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PCPercent), 'AxxTaxFileFMHighRiskEntity.PCPercent', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PCPercent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Regime), 'AxxTaxFileFMHighRiskEntity.Regime', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Regime), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDateWH), 'AxxTaxFileFMHighRiskEntity.ExclusionDateWH', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDateWH), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ExclusionDatePC), 'AxxTaxFileFMHighRiskEntity.ExclusionDatePC', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDatePC), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, Exempt), 'AxxTaxFileFMHighRiskEntity.Exempt', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Exempt), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, PublishDate), 'AxxTaxFileFMHighRiskEntity.PublishDate', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PublishDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, FromDate), 'AxxTaxFileFMHighRiskEntity.FromDate', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, ToDate), 'AxxTaxFileFMHighRiskEntity.ToDate', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileFMHighRiskEntity, fieldnum(AxxTaxFileFMHighRiskEntity, UpdateDate), 'AxxTaxFileFMHighRiskEntity.UpdateDate', _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileFMHighRiskEntity, _dataSourceCtx, _axxTaxFileFMHighRisk) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileFMHighRisk _axxTaxFileFMHighRisk, AxxTaxFileFMHighRisk _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, VatNum), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Name), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCategory), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, RiskCategory), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, RiskCatDesc), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, RiskCatDesc), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, WHPercent), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, WHPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PCPercent), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, PCPercent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Regime), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, Regime), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDateWH), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, ExclusionDateWH), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ExclusionDatePC), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, ExclusionDatePC), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, Exempt), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, Exempt), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, PublishDate), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, FromDate), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, ToDate), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileFMHighRisk, fieldnum(AxxTaxFileFMHighRisk, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileFMHighRisk, UpdateDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileFMHighRiskEntity), _axxTaxFileFMHighRisk, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileFMHighRisk_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileFMHighRisk', m_AxxTaxFileFMHighRisk, this.getDataSourceId('AxxTaxFileFMHighRisk'), this.getDataSourceRuntimeId('AxxTaxFileFMHighRisk'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileFMHighRisk LookForUniqueKeyMatch_DS1(AxxTaxFileFMHighRiskEntity _axxTaxFileFMHighRiskEntity, AxxTaxFileFMHighRisk _axxTaxFileFMHighRisk)
+    {
+        AxxTaxFileFMHighRisk axxTaxFileFMHighRisk_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileFMHighRisk_
+        where
+            axxTaxFileFMHighRisk_.VatNum == _axxTaxFileFMHighRisk.VatNum && axxTaxFileFMHighRisk_.ToDate == _axxTaxFileFMHighRisk.ToDate && axxTaxFileFMHighRisk_.FromDate == _axxTaxFileFMHighRisk.FromDate
+        ;
+        
+        if (axxTaxFileFMHighRisk_)
+        {
+            return axxTaxFileFMHighRisk_;
+        }
+        
+        return axxTaxFileFMHighRisk_;
+    }
+
+}
+

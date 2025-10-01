@@ -1,0 +1,907 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.CustTrans_ID(1)
+    #define.CustTransOpen_ID(2)
+    #define.GRWSpecTransOpen_ID(3)
+    #define.CustBankAccount_ID(4)
+    
+    // Data source buffers
+    CustTrans m_CustTrans;
+    CustTransOpen m_CustTransOpen;
+    GRWSpecTransOpen m_GRWSpecTransOpen;
+    CustBankAccount m_CustBankAccount;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustTrans'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustTransOpen'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWSpecTransOpen'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustBankAccount'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS4(CustBankAccount _custBankAccount, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_custBankAccount.isFieldSet(fieldnum(CustBankAccount,AccountNum)))
+        {
+            return true;
+        }
+        if(_custBankAccount.isFieldSet(fieldnum(CustBankAccount,AccountID)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _custBankAccount) ? true : false;
+        return rtrn;
+    }
+    private void foreignKeyPropagation_DS1(DataEntityRuntimeContext _entityCtx, CustTrans _custTrans)
+    {
+        CustBankAccount custBankAccount_ = _entityCtx.getRuntimeContextByName('CustBankAccount').getBuffer();
+        // FK propagation of references to an optional read-only PK data source will be done if
+        //   1. conflict detection has been invoked against the PK data source, or
+        //   2. the PK data source buffer is not null.
+        if(_entityCtx.getRuntimeContextByName('CustBankAccount').conflictDetectionInvoked() || custBankAccount_)
+        {
+            // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+            if(_custTrans.AccountNum != custBankAccount_.CustAccount)
+            {
+                _custTrans.AccountNum = custBankAccount_.CustAccount;
+            }
+            // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+            if(_custTrans.ThirdPartyBankAccountId != custBankAccount_.AccountID)
+            {
+                _custTrans.ThirdPartyBankAccountId = custBankAccount_.AccountID;
+            }
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('CustTrans').getDatabaseOperation();
+        GRWCustTransOpenEntity dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!dataEntityRecord.skipDataSourceValidateField(fieldnum(GRWCustTransOpenEntity, AccountNum)))
+        {
+            if(!this.validateDataSourceField(dataSourceDBOperation, 'CustTrans.AccountNum', _custTrans, fieldnum(CustTrans, AccountNum), true/*disallowEditOnCreate*/, true/*disallowEdit*/, false/*callValidateField*/, 1))
+            {
+                validationFailed = true;
+            }
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'CustTrans.ThirdPartyBankAccountId', _custTrans, fieldnum(CustTrans, ThirdPartyBankAccountId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private void foreignKeyPropagation_DS2(DataEntityRuntimeContext _entityCtx, CustTransOpen _custTransOpen)
+    {
+        CustTrans custTrans_ = _entityCtx.getRuntimeContextByName('CustTrans').getBuffer();
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_custTransOpen.RefRecId != custTrans_.RecId)
+        {
+            _custTransOpen.RefRecId = custTrans_.RecId;
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('CustTransOpen').getDatabaseOperation();
+        GRWCustTransOpenEntity dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'CustTransOpen.RefRecId', _custTransOpen, fieldnum(CustTransOpen, RefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private void foreignKeyPropagation_DS3(DataEntityRuntimeContext _entityCtx, GRWSpecTransOpen _gRWSpecTransOpen)
+    {
+        CustTransOpen custTransOpen_ = _entityCtx.getRuntimeContextByName('CustTransOpen').getBuffer();
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_gRWSpecTransOpen.RefRecId != custTransOpen_.RecId)
+        {
+            _gRWSpecTransOpen.RefRecId = custTransOpen_.RecId;
+        }
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_gRWSpecTransOpen.RefTableId != custTransOpen_.TableId)
+        {
+            _gRWSpecTransOpen.RefTableId = custTransOpen_.TableId;
+        }
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_gRWSpecTransOpen.RefCompany != custTransOpen_.DataAreaId)
+        {
+            _gRWSpecTransOpen.RefCompany = custTransOpen_.DataAreaId;
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('GRWSpecTransOpen').getDatabaseOperation();
+        GRWCustTransOpenEntity dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'GRWSpecTransOpen.RefRecId', _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'GRWSpecTransOpen.RefTableId', _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefTableId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'GRWSpecTransOpen.RefCompany', _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefCompany), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS3(GRWSpecTransOpen _gRWSpecTransOpen, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_gRWSpecTransOpen.isFieldSet(fieldnum(GRWSpecTransOpen,WorkflowApprovalStatus)))
+        {
+            return true;
+        }
+        if(_gRWSpecTransOpen.isFieldSet(fieldnum(GRWSpecTransOpen,TransDatePayment)))
+        {
+            return true;
+        }
+        if(_gRWSpecTransOpen.isFieldSet(fieldnum(GRWSpecTransOpen,OffsetAccountLedgerAccountNum)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _gRWSpecTransOpen) ? true : false;
+        return rtrn;
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // save/update data sources referenced by [CustTrans].
+            {
+                // handle datasources which are part of extensions and need to be saved before [CustBankAccount]
+                if(!this.preSaveDataSource(_entityCtx, 'CustBankAccount'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustBankAccount');
+                // propagates foreign key values from referenced data sources which are part of extensions.
+                this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                if(this.isAnyFieldSet_DS4(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                {
+                    // invoke conflict detection for read-only data source.
+                    CustBankAccount resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                    if(!resolvedRecord)
+                    {
+                        CustBankAccount custBankAccount_ = _dataSourceCtx.getBuffer();
+                        if((custBankAccount_.CustAccount || custBankAccount_.AccountID))
+                        {
+                            container dataSourceKeys = ["CustAccount", "AccountID"];
+                            container resolvedRecordValues = [resolvedRecord.CustAccount, resolvedRecord.AccountID];
+                            container dataSourceConflictingValues = [custBankAccount_.CustAccount, custBankAccount_.AccountID];
+                            str errorMessage = "";
+                            for(int i = 1; i <= conLen(dataSourceKeys); i++)
+                            {
+                                if(conPeek(dataSourceConflictingValues, i))
+                                {
+                                    errorMessage += strfmt("'%1': %2, ", conPeek(dataSourceKeys, i), conPeek(resolvedRecordValues, i));
+                                }
+                            }
+                            errorMessage = strDel(errorMessage, strLen(errorMessage) - 1, 2);
+                            checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFoundWithKey", _dataSourceCtx.name(), errorMessage));
+                            throw Exception::ViewDataSourceValidation;
+                        }
+                    }
+                    // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                {
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // inserts/updates data source [CustBankAccount].
+                this.saveDataSource(_entityCtx, _dataSourceCtx);
+                this.postSaveDataSource();
+            }
+            // handle datasources which are part of extensions and need to be saved before [CustTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'CustTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustTrans');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // propagates foreign key values from referenced data sources.
+            this.foreignKeyPropagation_DS1(_entityCtx, _dataSourceCtx.getBuffer());
+            // invoke conflict detection for data source that's on the 1 side of 1:N or N:1 relationship.
+            this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [CustTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+            // insert/update data sources that reference [CustTrans].
+            {
+                // handle datasources which are part of extensions and need to be saved before [CustTransOpen]
+                if(!this.preSaveDataSource(_entityCtx, 'CustTransOpen'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustTransOpen');
+                // propagates foreign key values from referenced data sources which are part of extensions.
+                this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                // propagates foreign key values from referenced data sources.
+                this.foreignKeyPropagation_DS2(_entityCtx, _dataSourceCtx.getBuffer());
+                // inserts/updates data source [CustTransOpen].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+                // insert/update data sources that reference [CustTransOpen].
+                {
+                    // handle datasources which are part of extensions and need to be saved before [GRWSpecTransOpen]
+                    if(!this.preSaveDataSource(_entityCtx, 'GRWSpecTransOpen'))
+                    {
+                        return false;
+                    }
+                    _dataSourceCtx = _entityCtx.getRuntimeContextByName('GRWSpecTransOpen');
+                    // propagates foreign key values from referenced data sources which are part of extensions.
+                    this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                    // propagates foreign key values from referenced data sources.
+                    this.foreignKeyPropagation_DS3(_entityCtx, _dataSourceCtx.getBuffer());
+                    if(this.isAnyFieldSet_DS3(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                    {
+                        // invoke conflict detection for read-only data source.
+                        GRWSpecTransOpen resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                        if(!resolvedRecord)
+                        {
+                            checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFound", _dataSourceCtx.name()));
+                            throw Exception::ViewDataSourceValidation;
+                        }
+                        // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                        _dataSourceCtx.setDataSaved(true);
+                    }
+                    // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                    {
+                        _dataSourceCtx.setDataSaved(true);
+                    }
+                    _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                    // inserts/updates data source [GRWSpecTransOpen].
+                    this.saveDataSource(_entityCtx, _dataSourceCtx);
+                    this.postSaveDataSource();
+                }
+            }
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // deletes data sources that reference [CustTrans].
+            {
+                // deletes data sources that reference [CustTransOpen].
+                {
+                    // handle datasources which are part of extensions and need to be saved before [GRWSpecTransOpen]
+                    if(!this.preSaveDataSource(_entityCtx, 'GRWSpecTransOpen'))
+                    {
+                        return false;
+                    }
+                    _dataSourceCtx = _entityCtx.getRuntimeContextByName('GRWSpecTransOpen');
+                    // skips delete operation against read-only data source.
+                    // marks the read-only data source as 'saved' and skips actual delete operation.
+                    _dataSourceCtx.setDataSaved(true);
+                    _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                    // deletes data source [GRWSpecTransOpen].
+                    this.saveDataSource(_entityCtx, _dataSourceCtx);
+                    this.postSaveDataSource();
+                }
+                // handle datasources which are part of extensions and need to be saved before [CustTransOpen]
+                if(!this.preSaveDataSource(_entityCtx, 'CustTransOpen'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustTransOpen');
+                // deletes data source [CustTransOpen].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+            }
+            // handle datasources which are part of extensions and need to be saved before [CustTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'CustTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustTrans');
+            // skips delete operation against data source that's on the 1 side of 1:N or N:1 relationship.
+            // marks the read-only data source as 'saved' and skips actual delete operation.
+            _dataSourceCtx.setDataSaved(true);
+            _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+            // deletes data source [CustTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+            // deletes data sources referenced by [CustTrans].
+            {
+                // handle datasources which are part of extensions and need to be saved before [CustBankAccount]
+                if(!this.preSaveDataSource(_entityCtx, 'CustBankAccount'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustBankAccount');
+                // skips delete operation against read-only data source.
+                // marks the read-only data source as 'saved' and skips actual delete operation.
+                _dataSourceCtx.setDataSaved(true);
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // deletes data source [CustBankAccount].
+                this.saveDataSource(_entityCtx, _dataSourceCtx);
+                this.postSaveDataSource();
+            }
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AccountNum), _custTrans, fieldnum(CustTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Invoice), _custTrans, fieldnum(CustTrans, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, TransDate), _custTrans, fieldnum(CustTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymMode), _custTrans, fieldnum(CustTrans, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, CurrencyCode), _custTrans, fieldnum(CustTrans, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, ExchRate), _custTrans, fieldnum(CustTrans, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymReference), _custTrans, fieldnum(CustTrans, PaymReference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Voucher), _custTrans, fieldnum(CustTrans, Voucher), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _custTrans, _gRWCustTransOpenEntity);
+        _custTrans.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTransOpen _custTransOpen, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountCur), _custTransOpen, fieldnum(CustTransOpen, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountMST), _custTransOpen, fieldnum(CustTransOpen, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, DueDate), _custTransOpen, fieldnum(CustTransOpen, DueDate), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _custTransOpen, _gRWCustTransOpenEntity);
+        _custTransOpen.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS3(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWSpecTransOpen _gRWSpecTransOpen, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, WorkflowApprovalStatusNone), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, WorkflowApprovalStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, TransDatePayment), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, TransDatePayment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, OffsetAccountLedgerAccountNum), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, OffsetAccountLedgerAccountNum), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWSpecTransOpen, _gRWCustTransOpenEntity);
+        _gRWSpecTransOpen.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS4(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustBankAccount _custBankAccount, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, BankAccountNum), _custBankAccount, fieldnum(CustBankAccount, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, BankAccountID), _custBankAccount, fieldnum(CustBankAccount, AccountID), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _custBankAccount, _gRWCustTransOpenEntity);
+        _custBankAccount.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTransOpen_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWSpecTransOpen_ID:
+                this.mapToDataSource_DS3(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustBankAccount_ID:
+                this.mapToDataSource_DS4(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, AccountNum), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AccountNum), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, Invoice), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Invoice), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, TransDate), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, PaymMode), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, CurrencyCode), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, ExchRate), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, ExchRate), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, PaymReference), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymReference), false);
+        this.mapDataSourceFieldToEntityField(_custTrans, fieldnum(CustTrans, Voucher), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Voucher), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custTrans, _gRWCustTransOpenEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustTransOpenEntity.fromViewDataSource(_dataSourceCtx.id(), _custTrans);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTransOpen _custTransOpen, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custTransOpen, fieldnum(CustTransOpen, AmountCur), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountCur), false);
+        this.mapDataSourceFieldToEntityField(_custTransOpen, fieldnum(CustTransOpen, AmountMST), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountMST), false);
+        this.mapDataSourceFieldToEntityField(_custTransOpen, fieldnum(CustTransOpen, DueDate), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, DueDate), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custTransOpen, _gRWCustTransOpenEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustTransOpenEntity.fromViewDataSource(_dataSourceCtx.id(), _custTransOpen);
+    }
+    private void mapFromDataSource_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWSpecTransOpen _gRWSpecTransOpen, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, WorkflowApprovalStatus), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, WorkflowApprovalStatusNone), false);
+        this.mapDataSourceFieldToEntityField(_gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, TransDatePayment), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, TransDatePayment), false);
+        this.mapDataSourceFieldToEntityField(_gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, OffsetAccountLedgerAccountNum), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, OffsetAccountLedgerAccountNum), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWSpecTransOpen, _gRWCustTransOpenEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustTransOpenEntity.fromViewDataSource(_dataSourceCtx.id(), _gRWSpecTransOpen);
+    }
+    private void mapFromDataSource_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustBankAccount _custBankAccount, GRWCustTransOpenEntity _gRWCustTransOpenEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custBankAccount, fieldnum(CustBankAccount, AccountNum), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, BankAccountNum), false);
+        this.mapDataSourceFieldToEntityField(_custBankAccount, fieldnum(CustBankAccount, AccountID), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, BankAccountID), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custBankAccount, _gRWCustTransOpenEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustTransOpenEntity.fromViewDataSource(_dataSourceCtx.id(), _custBankAccount);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustTransOpen_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWSpecTransOpen_ID:
+                this.mapFromDataSource_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #CustBankAccount_ID:
+                this.mapFromDataSource_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustTransOpen_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #GRWSpecTransOpen_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS3(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #CustBankAccount_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS4(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWCustTransOpenEntity _gRWCustTransOpenEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, AccountNum)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, Invoice)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, PaymMode)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, ExchRate)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, PaymReference)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, Voucher)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustTransOpenEntity, 'CustTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(GRWCustTransOpenEntity _gRWCustTransOpenEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, AmountCur)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, AmountMST)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, DueDate)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustTransOpenEntity, 'CustTransOpen', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS3(GRWCustTransOpenEntity _gRWCustTransOpenEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, WorkflowApprovalStatusNone)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, TransDatePayment)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, OffsetAccountLedgerAccountNum)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustTransOpenEntity, 'GRWSpecTransOpen', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS4(GRWCustTransOpenEntity _gRWCustTransOpenEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, BankAccountNum)))
+        {
+            return true;
+        }
+        if(_gRWCustTransOpenEntity.isFieldSet(fieldnum(GRWCustTransOpenEntity, BankAccountID)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustTransOpenEntity, 'CustBankAccount', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #CustTransOpen_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            case #GRWSpecTransOpen_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord());
+                break;
+            case #CustBankAccount_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS4(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWCustTransOpenEntity _gRWCustTransOpenEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Invoice), 'GRWCustTransOpenEntity.Invoice', _custTrans, fieldnum(CustTrans, Invoice), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, TransDate), 'GRWCustTransOpenEntity.TransDate', _custTrans, fieldnum(CustTrans, TransDate), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymMode), 'GRWCustTransOpenEntity.PaymMode', _custTrans, fieldnum(CustTrans, PaymMode), true/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, CurrencyCode), 'GRWCustTransOpenEntity.CurrencyCode', _custTrans, fieldnum(CustTrans, CurrencyCode), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, ExchRate), 'GRWCustTransOpenEntity.ExchRate', _custTrans, fieldnum(CustTrans, ExchRate), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, PaymReference), 'GRWCustTransOpenEntity.PaymReference', _custTrans, fieldnum(CustTrans, PaymReference), true/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, Voucher), 'GRWCustTransOpenEntity.Voucher', _custTrans, fieldnum(CustTrans, Voucher), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCustTransOpenEntity, _dataSourceCtx, _custTrans) ? rtrn : false;
+        return rtrn;
+    }
+    private boolean validateDataSource_DS2(DataEntityRuntimeContext _entityCtx, GRWCustTransOpenEntity _gRWCustTransOpenEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTransOpen _custTransOpen)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountCur), 'GRWCustTransOpenEntity.AmountCur', _custTransOpen, fieldnum(CustTransOpen, AmountCur), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, AmountMST), 'GRWCustTransOpenEntity.AmountMST', _custTransOpen, fieldnum(CustTransOpen, AmountMST), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWCustTransOpenEntity, fieldnum(GRWCustTransOpenEntity, DueDate), 'GRWCustTransOpenEntity.DueDate', _custTransOpen, fieldnum(CustTransOpen, DueDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCustTransOpenEntity, _dataSourceCtx, _custTransOpen) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            case #CustTransOpen_ID:
+                rtrn = this.validateDataSource_DS2(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTrans _custTrans, CustTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, AccountNum), _matchingRecord, fieldnum(CustTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, Invoice), _matchingRecord, fieldnum(CustTrans, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, TransDate), _matchingRecord, fieldnum(CustTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, PaymMode), _matchingRecord, fieldnum(CustTrans, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, CurrencyCode), _matchingRecord, fieldnum(CustTrans, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, ExchRate), _matchingRecord, fieldnum(CustTrans, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, PaymReference), _matchingRecord, fieldnum(CustTrans, PaymReference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, Voucher), _matchingRecord, fieldnum(CustTrans, Voucher), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustTransOpenEntity), _custTrans, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTrans, fieldnum(CustTrans, ThirdPartyBankAccountId), _matchingRecord, fieldnum(CustTrans, ThirdPartyBankAccountId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustTransOpen _custTransOpen, CustTransOpen _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTransOpen, fieldnum(CustTransOpen, AmountCur), _matchingRecord, fieldnum(CustTransOpen, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTransOpen, fieldnum(CustTransOpen, AmountMST), _matchingRecord, fieldnum(CustTransOpen, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTransOpen, fieldnum(CustTransOpen, DueDate), _matchingRecord, fieldnum(CustTransOpen, DueDate), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustTransOpenEntity), _custTransOpen, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custTransOpen, fieldnum(CustTransOpen, RefRecId), _matchingRecord, fieldnum(CustTransOpen, RefRecId), 1);
+    }
+    private void mapToMatchingRecord_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWSpecTransOpen _gRWSpecTransOpen, GRWSpecTransOpen _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, WorkflowApprovalStatus), _matchingRecord, fieldnum(GRWSpecTransOpen, WorkflowApprovalStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, TransDatePayment), _matchingRecord, fieldnum(GRWSpecTransOpen, TransDatePayment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, OffsetAccountLedgerAccountNum), _matchingRecord, fieldnum(GRWSpecTransOpen, OffsetAccountLedgerAccountNum), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustTransOpenEntity), _gRWSpecTransOpen, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefRecId), _matchingRecord, fieldnum(GRWSpecTransOpen, RefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefTableId), _matchingRecord, fieldnum(GRWSpecTransOpen, RefTableId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWSpecTransOpen, fieldnum(GRWSpecTransOpen, RefCompany), _matchingRecord, fieldnum(GRWSpecTransOpen, RefCompany), 1);
+    }
+    private void mapToMatchingRecord_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustBankAccount _custBankAccount, CustBankAccount _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custBankAccount, fieldnum(CustBankAccount, AccountNum), _matchingRecord, fieldnum(CustBankAccount, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custBankAccount, fieldnum(CustBankAccount, AccountID), _matchingRecord, fieldnum(CustBankAccount, AccountID), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustTransOpenEntity), _custBankAccount, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustTrans_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustTransOpen_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #GRWSpecTransOpen_ID:
+                this.mapToMatchingRecord_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #CustBankAccount_ID:
+                this.mapToMatchingRecord_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LedgerBasic'));
+        }
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #CustTrans_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS1(_originalRecord, _updatedRecord);
+                break;
+            case #CustBankAccount_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS4(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'CustTrans', m_CustTrans, this.getDataSourceId('CustTrans'), this.getDataSourceRuntimeId('CustTrans'), false/* optional */, false/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustTransOpen', m_CustTransOpen, this.getDataSourceId('CustTransOpen'), this.getDataSourceRuntimeId('CustTransOpen'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'GRWSpecTransOpen', m_GRWSpecTransOpen, this.getDataSourceId('GRWSpecTransOpen'), this.getDataSourceRuntimeId('GRWSpecTransOpen'), true/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'CustBankAccount', m_CustBankAccount, this.getDataSourceId('CustBankAccount'), this.getDataSourceRuntimeId('CustBankAccount'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS1(CustTrans _originalRecord, CustTrans _updatedRecord)
+    {
+        if (_originalRecord.AccountNum != _updatedRecord.AccountNum)
+        {
+            return true;
+        }
+        if (_originalRecord.Invoice != _updatedRecord.Invoice)
+        {
+            return true;
+        }
+        if (_originalRecord.TransDate != _updatedRecord.TransDate)
+        {
+            return true;
+        }
+        if (_originalRecord.PaymMode != _updatedRecord.PaymMode)
+        {
+            return true;
+        }
+        if (_originalRecord.CurrencyCode != _updatedRecord.CurrencyCode)
+        {
+            return true;
+        }
+        if (_originalRecord.ExchRate != _updatedRecord.ExchRate)
+        {
+            return true;
+        }
+        if (_originalRecord.PaymReference != _updatedRecord.PaymReference)
+        {
+            return true;
+        }
+        if (_originalRecord.Voucher != _updatedRecord.Voucher)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS4(CustBankAccount _originalRecord, CustBankAccount _updatedRecord)
+    {
+        if (_originalRecord.AccountNum != _updatedRecord.AccountNum)
+        {
+            return true;
+        }
+        if (_originalRecord.AccountID != _updatedRecord.AccountID)
+        {
+            return true;
+        }
+        return false;
+    }
+    private CustTrans LookForUniqueKeyMatch_DS1(GRWCustTransOpenEntity _gRWCustTransOpenEntity, CustTrans _custTrans)
+    {
+        CustTrans custTrans_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                custTrans_
+        where
+            custTrans_.RecId == _custTrans.RecId
+        ;
+        
+        if (custTrans_)
+        {
+            return custTrans_;
+        }
+        
+        return custTrans_;
+    }
+    private CustTransOpen LookForUniqueKeyMatch_DS2(GRWCustTransOpenEntity _gRWCustTransOpenEntity, CustTransOpen _custTransOpen)
+    {
+        CustTransOpen custTransOpen_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                custTransOpen_
+        where
+            custTransOpen_.RecId == _custTransOpen.RecId
+        ;
+        
+        if (custTransOpen_)
+        {
+            return custTransOpen_;
+        }
+        
+        return custTransOpen_;
+    }
+    private GRWSpecTransOpen LookForUniqueKeyMatch_DS3(GRWCustTransOpenEntity _gRWCustTransOpenEntity, GRWSpecTransOpen _gRWSpecTransOpen)
+    {
+        GRWSpecTransOpen gRWSpecTransOpen_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWSpecTransOpen_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                WorkflowApprovalStatus, TransDatePayment, OffsetAccountLedgerAccountNum
+            from
+                gRWSpecTransOpen_
+        where
+            gRWSpecTransOpen_.RecId == _gRWSpecTransOpen.RecId
+        ;
+        
+        if (gRWSpecTransOpen_)
+        {
+            return gRWSpecTransOpen_;
+        }
+        
+        return gRWSpecTransOpen_;
+    }
+    private CustBankAccount LookForUniqueKeyMatch_DS4(GRWCustTransOpenEntity _gRWCustTransOpenEntity, CustBankAccount _custBankAccount)
+    {
+        CustBankAccount custBankAccount_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custBankAccount_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                AccountNum, AccountID, CustAccount
+            from
+                custBankAccount_
+        where
+            custBankAccount_.CustAccount == _custBankAccount.CustAccount && custBankAccount_.AccountID == _custBankAccount.AccountID
+        ;
+        
+        if (custBankAccount_)
+        {
+            return custBankAccount_;
+        }
+        
+        return custBankAccount_;
+    }
+
+}
+

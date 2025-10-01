@@ -1,0 +1,642 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxWHMainAccountRelatedSetup_ID(1)
+    #define.MainAccount_ID(2)
+    #define.LedgerChartOfAccounts_ID(3)
+    
+    // Data source buffers
+    AxxTaxWHMainAccountRelatedSetup m_AxxTaxWHMainAccountRelatedSetup;
+    MainAccount m_MainAccount;
+    LedgerChartOfAccounts m_LedgerChartOfAccounts;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxWHMainAccountRelatedSetup'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('MainAccount'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('LedgerChartOfAccounts'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS3(LedgerChartOfAccounts _ledgerChartOfAccounts, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_ledgerChartOfAccounts.isFieldSet(fieldnum(LedgerChartOfAccounts,Name)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _ledgerChartOfAccounts) ? true : false;
+        return rtrn;
+    }
+    private void foreignKeyPropagation_DS2(DataEntityRuntimeContext _entityCtx, MainAccount _mainAccount)
+    {
+        LedgerChartOfAccounts ledgerChartOfAccounts_ = _entityCtx.getRuntimeContextByName('LedgerChartOfAccounts').getBuffer();
+        // FK propagation of references to an optional read-only PK data source will be done if
+        //   1. conflict detection has been invoked against the PK data source, or
+        //   2. the PK data source buffer is not null.
+        if(_entityCtx.getRuntimeContextByName('LedgerChartOfAccounts').conflictDetectionInvoked() || ledgerChartOfAccounts_)
+        {
+            // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+            if(_mainAccount.LedgerChartOfAccounts != ledgerChartOfAccounts_.RecId)
+            {
+                _mainAccount.LedgerChartOfAccounts = ledgerChartOfAccounts_.RecId;
+            }
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('MainAccount').getDatabaseOperation();
+        AxxTaxWHMainAccountRelatedSetupEntityV2 dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'MainAccount.LedgerChartOfAccounts', _mainAccount, fieldnum(MainAccount, LedgerChartOfAccounts), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS2(MainAccount _mainAccount, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_mainAccount.isFieldSet(fieldnum(MainAccount,MainAccountId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _mainAccount) ? true : false;
+        return rtrn;
+    }
+    private void foreignKeyPropagation_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup)
+    {
+        MainAccount mainAccount_ = _entityCtx.getRuntimeContextByName('MainAccount').getBuffer();
+        // FK propagation of references to an optional read-only PK data source will be done if
+        //   1. conflict detection has been invoked against the PK data source, or
+        //   2. the PK data source buffer is not null.
+        if(_entityCtx.getRuntimeContextByName('MainAccount').conflictDetectionInvoked() || mainAccount_)
+        {
+            // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+            if(_axxTaxWHMainAccountRelatedSetup.MainAccount != mainAccount_.RecId)
+            {
+                _axxTaxWHMainAccountRelatedSetup.MainAccount = mainAccount_.RecId;
+            }
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('AxxTaxWHMainAccountRelatedSetup').getDatabaseOperation();
+        AxxTaxWHMainAccountRelatedSetupEntityV2 dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!dataEntityRecord.skipDataSourceValidateField(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount)))
+        {
+            if(!this.validateDataSourceField(dataSourceDBOperation, 'AxxTaxWHMainAccountRelatedSetup.MainAccount', _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, MainAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+            {
+                validationFailed = true;
+            }
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // save/update data sources referenced by [AxxTaxWHMainAccountRelatedSetup].
+            {
+                // save/update data sources referenced by [MainAccount].
+                {
+                    // handle datasources which are part of extensions and need to be saved before [LedgerChartOfAccounts]
+                    if(!this.preSaveDataSource(_entityCtx, 'LedgerChartOfAccounts'))
+                    {
+                        return false;
+                    }
+                    _dataSourceCtx = _entityCtx.getRuntimeContextByName('LedgerChartOfAccounts');
+                    // propagates foreign key values from referenced data sources which are part of extensions.
+                    this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                    if(this.isAnyFieldSet_DS3(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                    {
+                        // invoke conflict detection for read-only data source.
+                        LedgerChartOfAccounts resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                        if(!resolvedRecord)
+                        {
+                            LedgerChartOfAccounts ledgerChartOfAccounts_ = _dataSourceCtx.getBuffer();
+                            if((ledgerChartOfAccounts_.Name))
+                            {
+                                container dataSourceKeys = ["Name"];
+                                container resolvedRecordValues = [resolvedRecord.Name];
+                                container dataSourceConflictingValues = [ledgerChartOfAccounts_.Name];
+                                str errorMessage = "";
+                                for(int i = 1; i <= conLen(dataSourceKeys); i++)
+                                {
+                                    if(conPeek(dataSourceConflictingValues, i))
+                                    {
+                                        errorMessage += strfmt("'%1': %2, ", conPeek(dataSourceKeys, i), conPeek(resolvedRecordValues, i));
+                                    }
+                                }
+                                errorMessage = strDel(errorMessage, strLen(errorMessage) - 1, 2);
+                                checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFoundWithKey", _dataSourceCtx.name(), errorMessage));
+                                throw Exception::ViewDataSourceValidation;
+                            }
+                        }
+                        // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                        _dataSourceCtx.setDataSaved(true);
+                    }
+                    // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                    {
+                        _dataSourceCtx.setDataSaved(true);
+                    }
+                    _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                    // inserts/updates data source [LedgerChartOfAccounts].
+                    this.saveDataSource(_entityCtx, _dataSourceCtx);
+                    this.postSaveDataSource();
+                }
+                // handle datasources which are part of extensions and need to be saved before [MainAccount]
+                if(!this.preSaveDataSource(_entityCtx, 'MainAccount'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('MainAccount');
+                // propagates foreign key values from referenced data sources which are part of extensions.
+                this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                // propagates foreign key values from referenced data sources.
+                this.foreignKeyPropagation_DS2(_entityCtx, _dataSourceCtx.getBuffer());
+                if(this.isAnyFieldSet_DS2(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                {
+                    // invoke conflict detection for read-only data source.
+                    MainAccount resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                    if(!resolvedRecord)
+                    {
+                        MainAccount mainAccount_ = _dataSourceCtx.getBuffer();
+                        if((mainAccount_.MainAccountId || mainAccount_.LedgerChartOfAccounts))
+                        {
+                            container dataSourceKeys = ["MainAccountId", "LedgerChartOfAccounts"];
+                            container resolvedRecordValues = [resolvedRecord.MainAccountId, resolvedRecord.LedgerChartOfAccounts];
+                            container dataSourceConflictingValues = [mainAccount_.MainAccountId, mainAccount_.LedgerChartOfAccounts];
+                            str errorMessage = "";
+                            for(int i = 1; i <= conLen(dataSourceKeys); i++)
+                            {
+                                if(conPeek(dataSourceConflictingValues, i))
+                                {
+                                    errorMessage += strfmt("'%1': %2, ", conPeek(dataSourceKeys, i), conPeek(resolvedRecordValues, i));
+                                }
+                            }
+                            errorMessage = strDel(errorMessage, strLen(errorMessage) - 1, 2);
+                            checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFoundWithKey", _dataSourceCtx.name(), errorMessage));
+                            throw Exception::ViewDataSourceValidation;
+                        }
+                    }
+                    // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                {
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // inserts/updates data source [MainAccount].
+                this.saveDataSource(_entityCtx, _dataSourceCtx);
+                this.postSaveDataSource();
+            }
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHMainAccountRelatedSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHMainAccountRelatedSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHMainAccountRelatedSetup');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // propagates foreign key values from referenced data sources.
+            this.foreignKeyPropagation_DS1(_entityCtx, _dataSourceCtx.getBuffer());
+            // inserts/updates data source [AxxTaxWHMainAccountRelatedSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHMainAccountRelatedSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHMainAccountRelatedSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHMainAccountRelatedSetup');
+            // deletes data source [AxxTaxWHMainAccountRelatedSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+            // deletes data sources referenced by [AxxTaxWHMainAccountRelatedSetup].
+            {
+                // handle datasources which are part of extensions and need to be saved before [MainAccount]
+                if(!this.preSaveDataSource(_entityCtx, 'MainAccount'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('MainAccount');
+                // skips delete operation against read-only data source.
+                // marks the read-only data source as 'saved' and skips actual delete operation.
+                _dataSourceCtx.setDataSaved(true);
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // deletes data source [MainAccount].
+                this.saveDataSource(_entityCtx, _dataSourceCtx);
+                this.postSaveDataSource();
+                // deletes data sources referenced by [MainAccount].
+                {
+                    // handle datasources which are part of extensions and need to be saved before [LedgerChartOfAccounts]
+                    if(!this.preSaveDataSource(_entityCtx, 'LedgerChartOfAccounts'))
+                    {
+                        return false;
+                    }
+                    _dataSourceCtx = _entityCtx.getRuntimeContextByName('LedgerChartOfAccounts');
+                    // skips delete operation against read-only data source.
+                    // marks the read-only data source as 'saved' and skips actual delete operation.
+                    _dataSourceCtx.setDataSaved(true);
+                    _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                    // deletes data source [LedgerChartOfAccounts].
+                    this.saveDataSource(_entityCtx, _dataSourceCtx);
+                    this.postSaveDataSource();
+                }
+            }
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWithholdGroup), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWithholdGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWHPerGroup), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWHPerGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, MainAccount), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxWHMainAccountRelatedSetup, _axxTaxWHMainAccountRelatedSetupEntityV2);
+        _axxTaxWHMainAccountRelatedSetup.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount_MainAccountId), _mainAccount, fieldnum(MainAccount, MainAccountId), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _mainAccount, _axxTaxWHMainAccountRelatedSetupEntityV2);
+            _mainAccount.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS3(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerChartOfAccounts _ledgerChartOfAccounts, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, COA_Name), _ledgerChartOfAccounts, fieldnum(LedgerChartOfAccounts, Name), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _ledgerChartOfAccounts, _axxTaxWHMainAccountRelatedSetupEntityV2);
+            _ledgerChartOfAccounts.trackFieldExternallySet(false);
+        }
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LedgerChartOfAccounts_ID:
+                this.mapToDataSource_DS3(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWithholdGroup), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWithholdGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWHPerGroup), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWHPerGroup), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, MainAccount), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxWHMainAccountRelatedSetup, _axxTaxWHMainAccountRelatedSetupEntityV2);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHMainAccountRelatedSetupEntityV2.fromViewDataSource(_dataSourceCtx.id(), _axxTaxWHMainAccountRelatedSetup);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        this.mapDataSourceFieldToEntityField(_mainAccount, fieldnum(MainAccount, MainAccountId), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount_MainAccountId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _mainAccount, _axxTaxWHMainAccountRelatedSetupEntityV2);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHMainAccountRelatedSetupEntityV2.fromViewDataSource(_dataSourceCtx.id(), _mainAccount);
+    }
+    private void mapFromDataSource_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerChartOfAccounts _ledgerChartOfAccounts, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2)
+    {
+        this.mapDataSourceFieldToEntityField(_ledgerChartOfAccounts, fieldnum(LedgerChartOfAccounts, Name), _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, COA_Name), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _ledgerChartOfAccounts, _axxTaxWHMainAccountRelatedSetupEntityV2);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHMainAccountRelatedSetupEntityV2.fromViewDataSource(_dataSourceCtx.id(), _ledgerChartOfAccounts);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #LedgerChartOfAccounts_ID:
+                this.mapFromDataSource_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #LedgerChartOfAccounts_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS3(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHMainAccountRelatedSetupEntityV2.isFieldSet(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWithholdGroup)))
+        {
+            return true;
+        }
+        if(_axxTaxWHMainAccountRelatedSetupEntityV2.isFieldSet(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWHPerGroup)))
+        {
+            return true;
+        }
+        if(_axxTaxWHMainAccountRelatedSetupEntityV2.isFieldSet(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHMainAccountRelatedSetupEntityV2, 'AxxTaxWHMainAccountRelatedSetup', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHMainAccountRelatedSetupEntityV2.isFieldSet(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, MainAccount_MainAccountId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHMainAccountRelatedSetupEntityV2, 'MainAccount', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS3(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHMainAccountRelatedSetupEntityV2.isFieldSet(fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, COA_Name)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHMainAccountRelatedSetupEntityV2, 'LedgerChartOfAccounts', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            case #LedgerChartOfAccounts_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE'], _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWithholdGroup), 'AxxTaxWHMainAccountRelatedSetupEntityV2.TaxWithholdGroup', _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWithholdGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE'], _axxTaxWHMainAccountRelatedSetupEntityV2, fieldnum(AxxTaxWHMainAccountRelatedSetupEntityV2, TaxWHPerGroup), 'AxxTaxWHMainAccountRelatedSetupEntityV2.TaxWHPerGroup', _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWHPerGroup), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxWHMainAccountRelatedSetupEntityV2, _dataSourceCtx, _axxTaxWHMainAccountRelatedSetup) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup, AxxTaxWHMainAccountRelatedSetup _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWithholdGroup), _matchingRecord, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWithholdGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWHPerGroup), _matchingRecord, fieldnum(AxxTaxWHMainAccountRelatedSetup, TaxWHPerGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHMainAccountRelatedSetup, fieldnum(AxxTaxWHMainAccountRelatedSetup, MainAccount), _matchingRecord, fieldnum(AxxTaxWHMainAccountRelatedSetup, MainAccount), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHMainAccountRelatedSetupEntityV2), _axxTaxWHMainAccountRelatedSetup, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, MainAccount _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _mainAccount, fieldnum(MainAccount, MainAccountId), _matchingRecord, fieldnum(MainAccount, MainAccountId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHMainAccountRelatedSetupEntityV2), _mainAccount, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _mainAccount, fieldnum(MainAccount, LedgerChartOfAccounts), _matchingRecord, fieldnum(MainAccount, LedgerChartOfAccounts), 1);
+    }
+    private void mapToMatchingRecord_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, LedgerChartOfAccounts _ledgerChartOfAccounts, LedgerChartOfAccounts _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _ledgerChartOfAccounts, fieldnum(LedgerChartOfAccounts, Name), _matchingRecord, fieldnum(LedgerChartOfAccounts, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHMainAccountRelatedSetupEntityV2), _ledgerChartOfAccounts, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHMainAccountRelatedSetup_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #MainAccount_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #LedgerChartOfAccounts_ID:
+                this.mapToMatchingRecord_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            if(this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord(), 'LedgerBasic'))
+            {
+                // Outer joined data source configuration key is disabled and fields mapped to this data source are set
+                throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'MainAccount','LedgerBasic'));
+            }
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            if(this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord(), 'LedgerBasic'))
+            {
+                // Outer joined data source configuration key is disabled and fields mapped to this data source are set
+                throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'LedgerChartOfAccounts','LedgerBasic'));
+            }
+        }
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #LedgerChartOfAccounts_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS3(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxWHMainAccountRelatedSetup', m_AxxTaxWHMainAccountRelatedSetup, this.getDataSourceId('AxxTaxWHMainAccountRelatedSetup'), this.getDataSourceRuntimeId('AxxTaxWHMainAccountRelatedSetup'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'MainAccount', m_MainAccount, this.getDataSourceId('MainAccount'), this.getDataSourceRuntimeId('MainAccount'), true/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'LedgerChartOfAccounts', m_LedgerChartOfAccounts, this.getDataSourceId('LedgerChartOfAccounts'), this.getDataSourceRuntimeId('LedgerChartOfAccounts'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS3(LedgerChartOfAccounts _originalRecord, LedgerChartOfAccounts _updatedRecord)
+    {
+        if (_originalRecord.Name != _updatedRecord.Name)
+        {
+            return true;
+        }
+        return false;
+    }
+    private AxxTaxWHMainAccountRelatedSetup LookForUniqueKeyMatch_DS1(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, AxxTaxWHMainAccountRelatedSetup _axxTaxWHMainAccountRelatedSetup)
+    {
+        AxxTaxWHMainAccountRelatedSetup axxTaxWHMainAccountRelatedSetup_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxWHMainAccountRelatedSetup_
+        where
+            axxTaxWHMainAccountRelatedSetup_.MainAccount == _axxTaxWHMainAccountRelatedSetup.MainAccount
+        ;
+        
+        if (axxTaxWHMainAccountRelatedSetup_)
+        {
+            return axxTaxWHMainAccountRelatedSetup_;
+        }
+        
+        return axxTaxWHMainAccountRelatedSetup_;
+    }
+    private MainAccount LookForUniqueKeyMatch_DS2(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, MainAccount _mainAccount)
+    {
+        MainAccount mainAccount_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        mainAccount_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                MainAccountId, RecId, LedgerChartOfAccounts
+            from
+                mainAccount_
+        where
+            mainAccount_.MainAccountId == _mainAccount.MainAccountId && mainAccount_.LedgerChartOfAccounts == _mainAccount.LedgerChartOfAccounts
+        ;
+        
+        if (mainAccount_)
+        {
+            return mainAccount_;
+        }
+        
+        return mainAccount_;
+    }
+    private LedgerChartOfAccounts LookForUniqueKeyMatch_DS3(AxxTaxWHMainAccountRelatedSetupEntityV2 _axxTaxWHMainAccountRelatedSetupEntityV2, LedgerChartOfAccounts _ledgerChartOfAccounts)
+    {
+        LedgerChartOfAccounts ledgerChartOfAccounts_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        ledgerChartOfAccounts_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Name, RecId
+            from
+                ledgerChartOfAccounts_
+        where
+            ledgerChartOfAccounts_.Name == _ledgerChartOfAccounts.Name
+        ;
+        
+        if (ledgerChartOfAccounts_)
+        {
+            return ledgerChartOfAccounts_;
+        }
+        
+        return ledgerChartOfAccounts_;
+    }
+
+}
+

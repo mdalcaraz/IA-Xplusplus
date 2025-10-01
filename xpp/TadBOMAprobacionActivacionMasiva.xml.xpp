@@ -1,0 +1,166 @@
+
+class TadBOMAprobacionActivacionMasiva extends RunBase
+{
+    DialogField      fieldApprover;
+    DialogField      fieldApprovedBOM;
+    DialogField      fieldApprovedBOMVersion;
+    DialogField      fieldActive;
+    DialogField      fieldRemoveApprovedBOM;
+
+    public static void main(Args _args)
+    {
+
+        TadBOMAprobacionActivacionMasiva ourObj = new TadBOMAprobacionActivacionMasiva();
+
+        if (ourObj.prompt())
+        {
+            ourObj.run();
+        }
+
+    }
+
+    Object dialog()
+    {
+        DialogRunbase   dialog = super();
+        Object          fieldApproverControl;
+        Object          fieldNameControl;
+
+        dialog.formBuildDesign().dialogSize(0);
+        dialog.caption("@Tadeo:TadBOM_001");
+
+        fieldApprover = dialog.addFieldValue(extendedtypestr(BOMRouteApprover), "", "@SYS3492");
+        fieldApproverControl = fieldApprover.control();
+
+        fieldApprovedBOM=dialog.addFieldValue(extendedtypestr(NoYesId), "", "@Tadeo:TadBOM_007");
+        fieldApprovedBOMVersion=dialog.addFieldValue(extendedtypestr(NoYesId), "", "@Tadeo:TadBOM_008");
+        fieldActive=dialog.addFieldValue(extendedtypestr(NoYesId), "", "@Tadeo:TadBOM_009");
+        fieldRemoveApprovedBOM=dialog.addFieldValue(extendedtypestr(NoYesId), "", "@Tadeo:TadBOM_010");
+
+        //fieldApproverControl.registerOverrideMethod(identifierstr(LookupReference), methodstr(TadBOMAprobacionActivacionMasivaCopy, workerLookup), this);
+        fieldApproverControl.replacementFieldGroup(identifierstr(PersonnelNumber));
+
+        return dialog;
+    }
+
+    public Common workerLookup(Object _callerControl)
+    {
+        return HcmWorkerLookup::newOnlyActiveEmployeesWithinCompany().lookupWorker(_callerControl);
+    }
+
+    void run()
+    {
+
+        BOMTable bOMTable;
+        BOMVersion bOMVersionActive;
+        BOMVersion bOMVersionApproved;
+        int cantApproved;
+        int cantApproved2;
+        int cantActive;
+        int cantBOMRemove;
+
+        ttsbegin;
+
+        if(fieldRemoveApprovedBOM.value()==NoYes::Yes)
+        {
+
+            while select forupdate bOMTable
+                where bOMTable.Approved==NoYes::Yes
+                //&& bOMTable.BOMId =="LMCOMP10000130"
+            {
+
+                bOMTable.Approved=NoYes::No;
+                bOMTable.Approver=0;
+                bOMTable.update();
+
+                cantBOMRemove+=1;
+
+            }
+
+            Info(strFmt('@Tadeo:TadBOM_011',cantBOMRemove));
+
+        }
+
+        if(fieldApprovedBOM.value()==NoYes::Yes)
+        {
+
+            while select forupdate bOMTable
+                where bOMTable.Approved==NoYes::No
+                //&& bOMTable.BOMId =="LMCOMP10000130"
+            {
+
+                bOMTable.Approved=NoYes::Yes;
+                bOMTable.Approver=fieldApprover.value();
+                bOMTable.update();
+
+                cantApproved+=1;
+
+            }
+
+            Info(strFmt('@Tadeo:TadBOM_002',cantApproved));
+
+        }
+
+        if(fieldApprovedBOMVersion.value()==NoYes::Yes)
+        {
+
+            while select forupdate bOMVersionApproved
+                where bOMVersionApproved.Approved==NoYes::No
+                join bOMTable where bOMTable.BOMId==bOMVersionApproved.BOMId
+                && bOMTable.Approved==NoYes::Yes
+            {
+
+                bOMVersionApproved.Approved=NoYes::Yes;
+                bOMVersionApproved.Approver=fieldApprover.value();
+                bOMVersionApproved.update();
+
+                cantApproved2+=1;
+
+            }
+
+            Info(strFmt('@Tadeo:TadBOM_003',cantApproved2));
+
+        }
+
+        if(fieldActive.value()==NoYes::Yes)
+        {
+
+            while select bOMTable 
+                where bOMTable.Approved==NoYes::Yes
+            {
+
+                select  bOMVersionActive
+                    where bOMVersionActive.Active==NoYes::Yes
+                        && bOMVersionActive.Approved==NoYes::Yes
+                        && bOMVersionActive.BOMId==bOMTable.BOMId;
+
+                if(!bOMVersionActive)
+                {
+
+                    select forupdate bOMVersionActive
+                        where bOMVersionActive.Active==NoYes::No
+                            && bOMVersionActive.Approved==NoYes::Yes
+                            && bOMVersionActive.BOMId==bOMTable.BOMId;
+
+                    if(bOMVersionActive)
+                    {
+
+                        bOMVersionActive.Active=NoYes::Yes;
+                        bOMVersionActive.update();
+
+                        cantActive+=1;
+
+                    }
+
+                }
+
+            }
+
+            Info(strFmt('@Tadeo:TadBOM_004',cantActive));
+
+        }
+
+        ttscommit;
+
+    }
+
+}

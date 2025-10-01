@@ -1,0 +1,858 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.GeneralJournalEntry_ID(1)
+    #define.GeneralJournalAccountEntry_ID(2)
+    #define.MainAccount_ID(3)
+    #define.DimensionCombinationEntity_ID(4)
+    #define.GRWGeneralJournalEntryCustTrans_ID(5)
+    #define.GRWLedgerEntryJournal_ID(6)
+    #define.TransactionLog_ID(7)
+    
+    // Data source buffers
+    GeneralJournalEntry m_GeneralJournalEntry;
+    GeneralJournalAccountEntry m_GeneralJournalAccountEntry;
+    MainAccount m_MainAccount;
+    DimensionCombinationEntity m_DimensionCombinationEntity;
+    GRWGeneralJournalEntryCustTrans m_GRWGeneralJournalEntryCustTrans;
+    GRWLedgerEntryJournal m_GRWLedgerEntryJournal;
+    TransactionLog m_TransactionLog;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GeneralJournalEntry'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GeneralJournalAccountEntry'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('MainAccount'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('DimensionCombinationEntity'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWGeneralJournalEntryCustTrans'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWLedgerEntryJournal'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('TransactionLog'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        throw error("@ApplicationFoundation:DataEntitiesReadOnlyError");
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalEntry _generalJournalEntry, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, AccountingDate), _generalJournalEntry, fieldnum(GeneralJournalEntry, AccountingDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, JournalNumber), _generalJournalEntry, fieldnum(GeneralJournalEntry, JournalNumber), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SubledgerVoucher), _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucher), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, VoucherDataAreaId), _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucherDataAreaId), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _generalJournalEntry, _gRWCustGeneralJournalEntryEntity);
+            _generalJournalEntry.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalAccountEntry _generalJournalAccountEntry, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, IsCredit), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, IsCredit), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Text), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, Text), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, TransactionCurrencyAmount), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, TransactionCurrencyAmount), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, LedgerAccount), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, LedgerAccount), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, PostingType), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, PostingType), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _generalJournalAccountEntry, _gRWCustGeneralJournalEntryEntity);
+            _generalJournalAccountEntry.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS3(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, MainAccountId), _mainAccount, fieldnum(MainAccount, MainAccountId), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _mainAccount, _gRWCustGeneralJournalEntryEntity);
+            _mainAccount.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS4(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionCombinationEntity _dimensionCombinationEntity, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, AreadeNegocio), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, AreadeNegocio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, CentrodeCostos), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, CentrodeCostos), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, ClasedeInformacion), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, ClasedeInformacion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Proyecto), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Proyecto), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Filial), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Filial), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _dimensionCombinationEntity, _gRWCustGeneralJournalEntryEntity);
+        _dimensionCombinationEntity.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS5(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWGeneralJournalEntryCustTrans _gRWGeneralJournalEntryCustTrans, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, CustAccount), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Invoice), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SalesId), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SalesName), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesName), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWGeneralJournalEntryCustTrans, _gRWCustGeneralJournalEntryEntity);
+        _gRWGeneralJournalEntryCustTrans.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS6(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWLedgerEntryJournal _gRWLedgerEntryJournal, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, JournalNum), _gRWLedgerEntryJournal, fieldnum(GRWLedgerEntryJournal, JournalNum), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWLedgerEntryJournal, _gRWCustGeneralJournalEntryEntity);
+        _gRWLedgerEntryJournal.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS7(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, TransactionLog _transactionLog, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _transactionLog, _gRWCustGeneralJournalEntryEntity);
+        _transactionLog.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapToDataSource_DS3(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #DimensionCombinationEntity_ID:
+                this.mapToDataSource_DS4(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                this.mapToDataSource_DS5(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                this.mapToDataSource_DS6(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #TransactionLog_ID:
+                this.mapToDataSource_DS7(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalEntry _generalJournalEntry, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_generalJournalEntry, fieldnum(GeneralJournalEntry, AccountingDate), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, AccountingDate), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalEntry, fieldnum(GeneralJournalEntry, CreatedDateTime), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, CreatedDateTimeGJE), true);
+        this.mapDataSourceFieldToEntityField(_generalJournalEntry, fieldnum(GeneralJournalEntry, JournalNumber), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, JournalNumber), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucher), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SubledgerVoucher), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucherDataAreaId), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, VoucherDataAreaId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _generalJournalEntry, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _generalJournalEntry);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalAccountEntry _generalJournalAccountEntry, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, IsCredit), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, IsCredit), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, Text), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Text), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, TransactionCurrencyAmount), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, TransactionCurrencyAmount), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, RecId), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, RecIdGJAE), true);
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, LedgerAccount), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, LedgerAccount), false);
+        this.mapDataSourceFieldToEntityField(_generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, PostingType), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, PostingType), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _generalJournalAccountEntry, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _generalJournalAccountEntry);
+    }
+    private void mapFromDataSource_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_mainAccount, fieldnum(MainAccount, MainAccountId), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, MainAccountId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _mainAccount, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _mainAccount);
+    }
+    private void mapFromDataSource_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionCombinationEntity _dimensionCombinationEntity, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, AreadeNegocio), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, AreadeNegocio), false);
+        this.mapDataSourceFieldToEntityField(_dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, CentrodeCostos), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, CentrodeCostos), false);
+        this.mapDataSourceFieldToEntityField(_dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, ClasedeInformacion), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, ClasedeInformacion), false);
+        this.mapDataSourceFieldToEntityField(_dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Proyecto), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Proyecto), false);
+        this.mapDataSourceFieldToEntityField(_dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Filial), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Filial), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _dimensionCombinationEntity, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _dimensionCombinationEntity);
+    }
+    private void mapFromDataSource_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWGeneralJournalEntryCustTrans _gRWGeneralJournalEntryCustTrans, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, AccountNum), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, CustAccount), false);
+        this.mapDataSourceFieldToEntityField(_gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, Invoice), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Invoice), false);
+        this.mapDataSourceFieldToEntityField(_gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesId), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SalesId), false);
+        this.mapDataSourceFieldToEntityField(_gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesName), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SalesName), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWGeneralJournalEntryCustTrans, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _gRWGeneralJournalEntryCustTrans);
+    }
+    private void mapFromDataSource_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWLedgerEntryJournal _gRWLedgerEntryJournal, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWLedgerEntryJournal, fieldnum(GRWLedgerEntryJournal, JournalNum), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, JournalNum), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWLedgerEntryJournal, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _gRWLedgerEntryJournal);
+    }
+    private void mapFromDataSource_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, TransactionLog _transactionLog, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_transactionLog, fieldnum(TransactionLog, CreatedDateTime), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, PostedDateTime), true);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _transactionLog, _gRWCustGeneralJournalEntryEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWCustGeneralJournalEntryEntity.fromViewDataSource(_dataSourceCtx.id(), _transactionLog);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                this.mapFromDataSource_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #DimensionCombinationEntity_ID:
+                this.mapFromDataSource_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                this.mapFromDataSource_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                this.mapFromDataSource_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #TransactionLog_ID:
+                this.mapFromDataSource_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS3(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #DimensionCombinationEntity_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS4(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS5(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS6(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #TransactionLog_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS7(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, AccountingDate)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, CreatedDateTimeGJE)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, JournalNumber)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, SubledgerVoucher)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, VoucherDataAreaId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'GeneralJournalEntry', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, IsCredit)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, Text)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, TransactionCurrencyAmount)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, RecIdGJAE)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, LedgerAccount)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, PostingType)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'GeneralJournalAccountEntry', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS3(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, MainAccountId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'MainAccount', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS4(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, AreadeNegocio)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, CentrodeCostos)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, ClasedeInformacion)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, Proyecto)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, Filial)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'DimensionCombinationEntity', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS5(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, CustAccount)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, Invoice)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, SalesId)))
+        {
+            return true;
+        }
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, SalesName)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'GRWGeneralJournalEntryCustTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS6(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, JournalNum)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'GRWLedgerEntryJournal', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS7(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWCustGeneralJournalEntryEntity.isFieldSet(fieldnum(GRWCustGeneralJournalEntryEntity, PostedDateTime)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWCustGeneralJournalEntryEntity, 'TransactionLog', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            case #MainAccount_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS3(_entityCtx.getEntityRecord());
+                break;
+            case #DimensionCombinationEntity_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS4(_entityCtx.getEntityRecord());
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS5(_entityCtx.getEntityRecord());
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS6(_entityCtx.getEntityRecord());
+                break;
+            case #TransactionLog_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS7(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalEntry _generalJournalEntry)
+    {
+        boolean rtrn = true;
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, AccountingDate), 'GRWCustGeneralJournalEntryEntity.AccountingDate', _generalJournalEntry, fieldnum(GeneralJournalEntry, AccountingDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, JournalNumber), 'GRWCustGeneralJournalEntryEntity.JournalNumber', _generalJournalEntry, fieldnum(GeneralJournalEntry, JournalNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, SubledgerVoucher), 'GRWCustGeneralJournalEntryEntity.SubledgerVoucher', _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucher), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, VoucherDataAreaId), 'GRWCustGeneralJournalEntryEntity.VoucherDataAreaId', _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucherDataAreaId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCustGeneralJournalEntryEntity, _dataSourceCtx, _generalJournalEntry) ? rtrn : false;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS2(DataEntityRuntimeContext _entityCtx, GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalAccountEntry _generalJournalAccountEntry)
+    {
+        boolean rtrn = true;
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, IsCredit), 'GRWCustGeneralJournalEntryEntity.IsCredit', _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, IsCredit), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, Text), 'GRWCustGeneralJournalEntryEntity.Text', _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, Text), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, TransactionCurrencyAmount), 'GRWCustGeneralJournalEntryEntity.TransactionCurrencyAmount', _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, TransactionCurrencyAmount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, LedgerAccount), 'GRWCustGeneralJournalEntryEntity.LedgerAccount', _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, LedgerAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _gRWCustGeneralJournalEntryEntity, fieldnum(GRWCustGeneralJournalEntryEntity, PostingType), 'GRWCustGeneralJournalEntryEntity.PostingType', _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, PostingType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWCustGeneralJournalEntryEntity, _dataSourceCtx, _generalJournalAccountEntry) ? rtrn : false;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                rtrn = this.validateDataSource_DS2(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalEntry _generalJournalEntry, GeneralJournalEntry _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalEntry, fieldnum(GeneralJournalEntry, AccountingDate), _matchingRecord, fieldnum(GeneralJournalEntry, AccountingDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalEntry, fieldnum(GeneralJournalEntry, JournalNumber), _matchingRecord, fieldnum(GeneralJournalEntry, JournalNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucher), _matchingRecord, fieldnum(GeneralJournalEntry, SubledgerVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalEntry, fieldnum(GeneralJournalEntry, SubledgerVoucherDataAreaId), _matchingRecord, fieldnum(GeneralJournalEntry, SubledgerVoucherDataAreaId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _generalJournalEntry, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalEntry, fieldnum(GeneralJournalEntry, CreatedTransactionId), _matchingRecord, fieldnum(GeneralJournalEntry, CreatedTransactionId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, GeneralJournalAccountEntry _generalJournalAccountEntry, GeneralJournalAccountEntry _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, IsCredit), _matchingRecord, fieldnum(GeneralJournalAccountEntry, IsCredit), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, Text), _matchingRecord, fieldnum(GeneralJournalAccountEntry, Text), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, TransactionCurrencyAmount), _matchingRecord, fieldnum(GeneralJournalAccountEntry, TransactionCurrencyAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, LedgerAccount), _matchingRecord, fieldnum(GeneralJournalAccountEntry, LedgerAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, PostingType), _matchingRecord, fieldnum(GeneralJournalAccountEntry, PostingType), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _generalJournalAccountEntry, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, GeneralJournalEntry), _matchingRecord, fieldnum(GeneralJournalAccountEntry, GeneralJournalEntry), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _generalJournalAccountEntry, fieldnum(GeneralJournalAccountEntry, MainAccount), _matchingRecord, fieldnum(GeneralJournalAccountEntry, MainAccount), 1);
+    }
+    private void mapToMatchingRecord_DS3(DataEntityDataSourceRuntimeContext _dataSourceCtx, MainAccount _mainAccount, MainAccount _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _mainAccount, fieldnum(MainAccount, MainAccountId), _matchingRecord, fieldnum(MainAccount, MainAccountId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _mainAccount, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS4(DataEntityDataSourceRuntimeContext _dataSourceCtx, DimensionCombinationEntity _dimensionCombinationEntity, DimensionCombinationEntity _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, AreadeNegocio), _matchingRecord, fieldnum(DimensionCombinationEntity, AreadeNegocio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, CentrodeCostos), _matchingRecord, fieldnum(DimensionCombinationEntity, CentrodeCostos), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, ClasedeInformacion), _matchingRecord, fieldnum(DimensionCombinationEntity, ClasedeInformacion), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Proyecto), _matchingRecord, fieldnum(DimensionCombinationEntity, Proyecto), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, Filial), _matchingRecord, fieldnum(DimensionCombinationEntity, Filial), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _dimensionCombinationEntity, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _dimensionCombinationEntity, fieldnum(DimensionCombinationEntity, RecordId), _matchingRecord, fieldnum(DimensionCombinationEntity, RecordId), 1);
+    }
+    private void mapToMatchingRecord_DS5(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWGeneralJournalEntryCustTrans _gRWGeneralJournalEntryCustTrans, GRWGeneralJournalEntryCustTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, AccountNum), _matchingRecord, fieldnum(GRWGeneralJournalEntryCustTrans, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, Invoice), _matchingRecord, fieldnum(GRWGeneralJournalEntryCustTrans, Invoice), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesId), _matchingRecord, fieldnum(GRWGeneralJournalEntryCustTrans, SalesId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, SalesName), _matchingRecord, fieldnum(GRWGeneralJournalEntryCustTrans, SalesName), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _gRWGeneralJournalEntryCustTrans, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWGeneralJournalEntryCustTrans, fieldnum(GRWGeneralJournalEntryCustTrans, RecIdGJE), _matchingRecord, fieldnum(GRWGeneralJournalEntryCustTrans, RecIdGJE), 1);
+    }
+    private void mapToMatchingRecord_DS6(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWLedgerEntryJournal _gRWLedgerEntryJournal, GRWLedgerEntryJournal _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWLedgerEntryJournal, fieldnum(GRWLedgerEntryJournal, JournalNum), _matchingRecord, fieldnum(GRWLedgerEntryJournal, JournalNum), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _gRWLedgerEntryJournal, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWLedgerEntryJournal, fieldnum(GRWLedgerEntryJournal, LedgerEntryJournal), _matchingRecord, fieldnum(GRWLedgerEntryJournal, LedgerEntryJournal), 1);
+    }
+    private void mapToMatchingRecord_DS7(DataEntityDataSourceRuntimeContext _dataSourceCtx, TransactionLog _transactionLog, TransactionLog _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWCustGeneralJournalEntryEntity), _transactionLog, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #GeneralJournalEntry_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #GeneralJournalAccountEntry_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #MainAccount_ID:
+                this.mapToMatchingRecord_DS3(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #DimensionCombinationEntity_ID:
+                this.mapToMatchingRecord_DS4(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                this.mapToMatchingRecord_DS5(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                this.mapToMatchingRecord_DS6(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #TransactionLog_ID:
+                this.mapToMatchingRecord_DS7(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('EcoResProductColor')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'EcoResProductColor'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Root data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'GeneralJournalEntry','LedgerBasic'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'GeneralJournalAccountEntry','LedgerBasic'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'MainAccount','LedgerBasic'));
+        }
+    }
+    protected boolean hasDataSourceRecordChanged(int _dataSourceId, common _originalRecord, common _updatedRecord)
+    {
+        boolean hasDataSourceRecordChanged_ = true;
+        
+        // The method is called for OCC validation and only upon data sources that have One-to-Many relationships.
+        
+        switch (_dataSourceId)
+        {
+            case #GeneralJournalEntry_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS1(_originalRecord, _updatedRecord);
+                break;
+            case #MainAccount_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS3(_originalRecord, _updatedRecord);
+                break;
+            case #GRWGeneralJournalEntryCustTrans_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS5(_originalRecord, _updatedRecord);
+                break;
+            case #GRWLedgerEntryJournal_ID:
+                hasDataSourceRecordChanged_ = this.hasDataSourceRecordChanged_DS6(_originalRecord, _updatedRecord);
+                break;
+        }
+        return hasDataSourceRecordChanged_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'GeneralJournalEntry', m_GeneralJournalEntry, this.getDataSourceId('GeneralJournalEntry'), this.getDataSourceRuntimeId('GeneralJournalEntry'), false/* optional */, false/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'GeneralJournalAccountEntry', m_GeneralJournalAccountEntry, this.getDataSourceId('GeneralJournalAccountEntry'), this.getDataSourceRuntimeId('GeneralJournalAccountEntry'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'MainAccount', m_MainAccount, this.getDataSourceId('MainAccount'), this.getDataSourceRuntimeId('MainAccount'), false/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'DimensionCombinationEntity', m_DimensionCombinationEntity, this.getDataSourceId('DimensionCombinationEntity'), this.getDataSourceRuntimeId('DimensionCombinationEntity'), false/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'GRWGeneralJournalEntryCustTrans', m_GRWGeneralJournalEntryCustTrans, this.getDataSourceId('GRWGeneralJournalEntryCustTrans'), this.getDataSourceRuntimeId('GRWGeneralJournalEntryCustTrans'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'GRWLedgerEntryJournal', m_GRWLedgerEntryJournal, this.getDataSourceId('GRWLedgerEntryJournal'), this.getDataSourceRuntimeId('GRWLedgerEntryJournal'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'TransactionLog', m_TransactionLog, this.getDataSourceId('TransactionLog'), this.getDataSourceRuntimeId('TransactionLog'), true/* optional */, true/* readonly */, true/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private boolean hasDataSourceRecordChanged_DS1(GeneralJournalEntry _originalRecord, GeneralJournalEntry _updatedRecord)
+    {
+        if (_originalRecord.AccountingDate != _updatedRecord.AccountingDate)
+        {
+            return true;
+        }
+        if (_originalRecord.JournalNumber != _updatedRecord.JournalNumber)
+        {
+            return true;
+        }
+        if (_originalRecord.SubledgerVoucher != _updatedRecord.SubledgerVoucher)
+        {
+            return true;
+        }
+        if (_originalRecord.SubledgerVoucherDataAreaId != _updatedRecord.SubledgerVoucherDataAreaId)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS3(MainAccount _originalRecord, MainAccount _updatedRecord)
+    {
+        if (_originalRecord.MainAccountId != _updatedRecord.MainAccountId)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS5(GRWGeneralJournalEntryCustTrans _originalRecord, GRWGeneralJournalEntryCustTrans _updatedRecord)
+    {
+        if (_originalRecord.AccountNum != _updatedRecord.AccountNum)
+        {
+            return true;
+        }
+        if (_originalRecord.Invoice != _updatedRecord.Invoice)
+        {
+            return true;
+        }
+        if (_originalRecord.SalesId != _updatedRecord.SalesId)
+        {
+            return true;
+        }
+        if (_originalRecord.SalesName != _updatedRecord.SalesName)
+        {
+            return true;
+        }
+        return false;
+    }
+    private boolean hasDataSourceRecordChanged_DS6(GRWLedgerEntryJournal _originalRecord, GRWLedgerEntryJournal _updatedRecord)
+    {
+        if (_originalRecord.JournalNum != _updatedRecord.JournalNum)
+        {
+            return true;
+        }
+        return false;
+    }
+    private GeneralJournalEntry LookForUniqueKeyMatch_DS1(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, GeneralJournalEntry _generalJournalEntry)
+    {
+        GeneralJournalEntry generalJournalEntry_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                generalJournalEntry_
+        where
+            generalJournalEntry_.JournalNumber == _generalJournalEntry.JournalNumber && generalJournalEntry_.FiscalCalendarYear == _generalJournalEntry.FiscalCalendarYear && generalJournalEntry_.Ledger == _generalJournalEntry.Ledger
+        ;
+        
+        if (generalJournalEntry_)
+        {
+            return generalJournalEntry_;
+        }
+        
+        return generalJournalEntry_;
+    }
+    private GeneralJournalAccountEntry LookForUniqueKeyMatch_DS2(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, GeneralJournalAccountEntry _generalJournalAccountEntry)
+    {
+        GeneralJournalAccountEntry generalJournalAccountEntry_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                generalJournalAccountEntry_
+        where
+            generalJournalAccountEntry_.RecId == _generalJournalAccountEntry.RecId
+        ;
+        
+        if (generalJournalAccountEntry_)
+        {
+            return generalJournalAccountEntry_;
+        }
+        
+        return generalJournalAccountEntry_;
+    }
+    private MainAccount LookForUniqueKeyMatch_DS3(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, MainAccount _mainAccount)
+    {
+        MainAccount mainAccount_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        mainAccount_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                MainAccountId, RecId, LedgerChartOfAccounts
+            from
+                mainAccount_
+        where
+            mainAccount_.MainAccountId == _mainAccount.MainAccountId && mainAccount_.LedgerChartOfAccounts == _mainAccount.LedgerChartOfAccounts
+        ;
+        
+        if (mainAccount_)
+        {
+            return mainAccount_;
+        }
+        
+        return mainAccount_;
+    }
+    private DimensionCombinationEntity LookForUniqueKeyMatch_DS4(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, DimensionCombinationEntity _dimensionCombinationEntity)
+    {
+        DimensionCombinationEntity dimensionCombinationEntity_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        dimensionCombinationEntity_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                AreadeNegocio, CentrodeCostos, ClasedeInformacion, Proyecto, Filial
+            from
+                dimensionCombinationEntity_
+        where
+            dimensionCombinationEntity_.RecId == _dimensionCombinationEntity.RecId
+        ;
+        
+        if (dimensionCombinationEntity_)
+        {
+            return dimensionCombinationEntity_;
+        }
+        
+        return dimensionCombinationEntity_;
+    }
+    private GRWGeneralJournalEntryCustTrans LookForUniqueKeyMatch_DS5(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, GRWGeneralJournalEntryCustTrans _gRWGeneralJournalEntryCustTrans)
+    {
+        GRWGeneralJournalEntryCustTrans gRWGeneralJournalEntryCustTrans_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWGeneralJournalEntryCustTrans_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                AccountNum, Invoice, SalesId, SalesName
+            from
+                gRWGeneralJournalEntryCustTrans_
+        where
+            gRWGeneralJournalEntryCustTrans_.RecId == _gRWGeneralJournalEntryCustTrans.RecId
+        ;
+        
+        if (gRWGeneralJournalEntryCustTrans_)
+        {
+            return gRWGeneralJournalEntryCustTrans_;
+        }
+        
+        return gRWGeneralJournalEntryCustTrans_;
+    }
+    private GRWLedgerEntryJournal LookForUniqueKeyMatch_DS6(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, GRWLedgerEntryJournal _gRWLedgerEntryJournal)
+    {
+        GRWLedgerEntryJournal gRWLedgerEntryJournal_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWLedgerEntryJournal_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                JournalNum
+            from
+                gRWLedgerEntryJournal_
+        where
+            gRWLedgerEntryJournal_.RecId == _gRWLedgerEntryJournal.RecId
+        ;
+        
+        if (gRWLedgerEntryJournal_)
+        {
+            return gRWLedgerEntryJournal_;
+        }
+        
+        return gRWLedgerEntryJournal_;
+    }
+    private TransactionLog LookForUniqueKeyMatch_DS7(GRWCustGeneralJournalEntryEntity _gRWCustGeneralJournalEntryEntity, TransactionLog _transactionLog)
+    {
+        TransactionLog transactionLog_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        transactionLog_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                CreatedDateTime, CreatedTransactionId
+            from
+                transactionLog_
+        where
+            transactionLog_.RecId == _transactionLog.RecId
+        ;
+        
+        if (transactionLog_)
+        {
+            return transactionLog_;
+        }
+        
+        return transactionLog_;
+    }
+
+}
+

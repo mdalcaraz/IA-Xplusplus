@@ -1,0 +1,53 @@
+[ExtensionOf(classStr(ProjInvoiceProposalInsertLines))]
+final class TADProjInvoiceProposalInsertLines_Extension
+{
+    protected void doSalesLine(ProjInvoiceProjId _projInvoiceProjId, RecId _recId)
+    {
+        next doSalesLine(_projInvoiceProjId, _recId);
+
+        CustPackingSlipTrans custPackingSlipTrans;
+        ProjProposalItem  projProposalItem;
+        ProjProposalItemDetail projProposalItemDetail;
+        SalesQty          deliverNow;
+        SalesQty          remainBefore;
+        SalesQty          remainAfter;
+        SalesLine         salesLine  = SalesLine::findRecId(_recId);
+        SalesQuantity     salesQuantity;
+        SalesUpdate       salesUpdate;
+        Qty qty;
+
+        ttsbegin;
+
+        select firstonly forupdate projProposalItem where projProposalItem.SalesId == salesLine.SalesId && projProposalItem.ItemId == salesLine.ItemId && projProposalItem.ProjTransId == salesLine.ProjTransId;
+        select firstonly forupdate projProposalItemDetail where projProposalItemDetail.ProposalRefRecId == projProposalItem.RecId;
+
+        if(projProposalItem)
+        {
+
+            salesQuantity = SalesQuantity::construct(DocumentStatus::Invoice);
+            salesUpdate   = projInvoiceProposalCreateLines.parmProposalCreateLinesParams().parmSalesUpdate();
+
+            [deliverNow, remainBefore, remainAfter] = salesQuantity.qtySales(salesLine, SalesUpdate::PackingSlip);
+
+            if((salesLine.SalesStatus == SalesStatus::Delivered || salesLine.SalesQty < 0) || (salesUpdate ==  SalesUpdate::PackingSlip || salesLine.SalesQty-deliverNow > 0 && deliverNow > 0))
+            {
+                while select custPackingSlipTrans where custPackingSlipTrans.OrigSalesId == salesLine.SalesId && custPackingSlipTrans.InventTransId == salesLine.InventTransId
+                {
+                    qty += custPackingSlipTrans.Qty;
+                }
+                if(qty)
+                {
+                    projProposalItem.DeliverNow = qty;
+                    projProposalItem.update();
+
+                    projProposalItemDetail.LineAmount = salesLine.calcLineAmount(qty);
+                    projProposalItemDetail.AmountCur = projProposalItemDetail.SalesPrice * qty;
+                    projProposalItemDetail.update();
+                }
+            }
+        }
+
+        ttscommit;
+    }
+
+}

@@ -1,0 +1,500 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.ProjOnAccTrans_ID(1)
+    #define.ProjTable_ID(2)
+    #define.DefaultDimensionsDAVS_ID(3)
+    
+    // Data source buffers
+    ProjOnAccTrans m_ProjOnAccTrans;
+    ProjTable m_ProjTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('ProjOnAccTrans'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('ProjTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [ProjOnAccTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'ProjOnAccTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('ProjOnAccTrans');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [ProjOnAccTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [ProjOnAccTrans]
+            if(!this.preSaveDataSource(_entityCtx, 'ProjOnAccTrans'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('ProjOnAccTrans');
+            // deletes data source [ProjOnAccTrans].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjOnAccTrans _projOnAccTrans, MarProjOnAccTransEntity _marProjOnAccTransEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ActivityNumber), _projOnAccTrans, fieldnum(ProjOnAccTrans, ActivityNumber), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, CurrencyId), _projOnAccTrans, fieldnum(ProjOnAccTrans, CurrencyId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Description), _projOnAccTrans, fieldnum(ProjOnAccTrans, Description), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ProjID), _projOnAccTrans, fieldnum(ProjOnAccTrans, ProjID), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Qty), _projOnAccTrans, fieldnum(ProjOnAccTrans, Qty), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxGroupId), _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxGroupId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxItemGroupId), _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxItemGroupId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TotalSalesAmountCur), _projOnAccTrans, fieldnum(ProjOnAccTrans, TotalSalesAmountCur), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransactionOrigin), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransactionOrigin), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransDate), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransDate), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransId), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransId), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovalStatus), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovalStatus), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversEmail), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversEmail), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarRequesterEmail), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarRequesterEmail), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarTeam), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarTeam), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversName), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversName), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarProjCategory), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarProjCategory), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarVendAccount), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarVendAccount), 1);
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovedByEmail), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovedByEmail), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _projOnAccTrans, _marProjOnAccTransEntity);
+            _projOnAccTrans.trackFieldExternallySet(false);
+        }
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjTable _projTable, MarProjOnAccTransEntity _marProjOnAccTransEntity)
+    {
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarAccountNumber), _projTable, fieldnum(ProjTable, CustAccount), 1);
+            
+            this.mapToDataSourceExtensions(_dataSourceCtx, _projTable, _marProjOnAccTransEntity);
+            _projTable.trackFieldExternallySet(false);
+        }
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #ProjTable_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjOnAccTrans _projOnAccTrans, MarProjOnAccTransEntity _marProjOnAccTransEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, ActivityNumber), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ActivityNumber), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, CurrencyId), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, CurrencyId), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, Description), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, ProjID), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ProjID), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, Qty), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Qty), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TaxGroupId), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxGroupId), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TaxItemGroupId), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxItemGroupId), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TotalSalesAmountCur), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TotalSalesAmountCur), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TransactionOrigin), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransactionOrigin), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TransDate), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, TransId), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransId), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, CreatedBy), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarCreatedBy), true);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, CreatedDateTime), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarCreatedDateTime), true);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, ModifiedDateTime), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarModifiedDateTime), true);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovalStatus), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovalStatus), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversEmail), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversEmail), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarRequesterEmail), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarRequesterEmail), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarTeam), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarTeam), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversName), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversName), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarProjCategory), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarProjCategory), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarVendAccount), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarVendAccount), false);
+        this.mapDataSourceFieldToEntityField(_projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovedByEmail), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovedByEmail), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _projOnAccTrans, _marProjOnAccTransEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marProjOnAccTransEntity.fromViewDataSource(_dataSourceCtx.id(), _projOnAccTrans);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjTable _projTable, MarProjOnAccTransEntity _marProjOnAccTransEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_projTable, fieldnum(ProjTable, CustAccount), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarAccountNumber), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _projTable, _marProjOnAccTransEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marProjOnAccTransEntity.fromViewDataSource(_dataSourceCtx.id(), _projTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #ProjTable_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #ProjTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(MarProjOnAccTransEntity _marProjOnAccTransEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, ActivityNumber)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, CurrencyId)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, Description)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, ProjID)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, Qty)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TaxGroupId)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TaxItemGroupId)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TotalSalesAmountCur)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TransactionOrigin)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, TransId)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarCreatedBy)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarCreatedDateTime)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarModifiedDateTime)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarApprovalStatus)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarApproversEmail)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarRequesterEmail)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarTeam)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarApproversName)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarProjCategory)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarVendAccount)))
+        {
+            return true;
+        }
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarApprovedByEmail)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marProjOnAccTransEntity, 'ProjOnAccTrans', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(MarProjOnAccTransEntity _marProjOnAccTransEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marProjOnAccTransEntity.isFieldSet(fieldnum(MarProjOnAccTransEntity, MarAccountNumber)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marProjOnAccTransEntity, 'ProjTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #ProjTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, MarProjOnAccTransEntity _marProjOnAccTransEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjOnAccTrans _projOnAccTrans)
+    {
+        boolean rtrn = true;
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ActivityNumber), 'MarProjOnAccTransEntity.ActivityNumber', _projOnAccTrans, fieldnum(ProjOnAccTrans, ActivityNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, CurrencyId), 'MarProjOnAccTransEntity.CurrencyId', _projOnAccTrans, fieldnum(ProjOnAccTrans, CurrencyId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Description), 'MarProjOnAccTransEntity.Description', _projOnAccTrans, fieldnum(ProjOnAccTrans, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, ProjID), 'MarProjOnAccTransEntity.ProjID', _projOnAccTrans, fieldnum(ProjOnAccTrans, ProjID), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, Qty), 'MarProjOnAccTransEntity.Qty', _projOnAccTrans, fieldnum(ProjOnAccTrans, Qty), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxGroupId), 'MarProjOnAccTransEntity.TaxGroupId', _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxGroupId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TaxItemGroupId), 'MarProjOnAccTransEntity.TaxItemGroupId', _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxItemGroupId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TotalSalesAmountCur), 'MarProjOnAccTransEntity.TotalSalesAmountCur', _projOnAccTrans, fieldnum(ProjOnAccTrans, TotalSalesAmountCur), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransactionOrigin), 'MarProjOnAccTransEntity.TransactionOrigin', _projOnAccTrans, fieldnum(ProjOnAccTrans, TransactionOrigin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransDate), 'MarProjOnAccTransEntity.TransDate', _projOnAccTrans, fieldnum(ProjOnAccTrans, TransDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, TransId), 'MarProjOnAccTransEntity.TransId', _projOnAccTrans, fieldnum(ProjOnAccTrans, TransId), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovalStatus), 'MarProjOnAccTransEntity.MarApprovalStatus', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovalStatus), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversEmail), 'MarProjOnAccTransEntity.MarApproversEmail', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversEmail), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarRequesterEmail), 'MarProjOnAccTransEntity.MarRequesterEmail', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarRequesterEmail), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarTeam), 'MarProjOnAccTransEntity.MarTeam', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarTeam), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApproversName), 'MarProjOnAccTransEntity.MarApproversName', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarProjCategory), 'MarProjOnAccTransEntity.MarProjCategory', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarProjCategory), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarVendAccount), 'MarProjOnAccTransEntity.MarVendAccount', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarVendAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarApprovedByEmail), 'MarProjOnAccTransEntity.MarApprovedByEmail', _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovedByEmail), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateDataSourceExtensions(_entityCtx, _marProjOnAccTransEntity, _dataSourceCtx, _projOnAccTrans) ? rtrn : false;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS2(DataEntityRuntimeContext _entityCtx, MarProjOnAccTransEntity _marProjOnAccTransEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjTable _projTable)
+    {
+        boolean rtrn = true;
+        if(isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marProjOnAccTransEntity, fieldnum(MarProjOnAccTransEntity, MarAccountNumber), 'MarProjOnAccTransEntity.MarAccountNumber', _projTable, fieldnum(ProjTable, CustAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+            rtrn = this.validateDataSourceExtensions(_entityCtx, _marProjOnAccTransEntity, _dataSourceCtx, _projTable) ? rtrn : false;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            case #ProjTable_ID:
+                rtrn = this.validateDataSource_DS2(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjOnAccTrans _projOnAccTrans, ProjOnAccTrans _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, ActivityNumber), _matchingRecord, fieldnum(ProjOnAccTrans, ActivityNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, CurrencyId), _matchingRecord, fieldnum(ProjOnAccTrans, CurrencyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, Description), _matchingRecord, fieldnum(ProjOnAccTrans, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, ProjID), _matchingRecord, fieldnum(ProjOnAccTrans, ProjID), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, Qty), _matchingRecord, fieldnum(ProjOnAccTrans, Qty), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxGroupId), _matchingRecord, fieldnum(ProjOnAccTrans, TaxGroupId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TaxItemGroupId), _matchingRecord, fieldnum(ProjOnAccTrans, TaxItemGroupId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TotalSalesAmountCur), _matchingRecord, fieldnum(ProjOnAccTrans, TotalSalesAmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransactionOrigin), _matchingRecord, fieldnum(ProjOnAccTrans, TransactionOrigin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransDate), _matchingRecord, fieldnum(ProjOnAccTrans, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, TransId), _matchingRecord, fieldnum(ProjOnAccTrans, TransId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovalStatus), _matchingRecord, fieldnum(ProjOnAccTrans, MarApprovalStatus), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversEmail), _matchingRecord, fieldnum(ProjOnAccTrans, MarApproversEmail), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarRequesterEmail), _matchingRecord, fieldnum(ProjOnAccTrans, MarRequesterEmail), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarTeam), _matchingRecord, fieldnum(ProjOnAccTrans, MarTeam), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApproversName), _matchingRecord, fieldnum(ProjOnAccTrans, MarApproversName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarProjCategory), _matchingRecord, fieldnum(ProjOnAccTrans, MarProjCategory), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarVendAccount), _matchingRecord, fieldnum(ProjOnAccTrans, MarVendAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projOnAccTrans, fieldnum(ProjOnAccTrans, MarApprovedByEmail), _matchingRecord, fieldnum(ProjOnAccTrans, MarApprovedByEmail), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarProjOnAccTransEntity), _projOnAccTrans, _matchingRecord);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, ProjTable _projTable, ProjTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _projTable, fieldnum(ProjTable, CustAccount), _matchingRecord, fieldnum(ProjTable, CustAccount), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarProjOnAccTransEntity), _projTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #ProjOnAccTrans_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #ProjTable_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            // Root data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'ProjOnAccTrans','Project'));
+        }
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('Project')))
+        {
+            // Inner joined data source configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityDataSourceConfigKeyDisabled",'ProjTable','Project'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'ProjOnAccTrans', m_ProjOnAccTrans, this.getDataSourceId('ProjOnAccTrans'), this.getDataSourceRuntimeId('ProjOnAccTrans'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'ProjTable', m_ProjTable, this.getDataSourceId('ProjTable'), this.getDataSourceRuntimeId('ProjTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private ProjOnAccTrans LookForUniqueKeyMatch_DS1(MarProjOnAccTransEntity _marProjOnAccTransEntity, ProjOnAccTrans _projOnAccTrans)
+    {
+        ProjOnAccTrans projOnAccTrans_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                projOnAccTrans_
+        where
+            projOnAccTrans_.TransId == _projOnAccTrans.TransId
+        ;
+        
+        if (projOnAccTrans_)
+        {
+            return projOnAccTrans_;
+        }
+        
+        return projOnAccTrans_;
+    }
+    private ProjTable LookForUniqueKeyMatch_DS2(MarProjOnAccTransEntity _marProjOnAccTransEntity, ProjTable _projTable)
+    {
+        ProjTable projTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                projTable_
+        where
+            projTable_.ProjId == _projTable.ProjId
+        ;
+        
+        if (projTable_)
+        {
+            return projTable_;
+        }
+        
+        select
+            forUpdate
+            firstOnly
+                projTable_
+        where
+            projTable_.ParentId == _projTable.ParentId && projTable_.ProjId == _projTable.ProjId
+        ;
+        
+        if (projTable_)
+        {
+            return projTable_;
+        }
+        
+        select
+            forUpdate
+            firstOnly
+                projTable_
+        where
+            projTable_.Header == _projTable.Header && projTable_.ProjId == _projTable.ProjId && projTable_.Status == _projTable.Status && projTable_.Type == _projTable.Type
+        ;
+        
+        if (projTable_)
+        {
+            return projTable_;
+        }
+        
+        return projTable_;
+    }
+
+}
+

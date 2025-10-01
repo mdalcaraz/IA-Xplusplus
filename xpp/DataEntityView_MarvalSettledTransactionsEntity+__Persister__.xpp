@@ -1,0 +1,686 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.CustSettlement_ID(1)
+    
+    // Data source buffers
+    CustSettlement m_CustSettlement;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('CustSettlement'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS1(CustSettlement _custSettlement, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,RecId)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,AccountNum)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CanBeReversed)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CashDiscountLedgerDimension)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ClosedDate)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CreatedBy)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CreatedDateTime)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CustCashDiscDate)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,DataAreaId)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,DueDate)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,EUSalesList)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ExchAdjustment)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ExchAdjustmentReporting)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,FineAmount_BR)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,FineCode_BR)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,InterestAmount_BR)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,InterestCode_BR)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,LastInterestDate)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,OffsetAccountNum)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,OffsetCompany)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,OffsetRecid)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,OffsetTransVoucher)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,PennyDiff)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,RecVersion)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ReportingDate_RU)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ReversedRecId_RU)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,ReverseTrans_RU)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettleAmountCur)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettleAmountMST)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettleAmountReporting)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettlementGroup)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettlementVoucher)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettleTax1099Amount)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,SettleTax1099StateAmount)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TaxVoucher_RU)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TransCompany)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TransDate)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TransOpen)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TransRecId)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,TransType)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,UtilizedCashDisc)))
+        {
+            return true;
+        }
+        if(_custSettlement.isFieldSet(fieldnum(CustSettlement,CreatedDateTime)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _custSettlement) ? true : false;
+        return rtrn;
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [CustSettlement]
+            if(!this.preSaveDataSource(_entityCtx, 'CustSettlement'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustSettlement');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            if(this.isAnyFieldSet_DS1(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+            {
+                // invoke conflict detection for read-only data source.
+                CustSettlement resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                if(!resolvedRecord)
+                {
+                    checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFound", _dataSourceCtx.name()));
+                    throw Exception::ViewDataSourceValidation;
+                }
+                // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                _dataSourceCtx.setDataSaved(true);
+            }
+            // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+            else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+            {
+                _dataSourceCtx.setDataSaved(true);
+            }
+            _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+            // inserts/updates data source [CustSettlement].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [CustSettlement]
+            if(!this.preSaveDataSource(_entityCtx, 'CustSettlement'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('CustSettlement');
+            // skips delete operation against read-only data source.
+            // marks the read-only data source as 'saved' and skips actual delete operation.
+            _dataSourceCtx.setDataSaved(true);
+            _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+            // deletes data source [CustSettlement].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, CustSettlement _custSettlement, MarvalSettledTransactionsEntity _marvalSettledTransactionsEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, AccountNum), _custSettlement, fieldnum(CustSettlement, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CanBeReversed), _custSettlement, fieldnum(CustSettlement, CanBeReversed), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CashDiscountLedgerDimension), _custSettlement, fieldnum(CustSettlement, CashDiscountLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ClosedDate), _custSettlement, fieldnum(CustSettlement, ClosedDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CustCashDiscDate), _custSettlement, fieldnum(CustSettlement, CustCashDiscDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, DueDate), _custSettlement, fieldnum(CustSettlement, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, EUSalesList), _custSettlement, fieldnum(CustSettlement, EUSalesList), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ExchAdjustment), _custSettlement, fieldnum(CustSettlement, ExchAdjustment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ExchAdjustmentReporting), _custSettlement, fieldnum(CustSettlement, ExchAdjustmentReporting), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, FineAmount_BR), _custSettlement, fieldnum(CustSettlement, FineAmount_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, FineCode_BR), _custSettlement, fieldnum(CustSettlement, FineCode_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, InterestAmount_BR), _custSettlement, fieldnum(CustSettlement, InterestAmount_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, InterestCode_BR), _custSettlement, fieldnum(CustSettlement, InterestCode_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, LastInterestDate), _custSettlement, fieldnum(CustSettlement, LastInterestDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetAccountNum), _custSettlement, fieldnum(CustSettlement, OffsetAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetCompany), _custSettlement, fieldnum(CustSettlement, OffsetCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetRecid), _custSettlement, fieldnum(CustSettlement, OffsetRecid), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetTransVoucher), _custSettlement, fieldnum(CustSettlement, OffsetTransVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, PennyDiff), _custSettlement, fieldnum(CustSettlement, PennyDiff), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReportingDate_RU), _custSettlement, fieldnum(CustSettlement, ReportingDate_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReversedRecId_RU), _custSettlement, fieldnum(CustSettlement, ReversedRecId_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReverseTrans_RU), _custSettlement, fieldnum(CustSettlement, ReverseTrans_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountCur), _custSettlement, fieldnum(CustSettlement, SettleAmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountMST), _custSettlement, fieldnum(CustSettlement, SettleAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountReporting), _custSettlement, fieldnum(CustSettlement, SettleAmountReporting), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettlementGroup), _custSettlement, fieldnum(CustSettlement, SettlementGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettlementVoucher), _custSettlement, fieldnum(CustSettlement, SettlementVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleTax1099Amount), _custSettlement, fieldnum(CustSettlement, SettleTax1099Amount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleTax1099StateAmount), _custSettlement, fieldnum(CustSettlement, SettleTax1099StateAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TaxVoucher_RU), _custSettlement, fieldnum(CustSettlement, TaxVoucher_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransCompany), _custSettlement, fieldnum(CustSettlement, TransCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransDate), _custSettlement, fieldnum(CustSettlement, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransOpen), _custSettlement, fieldnum(CustSettlement, TransOpen), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransRecId), _custSettlement, fieldnum(CustSettlement, TransRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransType), _custSettlement, fieldnum(CustSettlement, TransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, UtilizedCashDisc), _custSettlement, fieldnum(CustSettlement, UtilizedCashDisc), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _custSettlement, _marvalSettledTransactionsEntity);
+        _custSettlement.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustSettlement_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustSettlement _custSettlement, MarvalSettledTransactionsEntity _marvalSettledTransactionsEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, RecId), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SourceKey), true);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, AccountNum), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, AccountNum), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CanBeReversed), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CanBeReversed), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CashDiscountLedgerDimension), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CashDiscountLedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ClosedDate), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ClosedDate), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CreatedBy), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SysCreatedBy), true);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CreatedDateTime), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CreatedOn), true);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CustCashDiscDate), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, CustCashDiscDate), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, DataAreaId), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SysDataAreaId), true);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, DueDate), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, DueDate), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, EUSalesList), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, EUSalesList), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ExchAdjustment), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ExchAdjustment), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ExchAdjustmentReporting), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ExchAdjustmentReporting), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, FineAmount_BR), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, FineAmount_BR), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, FineCode_BR), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, FineCode_BR), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, InterestAmount_BR), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, InterestAmount_BR), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, InterestCode_BR), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, InterestCode_BR), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, LastInterestDate), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, LastInterestDate), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, OffsetAccountNum), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetAccountNum), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, OffsetCompany), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetCompany), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, OffsetRecid), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetRecid), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, OffsetTransVoucher), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, OffsetTransVoucher), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, PennyDiff), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, PennyDiff), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, RecVersion), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SysRecVersion), true);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ReportingDate_RU), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReportingDate_RU), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ReversedRecId_RU), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReversedRecId_RU), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, ReverseTrans_RU), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, ReverseTrans_RU), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettleAmountCur), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountCur), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettleAmountMST), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountMST), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettleAmountReporting), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleAmountReporting), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettlementGroup), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettlementGroup), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettlementVoucher), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettlementVoucher), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettleTax1099Amount), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleTax1099Amount), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, SettleTax1099StateAmount), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, SettleTax1099StateAmount), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TaxVoucher_RU), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TaxVoucher_RU), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TransCompany), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransCompany), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TransDate), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TransOpen), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransOpen), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TransRecId), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransRecId), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, TransType), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, TransType), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, UtilizedCashDisc), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, UtilizedCashDisc), false);
+        this.mapDataSourceFieldToEntityField(_custSettlement, fieldnum(CustSettlement, CreatedDateTime), _marvalSettledTransactionsEntity, fieldnum(MarvalSettledTransactionsEntity, MarCreatedDateTime), true);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _custSettlement, _marvalSettledTransactionsEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marvalSettledTransactionsEntity.fromViewDataSource(_dataSourceCtx.id(), _custSettlement);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustSettlement_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustSettlement_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(MarvalSettledTransactionsEntity _marvalSettledTransactionsEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SourceKey)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, AccountNum)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, CanBeReversed)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, CashDiscountLedgerDimension)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ClosedDate)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SysCreatedBy)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, CreatedOn)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, CustCashDiscDate)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SysDataAreaId)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, DueDate)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, EUSalesList)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ExchAdjustment)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ExchAdjustmentReporting)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, FineAmount_BR)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, FineCode_BR)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, InterestAmount_BR)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, InterestCode_BR)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, LastInterestDate)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, OffsetAccountNum)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, OffsetCompany)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, OffsetRecid)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, OffsetTransVoucher)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, PennyDiff)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SysRecVersion)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ReportingDate_RU)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ReversedRecId_RU)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, ReverseTrans_RU)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettleAmountCur)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettleAmountMST)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettleAmountReporting)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettlementGroup)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettlementVoucher)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettleTax1099Amount)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, SettleTax1099StateAmount)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TaxVoucher_RU)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TransCompany)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TransOpen)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TransRecId)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, TransType)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, UtilizedCashDisc)))
+        {
+            return true;
+        }
+        if(_marvalSettledTransactionsEntity.isFieldSet(fieldnum(MarvalSettledTransactionsEntity, MarCreatedDateTime)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marvalSettledTransactionsEntity, 'CustSettlement', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #CustSettlement_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, CustSettlement _custSettlement, CustSettlement _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, AccountNum), _matchingRecord, fieldnum(CustSettlement, AccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, CanBeReversed), _matchingRecord, fieldnum(CustSettlement, CanBeReversed), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, CashDiscountLedgerDimension), _matchingRecord, fieldnum(CustSettlement, CashDiscountLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ClosedDate), _matchingRecord, fieldnum(CustSettlement, ClosedDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, CustCashDiscDate), _matchingRecord, fieldnum(CustSettlement, CustCashDiscDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, DueDate), _matchingRecord, fieldnum(CustSettlement, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, EUSalesList), _matchingRecord, fieldnum(CustSettlement, EUSalesList), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ExchAdjustment), _matchingRecord, fieldnum(CustSettlement, ExchAdjustment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ExchAdjustmentReporting), _matchingRecord, fieldnum(CustSettlement, ExchAdjustmentReporting), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, FineAmount_BR), _matchingRecord, fieldnum(CustSettlement, FineAmount_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, FineCode_BR), _matchingRecord, fieldnum(CustSettlement, FineCode_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, InterestAmount_BR), _matchingRecord, fieldnum(CustSettlement, InterestAmount_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, InterestCode_BR), _matchingRecord, fieldnum(CustSettlement, InterestCode_BR), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, LastInterestDate), _matchingRecord, fieldnum(CustSettlement, LastInterestDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, OffsetAccountNum), _matchingRecord, fieldnum(CustSettlement, OffsetAccountNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, OffsetCompany), _matchingRecord, fieldnum(CustSettlement, OffsetCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, OffsetRecid), _matchingRecord, fieldnum(CustSettlement, OffsetRecid), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, OffsetTransVoucher), _matchingRecord, fieldnum(CustSettlement, OffsetTransVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, PennyDiff), _matchingRecord, fieldnum(CustSettlement, PennyDiff), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ReportingDate_RU), _matchingRecord, fieldnum(CustSettlement, ReportingDate_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ReversedRecId_RU), _matchingRecord, fieldnum(CustSettlement, ReversedRecId_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, ReverseTrans_RU), _matchingRecord, fieldnum(CustSettlement, ReverseTrans_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettleAmountCur), _matchingRecord, fieldnum(CustSettlement, SettleAmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettleAmountMST), _matchingRecord, fieldnum(CustSettlement, SettleAmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettleAmountReporting), _matchingRecord, fieldnum(CustSettlement, SettleAmountReporting), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettlementGroup), _matchingRecord, fieldnum(CustSettlement, SettlementGroup), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettlementVoucher), _matchingRecord, fieldnum(CustSettlement, SettlementVoucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettleTax1099Amount), _matchingRecord, fieldnum(CustSettlement, SettleTax1099Amount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, SettleTax1099StateAmount), _matchingRecord, fieldnum(CustSettlement, SettleTax1099StateAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TaxVoucher_RU), _matchingRecord, fieldnum(CustSettlement, TaxVoucher_RU), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TransCompany), _matchingRecord, fieldnum(CustSettlement, TransCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TransDate), _matchingRecord, fieldnum(CustSettlement, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TransOpen), _matchingRecord, fieldnum(CustSettlement, TransOpen), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TransRecId), _matchingRecord, fieldnum(CustSettlement, TransRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, TransType), _matchingRecord, fieldnum(CustSettlement, TransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _custSettlement, fieldnum(CustSettlement, UtilizedCashDisc), _matchingRecord, fieldnum(CustSettlement, UtilizedCashDisc), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarvalSettledTransactionsEntity), _custSettlement, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #CustSettlement_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasic')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LedgerBasic'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'CustSettlement', m_CustSettlement, this.getDataSourceId('CustSettlement'), this.getDataSourceRuntimeId('CustSettlement'), false/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private CustSettlement LookForUniqueKeyMatch_DS1(MarvalSettledTransactionsEntity _marvalSettledTransactionsEntity, CustSettlement _custSettlement)
+    {
+        CustSettlement custSettlement_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        custSettlement_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                RecId, AccountNum, CanBeReversed, CashDiscountLedgerDimension, ClosedDate, CreatedBy, CreatedDateTime, CustCashDiscDate, DataAreaId, DueDate, EUSalesList, ExchAdjustment, ExchAdjustmentReporting, FineAmount_BR, FineCode_BR, InterestAmount_BR, InterestCode_BR, LastInterestDate, OffsetAccountNum, OffsetCompany, OffsetRecid, OffsetTransVoucher, PennyDiff, RecVersion, ReportingDate_RU, ReversedRecId_RU, ReverseTrans_RU, SettleAmountCur, SettleAmountMST, SettleAmountReporting, SettlementGroup, SettlementVoucher, SettleTax1099Amount, SettleTax1099StateAmount, TaxVoucher_RU, TransCompany, TransDate, TransOpen, TransRecId, TransType, UtilizedCashDisc
+            from
+                custSettlement_
+        where
+            custSettlement_.RecId == _custSettlement.RecId
+        ;
+        
+        if (custSettlement_)
+        {
+            return custSettlement_;
+        }
+        
+        return custSettlement_;
+    }
+
+}
+

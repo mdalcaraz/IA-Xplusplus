@@ -1,0 +1,236 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.TaxVATNumTable_ID(1)
+    
+    // Data source buffers
+    TaxVATNumTable m_TaxVATNumTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('TaxVATNumTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [TaxVATNumTable]
+            if(!this.preSaveDataSource(_entityCtx, 'TaxVATNumTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('TaxVATNumTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [TaxVATNumTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [TaxVATNumTable]
+            if(!this.preSaveDataSource(_entityCtx, 'TaxVATNumTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('TaxVATNumTable');
+            // deletes data source [TaxVATNumTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, TaxVATNumTable _taxVATNumTable, TaxVATNumTableEntity _taxVATNumTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, CountryRegionId), _taxVATNumTable, fieldnum(TaxVATNumTable, CountryRegionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, Name), _taxVATNumTable, fieldnum(TaxVATNumTable, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, VATNum), _taxVATNumTable, fieldnum(TaxVATNumTable, VATNum), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _taxVATNumTable, _taxVATNumTableEntity);
+        _taxVATNumTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, TaxVATNumTable _taxVATNumTable, TaxVATNumTableEntity _taxVATNumTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_taxVATNumTable, fieldnum(TaxVATNumTable, CountryRegionId), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, CountryRegionId), false);
+        this.mapDataSourceFieldToEntityField(_taxVATNumTable, fieldnum(TaxVATNumTable, Name), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_taxVATNumTable, fieldnum(TaxVATNumTable, VATNum), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, VATNum), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _taxVATNumTable, _taxVATNumTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _taxVATNumTableEntity.fromViewDataSource(_dataSourceCtx.id(), _taxVATNumTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(TaxVATNumTableEntity _taxVATNumTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_taxVATNumTableEntity.isFieldSet(fieldnum(TaxVATNumTableEntity, CountryRegionId)))
+        {
+            return true;
+        }
+        if(_taxVATNumTableEntity.isFieldSet(fieldnum(TaxVATNumTableEntity, Name)))
+        {
+            return true;
+        }
+        if(_taxVATNumTableEntity.isFieldSet(fieldnum(TaxVATNumTableEntity, VATNum)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_taxVATNumTableEntity, 'TaxVATNumTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, TaxVATNumTableEntity _taxVATNumTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, TaxVATNumTable _taxVATNumTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, CountryRegionId), 'TaxVATNumTableEntity.CountryRegionId', _taxVATNumTable, fieldnum(TaxVATNumTable, CountryRegionId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, Name), 'TaxVATNumTableEntity.Name', _taxVATNumTable, fieldnum(TaxVATNumTable, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _taxVATNumTableEntity, fieldnum(TaxVATNumTableEntity, VATNum), 'TaxVATNumTableEntity.VATNum', _taxVATNumTable, fieldnum(TaxVATNumTable, VATNum), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _taxVATNumTableEntity, _dataSourceCtx, _taxVATNumTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, TaxVATNumTable _taxVATNumTable, TaxVATNumTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTable, fieldnum(TaxVATNumTable, CountryRegionId), _matchingRecord, fieldnum(TaxVATNumTable, CountryRegionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTable, fieldnum(TaxVATNumTable, Name), _matchingRecord, fieldnum(TaxVATNumTable, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _taxVATNumTable, fieldnum(TaxVATNumTable, VATNum), _matchingRecord, fieldnum(TaxVATNumTable, VATNum), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(TaxVATNumTableEntity), _taxVATNumTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #TaxVATNumTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('LedgerBasicSalesTax')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'LedgerBasicSalesTax'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'TaxVATNumTable', m_TaxVATNumTable, this.getDataSourceId('TaxVATNumTable'), this.getDataSourceRuntimeId('TaxVATNumTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private TaxVATNumTable LookForUniqueKeyMatch_DS1(TaxVATNumTableEntity _taxVATNumTableEntity, TaxVATNumTable _taxVATNumTable)
+    {
+        TaxVATNumTable taxVATNumTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                taxVATNumTable_
+        where
+            taxVATNumTable_.VATNum == _taxVATNumTable.VATNum && taxVATNumTable_.CountryRegionId == _taxVATNumTable.CountryRegionId
+        ;
+        
+        if (taxVATNumTable_)
+        {
+            return taxVATNumTable_;
+        }
+        
+        return taxVATNumTable_;
+    }
+
+}
+

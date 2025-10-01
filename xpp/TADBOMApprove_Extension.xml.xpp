@@ -1,0 +1,50 @@
+
+[ExtensionOf(classStr(BOMApprove))]
+final class TADBOMApprove_Extension
+{
+    
+    void run()
+    {
+        next run();
+        
+        if(this.fieldApprover)
+        {
+
+            BOMVersion bomVersion;
+            BOMTable bomTable;
+            BOM bom;
+            NoYes existSupplier = NoYes::No;
+
+            ttsbegin;
+        
+            select forupdate bomVersion where bomVersion.BOMId == this.bomId;
+            while select bom where bom.BOMId == bomVersion.BOMId
+            {
+                if (bom.BOMType == BOMType::Vendor)
+                {
+                    existSupplier = NoYes::Yes;
+                }
+            }
+
+            if(existSupplier && !this.parmRemove())
+            {
+                DialogButton dialogButton;
+
+                dialogButton= Box::okCancel("@Tadeo:TADAlcanceRelacionSeriePT002", DialogButton::Ok);
+                if (dialogButton == DialogButton::Ok)
+                {
+                    bomVersion.TADLmatFasVersion = NoYes::Yes;
+                    bomVersion.update();
+                }
+            }
+            if(this.parmRemove() || existSupplier == NoYes::No)
+            {
+                bomVersion.TADLmatFasVersion = NoYes::No;
+                bomVersion.update();
+            }
+
+            ttscommit;
+        }
+    }
+
+}

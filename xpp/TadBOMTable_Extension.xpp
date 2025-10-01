@@ -1,0 +1,32 @@
+[Extensionof(tableStr(BOM))]
+final class TadBOMTable_Extension
+{
+
+    public void modifiedField(fieldId _fieldId)
+    {
+        next modifiedField(_fieldId);
+
+        switch (_fieldId)
+        {
+
+            case fieldnum(BOM, ItemId):
+
+                InventTable tadInventTable=InventTable::find(this.ItemId);
+
+                this.TadReportableRemitoFlag=tadInventTable.TadReportableRemitoFlag;
+        }
+
+    }
+
+    public void insert()
+    {
+
+        InventTable tadInventTable=InventTable::find(this.ItemId);
+
+        this.TadReportableRemitoFlag=tadInventTable.TadReportableRemitoFlag;
+
+        next insert();
+
+    }
+
+}

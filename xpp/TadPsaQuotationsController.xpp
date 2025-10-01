@@ -1,0 +1,36 @@
+class TadPsaQuotationsController extends PsaQuotationsController
+{
+
+    /*
+    public static TadPsaQuotationsController construct()
+    {
+        return new TadPsaQuotationsController();
+    }
+
+    public static void main(Args _args)
+    {
+
+        CustQuotationJour           tadCustQuotationJour;
+
+        TadPsaQuotationsController controller = new TadPsaQuotationsController();
+
+        if(curExt()=="TAD")
+        {
+            controller.initArgs(_args, ssrsReportStr(TadPSAQuotationsTAD, Report));
+        }
+        else if(curExt()=="TES")
+        {
+            controller.initArgs(_args, ssrsReportStr(TadPSAQuotationsTES, Report));
+        }
+        else
+        {
+            controller.initArgs(_args, ssrsReportStr(PSAQuotations, Report));
+        }
+
+        controller.startOperation();
+
+    }
+
+    */
+
+}

@@ -1,0 +1,30 @@
+[ExtensionOf(formDataSourceStr(SalesTable,SalesTable))]
+final class TadSalesTableFormSalesTableDataSource_Extension
+{
+    
+    public int active()
+    {
+
+        SalesTable tadSalesTable=this.cursor();
+        FormButtonGroupControl tadSpecialPackingSlip=this.formRun().design().controlName("TadSpecialPackingSlip") as FormButtonGroupControl;
+        FormControl tadPackingList=this.formRun().design().controlName("TadPackingList");
+        int ret;
+
+        ret=next active();
+
+        if(tadSalesTable.TadCreateFromRemEspFlag==NoYes::Yes)
+        {
+            tadSpecialPackingSlip.enabled(false);
+            tadPackingList.enabled(true);
+        }
+        else
+        {
+            tadSpecialPackingSlip.enabled(true);
+            tadPackingList.enabled(false);
+        }
+
+        return ret;
+
+    }
+
+}

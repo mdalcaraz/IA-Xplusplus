@@ -1,0 +1,112 @@
+
+[ExtensionOf(tableStr(BankAccountTable))]
+public static class BankAccountTableAxxTable_Extension
+{
+        
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [DataEventHandler(tableStr(BankAccountTable), DataEventType::ModifiedField)]
+    public static void BankAccountTable_onModifiedField(Common sender, DataEventArgs e)
+    {
+        ModifyFieldEventArgs    eventArgs = e;
+        BankAccountTable        bankAccountTable = sender;
+
+        if ( AxxSEModuleChecker::isEnabledLatamCountry())
+        {
+            switch (eventArgs.parmFieldId())
+            {
+                case fieldNum(BankAccountTable, AxxTYIsPortfolio):
+                if (bankAccountTable.AxxTYIsPortfolio)
+                    {
+                        if (AxxTYPaymModeHelper::haveTransactions(bankAccountTable))
+                        {
+                            checkFailed("@Axxon:TY_Trans006");
+                            bankAccountTable.AxxTYIsPortfolio = NoYes::No;
+                        }
+                    }
+                    else
+                    {
+                        if(AxxTYPaymModeHelper::havePaymentsModes(bankAccountTable.AccountID))
+                        {
+                            checkFailed("@Axxon:TY_Trans035");
+                            bankAccountTable.AxxTYIsPortfolio = NoYes::Yes;
+                        }
+                    }
+                    break;
+            }
+        }
+    }
+
+    public client static void lookupBankPortfolio(FormStringControl _ctrl)
+    {
+        SysTableLookup          sysTableLookup = SysTableLookup::newParameters(tablenum(BankAccountTable), _ctrl);
+        Query                   query = new Query();
+        QueryBuildDataSource    qbds;
+  
+        sysTableLookup.addLookupField(fieldnum(BankAccountTable, AccountID), true);
+        sysTableLookup.addLookupField(fieldnum(BankAccountTable, Name));
+  
+        qbds = query.addDataSource(tablenum(BankAccountTable));
+  
+        qbds.addRange(fieldnum(BankAccountTable, AxxTYIsPortfolio)).value(queryValue(NoYes::Yes));
+  
+        sysTableLookup.parmQuery(query);
+  
+        sysTableLookup.performFormLookup();
+    }
+
+    public static boolean existsPortfolioId(CompanyBankAccountId _accountId)
+    {
+        BankAccountTable bankAccountTable; 
+    
+        bankAccountTable = BankAccountTable::find(_accountId);
+
+        if ((bankAccountTable && !bankAccountTable.AxxTYIsPortfolio)
+            || !bankAccountTable)
+        {
+            checkFailed(strFmt("@Axxon:TY_Trans180",_accountId, curExt()));
+            return false;
+        }
+
+        return true;
+    }
+
+    public static void jumpRefBankAccounID(BankAccountId _axxBankId,
+                                        OpenMode _openMode = OpenMode::Auto)
+    {
+        BankAccountTable       bankAccountTable = BankAccountTable::find( _axxBankId);
+
+        MenuFunction            menuFunction;
+        Args                    args = new Args();
+        
+        args.record( bankAccountTable);
+        
+        menuFunction = new MenuFunction(menuItemDisplayStr(BankAccountTable),MenuItemType::Display);
+        menuFunction.formViewOption(0);
+        menuFunction.openMode(_openMode);
+        menuFunction.run(args);
+    
+    }
+
+    public client static void lookupBankNotPortfolio(FormStringControl _ctrl)
+    {
+        SysTableLookup          sysTableLookup = SysTableLookup::newParameters(tablenum(BankAccountTable), _ctrl);
+        Query                   query = new Query();
+        QueryBuildDataSource    qbds;
+  
+        sysTableLookup.addLookupField(fieldnum(BankAccountTable, AccountID), true);
+        sysTableLookup.addLookupField(fieldnum(BankAccountTable, Name));
+  
+        qbds = query.addDataSource(tablenum(BankAccountTable));
+  
+        qbds.addRange(fieldnum(BankAccountTable, AxxTYIsPortfolio)).value(queryValue(NoYes::No));
+  
+        sysTableLookup.parmQuery(query);
+  
+        sysTableLookup.performFormLookup();
+    }
+
+}

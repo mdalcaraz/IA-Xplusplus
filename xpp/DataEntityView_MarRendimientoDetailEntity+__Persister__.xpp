@@ -1,0 +1,414 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.MarRendimientoDetail_ID(1)
+    
+    // Data source buffers
+    MarRendimientoDetail m_MarRendimientoDetail;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('MarRendimientoDetail'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [MarRendimientoDetail]
+            if(!this.preSaveDataSource(_entityCtx, 'MarRendimientoDetail'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('MarRendimientoDetail');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [MarRendimientoDetail].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [MarRendimientoDetail]
+            if(!this.preSaveDataSource(_entityCtx, 'MarRendimientoDetail'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('MarRendimientoDetail');
+            // deletes data source [MarRendimientoDetail].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, MarRendimientoDetail _marRendimientoDetail, MarRendimientoDetailEntity _marRendimientoDetailEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, SnapshotHeader), _marRendimientoDetail, fieldnum(MarRendimientoDetail, SnapshotHeader), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, GeneralJournalAccountEntryRecId), _marRendimientoDetail, fieldnum(MarRendimientoDetail, GeneralJournalAccountEntryRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ExternalTrackingId), _marRendimientoDetail, fieldnum(MarRendimientoDetail, ExternalTrackingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Voucher), _marRendimientoDetail, fieldnum(MarRendimientoDetail, Voucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransDate), _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DocumentDate), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceId), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Description), _marRendimientoDetail, fieldnum(MarRendimientoDetail, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AxxPersonnelNumber), _marRendimientoDetail, fieldnum(MarRendimientoDetail, AxxPersonnelNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransactionCreatedBy), _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransactionCreatedBy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, CurrencyCode), _marRendimientoDetail, fieldnum(MarRendimientoDetail, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalCur), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalMst), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalMst), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AccountingCurrencyAmount), _marRendimientoDetail, fieldnum(MarRendimientoDetail, AccountingCurrencyAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ReportingCurrencyAmount), _marRendimientoDetail, fieldnum(MarRendimientoDetail, ReportingCurrencyAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue1), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue2), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue3), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue3), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue4), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue4), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue5), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue5), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue6), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue6), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue7), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue7), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue8), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue8), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue9), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue9), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue10), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue10), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue11), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue11), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _marRendimientoDetail, _marRendimientoDetailEntity);
+        _marRendimientoDetail.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, MarRendimientoDetail _marRendimientoDetail, MarRendimientoDetailEntity _marRendimientoDetailEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, SnapshotHeader), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, SnapshotHeader), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, GeneralJournalAccountEntryRecId), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, GeneralJournalAccountEntryRecId), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, ExternalTrackingId), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ExternalTrackingId), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, Voucher), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Voucher), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, TransDate), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DocumentDate), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DocumentDate), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceId), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceId), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, Description), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, AxxPersonnelNumber), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AxxPersonnelNumber), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, TransactionCreatedBy), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransactionCreatedBy), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, CurrencyCode), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalCur), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalCur), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalMst), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalMst), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, AccountingCurrencyAmount), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AccountingCurrencyAmount), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, ReportingCurrencyAmount), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ReportingCurrencyAmount), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue1), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue1), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue2), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue2), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue3), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue3), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue4), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue4), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue5), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue5), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue6), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue6), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue7), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue7), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue8), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue8), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue9), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue9), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue10), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue10), false);
+        this.mapDataSourceFieldToEntityField(_marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue11), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue11), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _marRendimientoDetail, _marRendimientoDetailEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _marRendimientoDetailEntity.fromViewDataSource(_dataSourceCtx.id(), _marRendimientoDetail);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(MarRendimientoDetailEntity _marRendimientoDetailEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, SnapshotHeader)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, GeneralJournalAccountEntryRecId)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, ExternalTrackingId)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, Voucher)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DocumentDate)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, InvoiceId)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, Description)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, AxxPersonnelNumber)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, TransactionCreatedBy)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, InvoiceTotalCur)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, InvoiceTotalMst)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, AccountingCurrencyAmount)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, ReportingCurrencyAmount)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue1)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue2)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue3)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue4)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue5)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue6)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue7)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue8)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue9)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue10)))
+        {
+            return true;
+        }
+        if(_marRendimientoDetailEntity.isFieldSet(fieldnum(MarRendimientoDetailEntity, DimensionValue11)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_marRendimientoDetailEntity, 'MarRendimientoDetail', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, MarRendimientoDetailEntity _marRendimientoDetailEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, MarRendimientoDetail _marRendimientoDetail)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, SnapshotHeader), 'MarRendimientoDetailEntity.SnapshotHeader', _marRendimientoDetail, fieldnum(MarRendimientoDetail, SnapshotHeader), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, GeneralJournalAccountEntryRecId), 'MarRendimientoDetailEntity.GeneralJournalAccountEntryRecId', _marRendimientoDetail, fieldnum(MarRendimientoDetail, GeneralJournalAccountEntryRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ExternalTrackingId), 'MarRendimientoDetailEntity.ExternalTrackingId', _marRendimientoDetail, fieldnum(MarRendimientoDetail, ExternalTrackingId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Voucher), 'MarRendimientoDetailEntity.Voucher', _marRendimientoDetail, fieldnum(MarRendimientoDetail, Voucher), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransDate), 'MarRendimientoDetailEntity.TransDate', _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DocumentDate), 'MarRendimientoDetailEntity.DocumentDate', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DocumentDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceId), 'MarRendimientoDetailEntity.InvoiceId', _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, Description), 'MarRendimientoDetailEntity.Description', _marRendimientoDetail, fieldnum(MarRendimientoDetail, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AxxPersonnelNumber), 'MarRendimientoDetailEntity.AxxPersonnelNumber', _marRendimientoDetail, fieldnum(MarRendimientoDetail, AxxPersonnelNumber), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, TransactionCreatedBy), 'MarRendimientoDetailEntity.TransactionCreatedBy', _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransactionCreatedBy), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, CurrencyCode), 'MarRendimientoDetailEntity.CurrencyCode', _marRendimientoDetail, fieldnum(MarRendimientoDetail, CurrencyCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalCur), 'MarRendimientoDetailEntity.InvoiceTotalCur', _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalCur), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, InvoiceTotalMst), 'MarRendimientoDetailEntity.InvoiceTotalMst', _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalMst), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, AccountingCurrencyAmount), 'MarRendimientoDetailEntity.AccountingCurrencyAmount', _marRendimientoDetail, fieldnum(MarRendimientoDetail, AccountingCurrencyAmount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, ReportingCurrencyAmount), 'MarRendimientoDetailEntity.ReportingCurrencyAmount', _marRendimientoDetail, fieldnum(MarRendimientoDetail, ReportingCurrencyAmount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue1), 'MarRendimientoDetailEntity.DimensionValue1', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue1), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue2), 'MarRendimientoDetailEntity.DimensionValue2', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue2), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue3), 'MarRendimientoDetailEntity.DimensionValue3', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue3), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue4), 'MarRendimientoDetailEntity.DimensionValue4', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue4), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue5), 'MarRendimientoDetailEntity.DimensionValue5', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue5), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue6), 'MarRendimientoDetailEntity.DimensionValue6', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue6), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue7), 'MarRendimientoDetailEntity.DimensionValue7', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue7), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue8), 'MarRendimientoDetailEntity.DimensionValue8', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue8), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue9), 'MarRendimientoDetailEntity.DimensionValue9', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue9), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue10), 'MarRendimientoDetailEntity.DimensionValue10', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue10), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _marRendimientoDetailEntity, fieldnum(MarRendimientoDetailEntity, DimensionValue11), 'MarRendimientoDetailEntity.DimensionValue11', _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue11), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _marRendimientoDetailEntity, _dataSourceCtx, _marRendimientoDetail) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, MarRendimientoDetail _marRendimientoDetail, MarRendimientoDetail _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, SnapshotHeader), _matchingRecord, fieldnum(MarRendimientoDetail, SnapshotHeader), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, GeneralJournalAccountEntryRecId), _matchingRecord, fieldnum(MarRendimientoDetail, GeneralJournalAccountEntryRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, ExternalTrackingId), _matchingRecord, fieldnum(MarRendimientoDetail, ExternalTrackingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, Voucher), _matchingRecord, fieldnum(MarRendimientoDetail, Voucher), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransDate), _matchingRecord, fieldnum(MarRendimientoDetail, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DocumentDate), _matchingRecord, fieldnum(MarRendimientoDetail, DocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceId), _matchingRecord, fieldnum(MarRendimientoDetail, InvoiceId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, Description), _matchingRecord, fieldnum(MarRendimientoDetail, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, AxxPersonnelNumber), _matchingRecord, fieldnum(MarRendimientoDetail, AxxPersonnelNumber), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, TransactionCreatedBy), _matchingRecord, fieldnum(MarRendimientoDetail, TransactionCreatedBy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, CurrencyCode), _matchingRecord, fieldnum(MarRendimientoDetail, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalCur), _matchingRecord, fieldnum(MarRendimientoDetail, InvoiceTotalCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, InvoiceTotalMst), _matchingRecord, fieldnum(MarRendimientoDetail, InvoiceTotalMst), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, AccountingCurrencyAmount), _matchingRecord, fieldnum(MarRendimientoDetail, AccountingCurrencyAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, ReportingCurrencyAmount), _matchingRecord, fieldnum(MarRendimientoDetail, ReportingCurrencyAmount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue1), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue2), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue3), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue3), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue4), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue4), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue5), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue5), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue6), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue6), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue7), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue7), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue8), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue8), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue9), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue9), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue10), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue10), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _marRendimientoDetail, fieldnum(MarRendimientoDetail, DimensionValue11), _matchingRecord, fieldnum(MarRendimientoDetail, DimensionValue11), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(MarRendimientoDetailEntity), _marRendimientoDetail, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #MarRendimientoDetail_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'MarRendimientoDetail', m_MarRendimientoDetail, this.getDataSourceId('MarRendimientoDetail'), this.getDataSourceRuntimeId('MarRendimientoDetail'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private MarRendimientoDetail LookForUniqueKeyMatch_DS1(MarRendimientoDetailEntity _marRendimientoDetailEntity, MarRendimientoDetail _marRendimientoDetail)
+    {
+        MarRendimientoDetail marRendimientoDetail_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                marRendimientoDetail_
+        where
+            marRendimientoDetail_.GeneralJournalAccountEntryRecId == _marRendimientoDetail.GeneralJournalAccountEntryRecId && marRendimientoDetail_.ExternalTrackingId == _marRendimientoDetail.ExternalTrackingId
+        ;
+        
+        if (marRendimientoDetail_)
+        {
+            return marRendimientoDetail_;
+        }
+        
+        return marRendimientoDetail_;
+    }
+
+}
+

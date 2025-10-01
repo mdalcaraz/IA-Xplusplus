@@ -1,0 +1,33 @@
+
+[ExtensionOf(formControlStr(AxxTYPaymModeTrans, LinesGrid_PaymMode))]
+final class AxxTYPaymModeTrans_PaymModeFormControl_Marval_Extension
+{
+    
+    public boolean modified()
+    {
+        boolean ret;
+
+        ret = next modified();
+
+        FormControl ctrl = any2Object(this) as FormControl;
+
+        FormRun fr = ctrl.formRun();
+
+        FormDataSource dsPaymModeTrans = fr.dataSource(formDataSourceStr(AxxTYPaymModeTrans,AxxTYPaymModeTrans));       
+
+        AxxTYPaymModeTrans axxTYPaymModeTrans = dsPaymModeTrans.cursor();
+
+        AxxTYPaymModeTable axxTYPaymModeTable= AxxTYPaymModeTable::find(axxTYPaymModeTrans.PaymMode);
+
+
+        if(axxTYPaymModeTable)
+        {           
+            
+            MarCertificateFormat marCertificateFormat = Mar_StringUtil::removeChars(axxTYPaymModeTable.MarCertificateFormat, "#");
+            dsPaymModeTrans.object(fieldNum(axxTYPaymModeTrans, WHCertNum)).setValue(marCertificateFormat);
+        }
+        
+        return ret;
+    }
+
+}

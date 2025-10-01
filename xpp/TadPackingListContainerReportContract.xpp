@@ -1,0 +1,17 @@
+[DataContractAttribute]
+public class TadPackingListContainerReportContract
+{
+    RecId  wMSBillOfLadingRecId;
+    
+    [
+        DataMemberAttribute('wMSBillOfLadingRecId'),
+        SysOperationLabelAttribute(literalStr("@SYS50700")),
+        SysOperationControlVisibilityAttribute(false)
+    ]
+    public RecId parmWMSBillOfLadingRecId(RecId _wMSBillOfLadingRecId = wMSBillOfLadingRecId)
+    {
+        wMSBillOfLadingRecId = _wMSBillOfLadingRecId;
+        return wMSBillOfLadingRecId;
+    }
+
+}

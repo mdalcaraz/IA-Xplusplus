@@ -1,0 +1,316 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxFileCFSimplifiedRegime_ID(1)
+    
+    // Data source buffers
+    AxxTaxFileCFSimplifiedRegime m_AxxTaxFileCFSimplifiedRegime;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxFileCFSimplifiedRegime'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFSimplifiedRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFSimplifiedRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFSimplifiedRegime');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxFileCFSimplifiedRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxFileCFSimplifiedRegime]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxFileCFSimplifiedRegime'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxFileCFSimplifiedRegime');
+            // deletes data source [AxxTaxFileCFSimplifiedRegime].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFSimplifiedRegime _axxTaxFileCFSimplifiedRegime, AxxTaxFileCFSimplifiedRegimeEntity _axxTaxFileCFSimplifiedRegimeEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionAliquot), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionAliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, AliquotChange), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, AliquotChange), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionGroupNum), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PublishDate), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHAliquot), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHAliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHGroupNum), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Type), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, FromDate), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, ToDate), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, VatNum), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpdateDate), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpdateDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpDown), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpDown), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Name), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Name), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFSimplifiedRegime, _axxTaxFileCFSimplifiedRegimeEntity);
+        _axxTaxFileCFSimplifiedRegime.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFSimplifiedRegime _axxTaxFileCFSimplifiedRegime, AxxTaxFileCFSimplifiedRegimeEntity _axxTaxFileCFSimplifiedRegimeEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionAliquot), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionAliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, AliquotChange), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, AliquotChange), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionGroupNum), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionGroupNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PublishDate), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PublishDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHAliquot), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHAliquot), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHGroupNum), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHGroupNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Type), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Type), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, FromDate), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, FromDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, ToDate), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, ToDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, VatNum), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, VatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpdateDate), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpdateDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpDown), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpDown), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Name), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Name), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxFileCFSimplifiedRegime, _axxTaxFileCFSimplifiedRegimeEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxFileCFSimplifiedRegimeEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxFileCFSimplifiedRegime);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxFileCFSimplifiedRegimeEntity _axxTaxFileCFSimplifiedRegimeEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionAliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, AliquotChange)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionGroupNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PublishDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHAliquot)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHGroupNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Type)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, FromDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, ToDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, VatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpdateDate)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpDown)))
+        {
+            return true;
+        }
+        if(_axxTaxFileCFSimplifiedRegimeEntity.isFieldSet(fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Name)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxFileCFSimplifiedRegimeEntity, 'AxxTaxFileCFSimplifiedRegime', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxFileCFSimplifiedRegimeEntity _axxTaxFileCFSimplifiedRegimeEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFSimplifiedRegime _axxTaxFileCFSimplifiedRegime)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionAliquot), 'AxxTaxFileCFSimplifiedRegimeEntity.PerceptionAliquot', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionAliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, AliquotChange), 'AxxTaxFileCFSimplifiedRegimeEntity.AliquotChange', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, AliquotChange), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PerceptionGroupNum), 'AxxTaxFileCFSimplifiedRegimeEntity.PerceptionGroupNum', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionGroupNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, PublishDate), 'AxxTaxFileCFSimplifiedRegimeEntity.PublishDate', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PublishDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHAliquot), 'AxxTaxFileCFSimplifiedRegimeEntity.WHAliquot', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHAliquot), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, WHGroupNum), 'AxxTaxFileCFSimplifiedRegimeEntity.WHGroupNum', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHGroupNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Type), 'AxxTaxFileCFSimplifiedRegimeEntity.Type', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Type), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, FromDate), 'AxxTaxFileCFSimplifiedRegimeEntity.FromDate', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, FromDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, ToDate), 'AxxTaxFileCFSimplifiedRegimeEntity.ToDate', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, ToDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, VatNum), 'AxxTaxFileCFSimplifiedRegimeEntity.VatNum', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, VatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpdateDate), 'AxxTaxFileCFSimplifiedRegimeEntity.UpdateDate', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpdateDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, UpDown), 'AxxTaxFileCFSimplifiedRegimeEntity.UpDown', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpDown), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, _dataSourceCtx.getCompany(), '', conNull(), _axxTaxFileCFSimplifiedRegimeEntity, fieldnum(AxxTaxFileCFSimplifiedRegimeEntity, Name), 'AxxTaxFileCFSimplifiedRegimeEntity.Name', _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxFileCFSimplifiedRegimeEntity, _dataSourceCtx, _axxTaxFileCFSimplifiedRegime) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxFileCFSimplifiedRegime _axxTaxFileCFSimplifiedRegime, AxxTaxFileCFSimplifiedRegime _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionAliquot), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionAliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, AliquotChange), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, AliquotChange), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionGroupNum), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, PerceptionGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, PublishDate), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, PublishDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHAliquot), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, WHAliquot), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, WHGroupNum), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, WHGroupNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Type), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, Type), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, FromDate), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, FromDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, ToDate), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, ToDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, VatNum), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, VatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpdateDate), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, UpdateDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, UpDown), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, UpDown), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxFileCFSimplifiedRegime, fieldnum(AxxTaxFileCFSimplifiedRegime, Name), _matchingRecord, fieldnum(AxxTaxFileCFSimplifiedRegime, Name), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxFileCFSimplifiedRegimeEntity), _axxTaxFileCFSimplifiedRegime, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxFileCFSimplifiedRegime_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxFileCFSimplifiedRegime', m_AxxTaxFileCFSimplifiedRegime, this.getDataSourceId('AxxTaxFileCFSimplifiedRegime'), this.getDataSourceRuntimeId('AxxTaxFileCFSimplifiedRegime'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxFileCFSimplifiedRegime LookForUniqueKeyMatch_DS1(AxxTaxFileCFSimplifiedRegimeEntity _axxTaxFileCFSimplifiedRegimeEntity, AxxTaxFileCFSimplifiedRegime _axxTaxFileCFSimplifiedRegime)
+    {
+        AxxTaxFileCFSimplifiedRegime axxTaxFileCFSimplifiedRegime_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxFileCFSimplifiedRegime_
+        where
+            axxTaxFileCFSimplifiedRegime_.VatNum == _axxTaxFileCFSimplifiedRegime.VatNum && axxTaxFileCFSimplifiedRegime_.ToDate == _axxTaxFileCFSimplifiedRegime.ToDate && axxTaxFileCFSimplifiedRegime_.FromDate == _axxTaxFileCFSimplifiedRegime.FromDate
+        ;
+        
+        if (axxTaxFileCFSimplifiedRegime_)
+        {
+            return axxTaxFileCFSimplifiedRegime_;
+        }
+        
+        return axxTaxFileCFSimplifiedRegime_;
+    }
+
+}
+

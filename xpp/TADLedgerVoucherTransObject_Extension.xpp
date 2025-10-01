@@ -1,0 +1,33 @@
+[ExtensionOf(classStr(LedgerVoucherTransObject))]
+final class TADLedgerVoucherTransObject_Extension
+{
+    public void parmExchAdj()
+    {
+        ProjId projId = this.getProjId();
+        ProjInvoiceCurrency projInvoiceCurrency;
+        ProjTable projTable;
+        GeneralJournalAccountEntry generalJournalAccountE;
+
+        select projTable where projTable.ProjId == projId;
+        
+        select  projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId == projTable.ProjInvoiceProjId;
+
+        if(projInvoiceCurrency)
+        {
+            generalJournalAccountE = this.generalJournalAccountEntry;
+            generalJournalAccountE.ReportingCurrencyAmount = this.generalJournalAccountEntry.AccountingCurrencyAmount / (projInvoiceCurrency.ExchRate/100);
+            this.generalJournalAccountEntry = generalJournalAccountE;
+        }
+    }
+
+    public ProjId getProjId()
+    {
+        ProjId ret;
+;       if(this.projLedger && this.projLedger.parmProjId())
+        {
+            ret= this.projLedger.parmProjId();
+        }
+        return ret;
+    }
+
+}

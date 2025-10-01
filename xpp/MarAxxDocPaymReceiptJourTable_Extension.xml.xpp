@@ -1,0 +1,26 @@
+
+[ExtensionOf(tableStr(AxxDocPaymReceiptJour))]
+final class MarAxxDocPaymReceiptJourTable_Extension
+{
+
+
+
+    public void insert()
+    {
+
+        LedgerJournalTrans marLedgerJournalTrans;
+        
+        select marLedgerJournalTrans where marLedgerJournalTrans.LedgerDimension==this.LedgerDimension
+            && marLedgerJournalTrans.RecId==this.DocPaymJournalTransRecId
+            && marLedgerJournalTrans.Voucher==this.Voucher;
+
+        if(marLedgerJournalTrans)
+        {
+            this.MarCurrencyBill=marLedgerJournalTrans.MarCurrencyBill;
+        }
+
+        next insert();
+
+    }
+
+}

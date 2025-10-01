@@ -1,0 +1,17 @@
+
+class AxxAdvanceTrackingProcessorTest
+{        
+    /// <summary>
+    /// Runs the class with the specified arguments.
+    /// </summary>
+    /// <param name = "_args">The specified arguments.</param>
+    public static void main(Args _args)
+    {
+        AxxAdvanceTrackingProcessor processor = AxxAdvanceTrackingProcessor::construct( AxxAdvanceTrackingProcessorType::PaymWithholding);
+
+        processor.initInsertList();
+        processor.addStagingRecord("Prueba de Logeo");
+        processor.insertListToDataBase();
+    }
+
+}

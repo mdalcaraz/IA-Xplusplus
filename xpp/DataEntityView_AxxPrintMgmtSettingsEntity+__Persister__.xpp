@@ -1,0 +1,270 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxPrintMgmtSettings_ID(1)
+    
+    // Data source buffers
+    AxxPrintMgmtSettings m_AxxPrintMgmtSettings;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxPrintMgmtSettings'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxPrintMgmtSettings]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxPrintMgmtSettings'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxPrintMgmtSettings');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxPrintMgmtSettings].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxPrintMgmtSettings]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxPrintMgmtSettings'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxPrintMgmtSettings');
+            // deletes data source [AxxPrintMgmtSettings].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxPrintMgmtSettings _axxPrintMgmtSettings, AxxPrintMgmtSettingsEntity _axxPrintMgmtSettingsEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, AxxExportKey), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, AxxExportKey), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Description), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, NumberOfCopies), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, NumberOfCopies), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PriorityId), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PriorityId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Suppress), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Suppress), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintJobSettings), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintJobSettings), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, QueryPacked), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, QueryPacked), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintMgmtDocInstanceIdxStr), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintMgmtDocInstanceIdxStr), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxPrintMgmtSettings, _axxPrintMgmtSettingsEntity);
+        _axxPrintMgmtSettings.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxPrintMgmtSettings _axxPrintMgmtSettings, AxxPrintMgmtSettingsEntity _axxPrintMgmtSettingsEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, AxxExportKey), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, AxxExportKey), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Description), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Description), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, NumberOfCopies), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, NumberOfCopies), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PriorityId), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PriorityId), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Suppress), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Suppress), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintJobSettings), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintJobSettings), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, QueryPacked), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, QueryPacked), false);
+        this.mapDataSourceFieldToEntityField(_axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintMgmtDocInstanceIdxStr), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintMgmtDocInstanceIdxStr), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxPrintMgmtSettings, _axxPrintMgmtSettingsEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxPrintMgmtSettingsEntity.fromViewDataSource(_dataSourceCtx.id(), _axxPrintMgmtSettings);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxPrintMgmtSettingsEntity _axxPrintMgmtSettingsEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, AxxExportKey)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, Description)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, NumberOfCopies)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, PriorityId)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, Suppress)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, PrintJobSettings)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, QueryPacked)))
+        {
+            return true;
+        }
+        if(_axxPrintMgmtSettingsEntity.isFieldSet(fieldnum(AxxPrintMgmtSettingsEntity, PrintMgmtDocInstanceIdxStr)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxPrintMgmtSettingsEntity, 'AxxPrintMgmtSettings', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxPrintMgmtSettingsEntity _axxPrintMgmtSettingsEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxPrintMgmtSettings _axxPrintMgmtSettings)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, AxxExportKey), 'AxxPrintMgmtSettingsEntity.AxxExportKey', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, AxxExportKey), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Description), 'AxxPrintMgmtSettingsEntity.Description', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Description), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, NumberOfCopies), 'AxxPrintMgmtSettingsEntity.NumberOfCopies', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, NumberOfCopies), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PriorityId), 'AxxPrintMgmtSettingsEntity.PriorityId', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PriorityId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, Suppress), 'AxxPrintMgmtSettingsEntity.Suppress', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Suppress), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintJobSettings), 'AxxPrintMgmtSettingsEntity.PrintJobSettings', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintJobSettings), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, QueryPacked), 'AxxPrintMgmtSettingsEntity.QueryPacked', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, QueryPacked), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxPrintMgmtSettingsEntity, fieldnum(AxxPrintMgmtSettingsEntity, PrintMgmtDocInstanceIdxStr), 'AxxPrintMgmtSettingsEntity.PrintMgmtDocInstanceIdxStr', _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintMgmtDocInstanceIdxStr), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxPrintMgmtSettingsEntity, _dataSourceCtx, _axxPrintMgmtSettings) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxPrintMgmtSettings _axxPrintMgmtSettings, AxxPrintMgmtSettings _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, AxxExportKey), _matchingRecord, fieldnum(AxxPrintMgmtSettings, AxxExportKey), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Description), _matchingRecord, fieldnum(AxxPrintMgmtSettings, Description), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, NumberOfCopies), _matchingRecord, fieldnum(AxxPrintMgmtSettings, NumberOfCopies), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PriorityId), _matchingRecord, fieldnum(AxxPrintMgmtSettings, PriorityId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, Suppress), _matchingRecord, fieldnum(AxxPrintMgmtSettings, Suppress), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintJobSettings), _matchingRecord, fieldnum(AxxPrintMgmtSettings, PrintJobSettings), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, QueryPacked), _matchingRecord, fieldnum(AxxPrintMgmtSettings, QueryPacked), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxPrintMgmtSettings, fieldnum(AxxPrintMgmtSettings, PrintMgmtDocInstanceIdxStr), _matchingRecord, fieldnum(AxxPrintMgmtSettings, PrintMgmtDocInstanceIdxStr), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxPrintMgmtSettingsEntity), _axxPrintMgmtSettings, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxPrintMgmtSettings_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxPrintMgmtSettings', m_AxxPrintMgmtSettings, this.getDataSourceId('AxxPrintMgmtSettings'), this.getDataSourceRuntimeId('AxxPrintMgmtSettings'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxPrintMgmtSettings LookForUniqueKeyMatch_DS1(AxxPrintMgmtSettingsEntity _axxPrintMgmtSettingsEntity, AxxPrintMgmtSettings _axxPrintMgmtSettings)
+    {
+        AxxPrintMgmtSettings axxPrintMgmtSettings_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxPrintMgmtSettings_
+        where
+            axxPrintMgmtSettings_.AxxExportKey == _axxPrintMgmtSettings.AxxExportKey
+        ;
+        
+        if (axxPrintMgmtSettings_)
+        {
+            return axxPrintMgmtSettings_;
+        }
+        
+        return axxPrintMgmtSettings_;
+    }
+
+}
+

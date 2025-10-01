@@ -1,0 +1,129 @@
+
+class AxxVendInvoicejournalDeliveryAddressUpdateJob extends RunBase
+{
+    DialogField voucherDialog;
+    DialogField ledgerJournalIdDialog;
+    DialogField locationDialog;
+
+    Voucher                 voucher;
+    LedgerJournalId         ledgerJournalId;
+    LogisticsLocationId     location;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name = "_args"></param>
+    public static void main(Args _args)
+    {
+        AxxVendInvoicejournalDeliveryAddressUpdateJob axxVendInvoicejournalDeliveryAddressUpdateJob = new AxxVendInvoicejournalDeliveryAddressUpdateJob();
+
+        if (axxVendInvoicejournalDeliveryAddressUpdateJob.prompt())
+        {
+            axxVendInvoicejournalDeliveryAddressUpdateJob.run();
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <returns></returns>
+    public Object dialog()
+    {
+        Dialog ret;
+    
+        ret = super();
+        ledgerJournalIdDialog   = ret.addField(extendedTypeStr(LedgerJournalId), "Journal Num", "Journal Num");
+
+
+        ledgerJournalIdDialog.registerOverrideMethod(   methodStr(FormStringControl, lookup),
+                                                MethodStr(AxxVendInvoicejournalDeliveryAddressUpdateJob, axxLookupledgerJournalId),
+                                                this);
+
+        ledgerJournalIdDialog.registerOverrideMethod(   methodStr(FormStringControl, modified),
+                                                MethodStr(AxxVendInvoicejournalDeliveryAddressUpdateJob, axxLedgerJournalIdModified),
+                                                this);
+
+        voucherDialog       = ret.addField(extendedTypeStr(Voucher),"Voucher","Voucher");
+
+        voucherDialog.registerOverrideMethod(methodStr(FormStringControl, lookup),
+                                                MethodStr(AxxVendInvoicejournalDeliveryAddressUpdateJob, axxLookupVoucher),
+                                                this);
+
+        locationDialog      = ret.addField(extendedTypeStr(LogisticsLocationId), "Delivery Location", "Delivery Location");
+
+        locationDialog.registerOverrideMethod(methodStr(FormStringControl, lookup),
+                                                MethodStr(AxxVendInvoicejournalDeliveryAddressUpdateJob, axxLookupDeliveryLocation),
+                                                this);
+       
+        return ret;
+    }
+
+    public void run()
+    {
+        LedgerJournalTrans      ledgerJournalTrans;
+        LogisticsLocation       logisticsLocation = LogisticsLocation::findByLocationId(location);
+        LogisticsPostalAddress  logisticsPostalAddress = LogisticsPostalAddress::findByLocation(logisticsLocation.RecId);
+
+        try
+        {
+            ttsbegin;
+            ledgerJournalTrans.skipDataMethods(true);
+            update_recordset ledgerJournalTrans
+                    setting AxxDocDeliveryLocation  = logisticsLocation.RecId,
+                            AxxDocDeliveryAddress   = logisticsPostalAddress.RecId
+                        where   ledgerJournalTrans.JournalNum == ledgerJournalId
+                                && (ledgerJournalTrans.Voucher == voucher || ledgerJournalTrans.Voucher like '*');
+                                //&& LedgerJournalTrans.AccountType == LedgerJournalACType::Vend;
+            
+            ttscommit;
+
+            info("@Axxon:LD_Setup635");
+        }
+        catch (Exception::UpdateConflict)
+        {
+            error("@Axxon:LD_Setup636");
+            //ttsabort;
+            throw Exception::Error;
+        }
+    }
+
+    public void axxLookupledgerJournalId(  FormStringControl    _ctrl)
+    {
+        LedgerJournalTrans::axxLookupledgerJournalId( _ctrl);
+    }
+
+    public boolean axxLedgerJournalIdModified( FormStringControl    _ctrl)
+    {
+        boolean ret = true;
+
+        ledgerJournalId = _ctrl.valueStr();
+
+        return ret;
+    }
+
+    public void axxLookupVoucher(  FormStringControl    _ctrl)
+    {
+        LedgerJournalTrans::axxLookupVoucher( _ctrl, ledgerJournalId);
+    }
+
+    public void axxLookupDeliveryLocation( FormStringControl   _ctrl)
+    {
+        LedgerJournalTrans::axxLookupDeliveryLocation( _ctrl);
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <returns></returns>
+    public boolean getFromDialog()
+    {
+        boolean ret;
+    
+        ret = super();
+        ledgerJournalId = ledgerJournalIdDialog.value();
+        voucher = voucherDialog.value();
+        location = locationDialog.value();
+        return ret;
+    }
+
+}

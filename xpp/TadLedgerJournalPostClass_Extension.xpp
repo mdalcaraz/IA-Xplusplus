@@ -1,0 +1,130 @@
+//CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+//Modificación para crear las transacciones por diferencia de tipo de cambio al registrar
+//pagos de proveedores y clientes
+//Crea las órdenes de pago dos automáticas
+//Crea los recibos dos automáticos
+[ExtensionOf(ClassStr(LedgerJournalPost))]
+final class TadLedgerJournalPostClass_Extension
+{
+
+    public static void post(
+        Common  _record,
+        TableId _tableId,
+        NoYes _transferErrors,
+        boolean _splitLargeJournal,
+        boolean _suppressClientMessages,
+        str _callingFormName,
+        LedgerJournalEngine _ledgerJournalEngine,
+        boolean _skipIL_RU,
+        LedgerJournalCheckPostResults _results_RU,
+        boolean _progressBarHide)
+    {   
+
+        ttsbegin;
+
+        LedgerJournalTrans ledgerJournalTransLocal;
+        LedgerJournalTable ledgerJournalTableLocal;
+        LedgerJournalId tadLedgerJournalId;
+        boolean postLedger2=false;
+
+        if(_record.TableId==tableNum(LedgerJournalTrans))
+        {
+
+            ledgerJournalTransLocal=_record;
+            tadLedgerJournalId=ledgerJournalTransLocal.JournalNum;
+            ledgerJournalTableLocal=LedgerJournalTable::find(tadLedgerJournalId);
+
+        }
+        else if(_record.TableId==tableNum(LedgerJournalTable))
+        {
+
+            ledgerJournalTableLocal=_record;
+            tadLedgerJournalId=ledgerJournalTableLocal.JournalNum;
+
+        }
+
+        if(ledgerJournalTableLocal.JournalType==LedgerJournalType::CustPayment)
+        {
+
+            CustParameters tadCustParameters = CustParameters::find();
+
+            //Inicio: CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+            if(LedgerJournalName::find(ledgerJournalTableLocal.JournalName).TadNotGenerateExchangeDiff==NoYes::No)
+            {
+                LedgerJournalPost::tadExchangeDifference(_record,tadLedgerJournalId);
+            }
+            //Fin: CUS004-Diferencia de cambio - 26/01/2021 - DCarrera
+
+            //Inicio: Desarrollo recibo 2
+            if(tadCustParameters.TadReceiptDiffExchangeFlag)
+            {
+                LedgerJournalPost::tadJournal2(ledgerJournalTableLocal,_callingFormName);
+
+                if(tadCustParameters.TadAutPostJournal)
+                {
+                    postLedger2=true;
+                }
+            }
+            //Fin: Desarrollo recibo 2
+
+        }
+        else if(ledgerJournalTableLocal.JournalType==LedgerJournalType::Payment)
+        {
+
+            VendParameters tadVendParameters = VendParameters::find();
+
+            //Inicio: Desarrollo orden de pago 2
+            if(tadVendParameters.TadPaymentDiffExchangeFlag)
+            {
+                LedgerJournalPost::tadJournal2(ledgerJournalTableLocal,_callingFormName);
+
+                if(tadVendParameters.TadAutPostJournal)
+                {
+                    postLedger2=true;
+                }
+
+            }
+            //Fin: Desarrollo orden de pago 2
+
+        }
+
+        next post(_record,_tableId,_transferErrors,_splitLargeJournal,_suppressClientMessages,
+            _callingFormName,_ledgerJournalEngine,_skipIL_RU,_results_RU,_progressBarHide);
+
+
+        if(postLedger2)
+        {
+            TadCreateJournal2::tadLedgerJournal2CheckPost(ledgerJournalTableLocal.RecId,ledgerJournalTableLocal.JournalType);
+        }       
+
+        ttscommit;
+
+    }
+
+    static void tadExchangeDifference(Common  _record, LedgerJournalId _tadLedgerJournalId)
+    {
+
+        LedgerJournalTrans ledgerJournalTransLocal;
+
+        while select ledgerJournalTransLocal
+                    where ledgerJournalTransLocal.JournalNum==_tadLedgerJournalId
+        {
+            TadExchangeDifferenceTransCreation::completeTadCustNDExchDifferenceTrans(_record,ledgerJournalTransLocal);
+            TadExchangeDifferenceTransCreation::completeTadCustNDExchDifferenceTransFromProj(_record,ledgerJournalTransLocal);
+        }
+
+    }
+
+    static void tadJournal2(LedgerJournalTable  _ledgerJournalTable, str _callingFormName)
+    {
+
+        Args args = new Args();
+
+        args.record(_ledgerJournalTable);
+        args.name(_callingFormName);
+
+        TadCreateJournal2::main(args);
+
+    }
+
+}

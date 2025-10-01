@@ -1,0 +1,185 @@
+
+[
+    SRSReportQueryAttribute(queryStr(AxxDocExpEmployeeRpt_AR)),
+    SRSReportParameterAttribute(classStr(AxxDocExpEmployeeRptContract_AR))
+]
+public class AxxDocExpEmployeeRptDP_AR extends SRSReportDataProviderBase
+{
+    AxxDocExpEmployeeRptHeader_AR   header;
+    AxxDocExpEmployeeRptDetail_AR   detail;
+
+    [SRSReportDataSetAttribute(tableStr(AxxDocExpEmployeeRptHeader_AR))]
+    public AxxDocExpEmployeeRptHeader_AR getHeader()
+    {
+        select header;
+        return header;
+    }
+
+    [SRSReportDataSetAttribute(tableStr(AxxDocExpEmployeeRptDetail_AR))]
+    public AxxDocExpEmployeeRptDetail_AR getDetail()
+    {
+        select detail;
+        return detail;
+    }
+
+    public void processReport()
+    {
+        LedgerJournalTrans                  ledgerJournalTrans;
+        AxxDocExpEmployeeRptContract_AR     contract;
+
+        LanguageId                          currentLanguage;
+        QueryRun                            queryRun;
+        Query                               query;
+
+        contract = this.parmDataContract() as AxxDocExpEmployeeRptContract_AR;
+        query = this.getExpEmployeeQuery(contract);
+
+        // If no user-defined ranges have been provided, query only the LedgerJournalTable
+        // records because the LedgerJournalTrans records will be added later with a set-based operation
+        //if (!SysQuery::queryHasRangesOrFilters(query, true))
+        //{
+
+        //}
+
+        queryRun = new QueryRun(query);
+        currentLanguage = DimensionCache::currentDimensionValueLanguageId();
+
+        ttsbegin;
+
+        this.insertHeader();
+
+        while (queryRun.next())
+        {
+            ledgerJournalTrans = queryRun.get(tableNum(LedgerJournalTrans)) as LedgerJournalTrans;
+            
+            this.insertDetail(ledgerJournalTrans);
+        }
+
+        ttscommit;
+    }
+
+    private void insertHeader()
+    {
+        CompanyInfo     companyInfo = CompanyInfo::find();
+
+        header.clear();
+
+        header.CompanyAddress = companyInfo.AddrFormat;
+        header.CompanyEmail = companyInfo.email();
+        //header.CompanyLogo = companyInfo.;
+        header.CompanyName = companyInfo.Name;
+        header.CompanyPhone = companyInfo.phone();
+
+        header.insert();
+    }
+
+    private void insertDetail(LedgerJournalTrans _ledgerJournalTrans)
+    {
+        VendTable                           vendTable;
+        DimensionAttributeLevelValueView    dimAttrLevelValueView;
+        DirPartyTable                       dirPartyTable;   
+        LedgerJournalTable					ledgerJournalTable;
+        HcmWorker                           hcmWorker;
+        VendTrans                           vendTrans;
+        AmountCur							amountCur;
+        AmountMST							amountMST;
+        TaxAmount							taxAmount;
+        TaxAmount							taxAmountMST;
+
+        select RecId from dimAttrLevelValueView
+            where dimAttrLevelValueView.ValueCombinationRecId == _ledgerJournalTrans.LedgerDimension
+        join AccountNum from vendTable
+            where vendTable.RecId == dimAttrLevelValueView.EntityInstance
+        join Name from dirPartyTable
+            where dirPartyTable.RecId == vendTable.Party;
+
+
+        hcmWorker = HcmWorker::findByPersonnelNumber(_ledgerJournalTrans.AxxDocExpPersonnelNumber);
+        vendTrans = VendTrans::findVoucherDate(_ledgerJournalTrans.Voucher, _ledgerJournalTrans.TransDate);
+
+        if( vendTrans.reversed() == false)
+        {
+            detail.clear();
+
+            detail.VendAccount = vendTable.AccountNum;
+            detail.VendName = dirPartyTable.Name;
+            detail.ExpPersonnelNumber = _ledgerJournalTrans.AxxDocExpPersonnelNumber;
+            detail.ExpPersonnelName = hcmWorker.name();
+            detail.CurrencyCode = _ledgerJournalTrans.CurrencyCode;
+            detail.TransDate = _ledgerJournalTrans.TransDate;
+            detail.InvoiceId = _ledgerJournalTrans.Invoice;
+            detail.Voucher = _ledgerJournalTrans.Voucher;
+            detail.Description = _ledgerJournalTrans.Txt;
+
+            ledgerJournalTable = LedgerJournalTable::find(_ledgerJournalTrans.JournalNum);
+            
+            if (ledgerJournalTable.Posted)
+            {
+                taxAmount		= Tax::taxTotalVoucherDateRecId(_ledgerJournalTrans.Voucher, _ledgerJournalTrans.TransDate, _ledgerJournalTrans.RecId,true);
+			}
+            else
+            {
+                taxAmount		= 0;
+            }
+            
+            amountCur		= _ledgerJournalTrans.amount();
+            amountMST		= _ledgerJournalTrans.calcAmountMST(false);            
+            taxAmountMST	= CurrencyExchangeHelper::amountCur2MST(taxAmount,_ledgerJournalTrans.CurrencyCode);
+
+            if( amountCur > 0)
+            {
+                detail.AmountCur = amountCur + taxAmount;
+                detail.AmountMST = amountMST + taxAmountMST;
+			}
+            else
+			{
+                detail.AmountCur = -1 *(abs(amountCur) + taxAmount);
+                detail.AmountMST = -1 *(abs(amountMST) + taxAmountMST);
+			}
+
+            //detail.AmountMST = _ledgerJournalTrans.calcAmountMST(false);
+            detail.CurrencyName = Currency::find(detail.CurrencyCode).Txt;
+            detail.SettleAmountCur = vendTrans.SettleAmountCur;
+            detail.SettleAmountMST = vendTrans.SettleAmountMST;
+
+            detail.insert();
+        }
+    }
+
+    private Query getExpEmployeeQuery(AxxDocExpEmployeeRptContract_AR _contract)
+    {
+        Query                               q;
+        VendTable                           vendTable;
+        DimensionDynamicAccount             vendDimension;
+
+        q = this.parmQuery();
+
+        if (_contract.parmFromDate() && _contract.parmToDate())
+        {
+            q.dataSourceTable(tableNum(LedgerJournalTrans))
+                .addRange(fieldNum(LedgerJournalTrans, TransDate))
+                .value(SysQuery::range(_contract.parmFromDate(), _contract.parmToDate()));
+        }
+
+        if (_contract.parmVendAccount())
+        {
+            vendDimension = LedgerDynamicAccountHelper::getDynamicAccountFromAccountNumber(_contract.parmVendAccount(), LedgerJournalACType::Vend);
+            //DimensionResolver::getDynamicAccount(_contract.parmVendAccount(), enum2int(LedgerJournalACType::Vend));
+
+            q.dataSourceTable(tableNum(LedgerJournalTrans))
+                .addRange(fieldNum(LedgerJournalTrans, LedgerDimension))
+                .value(SysQuery::value(vendDimension));
+        }
+
+        q.dataSourceTable(tableNum(VendGroup))
+            .addRange(fieldNum(VendGroup, AxxDocExpAssociateEmployee))
+            .value(SysQuery::valueNotEmptyString());
+
+        q.dataSourceTable(tableNum(LedgerJournalTable))
+            .addRange(fieldNum(LedgerJournalTable, Posted))
+            .value(SysQuery::value(strFmt("%1", NoYes::Yes)));
+
+        return q;
+    }
+
+}

@@ -1,0 +1,52 @@
+[ExtensionOf(classStr(AxxDocInventTransferOrderDP_AR))]
+final class TadAxxDocInventTransferOrderDP_ARClass_Extension
+{
+    
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_inventTransferJour"></param>
+    protected void populateInventTransferOrderHeaderFooter(InventTransferJour _inventTransferJour)
+    {
+        InventTransferTable inventTransferTable;
+        InventLocation inventLocation;
+        VendTable vendTable;
+        LogisticsPostalAddress logisticsPostalAddress;
+        LogisticsLocation   logisticsLocation;
+        DirPartyTable dirPartyTable;
+
+
+        next populateInventTransferOrderHeaderFooter(_inventTransferJour);
+
+        select firstonly inventTransferTable where inventTransferTable.TransferId == _inventTransferJour.TransferId;
+
+
+        AxxDocInventTransferOrderHeaderFooterTmp.TadPatente=_inventTransferJour.TadPatente;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadWHSLoadTemplateId=_inventTransferJour.TadWHSLoadTemplateId;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadDriverDNI=_inventTransferJour.TadDriverDNI;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadDriverName=_inventTransferJour.TadDriverName;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadCarrierServiceCode=_inventTransferJour.TadCarrierServiceCode;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadCarrierCode=_inventTransferJour.TadCarrierCode;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadPatenteAdicional=_inventTransferJour.TadPatenteAdicional;
+        AxxDocInventTransferOrderHeaderFooterTmp.TadCarrierVATNum=_inventTransferJour.TadCarrierVATNum;
+        AxxDocInventTransferOrderHeaderFooterTmp.AuthorizationCode=_inventTransferJour.AxxDocAuthorizationCode;
+        AxxDocInventTransferOrderHeaderFooterTmp.AuthorizationCodeDueDate=_inventTransferJour.AxxDocAuthorizationCodeDueDate;
+
+        if(inventTransferTable.AxxDocOfficialPackingSlip == NoYes::Yes && inventTransferTable.TADDeliveryPostalAddress)
+        {
+            select firstonly logisticsPostalAddress join logisticsLocation where logisticsPostalAddress.RecId == inventTransferTable.TADDeliveryPostalAddress
+                && logisticsPostalAddress.Location == logisticsLocation.RecId;
+
+            select firstonly vendTable join dirPartyTable where vendTable.AccountNum == inventTransferTable.TADOrderAccount && vendTable.Party == dirPartyTable.RecId;
+
+            if(vendTable)
+            {
+                AxxDocInventTransferOrderHeaderFooterTmp.InventLocationNameTo = dirPartyTable.Name;
+                AxxDocInventTransferOrderHeaderFooterTmp.CompanyVATNum = vendTable.VATNum;
+                AxxDocInventTransferOrderHeaderFooterTmp.TaxVATConditionId = vendTable.AxxTaxVATConditionId;
+                AxxDocInventTransferOrderHeaderFooterTmp.DeliveryCarrierAddress = logisticsPostalAddress.Address;
+            }
+        }
+    }
+
+}

@@ -1,0 +1,348 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxVendParameters_ID(1)
+    
+    // Data source buffers
+    AxxVendParameters m_AxxVendParameters;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxVendParameters'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxVendParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxVendParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxVendParameters');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxVendParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxVendParameters]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxVendParameters'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxVendParameters');
+            // deletes data source [AxxVendParameters].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxVendParameters _axxVendParameters, AxxVendParametersEntity _axxVendParametersEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, Key), _axxVendParameters, fieldnum(AxxVendParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcessJournalName), _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcessJournalName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcess), _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcess), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendIdValidation), _axxVendParameters, fieldnum(AxxVendParameters, VendIdValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendInvoiceIdIntercompanyValidation), _axxVendParameters, fieldnum(AxxVendParameters, VendInvoiceIdIntercompanyValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxCustVendVATNumValidation), _axxVendParameters, fieldnum(AxxVendParameters, AxxCustVendVATNumValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ReplaceGenericVendNameVATNum), _axxVendParameters, fieldnum(AxxVendParameters, ReplaceGenericVendNameVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature1), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature2), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, WithholdingCertificateSignature1), _axxVendParameters, fieldnum(AxxVendParameters, WithholdingCertificateSignature1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocEValidationCAECAI), _axxVendParameters, fieldnum(AxxVendParameters, AxxDocEValidationCAECAI), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocPurchTransTypeValidation), _axxVendParameters, fieldnum(AxxVendParameters, AxxDocPurchTransTypeValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ShowEmployeeDetails), _axxVendParameters, fieldnum(AxxVendParameters, ShowEmployeeDetails), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderRptCurrencyType), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderRptCurrencyType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, IsExchRateByDocDate), _axxVendParameters, fieldnum(AxxVendParameters, IsExchRateByDocDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationTypeTransacction), _axxVendParameters, fieldnum(AxxVendParameters, DocValidationTypeTransacction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationNotDomiciled), _axxVendParameters, fieldnum(AxxVendParameters, DocValidationNotDomiciled), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxVendParameters, _axxVendParametersEntity);
+        _axxVendParameters.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxVendParameters _axxVendParameters, AxxVendParametersEntity _axxVendParametersEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, Key), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, Key), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcessJournalName), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcessJournalName), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcess), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcess), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, VendIdValidation), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendIdValidation), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, VendInvoiceIdIntercompanyValidation), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendInvoiceIdIntercompanyValidation), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, AxxCustVendVATNumValidation), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxCustVendVATNumValidation), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, ReplaceGenericVendNameVATNum), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ReplaceGenericVendNameVATNum), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature1), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature1), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature2), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature2), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, WithholdingCertificateSignature1), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, WithholdingCertificateSignature1), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, AxxDocEValidationCAECAI), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocEValidationCAECAI), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, AxxDocPurchTransTypeValidation), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocPurchTransTypeValidation), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, ShowEmployeeDetails), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ShowEmployeeDetails), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, PaymOrderRptCurrencyType), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderRptCurrencyType), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, IsExchRateByDocDate), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, IsExchRateByDocDate), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, DocValidationTypeTransacction), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationTypeTransacction), false);
+        this.mapDataSourceFieldToEntityField(_axxVendParameters, fieldnum(AxxVendParameters, DocValidationNotDomiciled), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationNotDomiciled), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxVendParameters, _axxVendParametersEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxVendParametersEntity.fromViewDataSource(_dataSourceCtx.id(), _axxVendParameters);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxVendParametersEntity _axxVendParametersEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, Key)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, PaymTermProcessJournalName)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, PaymTermProcess)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, VendIdValidation)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, VendInvoiceIdIntercompanyValidation)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, AxxCustVendVATNumValidation)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, ReplaceGenericVendNameVATNum)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, PaymOrderSignature1)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, PaymOrderSignature2)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, WithholdingCertificateSignature1)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, AxxDocEValidationCAECAI)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, AxxDocPurchTransTypeValidation)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, ShowEmployeeDetails)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, PaymOrderRptCurrencyType)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, IsExchRateByDocDate)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, DocValidationTypeTransacction)))
+        {
+            return true;
+        }
+        if(_axxVendParametersEntity.isFieldSet(fieldnum(AxxVendParametersEntity, DocValidationNotDomiciled)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxVendParametersEntity, 'AxxVendParameters', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxVendParametersEntity _axxVendParametersEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxVendParameters _axxVendParameters)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, Key), 'AxxVendParametersEntity.Key', _axxVendParameters, fieldnum(AxxVendParameters, Key), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcessJournalName), 'AxxVendParametersEntity.PaymTermProcessJournalName', _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcessJournalName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymTermProcess), 'AxxVendParametersEntity.PaymTermProcess', _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcess), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendIdValidation), 'AxxVendParametersEntity.VendIdValidation', _axxVendParameters, fieldnum(AxxVendParameters, VendIdValidation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, VendInvoiceIdIntercompanyValidation), 'AxxVendParametersEntity.VendInvoiceIdIntercompanyValidation', _axxVendParameters, fieldnum(AxxVendParameters, VendInvoiceIdIntercompanyValidation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxCustVendVATNumValidation), 'AxxVendParametersEntity.AxxCustVendVATNumValidation', _axxVendParameters, fieldnum(AxxVendParameters, AxxCustVendVATNumValidation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ReplaceGenericVendNameVATNum), 'AxxVendParametersEntity.ReplaceGenericVendNameVATNum', _axxVendParameters, fieldnum(AxxVendParameters, ReplaceGenericVendNameVATNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature1), 'AxxVendParametersEntity.PaymOrderSignature1', _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature1), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderSignature2), 'AxxVendParametersEntity.PaymOrderSignature2', _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature2), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, WithholdingCertificateSignature1), 'AxxVendParametersEntity.WithholdingCertificateSignature1', _axxVendParameters, fieldnum(AxxVendParameters, WithholdingCertificateSignature1), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocEValidationCAECAI), 'AxxVendParametersEntity.AxxDocEValidationCAECAI', _axxVendParameters, fieldnum(AxxVendParameters, AxxDocEValidationCAECAI), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, AxxDocPurchTransTypeValidation), 'AxxVendParametersEntity.AxxDocPurchTransTypeValidation', _axxVendParameters, fieldnum(AxxVendParameters, AxxDocPurchTransTypeValidation), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, ShowEmployeeDetails), 'AxxVendParametersEntity.ShowEmployeeDetails', _axxVendParameters, fieldnum(AxxVendParameters, ShowEmployeeDetails), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, PaymOrderRptCurrencyType), 'AxxVendParametersEntity.PaymOrderRptCurrencyType', _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderRptCurrencyType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE','UY'], _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, IsExchRateByDocDate), 'AxxVendParametersEntity.IsExchRateByDocDate', _axxVendParameters, fieldnum(AxxVendParameters, IsExchRateByDocDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationTypeTransacction), 'AxxVendParametersEntity.DocValidationTypeTransacction', _axxVendParameters, fieldnum(AxxVendParameters, DocValidationTypeTransacction), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxVendParametersEntity, fieldnum(AxxVendParametersEntity, DocValidationNotDomiciled), 'AxxVendParametersEntity.DocValidationNotDomiciled', _axxVendParameters, fieldnum(AxxVendParameters, DocValidationNotDomiciled), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxVendParametersEntity, _dataSourceCtx, _axxVendParameters) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxVendParameters _axxVendParameters, AxxVendParameters _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, Key), _matchingRecord, fieldnum(AxxVendParameters, Key), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcessJournalName), _matchingRecord, fieldnum(AxxVendParameters, PaymTermProcessJournalName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, PaymTermProcess), _matchingRecord, fieldnum(AxxVendParameters, PaymTermProcess), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, VendIdValidation), _matchingRecord, fieldnum(AxxVendParameters, VendIdValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, VendInvoiceIdIntercompanyValidation), _matchingRecord, fieldnum(AxxVendParameters, VendInvoiceIdIntercompanyValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, AxxCustVendVATNumValidation), _matchingRecord, fieldnum(AxxVendParameters, AxxCustVendVATNumValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, ReplaceGenericVendNameVATNum), _matchingRecord, fieldnum(AxxVendParameters, ReplaceGenericVendNameVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature1), _matchingRecord, fieldnum(AxxVendParameters, PaymOrderSignature1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderSignature2), _matchingRecord, fieldnum(AxxVendParameters, PaymOrderSignature2), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, WithholdingCertificateSignature1), _matchingRecord, fieldnum(AxxVendParameters, WithholdingCertificateSignature1), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, AxxDocEValidationCAECAI), _matchingRecord, fieldnum(AxxVendParameters, AxxDocEValidationCAECAI), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, AxxDocPurchTransTypeValidation), _matchingRecord, fieldnum(AxxVendParameters, AxxDocPurchTransTypeValidation), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, ShowEmployeeDetails), _matchingRecord, fieldnum(AxxVendParameters, ShowEmployeeDetails), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, PaymOrderRptCurrencyType), _matchingRecord, fieldnum(AxxVendParameters, PaymOrderRptCurrencyType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, IsExchRateByDocDate), _matchingRecord, fieldnum(AxxVendParameters, IsExchRateByDocDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, DocValidationTypeTransacction), _matchingRecord, fieldnum(AxxVendParameters, DocValidationTypeTransacction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxVendParameters, fieldnum(AxxVendParameters, DocValidationNotDomiciled), _matchingRecord, fieldnum(AxxVendParameters, DocValidationNotDomiciled), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxVendParametersEntity), _axxVendParameters, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxVendParameters_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxVendParameters', m_AxxVendParameters, this.getDataSourceId('AxxVendParameters'), this.getDataSourceRuntimeId('AxxVendParameters'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxVendParameters LookForUniqueKeyMatch_DS1(AxxVendParametersEntity _axxVendParametersEntity, AxxVendParameters _axxVendParameters)
+    {
+        AxxVendParameters axxVendParameters_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxVendParameters_
+        where
+            axxVendParameters_.Key == _axxVendParameters.Key
+        ;
+        
+        if (axxVendParameters_)
+        {
+            return axxVendParameters_;
+        }
+        
+        return axxVendParameters_;
+    }
+
+}
+

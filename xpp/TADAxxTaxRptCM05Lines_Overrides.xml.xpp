@@ -1,0 +1,28 @@
+
+final class TADAxxTaxRptCM05Lines_Overrides
+{
+    
+    protected void new()
+    {
+    }
+
+    public static TADAxxTaxRptCM05Lines_Overrides construct()
+    {
+        return new TADAxxTaxRptCM05Lines_Overrides();
+    }
+
+    public Common TADProcurementCategory_OnResolveReference(FormReferenceControl _formReferenceControl)
+    {
+        return EcoResCategory::resolveCategoryHierarchyRole(
+                    _formReferenceControl,
+                    EcoResCategoryNamedHierarchyRole::Procurement);
+    }
+
+    public Common TADProcurementCategory_OnLookupReference(FormReferenceControl _formReferenceControl)
+    {
+        return EcoResCategory::lookupCategoryHierarchyRole(
+                    _formReferenceControl,
+                    EcoResCategoryNamedHierarchyRole::Procurement);
+    }
+
+}

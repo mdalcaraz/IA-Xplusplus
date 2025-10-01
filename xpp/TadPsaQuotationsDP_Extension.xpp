@@ -1,0 +1,56 @@
+[ExtensionOf(ClassStr(PsaQuotationsDP))]
+final class TadPsaQuotationsDP_Extension
+{
+    public void insertPSAQuotationsTmp()
+    {
+
+        CompanyInfo companyInfo = CompanyInfo::find();
+        ContactPerson tadContactPerson=ContactPerson::find(salesQuotationTable.ContactPersonId);
+        TadPSAQuotationsNotes tadPSAQuotationsNotes=TadPSAQuotationsNotes::findBySalesQuotationTableRecId(salesQuotationTable.RecId);
+        CustTable tadCustTable=CustTable::find(salesQuotationTable.CustAccount);
+
+        m_tPSAQuotationsTmp.TadContactPhone=DirParty::primaryElectronicAddress(tadCustTable.Party, LogisticsElectronicAddressMethodType::Phone).Locator;
+        m_tPSAQuotationsTmp.TadContactFax=DirParty::primaryElectronicAddress(tadCustTable.Party, LogisticsElectronicAddressMethodType::Fax).Locator;
+        m_tPSAQuotationsTmp.TadContactPersonName=tadContactPerson.personName();
+        m_tPSAQuotationsTmp.TadDeliveryPostalAddress=TadFactPrint::findInvoiceAddress(salesQuotationTable.DeliveryPostalAddress);
+        m_tPSAQuotationsTmp.TadCustPurchaseOrder=salesQuotationTable.CustPurchaseOrder;
+        m_tPSAQuotationsTmp.TadCompanyLogo=CompanyImage::findByRecord(companyInfo).Image;
+        m_tPSAQuotationsTmp.TadCompanyPhone=companyInfo.phone();
+        m_tPSAQuotationsTmp.TadCompanyEmail=companyInfo.email();
+        m_tPSAQuotationsTmp.TadCompanyFax=companyInfo.teleFax();
+        m_tPSAQuotationsTmp.TadTermDays=custQuotationTransTmp.TadTermDays;
+        m_tPSAQuotationsTmp.TadSalesPrice=custQuotationTransTmp.SalesPrice;
+        m_tPSAQuotationsTmp.TadItemDescription=custQuotationTransTmp.TadItemDescription;
+        m_tPSAQuotationsTmp.TadLineNum=custQuotationTransTmp.LineNum+1;
+        m_tPSAQuotationsTmp.TadCustomerRef=salesQuotationTable.CustomerRef;
+        m_tPSAQuotationsTmp.TadQuotationDocNum=custQuotationJour.QuotationDocNum;
+        m_tPSAQuotationsTmp.TadPresentaciondeoferta=tadPSAQuotationsNotes.Presentaciondeoferta;
+        m_tPSAQuotationsTmp.TadClausulaespecial1=tadPSAQuotationsNotes.Clausulaespecial1;
+        m_tPSAQuotationsTmp.TadClausulaespecial2=tadPSAQuotationsNotes.Clausulaespecial2;
+        m_tPSAQuotationsTmp.TadValidezdeoferta=tadPSAQuotationsNotes.Validezdeoferta;
+        m_tPSAQuotationsTmp.TadGarantiadematerial=tadPSAQuotationsNotes.Garantiadematerial;
+        m_tPSAQuotationsTmp.TadSistemadecalidad=tadPSAQuotationsNotes.Sistemadecalidad;
+        m_tPSAQuotationsTmp.TadPlazosdeentrega=tadPSAQuotationsNotes.Plazosdeentrega;
+        m_tPSAQuotationsTmp.TadPrecios=tadPSAQuotationsNotes.Precios;
+        m_tPSAQuotationsTmp.TadCondiciondepago=tadPSAQuotationsNotes.Condiciondepago;
+        m_tPSAQuotationsTmp.TadTrabajosensitio=tadPSAQuotationsNotes.Trabajosensitio;
+        m_tPSAQuotationsTmp.TadConsideracionesespeciales=tadPSAQuotationsNotes.Consideracionesespeciales;
+        m_tPSAQuotationsTmp.TadPaymentMode=salesQuotationTable.TadPaymentMode;
+        m_tPSAQuotationsTmp.TadDeliveryCondition=salesQuotationTable.TadDeliveryCondition;
+        m_tPSAQuotationsTmp.TadRepServCondition1=salesQuotationTable.TadRepServCondition1;
+        m_tPSAQuotationsTmp.TadRepServCondition2=salesQuotationTable.TadRepServCondition2;
+        m_tPSAQuotationsTmp.TadFinalFreeText=tadPSAQuotationsNotes.FinalFreeText;
+
+        if(custQuotationTransTmp.CreatedDateTime)
+        {
+            m_tPSAQuotationsTmp.TadProjDate=strFmt("@Tadeo:TadReportePresupuestodeProyecto_026",
+                                        dayOfMth(DatetimeUtil::date(custQuotationTransTmp.CreatedDateTime)),
+                                        mthName(mthOfYr(DatetimeUtil::date(custQuotationTransTmp.CreatedDateTime))),
+                                        year(DatetimeUtil::date(custQuotationTransTmp.CreatedDateTime)));
+        }
+
+        next insertPSAQuotationsTmp();
+
+    }
+
+}

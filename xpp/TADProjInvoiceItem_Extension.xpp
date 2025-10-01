@@ -1,0 +1,29 @@
+[ExtensionOf(tableStr(ProjInvoiceItem))]
+final class TADProjInvoiceItem_Extension
+{
+
+    public void insert()
+    {
+        ProjInvoiceJour  projInvoiceJour = ProjInvoiceJour::find(this.ProjInvoiceId, this.InvoiceDate);
+
+        if(TadFactPrint::bonoFiscalFlg(projInvoiceJour.AXXDOCCOMBINATIONID) || projInvoiceJour.AxxDocLetterId=="E")
+        {
+            this.TadAxxCodeNCM=TadFactPrintProy::findNCM(this, projInvoiceJour);
+        }
+
+        next insert();
+    }
+
+    public void update()
+    {
+        ProjInvoiceJour  projInvoiceJour = ProjInvoiceJour::find(this.ProjInvoiceId, this.InvoiceDate);
+
+        if(TadFactPrint::bonoFiscalFlg(projInvoiceJour.AXXDOCCOMBINATIONID) || projInvoiceJour.AxxDocLetterId=="E")
+        {
+            this.TadAxxCodeNCM=TadFactPrintProy::findNCM(this, projInvoiceJour);
+        }
+
+        next update();
+    }
+
+}

@@ -1,0 +1,23 @@
+[Extensionof(ClassStr(SalesPackingSlipDp))]
+final class TadSalesPackingSlipDpClass_Extension
+{
+
+    protected SalesPackingSlipDetailsTmp initializeSalesPackingSlipLine(
+        SalesPackingSlipHeaderTmp                       _salesPackingSlipHeaderTmp,
+        SalesPackingSlipDPPackingSlipLineQuerySelection _packingSlipLineSelection)
+    {
+
+        SalesPackingSlipDetailsTmp salesPackingSlipTmp;
+
+        salesPackingSlipTmp= next initializeSalesPackingSlipLine(_salesPackingSlipHeaderTmp,_packingSlipLineSelection);
+
+        CustPackingSlipTrans custPackingSlipTrans=CustPackingSlipTrans::findRecId(salesPackingSlipTmp.CustPackingSlipTrans);
+
+        salesPackingSlipTmp.TadInventBatchId=custPackingSlipTrans.TadInventBatchId;
+        salesPackingSlipTmp.TadInventSerialId=custPackingSlipTrans.TadInventSerialId;
+
+        return salesPackingSlipTmp;
+
+    }
+
+}

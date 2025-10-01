@@ -1,0 +1,29 @@
+/// <summary>
+///    Clase creada para modificacion del tipo de cambio en proyectos de facturas
+///    Creada el 03/23 por Mariano Alcaraz
+/// </summary>
+[ExtensionOf(formDataSourceStr(ProjInvoiceProposalDetail,ProjProposalJour))]
+final class TADProjProjOnvoiceProposalDetailDataSource_Extension
+{
+    /// <summary>
+    /// Fuerza el tipo de cambio fijo en 1 para facturas en pesos
+    /// </summary>
+    /// <return>retorna sin modificar</return>
+    public int active()
+    {
+        CurrencyCode currencyCode =  Ledger::accountingCurrency(CompanyInfo::current());
+        int ret =  next active();
+       
+        ProjProposalJour projProposalJour = this.cursor();
+        
+        str currency =  projProposalJour.CurrencyId;
+
+        //if(currency == currencyCode) //ARS
+        //{
+        //    projProposalJour.TADFixedExchangeRate = 1;
+        //}
+
+        return ret;
+    }
+
+}

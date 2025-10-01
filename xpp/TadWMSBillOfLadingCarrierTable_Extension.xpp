@@ -1,0 +1,96 @@
+[Extensionof(tableStr(WMSBillOfLadingCarrier))]
+final class TadWMSBillOfLadingCarrierTable_Extension
+{
+
+    public void createFromWMSBillOfLadingOrder(SalesTable _salesTable, WMSBillOfLadingId _wMSBillOfLadingId)
+    {
+
+        WMSBillOfLadingCarrier wMSBillOfLadingCarrier;
+        TadPackingListItems tadPackingListItems;
+        TadPackingListHead tadPackingListHead;
+        TadPackingListContainerItems tadPackingListContainerItems;
+        TadPackingListContainerHead tadPackingListContainerHead;
+        InventTable inventTable;
+        SalesPackageAppearance salesPackageAppearance;
+
+        ttsbegin;
+
+        //Recorro los packing list vinculados al pedido seleccionado
+        while select tadPackingListHead where tadPackingListHead.SalesIdRemEsp==_salesTable.SalesId
+        {
+
+            //Busco el Id del contenedor
+            tadPackingListContainerItems=TadPackingListContainerItems::findByTadPackingListHeadRecId(tadPackingListHead.RecId);
+            
+            select tadPackingListContainerHead where tadPackingListContainerHead.RecId==tadPackingListContainerItems.TadPackingListContainerHeadRecId;
+
+            //Creo el nuevo registro del artículo
+            wMSBillOfLadingCarrier.clear();
+
+            wMSBillOfLadingCarrier.handlingQty=1;
+            wMSBillOfLadingCarrier.handlingPackageType=WMSPackageType::Carton;
+            wMSBillOfLadingCarrier.packagePackageType=WMSPackageType::Carton;
+            wMSBillOfLadingCarrier.billOfLadingId=_wMSBillOfLadingId;
+            wMSBillOfLadingCarrier.TadSalesIdRemEsp=_salesTable.SalesId;
+            wMSBillOfLadingCarrier.TadContainerId=tadPackingListContainerHead.ContainerId;
+            wMSBillOfLadingCarrier.TadApilableFlag=tadPackingListContainerHead.ApilableFlag;
+            wMSBillOfLadingCarrier.TadGrossWeight=tadPackingListContainerHead.GrossWeight;
+            wMSBillOfLadingCarrier.TadNetWeight=tadPackingListContainerHead.NetWeight;
+
+            salesPackageAppearance=salesPackageAppearance::find(tadPackingListHead.ItemName);
+
+            if(salesPackageAppearance)
+            {
+                wMSBillOfLadingCarrier.packageAppearance=salesPackageAppearance.PackageAppearance;
+            }
+            else
+            {
+                //Si no existe el registro lo creo
+                wMSBillOfLadingCarrier.packageAppearance=tadPackingListHead.ItemName;
+
+                salesPackageAppearance.clear();
+                salesPackageAppearance.Description=tadPackingListHead.ItemName;
+                salesPackageAppearance.PackageAppearance=tadPackingListHead.ItemName;
+                salesPackageAppearance.insert();
+
+            }
+
+            while select tadPackingListItems where tadPackingListItems.SalesIdRemEsp==_salesTable.SalesId
+            {
+                inventTable=InventTable::find(tadPackingListItems.ItemId);
+                wMSBillOfLadingCarrier.packageQty+=tadPackingListItems.Qty;
+                wMSBillOfLadingCarrier.weight+=tadPackingListItems.Weight;
+
+                if(wMSBillOfLadingCarrier.additionalInfo)
+                {
+                    wMSBillOfLadingCarrier.additionalInfo+=","+inventTable.productName(SystemParameters::getSystemLanguageId());
+                }
+                else
+                {
+                    wMSBillOfLadingCarrier.additionalInfo+=inventTable.productName(SystemParameters::getSystemLanguageId());
+                }
+            }
+
+            wMSBillOfLadingCarrier.insert();
+
+        }
+
+        ttscommit;
+
+    }
+
+    public void deleteFromWMSBillOfLadingOrder(SalesTable _salesTable, WMSBillOfLadingId _wMSBillOfLadingId)
+    {
+
+        WMSBillOfLadingCarrier wMSBillOfLadingCarrier;
+
+        ttsbegin;
+
+        delete_from wMSBillOfLadingCarrier where wMSBillOfLadingCarrier.TadSalesIdRemEsp==_salesTable.SalesId
+            && wMSBillOfLadingCarrier.billOfLadingId==_wMSBillOfLadingId;
+
+        ttscommit;
+
+    }
+
+}

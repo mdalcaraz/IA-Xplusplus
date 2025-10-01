@@ -1,0 +1,254 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxDocPurchStructureSetup_ID(1)
+    
+    // Data source buffers
+    AxxDocPurchStructureSetup m_AxxDocPurchStructureSetup;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxDocPurchStructureSetup'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocPurchStructureSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocPurchStructureSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocPurchStructureSetup');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxDocPurchStructureSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxDocPurchStructureSetup]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxDocPurchStructureSetup'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxDocPurchStructureSetup');
+            // deletes data source [AxxDocPurchStructureSetup].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPurchStructureSetup _axxDocPurchStructureSetup, AxxDocPurchStructureSetupEntity _axxDocPurchStructureSetupEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentType), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentLength), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentLength), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentPlacement), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentPlacement), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchTransType), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchStructureDataType), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchStructureDataType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocValidateAuthorizationCode), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocValidateAuthorizationCode), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxDocPurchStructureSetup, _axxDocPurchStructureSetupEntity);
+        _axxDocPurchStructureSetup.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPurchStructureSetup _axxDocPurchStructureSetup, AxxDocPurchStructureSetupEntity _axxDocPurchStructureSetupEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentType), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentLength), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentLength), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentPlacement), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentPlacement), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchTransType), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchTransType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchStructureDataType), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchStructureDataType), false);
+        this.mapDataSourceFieldToEntityField(_axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocValidateAuthorizationCode), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocValidateAuthorizationCode), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxDocPurchStructureSetup, _axxDocPurchStructureSetupEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxDocPurchStructureSetupEntity.fromViewDataSource(_dataSourceCtx.id(), _axxDocPurchStructureSetup);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxDocPurchStructureSetupEntity _axxDocPurchStructureSetupEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentType)))
+        {
+            return true;
+        }
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentLength)))
+        {
+            return true;
+        }
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentPlacement)))
+        {
+            return true;
+        }
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocPurchTransType)))
+        {
+            return true;
+        }
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocPurchStructureDataType)))
+        {
+            return true;
+        }
+        if(_axxDocPurchStructureSetupEntity.isFieldSet(fieldnum(AxxDocPurchStructureSetupEntity, DocValidateAuthorizationCode)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxDocPurchStructureSetupEntity, 'AxxDocPurchStructureSetup', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxDocPurchStructureSetupEntity _axxDocPurchStructureSetupEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPurchStructureSetup _axxDocPurchStructureSetup)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentType), 'AxxDocPurchStructureSetupEntity.DocSegmentType', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentLength), 'AxxDocPurchStructureSetupEntity.DocSegmentLength', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentLength), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocSegmentPlacement), 'AxxDocPurchStructureSetupEntity.DocSegmentPlacement', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentPlacement), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchTransType), 'AxxDocPurchStructureSetupEntity.DocPurchTransType', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchTransType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocPurchStructureDataType), 'AxxDocPurchStructureSetupEntity.DocPurchStructureDataType', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchStructureDataType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxDocPurchStructureSetupEntity, fieldnum(AxxDocPurchStructureSetupEntity, DocValidateAuthorizationCode), 'AxxDocPurchStructureSetupEntity.DocValidateAuthorizationCode', _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocValidateAuthorizationCode), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxDocPurchStructureSetupEntity, _dataSourceCtx, _axxDocPurchStructureSetup) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxDocPurchStructureSetup _axxDocPurchStructureSetup, AxxDocPurchStructureSetup _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentType), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocSegmentType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentLength), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocSegmentLength), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocSegmentPlacement), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocSegmentPlacement), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchTransType), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocPurchTransType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocPurchStructureDataType), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocPurchStructureDataType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxDocPurchStructureSetup, fieldnum(AxxDocPurchStructureSetup, DocValidateAuthorizationCode), _matchingRecord, fieldnum(AxxDocPurchStructureSetup, DocValidateAuthorizationCode), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxDocPurchStructureSetupEntity), _axxDocPurchStructureSetup, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxDocPurchStructureSetup_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxDocPurchStructureSetup', m_AxxDocPurchStructureSetup, this.getDataSourceId('AxxDocPurchStructureSetup'), this.getDataSourceRuntimeId('AxxDocPurchStructureSetup'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxDocPurchStructureSetup LookForUniqueKeyMatch_DS1(AxxDocPurchStructureSetupEntity _axxDocPurchStructureSetupEntity, AxxDocPurchStructureSetup _axxDocPurchStructureSetup)
+    {
+        AxxDocPurchStructureSetup axxDocPurchStructureSetup_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxDocPurchStructureSetup_
+        where
+            axxDocPurchStructureSetup_.DocPurchTransType == _axxDocPurchStructureSetup.DocPurchTransType && axxDocPurchStructureSetup_.DocSegmentPlacement == _axxDocPurchStructureSetup.DocSegmentPlacement
+        ;
+        
+        if (axxDocPurchStructureSetup_)
+        {
+            return axxDocPurchStructureSetup_;
+        }
+        
+        return axxDocPurchStructureSetup_;
+    }
+
+}
+

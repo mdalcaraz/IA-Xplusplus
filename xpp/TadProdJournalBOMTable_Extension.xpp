@@ -1,0 +1,15 @@
+[Extensionof(tableStr(ProdJournalBOM))]
+final class TadProdJournalBOMTable_Extension
+{
+
+    public void initFromProdBOM(ProdBOM _prodBOM)
+    {
+        BOM tadBOM=BOM::findRecId(_prodBOM.BOMRefRecId);
+
+        this.TadReportableRemitoFlag=tadBOM.TadReportableRemitoFlag;
+
+        next initFromProdBOM(_prodBOM);
+
+    }
+
+}

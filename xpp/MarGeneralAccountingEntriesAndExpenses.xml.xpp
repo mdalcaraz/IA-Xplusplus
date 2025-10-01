@@ -1,0 +1,134 @@
+
+final class MarGeneralAccountingEntriesAndExpenses
+{
+    
+    public static void lookupDimensionValues(DimensionAttribute _dimensionAttribute, FormStringControl _formStringControl, CompanyId _companyId = curext(), DimensionLookupParameters _lookupParameters = null)
+    {
+        Args        args;
+        FormRun     formRun;
+
+        Debug::assert(_formStringControl != null);
+        Debug::assert(_companyId != '');
+
+        if (!_lookupParameters)
+        {
+            _lookupParameters = new DimensionLookupParameters();
+        }
+
+        if (_lookupParameters.parmFilterDate() == dateNull())
+        {
+            _lookupParameters.parmFilterDate(DateTimeUtil::getToday(DateTimeUtil::getUserPreferredTimeZone()));
+        }
+
+        changecompany(_companyId)
+        {
+            args = new Args();
+            args.name(formStr(DimensionLookup));
+            args.callerFormControl(_formStringControl);
+            args.caller(_formStringControl.formRun());
+            args.lookupValue(_formStringControl.text());
+
+            args.record(_dimensionAttribute);
+            args.parmObject(_lookupParameters);
+
+            formRun = classfactory.formRunClass(args);
+            formRun.init();
+
+            _formStringControl.performFormLookup(formRun);
+        }
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(LedgerParameters, LedgerParameters_MarExclusionDimension), FormControlEventType::Modified)]
+    public static void LedgerParameters_MarExclusionDimension_OnModified(FormControl sender, FormControlEventArgs e)
+    {
+
+        //HcmWorker           hcmWorker;
+        //DirPartyTable       dirPartyTable;
+
+        //FormRun             formRun = sender.formRun();
+        //FormDataSource      ledgerParameters_ds = formRun.dataSource(FormDataSourceStr(LedgerParameters, LedgerParameters)) as FormDataSource;
+        //LedgerParameters    ledgerParameters = ledgerParameters_ds.cursor();
+
+        //if(!ledgerParameters.MarExclusionDimension) return;
+
+        //select hcmWorker where hcmWorker.PersonnelNumber == ledgerParameters.MarExclusionDimension;
+        //select dirPartyTable where dirPartyTable.RecId == hcmWorker.Person;
+
+        //if(dirPartyTable)
+        //{
+        //    ttsbegin;
+        //    ledgerParameters.MarExclusionDimension = dirPartyTable.Name;
+        //    ledgerParameters.update();
+        //    ttscommit;
+
+        //    ledgerParameters_ds.reread();
+        //}
+        //else
+        //{
+        //    throw Error("@Marval:INTEG_0006_GeneralAccountingEntriesAndExpenses017");
+        //}
+        
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [DataEventHandler(tableStr(LedgerTrialBalanceSnapshotHeader), DataEventType::Updating)]
+    public static void LedgerTrialBalanceSnapshotHeader_onUpdating(Common sender, DataEventArgs e)
+    {
+        LedgerTrialBalanceSnapshotHeader ledgerTrialBalanceSnapshotHeaderHandled = sender as LedgerTrialBalanceSnapshotHeader;
+
+        if(ledgerTrialBalanceSnapshotHeaderHandled.Status == LedgerTrialBalanceSnapshotStatus::Complete)
+        {         
+            LedgerTrialBalanceSnapshotHeader ledgerTrialBalanceSnapshotHeader;
+            select ledgerTrialBalanceSnapshotHeader where ledgerTrialBalanceSnapshotHeader.RecId == ledgerTrialBalanceSnapshotHeaderHandled.RecId;
+            RecId recId = ledgerTrialBalanceSnapshotHeader.FiscalCalendarYearRecId;
+
+            str periodName = strFmt("Período %1", ledgerTrialBalanceSnapshotHeader.MarPeriod);
+            FiscalCalendarPeriod fiscalCalendarPeriod = FiscalCalendarPeriod::findByCalendarYearPeriod(recId, periodName);
+
+            LedgerTrialBalanceSnapshotData ledgerTrialBalanceSnapshotData;
+
+            delete_from ledgerTrialBalanceSnapshotData where ledgerTrialBalanceSnapshotData.SnapshotHeader == ledgerTrialBalanceSnapshotHeader.RecId 
+                && ledgerTrialBalanceSnapshotData.FiscalCalendarPeriodRecId != fiscalCalendarPeriod.RecId;
+            
+        }
+
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(LedgerTrialBalanceSnapshotAdd, OK), FormControlEventType::Clicked)]
+    public static void OK_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        throw error("@Marval:INTEG_0006_GeneralAccountingEntriesAndExpenses005");
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(LedgerTrialBalanceSnapshots, RunOnce), FormControlEventType::Clicked)]
+    public static void RunOnce_OnClicked(FormControl sender, FormControlEventArgs e)
+    {
+        FormRun form = sender.formRun();
+        FormDataSource ledgerTrialBalanceSnapshotHeader_ds = form.dataSource(formDataSourceStr(LedgerTrialBalanceSnapshots,LedgerTrialBalanceSnapshotHeader)) as FormDataSource;
+        LedgerTrialBalanceSnapshotHeader ledgerTrialBalanceSnapshotHeader = ledgerTrialBalanceSnapshotHeader_ds.cursor();
+        if(ledgerTrialBalanceSnapshotHeader.MarExpenseStatus != MarExpenseStatusBase::Complete)
+        {
+            throw error("@Marval:INTEG_0006_GeneralAccountingEntriesAndExpenses015");
+        }
+    }
+
+}

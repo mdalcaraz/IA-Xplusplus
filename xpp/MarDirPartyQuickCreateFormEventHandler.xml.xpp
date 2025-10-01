@@ -1,0 +1,200 @@
+
+public final class MarDirPartyQuickCreateFormEventHandler
+{
+
+    [FormDataSourceEventHandler(formDataSourceStr(DirPartyQuickCreateForm, DirPartyEntity), FormDataSourceEventType::ValidatedWrite)]
+    public static void validatedWriteDirPartyEntityDataSourceEventHandler(FormDataSource _sender, FormDataSourceEventArgs _e)
+    {
+        var formRun = _sender.formRun() as FormRun;
+
+        MarDirPartyQuickCreateFormEventHandler::validateLine(formRun, _sender);
+
+    }
+
+    public static void validateLine(FormRun _formRun, FormDataSource _dataSource)
+    {
+
+        FormDataSource LogisticsPostalAddress_ds=_formRun.datasource("LogisticsPostalAddress");
+        LogisticsPostalAddress logisticsPostalAddress=LogisticsPostalAddress_ds.cursor();
+        Common callerRecord;
+
+        if (_formRun.args())
+        {
+            callerRecord = _formRun.args().record();
+        }
+
+        if (callerRecord.TableId == tableNum(CustTable) && _dataSource.table() == tableNum(CustTable))
+        {
+            var custTable = _dataSource.cursor() as CustTable;
+
+            CustParameters  custParameters = CustParameters::find();
+            str             errorText;
+            boolean         bError = false;
+            CustGroup       custGroup = CustGroup::find(custTable.CustGroup);
+            AxxTaxVATConditionTable axxTaxVATConditionTable;
+            AxxTaxFiscalIdentificationType axxTaxFiscalIdentificationType;
+
+            if(!custTable.AxxTaxVATConditionId)
+            {
+                throw error("@Marval_BUG1641:BUG_1641_027");
+            }
+            else
+            {
+                axxTaxVATConditionTable=AxxTaxVATConditionTable::find(custTable.AxxTaxVATConditionId);
+            }
+       
+            if(custTable.AxxTaxFiscalIdentificationType)
+            {
+                axxTaxFiscalIdentificationType=AxxTaxFiscalIdentificationType::findByRecId(custTable.AxxTaxFiscalIdentificationType);
+            }
+
+            if(custGroup.AxxDocCustForeign == NoYes::No)
+            {
+            
+                if(!logisticsPostalAddress.Address || !logisticsPostalAddress.ZipCode || !logisticsPostalAddress.StreetNumber || !logisticsPostalAddress.State)
+                {
+                    throw error("@Marval_BUG1641:BUG_1641_016");
+                }
+
+                if(custParameters.MarValidateIIBBNumber == NoYes::Yes)
+                {
+                    if(!custTable.AxxTaxGrossIncNum && custTable.AxxTaxPCGrossIncAgreeType == AxxTaxPCGrossIncAgreeType::Local)
+                    {
+                        throw error("@Marval_BUG1641:BUG_1641_018");
+                    }
+                }
+
+                if(custParameters.MarTaxInformationMandatory ==  MarTaxInformationMandatory::SalesTaxGroup_and_TaxExemptNumber)
+                {
+
+                    if(!custTable.VATNum || !custTable.AxxTaxFiscalIdentificationType)
+                    {
+                        errorText = "@Marval_BUG1641:BUG_1641_005";
+                        bError = true;
+                    }
+                    else if((axxTaxVATConditionTable.MarTipoContribuyente==MarTipoContribuyente::ResponsableInscripto || axxTaxVATConditionTable.MarTipoContribuyente==MarTipoContribuyente::Monotributista) && !custTable.VATNum)
+                    {
+                        errorText += "@Marval_BUG1641:BUG_1641_006";
+                        bError = true;
+                    }
+                    else if(axxTaxVATConditionTable.MarTipoContribuyente==MarTipoContribuyente::ConsumidorFinal && (!custTable.AxxTaxFiscalIdentificationType || axxTaxFiscalIdentificationType.VATNumType==AxxTaxVATNumType::CUIT))
+                    {
+                        errorText += "@Marval_BUG1641:BUG_1641_007";
+                        bError = true;
+                    }
+                    else if(axxTaxVATConditionTable.MarTipoContribuyente==MarTipoContribuyente::ResponsableInscripto || axxTaxVATConditionTable.MarTipoContribuyente==MarTipoContribuyente::Monotributista)
+                    {
+
+                        str selTaxFiscalIdentTypes=custParameters.MarValidAxxTaxFiscalIdentificationTypes;
+                        container selTaxFiscalIdentTypesContainer=str2con(selTaxFiscalIdentTypes, ';', -1);
+
+                        if(!conFind(selTaxFiscalIdentTypesContainer,axxTaxFiscalIdentificationType.TaxFiscalIdentificationId))
+                        {
+                            errorText += "@Marval_BUG1641:BUG_1641_029";
+                            bError = true;
+                        }
+
+                    }
+
+                }
+
+                if(bError)
+                {
+                    throw error(errorText);
+                }
+
+            }
+            else
+            {
+
+                str selections=custParameters.MarTypeofTaxpayer;
+                container selectionContainer=str2con(selections, ';', -1);
+                boolean exist=false;
+
+                if(!conFind(selectionContainer,custTable.AxxTaxVATConditionId))
+                {
+                    throw error("@Marval_BUG1641:BUG_1641_015");
+                }
+            
+            }
+
+        }
+
+    }
+
+    [FormDataSourceEventHandler(formDataSourceStr(DirPartyQuickCreateForm, DirPartyTable), FormDataSourceEventType::ValidatedWrite)]
+    public static void DirPartyTable_OnValidatedWrite(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+
+        var formRun=sender.formRun() as FormRun;
+        var dirPartyTable=sender.cursor() as DirPartyTable;
+        FormDataSource DirPartyEntity_ds=formrun.datasource("DirPartyEntity");
+        CustTable custTable;
+        Notes errorText;
+            
+        if (DirPartyEntity_ds.table()==tableNum(CustTable))
+        {
+
+            custTable=DirPartyEntity_ds.cursor() as CustTable;
+
+            CustGroup custGroup=CustGroup::find(custTable.CustGroup);
+
+            if(custGroup.AxxDocCustForeign==NoYes::No)
+            {
+
+                MarInhibitedLegalEntity marInhibitedLegalEntity;
+                int wordCounter;
+
+                while select marInhibitedLegalEntity
+                {
+
+                    List inhibitedLegalEntity=strSplit(marInhibitedLegalEntity.FullTextSearch, "|");
+                    ListEnumerator enumerator=inhibitedLegalEntity.getEnumerator();
+                    str currentValue;
+
+                    while (enumerator.moveNext())
+                    {
+
+                        currentValue=strUpr(enumerator.current());
+
+                        if(strScan(strUpr(DirPartyTable.Name),strUpr(currentValue),1,strLen(DirPartyTable.Name)))
+                        {
+
+                            if(!errorText)
+                            {
+                                errorText=currentValue;
+                            }
+                            else
+                            {
+                                errorText=errorText+", "+currentValue;
+                            }
+
+                            wordCounter++;
+
+                        }
+
+                    }
+
+                }
+
+                if(wordCounter)
+                {
+
+                    DialogButton dialogButton;
+
+                    dialogButton= Box::okCancel(strFmt("@Marval_BUG1641:BUG_1641_012", errorText), DialogButton::Ok);
+
+                    if (dialogButton != DialogButton::Ok)
+                    {
+                        throw error(strFmt("@Marval_BUG1641:BUG_1641_010", errorText));
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+}

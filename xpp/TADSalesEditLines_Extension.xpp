@@ -1,0 +1,45 @@
+[ExtensionOf(formStr(SalesEditLines))]
+final class TADSalesEditLines_Extension
+{
+    
+
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(SalesEditLines, SalesParmLine), FormDataSourceEventType::QueryExecuted)]
+    public static void SalesParmLine_OnQueryExecuted(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        FormCommandButtonControl accept = sender.formRun().design().controlName(formControlStr(SalesEditLines,OK));
+
+        SalesParmLine salesParmLine = sender.cursor();
+        SalesLine salesLine;
+
+        select salesLine where salesLine.RecId == salesParmLine.SalesLineRecId;
+
+        if(salesLine.TadSaleUSDFlag && salesLine.CurrencyCode != "ARS")
+        {
+            accept.enabled(false);
+            throw error("@Tadeo:Tad_LeyendaEnDolaresArtRequerido001");
+        }
+    }
+
+    void  run()
+    {
+        next run();
+        FormCommandButtonControl accept = salesParmTable_ds.formRun().design().controlName(formControlStr(SalesEditLines,OK));
+
+        SalesTable salesTable;
+        SalesParmTable salesParmTable = salesParmTable_ds.cursor();
+        select salesTable where salesTable.SalesId == SalesParmTable.SalesId;
+
+        if(salesTable.TadSaleUSDFlag && salesTable.ProjId && salesTable.CurrencyCode != "ARS")
+        {
+            accept.enabled(false);
+            throw error("@Tadeo:Tad_LeyendaEnDolaresArtRequerido001");
+        }
+    }
+
+}

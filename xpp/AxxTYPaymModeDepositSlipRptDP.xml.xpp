@@ -1,0 +1,154 @@
+
+[SrsReportParameterAttribute(classstr(AxxTYPaymModeDepositSlipRptContract))]
+
+class AxxTYPaymModeDepositSlipRptDP extends SRSReportDataProviderBase
+{
+
+    AxxTYPaymModeDepositSlipRptContract     tyPaymModeDepositSlipRptContract;
+    AxxTYPaymModeDepositSlipTableTmp        tyPaymModeDepositSlipTableTmp;
+    AxxTYPaymModeDepositSlipLinesTmp        tyPaymModeDepositSlipLinesTmp;
+    RefRecId                                callerRecordId;
+    RefTableId                              callerTableId;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name = "_depositSlipTableTmp"></param>
+    /// <param name = "_result"></param>
+    delegate void loadTableDelegate( AxxTYPaymModeDepositSlipTableTmp   _depositSlipTableTmp, EventHandlerResult _result)
+    {
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name = "_depositSlipLinesTmp"></param>
+    /// <param name = "_result"></param>
+    delegate void loadLinesDelegate( AxxTYPaymModeDepositSlipLinesTmp   _depositSlipLinesTmp, EventHandlerResult _result)
+    {
+    }
+
+    /// <summary>
+    /// Processes the report business logic.
+    /// </summary>
+    public void processReport()
+    {
+        this.createData();
+    }
+
+    /// <summary>
+    /// Creates data for the report.
+    /// </summary>
+    public void createData()
+    {
+        this.getDataFromContract();
+        this.loadTable();
+        this.loadLines();
+    }
+
+    /// <summary>
+    /// Initializes data from the contract class.
+    /// </summary>        
+    public void getDataFromContract()
+    {
+
+        tyPaymModeDepositSlipRptContract = this.parmDataContract() as AxxTYPaymModeDepositSlipRptContract;
+        callerRecordId  = tyPaymModeDepositSlipRptContract.parmRecordId();
+        callerTableId   = tyPaymModeDepositSlipRptContract.parmtableId();
+
+    }
+
+    private void loadTable()
+    {
+
+        AxxTYPaymModeDepositSlipTable   depositSlipTable;
+        BankAccountTable                bankAccountTable;
+
+        EventHandlerResult              result;
+
+        select * from depositSlipTable
+            where depositSlipTable.RecId == this.callerRecordId
+                    && depositSlipTable.TableId == this.callerTableId;
+
+        if( depositSlipTable)
+        {
+
+            bankAccountTable = BankAccountTable::find( depositSlipTable.BankAccountId);
+
+            ttsbegin;
+
+            tyPaymModeDepositSlipTableTmp.clear();
+
+            tyPaymModeDepositSlipTableTmp.BankAccountId     = depositSlipTable.BankAccountId;
+            tyPaymModeDepositSlipTableTmp.BankName          = bankAccountTable.Name;
+            tyPaymModeDepositSlipTableTmp.DepositSlipId     = depositSlipTable.DepositSlipId;
+            tyPaymModeDepositSlipTableTmp.Status            = depositSlipTable.Status;
+            tyPaymModeDepositSlipTableTmp.TransDate         = depositSlipTable.TransDate;
+            tyPaymModeDepositSlipTableTmp.Portfolio         = depositSlipTable.Portfolio;
+            tyPaymModeDepositSlipTableTmp.CreateBy          = curUserId();
+
+            this.loadTableDelegate( tyPaymModeDepositSlipTableTmp, result);
+
+            tyPaymModeDepositSlipTableTmp.insert();
+
+            ttscommit;
+
+        }
+
+    }
+
+    private void loadLines()
+    {
+
+        AxxTYPaymModeDepositSlipTable       depositSlipTable;
+        AxxTYPaymModeDepositSlipLines       depositSlipLines;
+
+        EventHandlerResult                  result;
+
+        while select * from depositSlipLines
+            join depositSlipTable
+                where depositSlipTable.RecId == this.callerRecordId
+                    && depositSlipTable.TableId == this.callerTableId
+                    && depositSlipLines.DepositSlipId == depositSlipTable.DepositSlipId
+        {
+
+            ttsbegin;
+
+            tyPaymModeDepositSlipLinesTmp.TransId           = depositSlipLines.TransId;
+            tyPaymModeDepositSlipLinesTmp.PaymMode          = depositSlipLines.PaymMode;
+            tyPaymModeDepositSlipLinesTmp.AmountCur         = depositSlipLines.AmountCur;
+            tyPaymModeDepositSlipLinesTmp.CurrencyCode      = depositSlipLines.CurrencyCode;
+            tyPaymModeDepositSlipLinesTmp.ExchRate          = depositSlipLines.ExchRate;
+            tyPaymModeDepositSlipLinesTmp.DepositSlipId     = depositSlipLines.DepositSlipId;
+            tyPaymModeDepositSlipLinesTmp.DocumentDate      = depositSlipLines.DocumentDate;
+            tyPaymModeDepositSlipLinesTmp.DocumentNum       = depositSlipLines.DocumentNum;
+            tyPaymModeDepositSlipLinesTmp.AccountType       = depositSlipLines.AccountType;
+            tyPaymModeDepositSlipLinesTmp.BankId            = depositSlipLines.BankId;
+            tyPaymModeDepositSlipLinesTmp.DueDate           = depositSlipLines.DueDate;
+            tyPaymModeDepositSlipLinesTmp.DepositStatus     = depositSlipLines.DepositStatus;
+            tyPaymModeDepositSlipLinesTmp.TransDate         = depositSlipLines.TransDate;
+
+            this.loadLinesDelegate( tyPaymModeDepositSlipLinesTmp, result);
+
+            tyPaymModeDepositSlipLinesTmp.insert();
+
+            ttscommit;
+
+        }
+    }
+
+    [SRSReportDataSetAttribute(tableStr(AxxTYPaymModeDepositSlipTableTmp))]
+    public AxxTYPaymModeDepositSlipTableTmp getDepositSlipTable()
+    {
+        select tyPaymModeDepositSlipTableTmp;
+        return tyPaymModeDepositSlipTableTmp;
+    }
+
+    [SRSReportDataSetAttribute(tableStr(AxxTYPaymModeDepositSlipLinesTmp))]
+    public AxxTYPaymModeDepositSlipLinesTmp getDepositSlipLines()
+    {
+        select tyPaymModeDepositSlipLinesTmp;
+        return tyPaymModeDepositSlipLinesTmp;
+    }
+
+}

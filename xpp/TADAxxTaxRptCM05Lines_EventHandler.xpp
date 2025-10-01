@@ -1,0 +1,21 @@
+final class TADAxxTaxRptCM05Lines_EventHandler
+{
+    
+    /// <summary>
+    /// Codigo Funcional, se  comenta para probar otra alternativa
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormDataSourceEventHandler(formDataSourceStr(AxxTaxRptCM05Lines, AxxTaxRptCM05Lines), FormDataSourceEventType::Initialized)]
+    public static void AxxTaxRptCM05Lines_OnInitialized(FormDataSource _sender, FormDataSourceEventArgs e)
+    {
+        var overrides = TADAxxTaxRptCM05Lines_Overrides::construct();
+
+        _sender.object(fieldNum(AxxTaxRptCM05Lines, TadCategory)).registerOverrideMethod(methodStr(FormDataObject, lookupReference),
+            methodStr(TADAxxTaxRptCM05Lines_Overrides, TADProcurementCategory_OnLookupReference), overrides);
+    
+        _sender.object(fieldNum(AxxTaxRptCM05Lines, TadCategory)).registerOverrideMethod(methodStr(FormDataObject, resolveReference),
+            methodStr(TADAxxTaxRptCM05Lines_Overrides, TADProcurementCategory_OnResolveReference), overrides);
+    }
+
+}

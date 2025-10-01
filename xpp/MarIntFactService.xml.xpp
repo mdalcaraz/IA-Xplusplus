@@ -1,0 +1,3034 @@
+
+using System.IO;
+
+public class MarIntFactService
+{
+    public MarIntFactResponse newProposal(MarIntFactRequest _request)
+    {
+
+        List lines;
+        List taxAdjustment;
+        List documentAttachment;
+        List fundingRules;
+        MarIntFactInvoiceHeader marIntFactInvoiceHeader;
+        MarIntFactDocumentAttachment marIntFactDocumentAttachment;
+        MarIntFactInvoiceJournalLink marIntFactInvoiceJournalLink;
+        int i;
+        ProjInvoiceProjId marProjInvoiceProjId;
+        ProjProposalJour marProjProposalJour;
+        ProjFundingRule projFundingRule;
+        boolean marTransAjust=false;
+        boolean marProposalCreate=false;
+        boolean marProposalPost=false;
+        boolean marUpdateInvoiceData=false;
+        boolean marInvoiceJournalLink=false;
+        boolean marMarkSettle=false;
+        boolean marFileAttachment=false;
+        projInvoiceJour marProjInvoiceJour;
+        container projCont;
+
+        var response=new MarIntFactResponse();
+
+        marIntFactInvoiceHeader=_request.parmMarIntFactInvoiceHeader();
+
+        changecompany(marIntFactInvoiceHeader.parmDataAreaId())
+        {
+
+            try
+            {
+                
+                ttsbegin;
+
+                marProjInvoiceProjId=marIntFactInvoiceHeader.parmContractId();
+
+                //Crear reglas de financiación
+                fundingRules=_request.parmMarIntFactFundingRulesArray();
+
+                if(fundingRules)
+                {
+                    this.processFundingRules(fundingRules);
+                }
+
+                //Obtengo los datos de la factura vinculada
+                marIntFactInvoiceJournalLink=_request.parmMarIntFactInvoiceJournalLink();
+                
+                //Proceso las líneas de tipo item y gastos para seleccionar los diarios de facturas como nc si es necesario
+                lines=_request.parmMarIntFactInvoiceLinesArray();
+
+                ProjFundingSource projFundingSource=ProjFundingSource::findByContractAndCustomer(marIntFactInvoiceHeader.parmContractId(),marIntFactInvoiceHeader.parmInvoiceAccount());
+
+                if(lines)
+                {
+
+                    //Mofifico el estado de los proyectos si es necesario
+                    projCont=this.modProjStatus(lines,projCont);
+
+                    //Controlo los datos de las líneas
+                    this.ctrlLines(lines);
+
+                    //Modifico el valor de los grupos de impuestos de las líneas de tipo item y gasto
+                    //this.modTaxGroups(lines,projFundingSource);
+
+                    //Proceso las líneas de tipo item y gastos para hacer los ajustes de las transacciones
+                    this.processLinesUpdateTrans(lines,marIntFactInvoiceHeader,marProjInvoiceProjId);
+
+                    //Proceso las líneas de tipo on account para hacer los ajustes de las transacciones
+                    this.processOnAccountLinesUpdateTrans(lines,marIntFactInvoiceHeader);
+
+                    //Proceso las líneas de tipo item y gastos para seleccionar los diarios de facturas como nc si es necesario
+                    this.processLinesSelectNC(lines,marIntFactInvoiceHeader,marProjInvoiceProjId,marIntFactInvoiceJournalLink.parmMarOriginalDocumentNumber(),projFundingSource);
+
+                    //Modifico el valor del precio de venta de las líneas de tipo item y gasto
+                    this.modSalesPrice(marIntFactInvoiceHeader,lines,projFundingSource);
+
+                }
+                
+                marTransAjust=true;
+
+                ttscommit;
+
+                ttsbegin;
+
+                ttsbegin;
+
+                //Creo las propuestas de facturas de proyectos
+                taxAdjustment=_request.parmMarIntFactTaxAdjustmentArray();
+
+                //Creo los registros de la tabla ProjInvoiceCurrency para determinar el tipo de cambio
+                if(marIntFactInvoiceHeader.parmCurrencyId()!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+                    this.createProjInvoiceCurrency(marIntFactInvoiceHeader);
+                }
+
+                if(marIntFactInvoiceHeader && lines)
+                {
+                    marProjProposalJour=this.createProposal(marIntFactInvoiceHeader,lines,marProjInvoiceProjId,taxAdjustment,projFundingSource);
+                }
+
+                marProposalCreate=true;
+
+                ttscommit;
+                
+                ttsbegin;
+
+                //Registro la propuesta creada
+                if(marProjProposalJour)
+                {
+                    this.postProposal(marProjProposalJour);
+
+                    //Busco el recid de la factura generada durante la registración para informarla en la respuesta
+                    select marProjInvoiceJour where marProjInvoiceJour.ProposalId==marProjProposalJour.ProposalId;
+
+                    //Modificación de datos
+                    this.updateInvoiceData(marProjProposalJour,marIntFactInvoiceHeader,taxAdjustment);
+
+                }
+
+                //Pongo el estado original de los proyectos si es necesario
+                if(conLen(projCont))
+                {
+                    this.modProjStatusOriginal(projCont);
+                }
+
+                //Borro los registros de la tabla ProjInvoiceCurrency
+                if(marIntFactInvoiceHeader.parmCurrencyId()!=Ledger::accountingCurrency(CompanyInfo::current()))
+                {
+                    ProjInvoiceCurrency projInvoiceCurrency;
+
+                    delete_from projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId==marIntFactInvoiceHeader.parmContractId()
+                        && projInvoiceCurrency.CurrencyId==marIntFactInvoiceHeader.parmCurrencyId();
+                }
+
+                //Pongo la divisa original en los registros de la tabla ProjOnAccTrans
+                ProjOnAccTrans projOnAccTrans;
+
+                while select forupdate projOnAccTrans 
+                    where projOnAccTrans.MarOriCurrencyId!=projOnAccTrans.CurrencyId 
+                    && projOnAccTrans.MarOriCurrencyId!=""
+                {
+                    projOnAccTrans.CurrencyId=projOnAccTrans.MarOriCurrencyId;
+                    projOnAccTrans.MarOriCurrencyId="";
+                    projOnAccTrans.update();
+               }
+
+                marProposalPost=true;
+
+                ttscommit;
+
+                ttscommit;
+
+                //Modificaciones posteriores a la registración de la propuesta
+                if(marProjProposalJour)
+                {
+
+                    ttsbegin;
+
+                    //Completo la tabla MarFundingSourceRuleInvoiceRelation
+                    this.createMarFundingSourceRuleInvoiceRelation(fundingRules,marProjProposalJour.MarInvoiceNumber);
+
+                    //Borro la regla generada
+                    if(fundingRules)
+                    {
+                        this.deleteFundingRules(fundingRules);
+                    }
+
+                    marUpdateInvoiceData=true;
+
+                    ttscommit;
+
+                    ttsbegin;
+
+                    //Adjunto los archivos
+                    documentAttachment=_request.parmMarIntFactDocumentAttachmentArray();
+
+                    if(documentAttachment)
+                    {
+                        this.processDocumentAttachment(documentAttachment);
+                    }
+
+                    marFileAttachment=true;
+
+                    ttscommit;
+
+                    //Vinculo las facturas a las NC y ND
+                    if(marIntFactInvoiceJournalLink)
+                    {
+
+                        if(marIntFactInvoiceJournalLink.parmMarOriginalDocumentNumber())
+                        {
+
+                            ttsbegin;
+
+                            this.processInvoiceJournalLink(marProjProposalJour, marIntFactInvoiceJournalLink);
+
+                            marInvoiceJournalLink=true;
+
+                            ttscommit;
+
+                            ttsbegin;
+
+                            //Liquido las transacciones
+                            this.markSettle(marIntFactInvoiceHeader,marIntFactInvoiceJournalLink);
+
+                            marMarkSettle=true;
+                        
+                            ttscommit;
+
+                        }
+
+                    }
+
+                }
+                
+                this.completeLog(_request,true);
+
+                //Respuesta
+                response.parmMessage();
+                response.parmSuccess(true);
+                response.parmRefInvoiceId(marProjInvoiceJour.RecId);
+
+            }
+            catch
+            {
+               
+               if(!marTransAjust)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0008", infolog.text()));
+               }
+               else if(!marProposalCreate)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0009", infolog.text()));
+               }
+               else if(!marProposalPost)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0010", infolog.text()));
+               }
+               else if(!marUpdateInvoiceData)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0011", infolog.text()));
+               }
+               else if(!marInvoiceJournalLink)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0012", infolog.text()));
+               }
+               else if(!marMarkSettle)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0013", infolog.text()));
+               }
+               else if(!marFileAttachment)
+               {
+                   response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0017", infolog.text()));
+               }
+
+               //Pongo el estado original de los proyectos si es necesario
+               if(conLen(projCont))
+               {
+                   this.modProjStatusOriginal(projCont);
+               }
+
+               //Borro la regla generada
+               if(fundingRules)
+               {
+                   this.deleteFundingRules(fundingRules);
+               }
+
+               //Borro los registros de la tabla ProjInvoiceCurrency
+               if(marIntFactInvoiceHeader.parmCurrencyId()!=Ledger::accountingCurrency(CompanyInfo::current()))
+               {
+                   ProjInvoiceCurrency projInvoiceCurrency;
+
+                   delete_from projInvoiceCurrency where projInvoiceCurrency.ProjInvoiceProjId==marIntFactInvoiceHeader.parmContractId()
+                        && projInvoiceCurrency.CurrencyId==marIntFactInvoiceHeader.parmCurrencyId();
+               }
+
+               this.completeLog(_request,false);
+
+               response.parmSuccess(false);
+               response.parmRefInvoiceId(marProjInvoiceJour.RecId);
+
+            }
+
+            return response;
+        }
+
+    }
+
+    public void processOnAccountLinesUpdateTrans(List _marIntFactInvoiceLines, MarIntFactInvoiceHeader _marIntFactInvoiceHeader)
+    {
+
+        ListIterator litLines;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            //Actualizo las transacciones del proyecto
+            if(!marIntFactInvoiceLines.parmIsCreditNoteReversion() && marIntFactInvoiceLines.parmTransType()=="OnAccount")
+            {
+                this.updateOnAccountTransactions(marIntFactInvoiceLines,_marIntFactInvoiceHeader);
+            }
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void updateOnAccountTransactions(MarIntFactInvoiceLines _marIntFactInvoiceLines, MarIntFactInvoiceHeader _marIntFactInvoiceHeader)
+    {
+        ProjOnAccTrans projOnAccTrans;
+        ProjOnAccTransSale projOnAccTransSale;
+        ProjFundingRule projFundingRule;
+        ProjFundingRuleAllocation projFundingRuleAllocation;
+        ProjFundingSource projFundingSource;
+        CurrencyCode newHeaderCurrency=_marIntFactInvoiceHeader.parmCurrencyId();
+
+        select forupdate projOnAccTrans where projOnAccTrans.TransId==_marIntFactInvoiceLines.parmTransId();
+
+        if(projOnAccTrans && projOnAccTrans.MarTransAdjusted==NoYes::No)
+        {
+            projOnAccTrans.MarTransAdjusted=NoYes::Yes;
+
+            if(newHeaderCurrency!=projOnAccTrans.CurrencyId)
+            {
+                projOnAccTrans.MarOriCurrencyId=projOnAccTrans.CurrencyId;
+                projOnAccTrans.CurrencyId=newHeaderCurrency;
+            }
+
+            projOnAccTrans.update();
+
+            //Borro los registros de la tabla ProjOnAccTransSale
+            delete_from projOnAccTransSale where projOnAccTransSale.TransId==projOnAccTrans.TransId;
+
+            //Creo los nuevos registros de la tabla ProjOnAccTransSale
+            while select projFundingRuleAllocation
+            join projFundingRule
+                where projFundingRule.Priority==1 && projFundingRule.ProjId==_marIntFactInvoiceLines.parmProjId()
+                    && projFundingRule.ValidFor==ProjAllTrxType::All && projFundingRule.RecId==projFundingRuleAllocation.FundingRule
+            join projFundingSource where  projFundingSource.RecId==projFundingRuleAllocation.FundingSource
+            {
+
+                projOnAccTransSale.clear();
+
+                if(projFundingSource.CustAccount==_marIntFactInvoiceHeader.parmInvoiceAccount())
+                {
+                    projOnAccTransSale.Amount=_marIntFactInvoiceLines.parmMarTotalAmount();
+                }
+                else
+                {
+                    projOnAccTransSale.Amount=0;
+                }
+
+                projOnAccTransSale.FundingSource=projFundingRuleAllocation.FundingSource;
+                projOnAccTransSale.LedgerTransdate=DatetimeUtil::Date(DatetimeUtil::getSystemDateTime());
+                projOnAccTransSale.TransId=projOnAccTrans.TransId;
+                projOnAccTransSale.TransStatus=ProjTransStatus::Registered;
+
+                if(_marIntFactInvoiceLines.parmDefaultDimension())
+                {
+                    projOnAccTransSale.DefaultDimension=this.createDimension(_marIntFactInvoiceLines.parmDefaultDimension());
+                }
+                else
+                {
+                    projOnAccTransSale.DefaultDimension=projOnAccTrans.DefaultDimension;
+                }
+
+                projOnAccTransSale.insert();
+
+            }
+
+        }
+        else if(projOnAccTrans && projOnAccTrans.MarTransAdjusted==NoYes::Yes)
+        {
+
+            if(newHeaderCurrency!=projOnAccTrans.CurrencyId)
+            {
+                projOnAccTrans.MarOriCurrencyId=projOnAccTrans.CurrencyId;
+                projOnAccTrans.CurrencyId=newHeaderCurrency;
+                projOnAccTrans.update();
+            }
+
+            select forupdate projOnAccTransSale
+                where projOnAccTransSale.TransId==projOnAccTrans.TransId
+            join projFundingSource 
+                where projFundingSource.CustAccount==_marIntFactInvoiceHeader.parmInvoiceAccount()
+                    && projFundingSource.RecId==projOnAccTransSale.FundingSource;
+
+            if(projOnAccTransSale)
+            {
+            
+                //projOnAccTransSale.Amount+=_marIntFactInvoiceLines.parmMarTotalAmount();
+                projOnAccTransSale.Amount=_marIntFactInvoiceLines.parmMarTotalAmount();
+
+                if(_marIntFactInvoiceLines.parmDefaultDimension())
+                {
+                    projOnAccTransSale.DefaultDimension=this.createDimension(_marIntFactInvoiceLines.parmDefaultDimension());
+                }
+
+                projOnAccTransSale.update();
+
+            }
+
+        }
+
+    }
+
+    public void completeLog(MarIntFactRequest _request, boolean _status)
+    {
+
+        List lines;
+        List taxAdjustment;
+        List documentAttachment;
+        List fundingRules;
+        ListIterator litFundingRules;
+        ListIterator litLines;
+        ListIterator litTaxAdjustment;
+        ListIterator litDocumentAttachment;
+        MarIntFactInvoiceHeader marIntFactInvoiceHeader;
+        MarIntFactDocumentAttachment marIntFactDocumentAttachment;
+        MarIntFactInvoiceJournalLink marIntFactInvoiceJournalLink;
+        MarIntFactFundingRules marIntFactFundingRules;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        MarIntFactTaxAdjustment marIntFactTaxAdjustment;
+        MarIntFactDocumentAttachmentLog marIntFactDocumentAttachmentLog;
+        MarIntFactFundingRulesLog marIntFactFundingRulesLog;
+        MarIntFactInvoiceHeaderLog marIntFactInvoiceHeaderLog;
+        MarIntFactInvoiceJournalLinkLog marIntFactInvoiceJournalLinkLog;
+        MarIntFactInvoiceLinesLog marIntFactInvoiceLinesLog;
+        MarIntFactTaxAdjustmentLog marIntFactTaxAdjustmentLog;
+
+        //Log cabecera de la factura
+        marIntFactInvoiceHeader=_request.parmMarIntFactInvoiceHeader();
+
+        marIntFactInvoiceHeaderLog.clear();
+        marIntFactInvoiceHeaderLog.MarInterfacesId=marIntFactInvoiceHeader.parmMarInterfacesId();
+        marIntFactInvoiceHeaderLog.InvoiceAccount=marIntFactInvoiceHeader.parmInvoiceAccount();
+        marIntFactInvoiceHeaderLog.Payment=marIntFactInvoiceHeader.parmPayment();
+        marIntFactInvoiceHeaderLog.DueDate=marIntFactInvoiceHeader.parmDueDate();
+        marIntFactInvoiceHeaderLog.MarExternalInvoiceId=marIntFactInvoiceHeader.parmMarExternalInvoiceId();
+        marIntFactInvoiceHeaderLog.MarInvoiceNumber=marIntFactInvoiceHeader.parmMarInvoiceNumber();
+        marIntFactInvoiceHeaderLog.MarDocAuthorizationCode=marIntFactInvoiceHeader.parmMarDocAuthorizationCode();
+        marIntFactInvoiceHeaderLog.MarDocAuthorizationCodeDueDate=marIntFactInvoiceHeader.parmMarDocAuthorizationCodeDueDate();
+        marIntFactInvoiceHeaderLog.MarDocAuthorizationCodeType=marIntFactInvoiceHeader.parmMarDocAuthorizationCodeType();
+        marIntFactInvoiceHeaderLog.MarContactPersonId=marIntFactInvoiceHeader.parmMarContactPersonId();
+        marIntFactInvoiceHeaderLog.DefaultDimension=marIntFactInvoiceHeader.parmDefaultDimension();
+        marIntFactInvoiceHeaderLog.MarTotalAmount=marIntFactInvoiceHeader.parmMarTotalAmount();
+        marIntFactInvoiceHeaderLog.MarTotalTaxAmount=marIntFactInvoiceHeader.parmMarTotalTaxAmount();
+        marIntFactInvoiceHeaderLog.CurrencyId=marIntFactInvoiceHeader.parmCurrencyId();
+        marIntFactInvoiceHeaderLog.ExchRate=marIntFactInvoiceHeader.parmExchRate();
+        marIntFactInvoiceHeaderLog.MarCurrencyBillStr=marIntFactInvoiceHeader.parmMarCurrencyBill();
+        marIntFactInvoiceHeaderLog.InvoiceType=marIntFactInvoiceHeader.parmInvoiceType();
+        marIntFactInvoiceHeaderLog.InvoiceDate=marIntFactInvoiceHeader.parmInvoiceDate();
+        marIntFactInvoiceHeaderLog.AxxDocCombinationId=marIntFactInvoiceHeader.parmMarAxxDocCombinationId();
+        marIntFactInvoiceHeaderLog.ContractId=marIntFactInvoiceHeader.parmContractId();
+        marIntFactInvoiceHeaderLog.MarExtInvoiceProject=marIntFactInvoiceHeader.parmMarExtInvoiceProject();
+        marIntFactInvoiceHeaderLog.MarPojectMainResponsible=marIntFactInvoiceHeader.parmMarPojectMainResponsible();
+        marIntFactInvoiceHeaderLog.ResponseStatus=_status;
+        marIntFactInvoiceHeaderLog.insert();
+
+        //Log FC vinculada a la NC
+        marIntFactInvoiceJournalLink=_request.parmMarIntFactInvoiceJournalLink();
+
+        marIntFactInvoiceJournalLinkLog.clear();
+        marIntFactInvoiceJournalLinkLog.MarIntFactInvoiceHeaderLogRecId=marIntFactInvoiceHeaderLog.RecId;
+        marIntFactInvoiceJournalLinkLog.OriginalDocumentNumber=marIntFactInvoiceJournalLink.parmMarOriginalDocumentNumber();
+        marIntFactInvoiceJournalLinkLog.DocReasonCode=marIntFactInvoiceJournalLink.parmDocReasonCode();
+        marIntFactInvoiceJournalLinkLog.insert();
+
+        //Log documentos adjuntos
+        documentAttachment=_request.parmMarIntFactDocumentAttachmentArray();
+
+        litDocumentAttachment=new ListIterator(documentAttachment);
+
+        while(litDocumentAttachment.more())
+        {
+
+            marIntFactDocumentAttachment=litDocumentAttachment.value();
+
+            marIntFactDocumentAttachmentLog.clear();
+            marIntFactDocumentAttachmentLog.MarIntFactInvoiceHeaderLogRecId=marIntFactInvoiceHeaderLog.RecId;
+            marIntFactDocumentAttachmentLog.InvoiceRecId=marIntFactDocumentAttachment.parmInvoiceRecId();
+            marIntFactDocumentAttachmentLog.Name=marIntFactDocumentAttachment.parmName();
+            marIntFactDocumentAttachmentLog.Notes=marIntFactDocumentAttachment.parmNotes();
+            marIntFactDocumentAttachmentLog.TypeId=marIntFactDocumentAttachment.parmTypeId();
+            marIntFactDocumentAttachmentLog.Restriction=marIntFactDocumentAttachment.parmRestriction();
+            marIntFactDocumentAttachmentLog.MarFileAttachment=marIntFactDocumentAttachment.parmMarFileAttachment();
+            marIntFactDocumentAttachmentLog.insert();
+
+            litDocumentAttachment.next();
+
+        }
+
+        //Log reglas de financiación
+        fundingRules=_request.parmMarIntFactFundingRulesArray();
+
+        litFundingRules=new ListIterator(fundingRules);
+
+        while(litFundingRules.more())
+        {
+
+            marIntFactFundingRules=litFundingRules.value();
+
+            marIntFactFundingRulesLog.clear();
+            marIntFactFundingRulesLog.MarIntFactInvoiceHeaderLogRecId=marIntFactInvoiceHeaderLog.RecId;
+            marIntFactFundingRulesLog.ContractId=marIntFactFundingRules.parmContractId();
+            marIntFactFundingRulesLog.ProjId=marIntFactFundingRules.parmProjId();
+            marIntFactFundingRulesLog.ValidFor=marIntFactFundingRules.parmValidFor();
+            marIntFactFundingRulesLog.CustAccount=marIntFactFundingRules.parmCustAccount();
+            marIntFactFundingRulesLog.AllocationPercentage=marIntFactFundingRules.parmAllocationPercentage();
+            marIntFactFundingRulesLog.insert();
+
+            litFundingRules.next();
+
+        }
+
+        //Log líneas de la factura
+        lines=_request.parmMarIntFactInvoiceLinesArray();
+
+        litLines=new ListIterator(lines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            marIntFactInvoiceLinesLog.clear();
+            marIntFactInvoiceLinesLog.MarIntFactInvoiceHeaderLogRecId=marIntFactInvoiceHeaderLog.RecId;
+            marIntFactInvoiceLinesLog.TransType=marIntFactInvoiceLines.parmTransType();
+            marIntFactInvoiceLinesLog.TransId=marIntFactInvoiceLines.parmTransId();
+            marIntFactInvoiceLinesLog.Qty=marIntFactInvoiceLines.parmQty();
+            marIntFactInvoiceLinesLog.SalesPrice=marIntFactInvoiceLines.parmSalesPrice();
+            marIntFactInvoiceLinesLog.ProjId=marIntFactInvoiceLines.parmProjId();
+            marIntFactInvoiceLinesLog.CategoryId=marIntFactInvoiceLines.parmCategoryId();
+            marIntFactInvoiceLinesLog.DefaultDimension=marIntFactInvoiceLines.parmDefaultDimension();
+            marIntFactInvoiceLinesLog.MarExternalInvoiceId=marIntFactInvoiceLines.parmMarExternalInvoiceId();
+            marIntFactInvoiceLinesLog.TaxGroupId=marIntFactInvoiceLines.parmTaxGroupId();
+            marIntFactInvoiceLinesLog.TaxItemGroupId=marIntFactInvoiceLines.parmTaxItemGroupId();
+            marIntFactInvoiceLinesLog.MarTotalAmount=marIntFactInvoiceLines.parmMarTotalAmount();
+            marIntFactInvoiceLinesLog.IsCreditNoteReversion=marIntFactInvoiceLines.parmIsCreditNoteReversion();
+            marIntFactInvoiceLinesLog.insert();
+
+            litLines.next();
+
+        }
+
+        //Log ajuste de impuestos
+        taxAdjustment=_request.parmMarIntFactTaxAdjustmentArray();
+
+        litTaxAdjustment=new ListIterator(taxAdjustment);
+
+        while(litTaxAdjustment.more())
+        {
+
+            marIntFactTaxAdjustment=litTaxAdjustment.value();
+
+            marIntFactTaxAdjustmentLog.clear();
+            marIntFactTaxAdjustmentLog.MarIntFactInvoiceHeaderLogRecId=marIntFactInvoiceHeaderLog.RecId;
+            marIntFactTaxAdjustmentLog.TaxCode=MarIntFactTaxAdjustment.parmTaxCode();
+            marIntFactTaxAdjustmentLog.SourceRegulateAmountCur=MarIntFactTaxAdjustment.parmSourceRegulateAmountCur();
+            marIntFactTaxAdjustmentLog.TaxPercent=MarIntFactTaxAdjustment.parmTaxPercent();
+            marIntFactTaxAdjustmentLog.insert();
+
+            litTaxAdjustment.next();
+
+        }
+
+    }
+
+    public void completeAttachLog(MarIntFactDocumentAttachmentRequest _request, boolean _status)
+    {
+
+        List documentAttachment;
+        ListIterator litDocumentAttachment;
+        MarIntFactDocumentAttachment marIntFactDocumentAttachment;
+        MarIntFactDocAttachLog marIntFactDocumentAttachmentLog;
+
+        //Log documentos adjuntos
+        documentAttachment=_request.parmMarIntFactDocumentAttachmentArray();
+
+        litDocumentAttachment=new ListIterator(documentAttachment);
+
+        while(litDocumentAttachment.more())
+        {
+
+            marIntFactDocumentAttachment=litDocumentAttachment.value();
+
+            marIntFactDocumentAttachmentLog.clear();
+            marIntFactDocumentAttachmentLog.InvoiceRecId=marIntFactDocumentAttachment.parmInvoiceRecId();
+            marIntFactDocumentAttachmentLog.Name=marIntFactDocumentAttachment.parmName();
+            marIntFactDocumentAttachmentLog.Notes=marIntFactDocumentAttachment.parmNotes();
+            marIntFactDocumentAttachmentLog.TypeId=marIntFactDocumentAttachment.parmTypeId();
+            marIntFactDocumentAttachmentLog.Restriction=marIntFactDocumentAttachment.parmRestriction();
+            marIntFactDocumentAttachmentLog.MarFileAttachment=marIntFactDocumentAttachment.parmMarFileAttachment();
+            marIntFactDocumentAttachmentLog.insert();
+
+            litDocumentAttachment.next();
+
+        }
+
+    }
+
+    public void markSettle(MarIntFactInvoiceHeader _marIntFactInvoiceHeader, MarIntFactInvoiceJournalLink _marIntFactInvoiceJournalLink)
+    {
+
+        CustTable custTable;
+        CustTrans custTransFC;
+        CustTrans custTransNC;
+
+        select custTable where custTable.AccountNum==_marIntFactInvoiceHeader.parmInvoiceAccount();
+
+        if(custTable)
+        {
+
+            select custTransNC where custTransNC.AccountNum==custTable.AccountNum && custTransNC.Invoice==_marIntFactInvoiceHeader.parmMarInvoiceNumber();
+            select custTransFC where custTransFC.AccountNum==custTable.AccountNum && custTransFC.Invoice==_marIntFactInvoiceJournalLink.parmMarOriginalDocumentNumber();
+
+            if(custTransNC && custTransFC)
+            {
+
+                CustVendOpenTransManager manager=CustVendOpenTransManager::construct(custTable);
+ 
+                CustTransOpen custTransOpenFC;
+                CustTransOpen custTransopenNC;
+
+                select custTransopenNC where custTransopenNC.RefRecId==custTransNC.RecId && custTransopenNC.AccountNum==custTransNC.AccountNum;
+                select custTransOpenFC where custTransOpenFC.RefRecId==custTransFC.RecId && custTransOpenFC.AccountNum==custTransFC.AccountNum;
+   
+                if(custTransOpenFC && custTransopenNC)
+                {
+                    manager.updateTransMarked(custTransOpenFC,NoYes::Yes);
+                    manager.updateTransMarked(custTransopenNC,NoYes::Yes);
+                    manager.updateSpecTransWithSelectedDate();
+                    manager.settleMarkedTrans();
+                }
+
+            }
+
+        }
+
+    }
+
+    public void updateInvoiceData(ProjProposalJour _projProposalJour, MarIntFactInvoiceHeader _marIntFactInvoiceHeader, List _taxAdjustment)
+    {
+        ProjInvoiceJour projInvoiceJour;
+        ProjProposalJour projProposalJourLocal;
+        ProjProposalCostDetail projProposalCostDetail;
+        ProjProposalCost projProposalCost;
+        ProjInvoiceCost projInvoiceCost;
+        ProjProposalRevenueDetail projProposalRevenueDetail;
+        ProjProposalRevenue projProposalRevenue;
+        ProjInvoiceRevenue projInvoiceRevenue;
+        ProjProposalItemDetail projProposalItemDetail;
+        ProjProposalItem projProposalItem;
+        ProjInvoiceItem projInvoiceItem;
+        ProjProposalOnAccDetail projProposalOnAccDetail;
+        ProjProposalOnAcc projProposalOnAcc;
+        ProjInvoiceOnAcc projInvoiceOnAcc;
+        CustTrans custTrans;
+        CustTransOpen custTransOpen;
+
+        select forupdate projProposalJourLocal where projProposalJourLocal.RecId==_projProposalJour.RecId;
+        
+        if(projProposalJourLocal)
+        {
+            projProposalJourLocal.ProjInvoiceId=_projProposalJour.MarInvoiceNumber;
+            projProposalJourLocal.DueDate=_marIntFactInvoiceHeader.parmDueDate();
+            projProposalJourLocal.update();
+        }
+
+        select forupdate projInvoiceJour where projInvoiceJour.ProposalId==_projProposalJour.ProposalId;
+        
+        if(projInvoiceJour)
+        {
+            ProjInvoiceId projInvoiceIdAux=projInvoiceJour.ProjInvoiceId;
+
+            projInvoiceJour.ProjInvoiceId=_projProposalJour.MarInvoiceNumber;
+            projInvoiceJour.AxxDocAuthorizationCode=_projProposalJour.MarDocAuthorizationCode;
+            projInvoiceJour.AxxDocAuthorizationCodeDueDate=_projProposalJour.MarDocAuthorizationCodeDueDate;
+            projInvoiceJour.AxxDocAuthorizationCodeType=_projProposalJour.MarDocAuthorizationCodeType;
+            projInvoiceJour.AxxDocCombinationId=_projProposalJour.MarAxxDocCombinationId;
+            projInvoiceJour.MarInvoiceType=_projProposalJour.MarInvoiceType;
+            projInvoiceJour.MarExternalInvoiceId=_projProposalJour.MarExternalInvoiceId;
+            projInvoiceJour.DueDate=_marIntFactInvoiceHeader.parmDueDate();
+            projInvoiceJour.update();
+
+            update_recordSet projInvoiceItem setting ProjInvoiceId=_projProposalJour.MarInvoiceNumber where projInvoiceItem.ProjInvoiceId==projInvoiceIdAux && projInvoiceItem.InvoiceDate==projInvoiceJour.InvoiceDate;
+            update_recordSet projInvoiceCost setting ProjInvoiceId=_projProposalJour.MarInvoiceNumber where projInvoiceCost.ProjInvoiceId==projInvoiceIdAux && projInvoiceCost.InvoiceDate==projInvoiceJour.InvoiceDate;
+            update_recordSet projInvoiceRevenue setting ProjInvoiceId=_projProposalJour.MarInvoiceNumber where projInvoiceRevenue.ProjInvoiceId==projInvoiceIdAux && projInvoiceRevenue.InvoiceDate==projInvoiceJour.InvoiceDate;
+            update_recordSet projInvoiceOnAcc setting ProjInvoiceId=_projProposalJour.MarInvoiceNumber where projInvoiceOnAcc.ProjInvoiceId==projInvoiceIdAux && projInvoiceOnAcc.InvoiceDate==projInvoiceJour.InvoiceDate;
+
+            select forupdate custTrans where custTrans.Voucher==projInvoiceJour.LedgerVoucher 
+                && custTrans.AccountNum==projInvoiceJour.InvoiceAccount && custTrans.TransDate==projInvoiceJour.InvoiceDate
+                && custTrans.Invoice==projInvoiceIdAux;
+        
+            if(custTrans)
+            {
+                custTrans.Invoice=_projProposalJour.MarInvoiceNumber;
+                custTrans.MarPojectMainResponsible=_marIntFactInvoiceHeader.parmMarPojectMainResponsible();
+                custTrans.MarCurrencyBill=_projProposalJour.MarCurrencyBill;
+                custTrans.DueDate=_marIntFactInvoiceHeader.parmDueDate();
+                custTrans.DocumentDate=custTrans.TransDate;
+                custTrans.update();
+
+                select forupdate custTransOpen where custTransOpen.AccountNum==custTrans.AccountNum 
+                    && custTransOpen.RefRecId==custTrans.RecId;
+
+                if(custTransOpen)
+                {
+                    custTransOpen.DueDate=custTrans.DueDate;
+                    custTransOpen.update();
+                }
+
+            }
+
+            //Actualizo la tabla TaxTrans
+            this.updateTaxTrans(projInvoiceJour,_taxAdjustment);
+
+        }
+
+        select projProposalCost where projProposalCost.ProposalId==projProposalJourLocal.ProposalId;
+
+        if(projProposalCost)
+        {
+            select forupdate projProposalCostDetail where projProposalCostDetail.ProposalRefRecId==projProposalCost.RecId;
+
+            if(projProposalCostDetail)
+            {
+                projProposalCostDetail.MarExternalInvoiceId=_projProposalJour.MarExternalInvoiceId;
+                projProposalCostDetail.update();
+            }
+
+        }
+
+        select projProposalRevenue where projProposalRevenue.ProposalId==projProposalJourLocal.ProposalId;
+
+        if(projProposalRevenue)
+        {
+            select forupdate projProposalRevenueDetail where projProposalRevenueDetail.ProposalRefRecId==projProposalRevenue.RecId;
+
+            if(projProposalRevenueDetail)
+            {
+                projProposalRevenueDetail.MarExternalInvoiceId=_projProposalJour.MarExternalInvoiceId;
+                projProposalRevenueDetail.update();
+            }
+
+        }
+
+        select projProposalItem where projProposalItem.ProposalId==projProposalJourLocal.ProposalId;
+
+        if(projProposalItem)
+        {
+            select forupdate projProposalItemDetail where projProposalItemDetail.ProposalRefRecId==projProposalItem.RecId;
+
+            if(projProposalItemDetail)
+            {
+                projProposalItemDetail.MarExternalInvoiceId=_projProposalJour.MarExternalInvoiceId;
+                projProposalItemDetail.update();
+            }
+
+        }
+
+        select projProposalOnAcc where projProposalOnAcc.ProposalId==projProposalJourLocal.ProposalId;
+
+        if(projProposalOnAcc)
+        {
+            select forupdate projProposalOnAccDetail where projProposalOnAccDetail.ProposalRefRecId==projProposalOnAcc.RecId;
+
+            if(projProposalOnAccDetail)
+            {
+                projProposalOnAccDetail.MarExternalInvoiceId=_projProposalJour.MarExternalInvoiceId;
+                projProposalOnAccDetail.update();
+            }
+
+        }
+
+    }
+
+    public ProjProposalJour createProposal(MarIntFactInvoiceHeader _marIntFactInvoiceHeader, List _marIntFactInvoiceLines, ProjInvoiceProjId _projInvoiceProjId, List _taxAdjustment,ProjFundingSource _projFundingSource)
+    {
+
+        ListIterator litLines;
+        ListIterator litLinesRev;
+        ListIterator litLinesAddRev;
+        ListIterator litTaxAdjustment;
+        ProjProposalId newProjProposalId;
+        ProjProposalJour projProposalJour;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        MarIntFactTaxAdjustment marIntFactTaxAdjustment;
+        boolean proposalExists=false;
+        boolean isNegative=AxxDocSalesStructureSegmentSetup::docIsNegative(_marIntFactInvoiceHeader.parmMarAxxDocCombinationId());
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        //Creo la propuesta con las líneas de tipo item, gasto y on account
+        newProjProposalId=this.createProposalExpenseLines(litLines,_projInvoiceProjId,_projFundingSource,_marIntFactInvoiceHeader.parmExchRate());
+
+        if(!newProjProposalId)
+        {
+
+            litLinesRev=new ListIterator(_marIntFactInvoiceLines);
+
+            //Creo la propuesta con las líneas de tipo cuotas
+            newProjProposalId=this.createProposalRevenueLines(_marIntFactInvoiceHeader,litLinesRev,_projInvoiceProjId,_projFundingSource);
+
+        }
+        else
+        {
+
+            litLinesAddRev=new ListIterator(_marIntFactInvoiceLines);
+
+            //Agrego las líneas de tipo cuotas a la propuesta existente
+            this.addProposalRevenueLines(_marIntFactInvoiceHeader,litLinesAddRev,newProjProposalId);
+
+        }
+
+        //Modificación campos adicionales
+        projProposalJour=ProjProposalJour::find(newProjProposalId,true);
+
+        if(projProposalJour)
+        {
+            projProposalJour.MarDocAuthorizationCode=_marIntFactInvoiceHeader.parmMarDocAuthorizationCode();
+            projProposalJour.MarDocAuthorizationCodeDueDate=_marIntFactInvoiceHeader.parmMarDocAuthorizationCodeDueDate();
+            projProposalJour.Payment=_marIntFactInvoiceHeader.parmPayment();
+
+            switch(_marIntFactInvoiceHeader.parmMarDocAuthorizationCodeType())
+            {
+
+                case "CAI" :
+                    projProposalJour.MarDocAuthorizationCodeType=1;
+                    break;
+
+                case "CAE" :
+                    projProposalJour.MarDocAuthorizationCodeType=2;
+                    break;
+
+            }
+
+            projProposalJour.MarExternalInvoiceId=_marIntFactInvoiceHeader.parmMarExternalInvoiceId();
+            projProposalJour.MarInterfacesId=_marIntFactInvoiceHeader.parmMarInterfacesId();
+            projProposalJour.MarInvoiceNumber=_marIntFactInvoiceHeader.parmMarInvoiceNumber();
+
+            switch(_marIntFactInvoiceHeader.parmInvoiceType())
+            {
+
+                case "S" :
+                    projProposalJour.MarInvoiceType=3;
+                    break;
+
+                case "T" :
+                    projProposalJour.MarInvoiceType=1;
+                    break;
+
+                case "X" :
+                    projProposalJour.MarInvoiceType=2;
+                    break;
+
+                default :
+                    projProposalJour.MarInvoiceType=0;
+                    break;
+
+            }
+
+            switch(_marIntFactInvoiceHeader.parmMarCurrencyBill())
+            {
+
+                case "Currency" :
+                    projProposalJour.MarCurrencyBill=0;
+                    break;
+
+                case "Bill" :
+                    projProposalJour.MarCurrencyBill=1;
+                    break;
+
+            }
+
+            projProposalJour.MarContactPersonId=_marIntFactInvoiceHeader.parmMarContactPersonId();
+
+            if(isNegative)
+            {
+                projProposalJour.MarTotalAmount=_marIntFactInvoiceHeader.parmMarTotalAmount()*-1;
+                projProposalJour.MarTotalTaxAmount=_marIntFactInvoiceHeader.parmMarTotalTaxAmount()*-1;
+            }
+            else
+            {
+                projProposalJour.MarTotalAmount=_marIntFactInvoiceHeader.parmMarTotalAmount();
+                projProposalJour.MarTotalTaxAmount=_marIntFactInvoiceHeader.parmMarTotalTaxAmount();
+            }
+
+            projProposalJour.MarAxxDocCombinationId=_marIntFactInvoiceHeader.parmMarAxxDocCombinationId();
+            projProposalJour.AxxExchRate=0;
+            projProposalJour.ExchRate=0;
+            projProposalJour.DefaultDimension=this.createDimension(_marIntFactInvoiceHeader.parmDefaultDimension());
+            projProposalJour.InvoiceDate=_marIntFactInvoiceHeader.parmInvoiceDate();
+            projProposalJour.update();
+
+            //Cambio de impuestos
+            if(_taxAdjustment)
+            {
+                this.processTaxAdjustment(_taxAdjustment,projProposalJour);
+            }
+
+            //Controles anteriores a la registración
+            if(projProposalJour.MarInterfacesId)
+            {
+                this.validatePost(projProposalJour,projProposalJour.MarAxxDocCombinationId);
+            }
+
+        }
+
+        return projProposalJour;
+
+    }
+
+    public void postProposal(ProjProposalJour _projProposalJour)
+    {
+
+        
+        if(_projProposalJour)
+        {
+
+            //Registración de la propuesta creada
+            ProjFormLetter_invoice projFormLetter_invoice = ProjFormLetter::construct(DocumentStatus::ProjectInvoice);
+
+            projFormLetter_invoice.createParmLine(_projProposalJour);
+            projFormLetter_invoice.initParameters(true);
+            projFormLetter_invoice.run();
+
+            /*
+            //Registración de la propuesta creada
+            ProjFormLetter projFormLetter;
+
+            projFormLetter=ProjFormLetter::construct(DocumentStatus::ProjectInvoice);
+            projFormLetter.createParmLine(_projProposalJour);
+            projFormLetter.run();
+            */
+
+        }
+
+    }
+
+    public void validatePost(ProjProposalJour _projProposalJour, AxxDocCombinationId _axxDocCombinationId)
+    {
+
+        container displayFieldsProj;
+
+        displayFieldsProj=ProjProposalTotals::displayFieldsServer(_projProposalJour.RecId);
+
+        //Controlo el importe total
+
+        real sumTotalAmount;
+
+        if (TaxParameters::find().CashDiscOnInvoice)
+        {
+            sumTotalAmount=conPeek(displayFieldsProj, ProjProposalTotals::posInvoiceAmountForCashDisc());
+        }
+        else
+        {
+            sumTotalAmount=conPeek(displayFieldsProj, ProjProposalTotals::posInvoiceAmount());
+        }
+
+        if (!_projProposalJour.ProjInvoiceId)
+        {
+            sumTotalAmount=sumTotalAmount-_projProposalJour.retentionAmount();
+        }
+
+        if(sumTotalAmount!=_projProposalJour.MarTotalAmount)
+        {
+            throw error("@Marval_CUST0004IntFact:Mar_IntFact_0005");
+        }
+
+        //Controlo el importe de los impuestos
+
+        real sumTax=conPeek(displayFieldsProj, ProjProposalTotals::posSumTax());
+
+        if(sumTax!=_projProposalJour.MarTotalTaxAmount)
+        {
+            throw error("@Marval_CUST0004IntFact:Mar_IntFact_0006");
+        }
+
+        //Controlo si ya existe otra propuesta con la misma factura ya registrada
+        ProjInvoiceJour projInvoiceJour;
+
+        select projInvoiceJour where projInvoiceJour.ProjInvoiceId==_projProposalJour.MarInvoiceNumber;
+        
+        if(projInvoiceJour)
+        {
+            throw error("@Marval_CUST0004IntFact:Mar_IntFact_0007");
+        }
+
+    }
+
+    public ProjProposalId createProposalExpenseLines(ListIterator _litLines, ProjInvoiceProjId _projInvoiceProjId, ProjFundingSource _projFundingSource, SalesFixedExchRate _salesFixedExchRate)
+    {
+
+        ProjProposalId newProjProposalId;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        TransDate invoiceDate=DatetimeUtil::Date(DatetimeUtil::getSystemDateTime());
+        ProjInvoiceProposalCreateLines proposalCreateLines;
+        ProjInvoiceProposalCreateLinesParams proposalCreateLinesParams=ProjInvoiceProposalCreateLinesParams::construct();
+        PSATmpProjProposalTrans marPSATmpProjProposalTrans;
+        ProjInvoiceProposalInsertLines projInvoiceProposalInsertLines;
+        container transIdCont;
+        container axxTaxJurisdictionIdCont;
+        container transTypeCont;
+        container taxGroupCont;
+        container taxItemGroupCont;
+        int contElement;
+        ProjPostTransView projPostTransViewAjustada;
+        int transIdContLen;
+        ProjTransIdBase projTransId;
+        ProjProposalCost projProposalCost;
+        ProjProposalCostDetail projProposalCostDetail;
+        ProjProposalItem projProposalItem;
+        ProjProposalItemDetail projProposalItemDetail;
+        ProjProposalOnAcc projProposalOnAcc;
+        ProjProposalOnAccDetail projProposalOnAccDetail;
+        AxxTaxJurisdictionId jurisdictionId;
+        int j;
+        LedgerJournalTrans ledgerJournalTrans;
+        VendinvoiceTrans vendinvoiceTrans;
+        LogisticsPostalAddress logisticsPostalAddress;
+        LogisticsAddressState logisticsAddressState;
+        ProjCostTrans projCostTrans;
+        ProjItemTrans projItemTrans;
+        ProjOnAccTrans projOnAccTrans;
+        AxxTaxGroup marAxxTaxGroup;
+        AxxTaxItemGroup marAxxTaxItemGroup;
+
+        //Completo la lista de transacciones que hay que agregar a la propuesta
+        while(_litLines.more())
+        {
+
+            marIntFactInvoiceLines=_litLines.value();
+
+            if(marIntFactInvoiceLines.parmTransType()=="Expense" || marIntFactInvoiceLines.parmTransType()=="Item"
+                || marIntFactInvoiceLines.parmTransType()=="OnAccount")
+            {
+
+                if(marIntFactInvoiceLines.parmIsCreditNoteReversion())
+                {
+
+                    select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                    if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)
+                    {
+                        contElement+=1;
+                        transIdCont=conIns(transIdCont,contElement,projPostTransViewAjustada.TransId);
+                        axxTaxJurisdictionIdCont=conIns(axxTaxJurisdictionIdCont,contElement,marIntFactInvoiceLines.parmAxxTaxJurisdictionId());
+                        transTypeCont=conIns(transTypeCont,contElement,projPostTransViewAjustada.ProjTransType);
+                        taxGroupCont=conIns(taxGroupCont,contElement,marIntFactInvoiceLines.parmTaxGroupId());
+                        taxItemGroupCont=conIns(taxItemGroupCont,contElement,marIntFactInvoiceLines.parmTaxItemGroupId());
+                    }
+                    else
+                    {
+
+                        while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                        {
+
+                            if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                                || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)
+                            {
+                                contElement+=1;
+                                transIdCont=conIns(transIdCont,contElement,projPostTransViewAjustada.TransId);
+                                axxTaxJurisdictionIdCont=conIns(axxTaxJurisdictionIdCont,contElement,marIntFactInvoiceLines.parmAxxTaxJurisdictionId());
+                                transTypeCont=conIns(transTypeCont,contElement,projPostTransViewAjustada.ProjTransType);
+                                taxGroupCont=conIns(taxGroupCont,contElement,marIntFactInvoiceLines.parmTaxGroupId());
+                                taxItemGroupCont=conIns(taxItemGroupCont,contElement,marIntFactInvoiceLines.parmTaxItemGroupId());
+                            }
+
+                        }
+
+                    }
+
+                }
+                else
+                {
+
+                    select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                    if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable
+                        || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced)
+                    {
+                        contElement+=1;
+                        transIdCont=conIns(transIdCont,contElement,projPostTransViewAjustada.TransId);
+                        axxTaxJurisdictionIdCont=conIns(axxTaxJurisdictionIdCont,contElement,marIntFactInvoiceLines.parmAxxTaxJurisdictionId());
+                        transTypeCont=conIns(transTypeCont,contElement,projPostTransViewAjustada.ProjTransType);
+                        taxGroupCont=conIns(taxGroupCont,contElement,marIntFactInvoiceLines.parmTaxGroupId());
+                        taxItemGroupCont=conIns(taxItemGroupCont,contElement,marIntFactInvoiceLines.parmTaxItemGroupId());
+                    }
+                    else
+                    {
+
+                        while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                        {
+
+                            if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable
+                                || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced)
+                            {
+                                contElement+=1;
+                                transIdCont=conIns(transIdCont,contElement,projPostTransViewAjustada.TransId);
+                                axxTaxJurisdictionIdCont=conIns(axxTaxJurisdictionIdCont,contElement,marIntFactInvoiceLines.parmAxxTaxJurisdictionId());
+                                transTypeCont=conIns(transTypeCont,contElement,projPostTransViewAjustada.ProjTransType);
+                                taxGroupCont=conIns(taxGroupCont,contElement,marIntFactInvoiceLines.parmTaxGroupId());
+                                taxItemGroupCont=conIns(taxItemGroupCont,contElement,marIntFactInvoiceLines.parmTaxItemGroupId());
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            _litLines.next();
+
+        }
+
+        transIdContLen=conLen(transIdCont);
+
+        if(transIdContLen)
+        {
+             
+            //Completo los parámetros de búsqueda de las transacciones disponibles en el sistema
+            //para el contrato
+            proposalCreateLinesParams.parmEndDate(invoiceDate);
+            proposalCreateLinesParams.parmInvoiceDate(invoiceDate);
+            proposalCreateLinesParams.parmInvoiceTypeSelection(ProjInvoiceTypeSelection::Both);
+            proposalCreateLinesParams.parmIsQueryCostTrans(true);
+            proposalCreateLinesParams.parmIsQueryEmplTrans(false);
+            proposalCreateLinesParams.parmIsQueryItemTrans(true);
+            proposalCreateLinesParams.parmIsQueryOnAccTrans(true);
+            proposalCreateLinesParams.parmIsQueryRevenueTrans(true);
+            proposalCreateLinesParams.parmIsQuerySalesLine(true);
+            proposalCreateLinesParams.parmProjInvoiceProjId(_projInvoiceProjId);
+            proposalCreateLinesParams.parmFundingSource(_projFundingSource.FundingSourceId);
+            proposalCreateLinesParams.parmSalesUpdate(SalesUpdate::All);
+
+            //Selecciono las transacciones
+            proposalCreateLines = ProjInvoiceProposalCreateLines::newStandard(proposalCreateLinesParams.pack());
+            proposalCreateLines.parmProposalCreateLinesParams().parmInvoiceDate(invoiceDate);
+            proposalCreateLines.run();
+
+            marPSATmpProjProposalTrans=proposalCreateLines.getProposalTransDisplay();
+            marPSATmpProjProposalTrans=proposalCreateLines.parmProposalTransCreate();
+
+            while select forupdate marPSATmpProjProposalTrans
+            {
+
+                if(conFind(transIdCont, marPSATmpProjProposalTrans.RefTransId))
+                {
+                    marPSATmpProjProposalTrans.Selected=NoYes::Yes;
+                }
+                else
+                {
+                    marPSATmpProjProposalTrans.Selected=NoYes::No;
+                }
+
+                marPSATmpProjProposalTrans.update();
+
+            }
+
+            delete_from marPSATmpProjProposalTrans where marPSATmpProjProposalTrans.Selected==NoYes::No;
+
+            //Creo la propuesta
+            proposalCreateLines.parmProposalTransCreate(marPSATmpProjProposalTrans);
+
+            projInvoiceProposalInsertLines = new ProjInvoiceProposalInsertLines(proposalCreateLines, false);
+            projInvoiceProposalInsertLines.parmShowMessages(false);
+            projInvoiceProposalInsertLines.parmInvoiceType(ProjInvoiceType::Invoice);
+            projInvoiceProposalInsertLines.runOperation();
+
+            //Obtengo el número de propuesta creada
+            List proposalIdList;
+            ListEnumerator proposalIdEnumerator;
+
+            proposalIdList=projInvoiceProposalInsertLines.getProposalIdList();
+
+            if (proposalIdList.elements())
+            {
+
+                proposalIdEnumerator=proposalIdList.getEnumerator();
+
+                while (proposalIdEnumerator.moveNext())
+                {
+                    newProjProposalId=proposalIdEnumerator.current();
+                }
+
+            }
+
+        }
+
+        if(newProjProposalId)
+        {
+
+            for (j=1; j<=transIdContLen; j++)
+            {
+
+                projTransId=conPeek(transIdCont,j);
+                jurisdictionId=conPeek(axxTaxJurisdictionIdCont,j);
+                marAxxTaxGroup=conPeek(taxGroupCont,j);
+                marAxxTaxItemGroup=conPeek(taxItemGroupCont,j);
+
+                if(conPeek(transTypeCont,j)==ProjTransType::Item)
+                {
+
+                    select forupdate projProposalItem where projProposalItem.ProjTransId==projTransId && projProposalItem.ProposalId==newProjProposalId;
+              
+                    if(projProposalItem)
+                    {
+
+                        projProposalItem.TaxGroupId=marAxxTaxGroup;
+                        projProposalItem.TaxItemGroupId=marAxxTaxItemGroup;
+                        projProposalItem.update();
+
+                        select forupdate projProposalItemDetail where projProposalItemDetail.ProposalRefRecId==projProposalItem.RecId;
+
+                        if(projProposalItemDetail)
+                        {
+
+                            if(jurisdictionId)
+                            {
+                                projProposalItemDetail.AxxJurisdictionId=jurisdictionId;
+                            }
+                            else
+                            {
+
+                                projItemTrans=ProjItemTrans::find(projProposalItem.ProjTransId);
+
+
+                                if(projItemTrans.VendInvoiceTransRecId)
+                                {
+
+                                    select logisticsAddressState
+                                        join logisticsPostalAddress
+                                            where logisticsPostalAddress.RecId==vendinvoiceTrans.DeliveryPostalAddress
+                                                && logisticsPostalAddress.CountryRegionId==logisticsAddressState.CountryRegionId
+                                                && logisticsPostalAddress.State==logisticsAddressState.StateId
+                                        join vendinvoiceTrans where vendinvoiceTrans.RecId==projItemTrans.VendInvoiceTransRecId;
+
+                                    if(logisticsAddressState)
+                                    {
+                                        projProposalItemDetail.AxxJurisdictionId=logisticsAddressState.AxxTaxJurisdictionId;
+                                    }
+
+                                }
+
+                            }
+
+                            projProposalItemDetail.update();
+
+                        }
+
+                    }
+
+                }
+                else if(conPeek(transTypeCont,j)==ProjTransType::Cost)
+                {
+
+                    select forupdate projProposalCost where projProposalCost.TransId==projTransId && projProposalCost.ProposalId==newProjProposalId;
+              
+                    if(projProposalCost)
+                    {
+
+                        projProposalCost.TaxGroupId=marAxxTaxGroup;
+                        projProposalCost.TaxItemGroupId=marAxxTaxItemGroup;
+                        projProposalCost.update();
+
+                        select forupdate projProposalCostDetail where projProposalCostDetail.ProposalRefRecId==projProposalCost.RecId;
+
+                        if(projProposalCostDetail)
+                        {
+
+                            if(jurisdictionId)
+                            {
+                                projProposalCostDetail.AxxJurisdictionId=jurisdictionId;
+                            }
+                            else
+                            {
+
+                                projCostTrans=ProjCostTrans::find(projProposalCost.TransId);
+
+                                if(projCostTrans.LedgerJournalTrans)
+                                {
+
+                                    select logisticsAddressState
+                                        join logisticsPostalAddress
+                                            where logisticsPostalAddress.RecId==ledgerJournalTrans.AxxDocDeliveryAddress
+                                                && logisticsPostalAddress.CountryRegionId==logisticsAddressState.CountryRegionId
+                                                && logisticsPostalAddress.State==logisticsAddressState.StateId
+                                        join ledgerJournalTrans where ledgerJournalTrans.RecId==projCostTrans.LedgerJournalTrans;
+
+                                    if(logisticsAddressState)
+                                    {
+                                        projProposalCostDetail.AxxJurisdictionId=logisticsAddressState.AxxTaxJurisdictionId;
+                                    }
+
+
+                                }
+                                else if(projCostTrans.VendInvoiceTrans)
+                                {
+
+                                    select logisticsAddressState
+                                        join logisticsPostalAddress
+                                            where logisticsPostalAddress.RecId==vendinvoiceTrans.DeliveryPostalAddress
+                                                && logisticsPostalAddress.CountryRegionId==logisticsAddressState.CountryRegionId
+                                                && logisticsPostalAddress.State==logisticsAddressState.StateId
+                                        join vendinvoiceTrans where vendinvoiceTrans.RecId==projCostTrans.VendInvoiceTrans;
+
+                                    if(logisticsAddressState)
+                                    {
+                                        projProposalCostDetail.AxxJurisdictionId=logisticsAddressState.AxxTaxJurisdictionId;
+                                    }
+
+                                }
+
+                            }
+
+                            projProposalCostDetail.update();
+
+                        }
+
+                    }
+                
+                }
+                else if(conPeek(transTypeCont,j)==ProjTransType::OnAccount)
+                {
+
+                    select forupdate projProposalOnAcc where projProposalOnAcc.TransId==projTransId && projProposalOnAcc.ProposalId==newProjProposalId;
+              
+                    if(projProposalOnAcc)
+                    {
+                        projProposalOnAcc.TaxGroupId=marAxxTaxGroup;
+                        projProposalOnAcc.TaxItemGroupId=marAxxTaxItemGroup;
+                        projProposalOnAcc.update();
+
+                        select forupdate projProposalOnAccDetail where projProposalOnAccDetail.ProposalRefRecId==projProposalOnAcc.RecId;
+
+                        if(projProposalOnAccDetail)
+                        {
+                            projProposalOnAccDetail.AxxJurisdictionId=jurisdictionId;
+                            projProposalOnAccDetail.update();
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        return newProjProposalId;
+
+    }
+
+    public ProjProposalId createProposalRevenueLines(MarIntFactInvoiceHeader _marIntFactInvoiceHeader, ListIterator _litLines, ProjInvoiceProjId _projInvoiceProjId, ProjFundingSource _projFundingSource)
+    {
+
+        ProjProposalId newProjProposalId;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ProjProposalJour projProposalJour;
+        ProjInvoiceTable projInvoiceTable=ProjInvoiceTable::find(_projInvoiceProjId);
+        ProjProposalJourCreateParameters projProposalJourCreateParameters;
+        ProjFundingRule projFundingRule;
+        ProjInvoiceProposalTransUpdate projInvoiceProposalTransUpdate;
+        ProjTable projTable;
+        CustParameters custParameters=CustParameters::find();
+        boolean isNegative=AxxDocSalesStructureSegmentSetup::docIsNegative(_marIntFactInvoiceHeader.parmMarAxxDocCombinationId());
+
+        while(_litLines.more())
+        {
+
+            marIntFactInvoiceLines=_litLines.value();
+
+            if(marIntFactInvoiceLines.parmTransType()=="Revenue")
+            {
+
+                projTable=ProjTable::find(marIntFactInvoiceLines.parmProjId(),true);
+
+                if(!projProposalJour)
+                {
+
+                    select projFundingRule where projFundingRule.ContractId==_projInvoiceProjId && projFundingRule.Priority==1;
+
+                    projProposalJourCreateParameters=ProjProposalJourCreateParameters::construct(
+                                projInvoiceType::Invoice,
+                                _marIntFactInvoiceHeader.parmCurrencyId(),
+                                projFundingRule.RecId,
+                                _marIntFactInvoiceHeader.parmInvoiceDate(),
+                                false,
+                                PsaInvoiceMethod::Progress,
+                                "",
+                                this.createDimension(_marIntFactInvoiceHeader.parmDefaultDimension()),
+                                _marIntFactInvoiceHeader.parmExchRate());
+
+                    if(projInvoiceTable)
+                    {
+
+                        projProposalJour=projInvoiceTable.createProposalJourFromParameters(projProposalJourCreateParameters);
+
+                        if(projProposalJour)
+                        {
+                            projProposalJour.selectForUpdate(true);
+                            projProposalJour.ProjGroupId=projTable.ProjGroupId;
+                            projProposalJour.Payment=_marIntFactInvoiceHeader.parmPayment();
+                            projProposalJour.FundingSource=_projFundingSource.RecId;
+                            projProposalJour.postingProfile=custParameters.PostingProfile;
+                            projProposalJour.invoiceAccount=_marIntFactInvoiceHeader.parmInvoiceAccount();
+                            projProposalJour.DeliveryName=_projFundingSource.InvoiceName;
+                            projProposalJour.orderaccount=projProposalJour.invoiceAccount;
+                            projProposalJour.update();
+                        }
+                    }
+
+                }
+
+                if(projProposalJour)
+                {
+
+                    projInvoiceProposalTransUpdate = ProjInvoiceProposalTransUpdate::construct(ProjTransType::Revenue);
+
+                    if(isNegative)
+                    {
+                        projInvoiceProposalTransUpdate.addProposalLine(projProposalJour,marIntFactInvoiceLines.parmSalesPrice()*-1,marIntFactInvoiceLines.parmProjId(),marIntFactInvoiceLines.parmCategoryId(), _marIntFactInvoiceHeader.parmInvoiceDate(), "");
+                    }
+                    else
+                    {
+                        projInvoiceProposalTransUpdate.addProposalLine(projProposalJour,marIntFactInvoiceLines.parmSalesPrice(),marIntFactInvoiceLines.parmProjId(),marIntFactInvoiceLines.parmCategoryId(), _marIntFactInvoiceHeader.parmInvoiceDate(), "");
+                    }
+
+                    ttsbegin;
+
+                    ProjProposalRevenue projProposalRevenue;
+                    ProjProposalRevenueDetail projProposalRevenueDetail;
+                    ProjRevenueTrans projRevenueTrans;
+                    ProjRevenueTransSale projRevenueTransSale;
+                    DimensionDefault lineDimensionDefault;
+
+                    if(marIntFactInvoiceLines.parmDefaultDimension())
+                    {
+                        lineDimensionDefault=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                    }
+
+                    select forupdate projProposalRevenue order by projProposalRevenue.TransId desc where projProposalRevenue.ProposalId==projProposalJour.ProposalId;
+              
+                    if(projProposalRevenue)
+                    {
+
+                        projProposalRevenue.TaxGroupId=marIntFactInvoiceLines.parmTaxGroupId();
+                        projProposalRevenue.TaxItemGroupId=marIntFactInvoiceLines.parmTaxItemGroupId();
+                        projProposalRevenue.update();
+
+                        select forupdate projRevenueTrans where projRevenueTrans.TransId==projProposalRevenue.TransId;
+
+                        if(projRevenueTrans)
+                        {
+                            projRevenueTrans.TaxGroupId=projProposalRevenue.TaxGroupId;
+                            projRevenueTrans.TaxItemGroupId=projProposalRevenue.TaxItemGroupId;
+                            projRevenueTrans.CurrencyId=_marIntFactInvoiceHeader.parmCurrencyId();
+
+                            if(lineDimensionDefault)
+                            {
+                                projRevenueTrans.DefaultDimension=lineDimensionDefault;
+                            }
+
+                            projRevenueTrans.update();
+
+                            if(lineDimensionDefault)
+                            {
+
+                                select forupdate projRevenueTransSale where projRevenueTransSale.TransId==projRevenueTrans.TransId && projRevenueTransSale.FundingSource==projProposalJour.FundingSource;
+
+                                if(projRevenueTransSale)
+                                {
+                                    projRevenueTransSale.DefaultDimension=lineDimensionDefault;
+                                    projRevenueTransSale.update();
+                                }
+
+                            }
+
+                        }
+
+                        select forupdate projProposalRevenueDetail where projProposalRevenueDetail.ProposalRefRecId==projProposalRevenue.RecId;
+
+                        if(projProposalRevenueDetail)
+                        {
+                            projProposalRevenueDetail.AxxJurisdictionId=marIntFactInvoiceLines.parmAxxTaxJurisdictionId();
+                            projProposalRevenueDetail.update();
+                        }
+
+                    }
+
+                    ttscommit;
+
+                }
+
+            }
+
+            _litLines.next();
+
+        }
+
+        if(projProposalJour)
+        {
+            newProjProposalId=projProposalJour.ProposalId;
+        }
+
+        return newProjProposalId;
+
+    }
+
+    public void addProposalRevenueLines(MarIntFactInvoiceHeader _marIntFactInvoiceHeader,ListIterator _litLines, ProjProposalId _projProposalId)
+    {
+
+        ProjInvoiceProposalTransUpdate projInvoiceProposalTransUpdate;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ProjProposalJour projProposalJour=ProjProposalJour::find(_projProposalId,true);
+        ProjTable projTable;
+        boolean isNegative=AxxDocSalesStructureSegmentSetup::docIsNegative(_marIntFactInvoiceHeader.parmMarAxxDocCombinationId());
+
+
+        projInvoiceProposalTransUpdate = ProjInvoiceProposalTransUpdate::construct(ProjTransType::Revenue);
+
+        if(projProposalJour)
+        {
+
+            while(_litLines.more())
+            {
+
+                marIntFactInvoiceLines=_litLines.value();
+
+                if(marIntFactInvoiceLines.parmTransType()=="Revenue")
+                {
+
+                    if(isNegative)
+                    {
+                        projInvoiceProposalTransUpdate.addProposalLine(projProposalJour,marIntFactInvoiceLines.parmSalesPrice()*-1, marIntFactInvoiceLines.parmProjId(), marIntFactInvoiceLines.parmCategoryId(), _marIntFactInvoiceHeader.parmInvoiceDate(), "");
+                    }
+                    else
+                    {
+                        projInvoiceProposalTransUpdate.addProposalLine(projProposalJour,marIntFactInvoiceLines.parmSalesPrice(), marIntFactInvoiceLines.parmProjId(), marIntFactInvoiceLines.parmCategoryId(), _marIntFactInvoiceHeader.parmInvoiceDate(), "");
+                    }
+
+                    ProjProposalRevenue projProposalRevenue;
+                    ProjProposalRevenueDetail projProposalRevenueDetail;
+                    ProjRevenueTrans projRevenueTrans;
+                    ProjRevenueTransSale projRevenueTransSale;
+                    DimensionDefault lineDimensionDefault;
+
+                    if(marIntFactInvoiceLines.parmDefaultDimension())
+                    {
+                        lineDimensionDefault=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                    }
+
+                    select forupdate projProposalRevenue order by projProposalRevenue.TransId desc where projProposalRevenue.ProposalId==projProposalJour.ProposalId;
+              
+                    if(projProposalRevenue)
+                    {
+
+                        projProposalRevenue.TaxGroupId=marIntFactInvoiceLines.parmTaxGroupId();
+                        projProposalRevenue.TaxItemGroupId=marIntFactInvoiceLines.parmTaxItemGroupId();
+                        projProposalRevenue.update();
+
+                        select forupdate projRevenueTrans where projRevenueTrans.TransId==projProposalRevenue.TransId;
+
+                        if(projRevenueTrans)
+                        {
+                            projRevenueTrans.TaxGroupId=projProposalRevenue.TaxGroupId;
+                            projRevenueTrans.TaxItemGroupId=projProposalRevenue.TaxItemGroupId;
+                            projRevenueTrans.CurrencyId=_marIntFactInvoiceHeader.parmCurrencyId();
+
+                            if(lineDimensionDefault)
+                            {
+                                projRevenueTrans.DefaultDimension=lineDimensionDefault;
+                            }
+
+                            projRevenueTrans.update();
+
+                            if(lineDimensionDefault)
+                            {
+
+                                select forupdate projRevenueTransSale where projRevenueTransSale.TransId==projRevenueTrans.TransId && projRevenueTransSale.FundingSource==projProposalJour.FundingSource;
+
+                                if(projRevenueTransSale)
+                                {
+                                    projRevenueTransSale.DefaultDimension=lineDimensionDefault;
+                                    projRevenueTransSale.update();
+                                }
+
+                            }
+
+                        }
+
+                        select forupdate projProposalRevenueDetail where projProposalRevenueDetail.ProposalRefRecId==projProposalRevenue.RecId;
+
+                        if(projProposalRevenueDetail)
+                        {
+                            projProposalRevenueDetail.AxxJurisdictionId=marIntFactInvoiceLines.parmAxxTaxJurisdictionId();
+                            projProposalRevenueDetail.update();
+                        }
+
+                    }
+
+                }
+
+                _litLines.next();
+
+            }
+
+        }
+
+    }
+
+    public void processLinesSelectNC(List _marIntFactInvoiceLines, MarIntFactInvoiceHeader _marIntFactInvoiceHeader, ProjInvoiceProjId _projInvoiceProjId, MarOriginalDocumentNumber _marOriginalDocumentNumber, ProjFundingSource _projFundingSource)
+    {
+
+        ListIterator litLines;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ProjPostTransView projPostTransViewAjustada;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            //Selecciono las notas de abono
+            if(marIntFactInvoiceLines.parmIsCreditNoteReversion())
+            {
+
+                select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)
+                {
+                    this.selectCreditNote(marIntFactInvoiceLines,_marIntFactInvoiceHeader,_projInvoiceProjId,_marOriginalDocumentNumber,_projFundingSource,projPostTransViewAjustada.TransId);
+                }
+                else
+                {
+
+                    while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                    {
+
+                        if(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)
+                        {
+                            this.selectCreditNote(marIntFactInvoiceLines,_marIntFactInvoiceHeader,_projInvoiceProjId,_marOriginalDocumentNumber,_projFundingSource,projPostTransViewAjustada.TransId);
+                        }
+
+                    }
+
+                }
+
+            }
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void processLinesUpdateTrans(List _marIntFactInvoiceLines, MarIntFactInvoiceHeader _marIntFactInvoiceHeader, ProjInvoiceProjId _projInvoiceProjId)
+    {
+
+        ListIterator litLines;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            //Actualizo las transacciones del proyecto
+            if(!marIntFactInvoiceLines.parmIsCreditNoteReversion() && (marIntFactInvoiceLines.parmTransType()=="Expense" || marIntFactInvoiceLines.parmTransType()=="Item"))
+            {
+                this.updateTransactions(marIntFactInvoiceLines);
+            }
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void processTaxAdjustment(List _taxAdjustment,ProjProposalJour _projProposalJour)
+    {
+        ListIterator litTaxAdjustment;
+        MarIntFactTaxAdjustment marIntFactTaxAdjustment;
+        ProjProposalTotals projProposalTotals;
+        TaxRegulation taxRegulation;
+        TmpTaxRegulation tmpTaxRegulation;
+        container taxCodeContainer;
+        container taxAmountContainer;
+        int i;
+        int j;
+        
+        litTaxAdjustment=new ListIterator(_taxAdjustment);
+
+        while(litTaxAdjustment.more())
+        {
+
+            marIntFactTaxAdjustment=litTaxAdjustment.value();
+
+            i+=1;
+            taxCodeContainer=conPoke(taxCodeContainer,i,marIntFactTaxAdjustment.parmTaxCode());
+            taxAmountContainer=conPoke(taxAmountContainer,i,marIntFactTaxAdjustment.parmSourceRegulateAmountCur());
+
+            litTaxAdjustment.next();
+
+        }
+
+        projProposalTotals = new ProjProposalTotals(_projProposalJour);
+        projProposalTotals.calc();
+
+        taxRegulation=TaxRegulation::newTaxRegulation(projProposalTotals.tax());
+        tmpTaxRegulation=taxRegulation.tmpTaxRegulation();
+
+        while select tmpTaxRegulation
+        {
+
+            j=conFind(taxCodeContainer, tmpTaxRegulation.TaxCode);
+
+            if(j)
+            {
+                taxRegulation.updateTaxRegulationAmount(tmpTaxRegulation,conpeek(taxAmountContainer, j),true);
+            }
+            else
+            {
+                taxRegulation.updateTaxRegulationAmount(tmpTaxRegulation,0,true);
+            }
+
+        }
+
+        taxRegulation.saveTaxRegulation();
+
+
+    }
+
+    public void processDocumentAttachment(List _documentAttachment)
+    {
+
+        ListIterator litDocumentAttachment;
+        MarIntFactDocumentAttachment marIntFactDocumentAttachment;
+        CustTrans custTrans;
+        ProjInvoiceJour projInvoiceJour;
+        ProjProposalJour projProposalJour;
+        ProjInvoiceId invoiceId;
+
+        litDocumentAttachment=new ListIterator(_documentAttachment);
+
+        while(litDocumentAttachment.more())
+        {
+
+            marIntFactDocumentAttachment=litDocumentAttachment.value();
+
+            if(marIntFactDocumentAttachment.parmMarFileAttachment())
+            {
+
+                invoiceId=marIntFactDocumentAttachment.parmInvoiceRecId();
+
+                select custTrans where custTrans.Invoice==invoiceId && custTrans.TransType==LedgerTransType::Project;
+                select projInvoiceJour where projInvoiceJour.ProjInvoiceId==invoiceId;
+                select projProposalJour where projProposalJour.ProjInvoiceId==invoiceId;
+
+                if(projProposalJour)
+                {
+                    this.uploadFiles(marIntFactDocumentAttachment,tableNum("ProjProposalJour"),projProposalJour.RecId);
+                }
+
+                if(projInvoiceJour)
+                {
+                    this.uploadFiles(marIntFactDocumentAttachment,tableNum("ProjInvoiceJour"),projInvoiceJour.RecId);
+                }
+
+                if(custTrans)
+                {
+                    this.uploadFiles(marIntFactDocumentAttachment,tableNum("custTrans"),custTrans.RecId);
+                }
+
+                if(!projProposalJour && !projInvoiceJour && !custTrans)
+                {
+                    throw error("@Marval_CUST0004IntFact:Mar_IntFact_0020");
+                }
+
+            }
+
+            litDocumentAttachment.next();
+
+        }
+
+    }
+
+    public void processInvoiceJournalLink(ProjProposalJour _projProposalJour, marIntFactInvoiceJournalLink _marIntFactInvoiceJournalLink)
+    {
+
+        MarIntFactInvoiceJournalLink marIntFactInvoiceJournalLink;
+        AxxDocCustVendInvoiceJournalLink link;
+        TableId citID = tableNum(ProjInvoiceJour);
+        TableId cijID = tableNum(ProjInvoiceJour);
+        ProjInvoiceJour projInvoiceJour;
+        ProjInvoiceJour projInvoiceJourOri;
+
+        select projInvoiceJourOri  where projInvoiceJourOri.InvoiceAccount==_projProposalJour.OrderAccount
+            && projInvoiceJourOri.ProjInvoiceId==_marIntFactInvoiceJournalLink.parmMarOriginalDocumentNumber();
+
+        select projInvoiceJour where projInvoiceJour.ProposalId==_projProposalJour.ProposalId;
+        
+        if(projInvoiceJour && projInvoiceJourOri)
+        {
+            link.linkRecord(projInvoiceJour.RecId,citID,projInvoiceJourOri.RecId,cijID,NoYes::No,_marIntFactInvoiceJournalLink.parmDocReasonCode(),NoYes::No);
+            link.insert();
+        }
+
+    }
+
+    public void processFundingRules(List _fundingRules)
+    {
+
+        ProjFundingSource projFundingSource;
+        ProjFundingRule projFundingRule;
+        ProjFundingRule projFundingRuleGastos;
+        ProjFundingRule projFundingRuleArticulos;
+        ProjFundingRuleAllocation projFundingRuleAllocation;
+        ProjProposalJour rsmTutOrderHeader;
+        ListIterator litFundingRules;
+        ListIterator litFundingRulesDel;
+        MarIntFactFundingRules marIntFactFundingRules;
+        RefRecId newProjFundingSource;
+        RefRecId fundingRuleRecId;
+        container fundingRuleContainer;
+        CustTable custTable;
+        int i;
+
+        ttsbegin;
+
+        //Borro los registros anteriores de las tablas ProjFundingRule y ProjFundingRuleAllocation
+        litFundingRulesDel=new ListIterator(_fundingRules);
+
+        while(litFundingRulesDel.more())
+        {
+
+            marIntFactFundingRules=litFundingRulesDel.value();
+
+            delete_from projFundingRule where projFundingRule.ContractId==marIntFactFundingRules.parmContractId() && projFundingRule.Priority==1
+                && projFundingRule.ProjId==marIntFactFundingRules.parmProjId();
+
+            litFundingRulesDel.next();
+
+        }
+
+        //Creo las nuevas reglas
+        litFundingRules=new ListIterator(_fundingRules);
+
+        while(litFundingRules.more())
+        {
+
+            marIntFactFundingRules=litFundingRules.value();
+
+            //Controlo si la fuente de financiación existe en el sistema
+            select custTable where custTable.AccountNum==marIntFactFundingRules.parmCustAccount();
+
+            if(!custTable)
+            {
+                throw error(strFmt("@Marval_CUST0004IntFact:Mar_IntFact_0016",marIntFactFundingRules.parmCustAccount()));
+            }
+
+            //Busco si existe la fuente de financiación en el contrato del proyecto
+            projFundingSource=ProjFundingSource::findByContractAndCustomer(marIntFactFundingRules.parmContractId(),marIntFactFundingRules.parmCustAccount());
+
+            if(!projFundingSource)
+            {
+
+                //Creo la fuente de financiación si es necesario
+                newProjFundingSource=ProjFundingSource::createFundingSource(marIntFactFundingRules.parmContractId(),marIntFactFundingRules.parmCustAccount(),NoYes::No);
+
+                select projFundingSource where projFundingSource.RecId==newProjFundingSource;
+
+            }
+
+            //Creo la regla de financiación si es necesario
+            select projFundingRule where projFundingRule.ContractId==marIntFactFundingRules.parmContractId() && projFundingRule.ValidFor==marIntFactFundingRules.parmValidFor() && projFundingRule.Priority==1
+                && projFundingRule.ProjId==marIntFactFundingRules.parmProjId();
+
+            if(!projFundingRule)
+            {
+                projFundingRule=this.createFundingRule(marIntFactFundingRules.parmContractId(),marIntFactFundingRules.parmValidFor(),marIntFactFundingRules.parmProjId());
+            }
+            
+            if(!conFind(fundingRuleContainer,projFundingRule.RecId))
+            {
+                i+=1;
+                fundingRuleContainer=conPoke(fundingRuleContainer,i,projFundingRule.RecId);
+            }
+
+            //Creo el registro en la tabla ProjFundingRuleAllocation
+            this.createFundingAllocation(projFundingRule.RecId,projFundingSource.RecId,marIntFactFundingRules.parmAllocationPercentage());
+
+            litFundingRules.next();
+
+        }
+
+        //Controlo si se supera el 100% de financiación
+        for (i=1; i<=conlen(fundingRuleContainer); i++)
+        {
+
+            fundingRuleRecId=conpeek(fundingRuleContainer, i);
+
+            while select sum(AllocationPercentage) from projFundingRuleAllocation
+                group by projFundingRuleAllocation.FundingRule
+                    where projFundingRuleAllocation.FundingRule==fundingRuleRecId
+            {
+
+                if(projFundingRuleAllocation.AllocationPercentage!=100)
+                {
+                    throw error("@SYS134394");
+                }
+
+            }
+
+        }
+
+        ttscommit;
+
+    }
+
+    public ProjFundingRule createFundingRule(ProjInvoiceProjId _contractID, ProjAllTrxType _validFor, Projid _projId)
+    {
+
+        ProjFundingRule projFundingRule;
+
+        ttsbegin;
+
+        projFundingRule.clear();
+        projFundingRule.ContractId = _contractID;
+        projFundingRule.ValidFor = _validFor;
+        projFundingRule.Priority = 1;
+        projFundingRule.ProjId=_projId;
+        projFundingRule.updateSearchKey();
+        projFundingRule.insert();
+
+        ttscommit;
+
+        return projFundingRule;
+
+    }
+
+    public ProjFundingRuleAllocation createFundingAllocation(RefRecId _projFundingRuleRecid, ProjFundingSourceRefId _projFundingSourceRefId, ProjAllocationPercentage _percentage)
+    {
+
+        ProjFundingRuleAllocation projFundingAllocation;
+        ProjFundingRuleAllocation projFundingRuleAllocationAux;
+
+        ttsbegin;
+
+        select projFundingRuleAllocationAux where projFundingRuleAllocationAux.FundingRule==_projFundingRuleRecid;
+
+        projFundingAllocation.FundingRule=_projFundingRuleRecid;
+        projFundingAllocation.FundingSource=_projFundingSourceRefId;
+
+        if(projFundingRuleAllocationAux)
+        {
+            projFundingAllocation.AllocateRounding=NoYes::No;
+        }
+        else
+        {
+            projFundingAllocation.AllocateRounding=NoYes::Yes;
+        }
+
+        projFundingAllocation.AllocationPercentage=_percentage;
+        projFundingAllocation.insert();
+
+        ttscommit;
+
+        return projFundingAllocation;
+
+    }
+
+    public void createMarFundingSourceRuleInvoiceRelation(List _fundingRules, ProjInvoiceId _invoiceNumber)
+    {
+
+        MarFundingSourceRuleInvoiceRelation marFundingSourceRuleInvRel;
+        ListIterator litFundingRules;
+        MarIntFactFundingRules marIntFactFundingRules;
+
+        litFundingRules=new ListIterator(_fundingRules);
+
+        while(litFundingRules.more())
+        {
+
+            marIntFactFundingRules=litFundingRules.value();
+
+            marFundingSourceRuleInvRel.clear();
+            marFundingSourceRuleInvRel.ContractId=marIntFactFundingRules.parmContractId();
+            marFundingSourceRuleInvRel.ProjId=marIntFactFundingRules.parmProjId();
+            marFundingSourceRuleInvRel.ValidFor=marIntFactFundingRules.parmValidFor();
+            marFundingSourceRuleInvRel.CustAccount=marIntFactFundingRules.parmCustAccount();
+            marFundingSourceRuleInvRel.AllocationPercentage=marIntFactFundingRules.parmAllocationPercentage();
+            marFundingSourceRuleInvRel.ExternalInvoiceId=_invoiceNumber;
+            marFundingSourceRuleInvRel.insert();
+
+            litFundingRules.next();
+
+        }
+
+    }
+
+    public void updateTransactions(MarIntFactInvoiceLines _marIntFactInvoiceLines)
+    {
+
+
+        FormRun formRun;
+        ProjPostTransView projPostTransViewOriginal;
+        ProjPostTransView projPostTransViewAjustada;
+
+        select projPostTransViewOriginal where projPostTransViewOriginal.TransId==_marIntFactInvoiceLines.parmTransId();
+        select projPostTransViewAjustada where projPostTransViewAjustada.AdjRefTransId==_marIntFactInvoiceLines.parmTransId();
+
+        //Ajusto las transacciones solo una vez
+        if(projPostTransViewOriginal && !projPostTransViewAjustada)
+        {
+
+            Args args;
+            TmpProjAdjustmentCost tmpProjAdjustmentCost;
+            TmpProjAdjustmentCreateCost tmpProjAdjustmentCreateCost;
+            TmpProjAdjustmentSale tmpProjAdjustmentSale;
+            TmpProjAdjustmentCreateSale tmpProjAdjustmentCreateSale;
+            TmpProjAdjustmentCreate tmpProjAdjustmentCreate;
+            TmpProjAdjustment tmpProjAdjustment;
+            Set set;
+            ProjAdjustmentSplit adjustmentSplit;
+            ProjTrans projTrans;
+            ProjEmplTransCost projEmplTransCost;
+            ProjEmplTransSale projEmplTransSale;
+            ProjItemTrans projItemTrans;
+            ProjCostTrans projCostTrans;
+
+            if(_marIntFactInvoiceLines.parmTransType()=="Expense")
+            {
+                projCostTrans=ProjCostTrans::find(_marIntFactInvoiceLines.parmTransId());
+                projTrans=ProjTrans::newProjCostTrans(projCostTrans);
+            }
+            else if(_marIntFactInvoiceLines.parmTransType()=="Item")
+            {
+                projItemTrans=ProjItemTrans::find(_marIntFactInvoiceLines.parmTransId());
+                projTrans=ProjTrans::newProjItemTrans(projItemTrans);
+            }
+
+            tmpProjAdjustment=this.initTmpProjAdjustment(projTrans,projCostTrans,projItemTrans,_marIntFactInvoiceLines);
+
+            if(tmpProjAdjustment)
+            {
+
+                set = new Set(Types::String);
+                set.add(tmpProjAdjustment.TransId);
+
+                ProjTrans               projTransCost;
+                ProjTrans               projTransSale;
+
+                if(_marIntFactInvoiceLines.parmTransType()=="Expense")
+                {
+
+                    ProjCostTransCost       projCostTransCost;
+                    ProjCostTransSale       projCostTransSale;
+
+                    while select projCostTransCost
+                        where projCostTransCost.TransId == projCostTrans.TransId
+                    {
+
+                        projTransCost = ProjTrans::newProjCostTransCost(projCostTrans,projCostTransCost);
+
+                        tmpProjAdjustmentCost.clear();
+                        tmpProjAdjustmentCost.TransId              = projTransCost.transId();
+                        tmpProjAdjustmentCost.CostRefRecId         = projTransCost.recId();
+                        tmpProjAdjustmentCost.CostPrice            = projTransCost.costPrice();
+                        tmpProjAdjustmentCost.LedgerStatusCost     = projTransCost.ledgerStatusCost();
+                        tmpProjAdjustmentCost.TransStatus          = projTransCost.transStatus();
+                        tmpProjAdjustmentCost.FundingSource        = projTransCost.fundingSource();
+                        tmpProjAdjustmentCost.LineAmount           = projTransCost.transCost();
+                        tmpProjAdjustmentCost.DefaultDimension     = projTransCost.defaultDimension();
+                        tmpProjAdjustmentCost.insert();
+
+                    }
+
+                    while select projCostTransSale
+                        where projCostTransSale.TransId==projCostTrans.TransId
+                    {
+
+                        projTransSale = ProjTrans::newProjCostTransSale(projCostTrans, projCostTransSale);
+
+                        tmpProjAdjustmentSale.clear();
+                        tmpProjAdjustmentSale.TransId              = projTransSale.transId();
+                        tmpProjAdjustmentSale.SaleRefRecId         = projTransSale.recId();
+                        tmpProjAdjustmentSale.SalesPrice           = projTransSale.salesPrice();
+                        tmpProjAdjustmentSale.LineAmount           = projTransSale.transTurnover();
+                        tmpProjAdjustmentSale.LedgerSalesPosted    = projTransSale.ledgerSalesPosted();
+                        tmpProjAdjustmentSale.LedgerSalesAmountMST = projTransSale.ledgerSalesAmountMST();
+                        tmpProjAdjustmentSale.FundingSource        = projTransSale.fundingSource();
+                        tmpProjAdjustmentSale.TransStatus          = projTransSale.transStatus();
+                        tmpProjAdjustmentSale.DefaultDimension     = projTransSale.defaultDimension();
+                        tmpProjAdjustmentSale.insert();
+
+                    }
+
+                }
+                else if(_marIntFactInvoiceLines.parmTransType()=="Item")
+                {
+
+                    ProjItemTransCost       projItemTransCost;
+                    ProjItemTransSale       projItemTransSale;
+
+                    while select projItemTransCost
+                    where projItemTransCost.InventTransId == projItemTrans.InventTransId &&
+                        projItemTransCost.ProjAdjustRefId == projItemTrans.ProjAdjustRefId
+                    {
+
+                        projTransCost = ProjTrans::newProjItemTransCost(projItemTransCost);
+
+                        tmpProjAdjustmentCost.clear();
+                        tmpProjAdjustmentCost.TransId              = projTransCost.transId();
+                        tmpProjAdjustmentCost.CostRefRecId         = projTransCost.recId();
+                        tmpProjAdjustmentCost.CostPrice            = projTransCost.costPrice();
+                        tmpProjAdjustmentCost.LedgerStatusCost     = projTransCost.ledgerStatusCost();
+                        tmpProjAdjustmentCost.TransStatus          = projTransCost.transStatus();
+                        tmpProjAdjustmentCost.FundingSource        = projTransCost.fundingSource();
+                        tmpProjAdjustmentCost.LineAmount           = projTransCost.transCost();
+                        tmpProjAdjustmentCost.DefaultDimension     = projTransCost.defaultDimension();
+                        tmpProjAdjustmentCost.insert();
+
+                    }
+
+                    while select projItemTransSale
+                    where projItemTransSale.ProjTransId == projItemTrans.ProjTransId
+                    {
+
+                        projTransSale = ProjTrans::newProjItemTransSale(projItemTrans, projItemTransSale);
+
+                        tmpProjAdjustmentSale.clear();
+                        tmpProjAdjustmentSale.TransId              = projTransSale.transId();
+                        tmpProjAdjustmentSale.SaleRefRecId         = projTransSale.recId();
+                        tmpProjAdjustmentSale.SalesPrice           = projTransSale.salesPrice();
+                        tmpProjAdjustmentSale.LineAmount           = projTransSale.transTurnover();
+                        tmpProjAdjustmentSale.LedgerSalesPosted    = projTransSale.ledgerSalesPosted();
+                        tmpProjAdjustmentSale.LedgerSalesAmountMST = projTransSale.ledgerSalesAmountMST();
+                        tmpProjAdjustmentSale.FundingSource        = projTransSale.fundingSource();
+                        tmpProjAdjustmentSale.TransStatus          = projTransSale.transStatus();
+                        tmpProjAdjustmentSale.DefaultDimension     = projTransSale.defaultDimension();
+                        tmpProjAdjustmentSale.insert();
+
+                    }
+
+                }
+
+                //Se agregan las líneas de ajuste
+                adjustmentSplit = new ProjAdjustmentSplit(
+                tmpProjAdjustmentCreate,
+                tmpProjAdjustmentCreateCost,
+                tmpProjAdjustmentCreateSale,
+                tmpProjAdjustment,
+                tmpProjAdjustmentCost,
+                tmpProjAdjustmentSale);
+
+                adjustmentSplit.parmProjTransIdSet(set);
+                adjustmentSplit.parmUpdateFundingSource(true);
+                adjustmentSplit.parmUpdateSalesCurrency(true);
+                adjustmentSplit.parmProjQty(1);
+                adjustmentSplit.runOperation();
+
+                //Se registra el ajuste
+                args = new Args();
+                args.parmEnumType(enumNum(ProjInfoLog));
+                args.parmEnum(ProjInfoLog::DoNotShow);
+                args.record(tmpProjAdjustment);
+
+                ProjAdjustmentUpdate::newPostAdjustment(
+                tmpProjAdjustmentCreate,
+                tmpProjAdjustmentCreateCost,
+                tmpProjAdjustmentCreateSale,
+                tmpProjAdjustment,
+                tmpProjAdjustmentCost,
+                tmpProjAdjustmentSale,
+                args);
+
+            }
+
+        }
+
+    }
+
+    public void selectCreditNote(MarIntFactInvoiceLines _marIntFactInvoiceLines, MarIntFactInvoiceHeader _marIntFactInvoiceHeader, ProjInvoiceProjId _projInvoiceProjId, MarOriginalDocumentNumber _marOriginalDocumentNumber, ProjFundingSource _projFundingSource, ProjTransIdBase _transId)
+    {
+
+        ProjCostTransSale projCostTransSale;
+        ProjItemTransSale projItemTransSale;
+        ProjOnAccTransSale projOnAccTransSale;
+
+        if(_marIntFactInvoiceLines.parmTransType()=="Expense")
+        {
+
+            select forupdate projCostTransSale where projCostTransSale.TransId==_transId
+            && projCostTransSale.FundingSource==_projFundingSource.RecId && projCostTransSale.TransStatus==ProjTransStatus::Invoiced;
+
+            if(projCostTransSale)
+            {
+                projCostTransSale.TransStatus=ProjTransStatus::MarkedCreditNote;
+                projCostTransSale.update();
+            }
+
+        }
+        else if(_marIntFactInvoiceLines.parmTransType()=="Item")
+        {
+
+            select forupdate projItemTransSale where projItemTransSale.ProjTransId==_transId
+            && projItemTransSale.FundingSource==_projFundingSource.RecId && projItemTransSale.TransStatus==ProjTransStatus::Invoiced;
+
+            if(projItemTransSale)
+            {
+                projItemTransSale.TransStatus=ProjTransStatus::MarkedCreditNote;
+                projItemTransSale.update();
+            }
+
+        }
+        else if(_marIntFactInvoiceLines.parmTransType()=="OnAccount")
+        {
+
+            select forupdate projOnAccTransSale where projOnAccTransSale.TransId==_transId
+            && projOnAccTransSale.FundingSource==_projFundingSource.RecId && projOnAccTransSale.TransStatus==ProjTransStatus::Invoiced;
+
+            if(projOnAccTransSale)
+            {
+                projOnAccTransSale.TransStatus=ProjTransStatus::MarkedCreditNote;
+                projOnAccTransSale.update();
+            }
+
+        }
+
+    }
+
+    public DimensionDefault createDimension(MarDefaultDimensionDisplayValue _defaultDimensionDisplayValue)
+    {
+
+        DimensionDefault dimensionDefault;
+        DimensionAttributeValueSetStorage valueSetStorage = new DimensionAttributeValueSetStorage();
+        DimensionAttribute dimensionAttribute;
+        DimensionAttributeValue dimensionAttributeValue;
+        int i;
+        container conAttr=["Actividad", "Area", "Departamento", "Division", "Equipo", "Login", "Proyecto", "Unidad_Funcional"];
+        container conValue=str2con(_defaultDimensionDisplayValue, @'-',false);
+        str dimValue;
+
+        for (i = 1; i <= conLen(conAttr); i++)
+        {
+            dimensionAttribute = dimensionAttribute::findByName(conPeek(conAttr,i));
+      
+            if (dimensionAttribute.RecId == 0)
+            {
+                continue;
+            }
+      
+            dimValue = conPeek(conValue,i);
+      
+            if (dimValue != "")
+            {
+                // The last parameter is "true". A dimensionAttributeValue record will be created if not found.
+                dimensionAttributeValue=dimensionAttributeValue::findByDimensionAttributeAndValue(dimensionAttribute,dimValue,false,true);
+          
+                // Add the dimensionAttibuteValue to the default dimension
+                valueSetStorage.addItem(dimensionAttributeValue);
+            }
+
+        }
+
+        dimensionDefault=valueSetStorage.save();
+
+        return dimensionDefault;
+
+    }
+
+    public void uploadFiles(MarIntFactDocumentAttachment _marIntFactDocumentAttachment, TableId _tableId, RefRecId _refRecId)
+    {
+
+        System.Byte[] fileByte;
+        System.IO.FileStream fs,fs2;
+        System.IO.FileInfo fi_pdfDoc;
+        System.IO.MemoryStream memoryStream;
+        DocuRef docuRef;
+        DocuRef docuRefAux;
+
+        //Convierto del base64 a pdf
+        fileByte=System.Convert::FromBase64String(_marIntFactDocumentAttachment.parmMarFileAttachment());
+
+        System.IO.Stream stream = new System.IO.MemoryStream(fileByte);
+
+        docuRef=DocumentManagement::attachFile(_tableId,_refRecId,curExt(),_marIntFactDocumentAttachment.parmTypeId(), stream, _marIntFactDocumentAttachment.parmName()+".pdf",_marIntFactDocumentAttachment.parmName(),_marIntFactDocumentAttachment.parmName(),_marIntFactDocumentAttachment.parmNotes());
+
+        select forupdate docuRefAux where docuRefAux.RecId==docuRef.RecId;
+
+        if(docuRefAux)
+        {
+
+            if(_marIntFactDocumentAttachment.parmRestriction()=="Internal")
+            {
+                docuRefAux.Restriction=0;
+            }
+            else if(_marIntFactDocumentAttachment.parmRestriction()=="External")
+            {
+                docuRefAux.Restriction=1;
+            }
+
+            docuRefAux.update();
+
+        }
+
+    }
+
+    public MarIntFactResponse documentAttachment(MarIntFactDocumentAttachmentRequest _request)
+    {
+
+        List documentAttachment;
+
+        var response=new MarIntFactResponse();
+
+        changecompany("MAR")
+        {
+
+            try
+            {
+
+                ttsbegin;
+
+                //Adjunto los archivos
+                documentAttachment=_request.parmMarIntFactDocumentAttachmentArray();
+
+                if(documentAttachment)
+                {
+                    this.processDocumentAttachment(documentAttachment);
+                }
+
+                ttscommit;
+
+                this.completeAttachLog(_request,true);
+
+                //Respuesta
+                response.parmMessage("@Marval_CUST0004IntFact:Mar_IntFact_0018");
+                response.parmSuccess(true);
+
+            }
+            catch
+            {
+
+                this.completeAttachLog(_request,false);
+
+                response.parmMessage(strFmt("%1: %2","@Marval_CUST0004IntFact:Mar_IntFact_0017", infolog.text()));
+                response.parmSuccess(false);
+            }
+
+            return response;
+
+        }
+
+    }
+
+    public TmpProjAdjustment initTmpProjAdjustment(ProjTrans _projTrans, ProjCostTrans _projCostTrans, ProjItemTrans _projItemTrans, MarIntFactInvoiceLines _marIntFactInvoiceLines)
+    {
+
+        TmpProjAdjustment tmpProjAdjustment;
+
+        tmpProjAdjustment.clear();
+
+        tmpProjAdjustment.Txt=_projTrans.txt();
+        tmpProjAdjustment.CategoryId=_projTrans.categoryId();
+        tmpProjAdjustment.CurrencyIdCost=_projTrans.currencyIdCost();
+        tmpProjAdjustment.CurrencyId=_projTrans.currencyIdSales();
+        tmpProjAdjustment.DefaultDimension=_projTrans.defaultDimension();
+        tmpProjAdjustment.LinePropertyId=_projTrans.linePropertyId();
+        tmpProjAdjustment.ProjId=_projTrans.projId();
+        tmpProjAdjustment.ActivityNumber=_projTrans.activityNumber();
+        tmpProjAdjustment.Qty=_projTrans.qty();
+        tmpProjAdjustment.TaxGroupId=_projTrans.taxGroup();
+        tmpProjAdjustment.TaxItemGroupId=_projTrans.taxItemGroup();
+        tmpProjAdjustment.TransDate=_projTrans.transDate();
+        tmpProjAdjustment.TransId=_projTrans.transId();
+
+        if(_projCostTrans)
+        {
+            tmpProjAdjustment.RefRecId=_projCostTrans.RecId;
+            tmpProjAdjustment.RefRecVersion=_projCostTrans.RecVersion;
+            tmpProjAdjustment.RefTableId=tableNum(ProjCostTrans);
+            tmpProjAdjustment.AdjustmentType=ProjAdjustmentType::Cost;
+        }
+        else if(_projItemTrans)
+        {
+            tmpProjAdjustment.RefRecId=_projItemTrans.RecId;
+            tmpProjAdjustment.RefRecVersion=_projItemTrans.RecVersion;
+            tmpProjAdjustment.RefTableId=tableNum(ProjItemTrans);
+            tmpProjAdjustment.AdjustmentType=ProjAdjustmentType::Item;
+        }
+
+        tmpProjAdjustment.Resource=_projTrans.resource();
+        tmpProjAdjustment.ResourceCategory=_projTrans.resourceCategory();
+        tmpProjAdjustment.ActivityNumber=_projTrans.activityNumber();
+        tmpProjAdjustment.ItemId=_projTrans.itemId();
+        tmpProjAdjustment.InventTransId=_projTrans.inventTransId();
+        tmpProjAdjustment.InventDimid=_projTrans.inventDimId();
+        tmpProjAdjustment.ProjAdjustRefid=_projTrans.projAdjustRefId();
+        tmpProjAdjustment.PackingSlipId=_projTrans.packingSlipId();
+        tmpProjAdjustment.VoucherJournal=_projTrans.voucherOriginal();
+        tmpProjAdjustment.LedgerDimension=_projTrans.itemLedgerAccountLedgerDimension();
+        tmpProjAdjustment.ItemType=_projTrans.itemType();
+        tmpProjAdjustment.ProjIdentId=_projTrans.projIdentId();
+        tmpProjAdjustment.ProjIdentResource=_projTrans.projIdentResource();
+        tmpProjAdjustment.SalesUnit=_projTrans.salesUnit();
+        tmpProjAdjustment.TotalCostAmountCur=_projTrans.transCost();
+        tmpProjAdjustment.NewTotalCostAmount=tmpProjAdjustment.TotalCostAmountCur;
+        tmpProjAdjustment.TotalSalesAmountCur=_projTrans.transTurnover();
+        tmpProjAdjustment.NewTotalSaleAmount=tmpProjAdjustment.TotalSalesAmountCur;
+        tmpProjAdjustment.TransDateAdjustment=DatetimeUtil::Date(DatetimeUtil::getSystemDateTime());
+        tmpProjAdjustment.ItemAdjustVersion=_projTrans.itemAdjustVersion();
+        tmpProjAdjustment.OriginCost=_projTrans.originCost();
+        tmpProjAdjustment.smaBasePrice=_projTrans.smaBasePrice();
+        tmpProjAdjustment.smaIndex=_projTrans.smaIndex();
+        tmpProjAdjustment.smaEnddate=_projTrans.smaEnddate();
+        tmpProjAdjustment.smaStartDate=_projTrans.smaStartDate();
+        tmpProjAdjustment.smaSubscriptionId=_projTrans.smaSubscriptionId();
+        tmpProjAdjustment.smaSubscriptionPeriodType=_projTrans.smaSubscriptionPeriodType();
+        tmpProjAdjustment.Origin=_projTrans.origin();
+
+        if (tmpProjAdjustment.OriginCost == ProjOrigin::ExpenseManagement)
+        {
+            tmpProjAdjustment.Module=ModuleAxapta::Expense;
+        }
+        else
+        {
+            tmpProjAdjustment.Module=ModuleAxapta::Project;
+        }
+
+        tmpProjAdjustment.insert();
+
+        return tmpProjAdjustment;
+
+    }
+
+    public void modSalesPrice(MarIntFactInvoiceHeader _marIntFactInvoiceHeader, List _marIntFactInvoiceLines, ProjFundingSource _projFundingSource)
+    {
+        
+        ProjCostTransSale projCostTransSale;
+        ProjItemTransSale projItemTransSale;
+        ProjOnAccTransSale projOnAccTransSale;
+        ProjCostTrans projCostTrans;
+        ProjItemTrans projItemTrans;
+        ProjOnAccTrans projOnAccTrans;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ProjPostTransView projPostTransViewAjustada;
+        ListIterator litLines;
+        CurrencyCode headerCurrencyCode=_marIntFactInvoiceHeader.parmCurrencyId();
+        //boolean isNegative=AxxDocSalesStructureSegmentSetup::docIsNegative(_marIntFactInvoiceHeader.parmMarAxxDocCombinationId());
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            if(marIntFactInvoiceLines.parmTransType()=="Expense")
+            {
+
+                select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                    (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                {
+
+                    select forupdate projCostTransSale where projCostTransSale.TransId==projPostTransViewAjustada.TransId
+                            && projCostTransSale.FundingSource==_projFundingSource.RecId;
+
+                    if(projCostTransSale)
+                    {
+
+                        projCostTransSale.SalesPrice=marIntFactInvoiceLines.parmSalesPrice();
+                        projCostTransSale.LineAmount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                        if(marIntFactInvoiceLines.parmDefaultDimension())
+                        {
+                            projCostTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                        }
+
+                        projCostTransSale.update();
+                    }
+
+                    select forupdate projCostTrans where projCostTrans.TransId==projPostTransViewAjustada.TransId;
+
+                    if(projCostTrans)
+                    {
+
+                        if(projCostTrans.CurrencyId!=headerCurrencyCode)
+                        {
+                            projCostTrans.CurrencyId=headerCurrencyCode;
+                            projCostTrans.update();
+                        }
+
+                    }
+
+                }
+                else
+                {
+
+                    while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                    {
+
+                        if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                            (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                        {
+
+                            select forupdate projCostTransSale where projCostTransSale.TransId==projPostTransViewAjustada.TransId
+                            && projCostTransSale.FundingSource==_projFundingSource.RecId;
+
+                            if(projCostTransSale)
+                            {
+
+                                projCostTransSale.SalesPrice=marIntFactInvoiceLines.parmSalesPrice();
+                                projCostTransSale.LineAmount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                                if(marIntFactInvoiceLines.parmDefaultDimension())
+                                {
+                                    projCostTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                                }
+
+                                projCostTransSale.update();
+                            }
+
+                            select forupdate projCostTrans where projCostTrans.TransId==projPostTransViewAjustada.TransId;
+
+                            if(projCostTrans)
+                            {
+
+                                if(projCostTrans.CurrencyId!=headerCurrencyCode)
+                                {
+                                    projCostTrans.CurrencyId=headerCurrencyCode;
+                                    projCostTrans.update();
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+            else if(marIntFactInvoiceLines.parmTransType()=="Item")
+            {
+
+                select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                    (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                {
+
+                    select forupdate projItemTransSale where projItemTransSale.ProjTransId==projPostTransViewAjustada.TransId
+                            && projItemTransSale.FundingSource==_projFundingSource.RecId;
+
+                    if(projItemTransSale)
+                    {
+
+                        projItemTransSale.SalesPrice=marIntFactInvoiceLines.parmSalesPrice();
+                        projItemTransSale.LineAmount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                        if(marIntFactInvoiceLines.parmDefaultDimension())
+                        {
+                            projItemTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                        }
+
+                        projItemTransSale.update();
+                    }
+
+                    select forupdate projItemTrans where projItemTrans.ProjTransId==projPostTransViewAjustada.TransId;
+
+                    if(projItemTrans)
+                    {
+
+                        if(projItemTrans.CurrencyId!=headerCurrencyCode)
+                        {
+                            projItemTrans.CurrencyId=headerCurrencyCode;
+                            projItemTrans.update();
+                        }
+
+                    }
+
+                }
+                else
+                {
+
+                    while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                    {
+
+                        if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                            (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                        {
+
+                            select forupdate projItemTransSale where projItemTransSale.ProjTransId==projPostTransViewAjustada.TransId
+                            && projItemTransSale.FundingSource==_projFundingSource.RecId;
+
+                            if(projItemTransSale)
+                            {
+
+                                projItemTransSale.SalesPrice=marIntFactInvoiceLines.parmSalesPrice();
+                                projItemTransSale.LineAmount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                                if(marIntFactInvoiceLines.parmDefaultDimension())
+                                {
+                                    projItemTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                                }
+
+                                projItemTransSale.update();
+                            }
+
+                            select forupdate projItemTrans where projItemTrans.ProjTransId==projPostTransViewAjustada.TransId;
+
+                            if(projItemTrans)
+                            {
+
+                                if(projItemTrans.CurrencyId!=headerCurrencyCode)
+                                {
+                                    projItemTrans.CurrencyId=headerCurrencyCode;
+                                    projItemTrans.update();
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+            /*
+            else if(marIntFactInvoiceLines.parmTransType()=="OnAccount")
+            {
+
+                select projPostTransViewAjustada where projPostTransViewAjustada.TransId==marIntFactInvoiceLines.parmTransId();
+
+                if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                    (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                    &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                    || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                {
+
+                    select forupdate projOnAccTransSale where projOnAccTransSale.TransId==projPostTransViewAjustada.TransId
+                            && projOnAccTransSale.FundingSource==_projFundingSource.RecId;
+
+                    if(projOnAccTransSale)
+                    {
+
+                        projOnAccTransSale.LedgerSalesAmount=marIntFactInvoiceLines.parmSalesPrice();
+                        projOnAccTransSale.Amount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                        if(marIntFactInvoiceLines.parmDefaultDimension())
+                        {
+                            projOnAccTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                        }
+
+                        projOnAccTransSale.update();
+                    }
+
+                    select forupdate projOnAccTrans where projOnAccTrans.TransId==projPostTransViewAjustada.TransId;
+
+                    if(projOnAccTrans)
+                    {
+
+                        if(projOnAccTrans.CurrencyId!=headerCurrencyCode)
+                        {
+                            projOnAccTrans.CurrencyId=headerCurrencyCode;
+                            projOnAccTrans.update();
+                        }
+
+                    }
+
+                }
+                else
+                {
+
+                    while select projPostTransViewAjustada
+                    where projPostTransViewAjustada.AdjRefTransId==marIntFactInvoiceLines.parmTransId()
+                    {
+
+                        if((marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::FullyInvoiced)) ||
+                            (!marIntFactInvoiceLines.parmIsCreditNoteReversion()
+                            &&(projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::PartiallyInvoiced
+                            || projPostTransViewAjustada.projInvoiceStatus(projPostTransViewAjustada)==ProjInvoiceStatus::Chargeable)))
+                        {
+
+                            select forupdate projOnAccTransSale where projOnAccTransSale.TransId==projPostTransViewAjustada.TransId
+                            && projOnAccTransSale.FundingSource==_projFundingSource.RecId;
+
+                            if(projOnAccTransSale)
+                            {
+
+                                projOnAccTransSale.LedgerSalesAmount=marIntFactInvoiceLines.parmSalesPrice();
+                                projOnAccTransSale.Amount=marIntFactInvoiceLines.parmMarTotalAmount();
+
+                                if(marIntFactInvoiceLines.parmDefaultDimension())
+                                {
+                                    projOnAccTransSale.DefaultDimension=this.createDimension(marIntFactInvoiceLines.parmDefaultDimension());
+                                }
+
+                                projOnAccTransSale.update();
+                            }
+
+                            select forupdate projOnAccTrans where projOnAccTrans.TransId==projPostTransViewAjustada.TransId;
+
+                            if(projOnAccTrans)
+                            {
+
+                                if(projOnAccTrans.CurrencyId!=headerCurrencyCode)
+                                {
+                                    projOnAccTrans.CurrencyId=headerCurrencyCode;
+                                    projOnAccTrans.update();
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+
+            }
+            */
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void modTaxGroups(List _marIntFactInvoiceLines, ProjFundingSource _projFundingSource)
+    {
+
+        ProjCostTrans projCostTrans;
+        ProjItemTrans projItemTrans;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ListIterator litLines;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            if(marIntFactInvoiceLines.parmTransType()=="Expense")
+            {
+
+                select forupdate projCostTrans where projCostTrans.TransId==marIntFactInvoiceLines.parmTransId();
+
+                if(projCostTrans)
+                {
+                    projCostTrans.TaxGroupId=marIntFactInvoiceLines.parmTaxGroupId();
+                    projCostTrans.TaxItemGroupId=marIntFactInvoiceLines.parmTaxItemGroupId();
+                    projCostTrans.update();
+                }
+
+            }
+            else if(marIntFactInvoiceLines.parmTransType()=="Item")
+            {
+
+                select forupdate projItemTrans where projItemTrans.ProjTransId==marIntFactInvoiceLines.parmTransId();
+
+                if(projItemTrans)
+                {
+                    projItemTrans.TaxGroupId=marIntFactInvoiceLines.parmTaxGroupId();
+                    projItemTrans.TaxItemGroupId=marIntFactInvoiceLines.parmTaxItemGroupId();
+                    projItemTrans.update();
+                }
+
+            }
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void deleteFundingRules(List _fundingRules)
+    {
+
+        ProjFundingRule projFundingRule;
+        ListIterator litFundingRulesDel;
+        MarIntFactFundingRules marIntFactFundingRules;
+
+        litFundingRulesDel=new ListIterator(_fundingRules);
+
+        while(litFundingRulesDel.more())
+        {
+
+            marIntFactFundingRules=litFundingRulesDel.value();
+
+            delete_from projFundingRule where projFundingRule.ContractId==marIntFactFundingRules.parmContractId() && projFundingRule.Priority==1
+                && projFundingRule.ProjId==marIntFactFundingRules.parmProjId();
+
+            litFundingRulesDel.next();
+
+        }
+
+
+    }
+
+    public void createProjInvoiceCurrency(MarIntFactInvoiceHeader _marIntFactInvoiceHeader)
+    {
+    
+        CurrencyCode marCurrencyCode=_marIntFactInvoiceHeader.parmCurrencyId();
+        ProjInvoiceProjId marProjInvoiceProjId=_marIntFactInvoiceHeader.parmContractId();
+        ExchRate marExchRate=_marIntFactInvoiceHeader.parmExchRate();
+        ProjInvoiceCurrency projInvoiceCurrency=ProjInvoiceCurrency::find(marProjInvoiceProjId,marCurrencyCode,true);
+
+        if(projInvoiceCurrency)
+        {
+            projInvoiceCurrency.ExchRate=marExchRate;
+            projInvoiceCurrency.update();
+        }
+        else
+        {
+            projInvoiceCurrency.clear();
+            projInvoiceCurrency.ExchRate=marExchRate;
+            projInvoiceCurrency.ProjInvoiceProjId=marProjInvoiceProjId;
+            projInvoiceCurrency.CurrencyId=marCurrencyCode;
+            projInvoiceCurrency.insert();
+        }
+
+    }
+
+    public void ctrlLines(List _marIntFactInvoiceLines)
+    {
+
+        ListIterator litLines;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            if(marIntFactInvoiceLines.parmTransType()=="Revenue" && 
+                (!marIntFactInvoiceLines.parmSalesPrice()
+                || !marIntFactInvoiceLines.parmProjId()
+                || !marIntFactInvoiceLines.parmCategoryId()
+                || !marIntFactInvoiceLines.parmMarTotalAmount()
+                || !marIntFactInvoiceLines.parmTaxGroupId()
+                || !marIntFactInvoiceLines.parmTaxItemGroupId()))
+            {
+                throw error("@Marval_CUST0004IntFact:Mar_IntFact_0019");
+            }
+            else if(marIntFactInvoiceLines.parmTransType()!="Revenue" &&
+                (!marIntFactInvoiceLines.parmTransId()
+                || !marIntFactInvoiceLines.parmMarTotalAmount()
+                || !marIntFactInvoiceLines.parmTaxGroupId()
+                || !marIntFactInvoiceLines.parmTaxItemGroupId()))
+            {
+                throw error("@Marval_CUST0004IntFact:Mar_IntFact_0019");
+            }
+
+            litLines.next();
+
+        }
+
+    }
+
+    public void updateTaxTrans(ProjInvoiceJour _projInvoiceJour, List _taxAdjustment)
+    {
+
+        ListIterator litTaxAdjustment;
+        MarIntFactTaxAdjustment marIntFactTaxAdjustment;
+        TaxTable taxTable;
+        TaxTrans taxTrans;
+        TaxValue newTaxValue;
+
+        litTaxAdjustment=new ListIterator(_taxAdjustment);
+
+        while(litTaxAdjustment.more())
+        {
+
+            marIntFactTaxAdjustment=litTaxAdjustment.value();
+
+            taxTable=TaxTable::find(marIntFactTaxAdjustment.parmTaxCode());
+
+            if(taxTable.MarIsPerception)
+            {
+
+                newTaxValue=marIntFactTaxAdjustment.parmTaxPercent();
+
+                while select forupdate taxTrans
+                    where taxTrans.TaxCode==taxTable.TaxCode
+                        && taxTrans.Voucher==_projInvoiceJour.LedgerVoucher
+                            && taxTrans.TransDate==_projInvoiceJour.InvoiceDate
+                {
+
+                    if(taxTable.AxxTaxType==AxxTaxType::GrossIncome)
+                    {
+                        taxTrans.AxxTaxIsPerception=true;
+                    }
+
+                    taxTrans.TaxValue=newTaxValue;
+                    taxTrans.update();
+                }
+
+            }
+
+            litTaxAdjustment.next();
+
+        }
+
+    }
+
+    public container modProjStatus(List _marIntFactInvoiceLines, container _projCont)
+    {
+
+        ListIterator litLines;
+        MarIntFactInvoiceLines marIntFactInvoiceLines;
+        ProjTable projTable;
+        ProjParameters projParameters=ProjParameters::find();
+        int contElement;
+
+        litLines=new ListIterator(_marIntFactInvoiceLines);
+
+        ttsbegin;
+
+        while(litLines.more())
+        {
+
+            marIntFactInvoiceLines=litLines.value();
+
+            select forupdate projTable where projTable.ProjId==marIntFactInvoiceLines.parmProjId();
+
+            if(projTable && projTable.Status==projParameters.MarProjStatus)
+            {
+                contElement+=1;
+
+                _projCont=conIns(_projCont,contElement,projTable.ProjId);
+
+                projTable.Status=projParameters.MarProjStatusTmp;
+                projTable.update();
+            }
+
+            litLines.next();
+
+        }
+
+        ttscommit;
+
+        return _projCont;
+
+    }
+
+    public void modProjStatusOriginal(container _projCont)
+    {
+
+        ProjTable projTable;
+        ProjParameters projParameters=ProjParameters::find();
+        int contElement;
+        int transIdContLen=conLen(_projCont);
+        int j;
+        ProjId marProjId;
+
+        ttsbegin;
+
+        for(j=1; j<=transIdContLen; j++)
+        {
+
+            marProjId=conPeek(_projCont,j);
+
+            select forupdate projTable where projTable.ProjId==marProjId;
+
+            if(projTable)
+            {
+                projTable.Status=projParameters.MarProjStatus;
+                projTable.update();
+            }
+
+        }
+
+        ttscommit;
+
+    }
+
+}

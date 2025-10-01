@@ -1,0 +1,562 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTYPaymModeJour_ID(1)
+    #define.DefaulDimensionDAVS_ID(2)
+    #define.PayedToDefaultDimensionDAVS_ID(3)
+    #define.ReceivedFromDefaultDimensionDAVS_ID(4)
+    #define.LedgerDimensionDAVC_ID(5)
+    #define.PayedToLedgerDimensionDAVC_ID(6)
+    #define.ReceivedFromLedgerDimensionDAVC_ID(7)
+    
+    // Data source buffers
+    AxxTYPaymModeJour m_AxxTYPaymModeJour;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTYPaymModeJour'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTYPaymModeJour]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTYPaymModeJour'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTYPaymModeJour');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTYPaymModeJour].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTYPaymModeJour]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTYPaymModeJour'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTYPaymModeJour');
+            // deletes data source [AxxTYPaymModeJour].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeJour _axxTYPaymModeJour, AxxTYPaymModeJourEntity _axxTYPaymModeJourEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PaymMode), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountCur), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CurrencyCode), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchRate), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransDate), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Portfolio), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Portfolio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Status), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Status), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentDate), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentNum), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Cancel), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Cancel), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountMST), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeTableRefRecId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeTableRefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransOrigin), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransOrigin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, LedgerDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, LedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AccountType), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchNum), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DefaulDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DefaulDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ClearingId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentVATNum), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHRegimeId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHCertNum), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHCertNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, BankId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, BankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, JurisdictionId), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DueDate), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TaxType), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TaxType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CanBeReversed), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CanBeReversed), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeOwner), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeOwner), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToLedgerDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromLedgerDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToAccountType), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromAccountType), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToDefaultDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToDefaultDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromDefaultDimension), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromDefaultDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayTo), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayTo), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CreateBy), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CreateBy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Reconciled), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Reconciled), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToName), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromName), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DepositBank), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DepositBank), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, StatusOrigin), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, StatusOrigin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromCompany), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToCompany), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToCompany), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTYPaymModeJour, _axxTYPaymModeJourEntity);
+        _axxTYPaymModeJour.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeJour _axxTYPaymModeJour, AxxTYPaymModeJourEntity _axxTYPaymModeJourEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PaymMode), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PaymMode), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountCur), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountCur), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CurrencyCode), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CurrencyCode), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchRate), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchRate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransDate), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Portfolio), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Portfolio), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Status), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Status), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentDate), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentNum), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Cancel), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Cancel), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountMST), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountMST), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeTableRefRecId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeTableRefRecId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransOrigin), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransOrigin), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, LedgerDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, LedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AccountType), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AccountType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchNum), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DefaulDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DefaulDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ClearingId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ClearingId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentVATNum), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentVATNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHRegimeId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHRegimeId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHCertNum), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHCertNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, BankId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, BankId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, JurisdictionId), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, JurisdictionId), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DueDate), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DueDate), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TaxType), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TaxType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CanBeReversed), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CanBeReversed), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeOwner), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeOwner), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToLedgerDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToLedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromLedgerDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromLedgerDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToAccountType), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToAccountType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromAccountType), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromAccountType), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToDefaultDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToDefaultDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromDefaultDimension), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromDefaultDimension), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayTo), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayTo), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CreateBy), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CreateBy), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Reconciled), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Reconciled), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToName), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToName), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromName), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromName), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DepositBank), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DepositBank), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, StatusOrigin), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, StatusOrigin), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromCompany), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromCompany), false);
+        this.mapDataSourceFieldToEntityField(_axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToCompany), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToCompany), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTYPaymModeJour, _axxTYPaymModeJourEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTYPaymModeJourEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTYPaymModeJour);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTYPaymModeJourEntity _axxTYPaymModeJourEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, TransId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PaymMode)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, AmountCur)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, CurrencyCode)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ExchRate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, TransDate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, Portfolio)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, Status)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DocumentDate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DocumentNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, Cancel)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, AmountMST)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ChequeTableRefRecId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, TransOrigin)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, LedgerDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, AccountType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ExchNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DefaulDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ClearingId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DocumentVATNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, WHRegimeId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, WHCertNum)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, BankId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, JurisdictionId)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DueDate)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, TaxType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, CanBeReversed)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ChequeOwner)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayedToLedgerDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ReceivedFromLedgerDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayedToAccountType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ReceivedFromAccountType)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayedToDefaultDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ReceivedFromDefaultDimension)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayTo)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, CreateBy)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, Reconciled)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayedToName)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ReceivedFromName)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, DepositBank)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, StatusOrigin)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, ReceivedFromCompany)))
+        {
+            return true;
+        }
+        if(_axxTYPaymModeJourEntity.isFieldSet(fieldnum(AxxTYPaymModeJourEntity, PayedToCompany)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTYPaymModeJourEntity, 'AxxTYPaymModeJour', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTYPaymModeJourEntity _axxTYPaymModeJourEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeJour _axxTYPaymModeJour)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransId), 'AxxTYPaymModeJourEntity.TransId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransId), true/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PaymMode), 'AxxTYPaymModeJourEntity.PaymMode', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PaymMode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountCur), 'AxxTYPaymModeJourEntity.AmountCur', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountCur), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CurrencyCode), 'AxxTYPaymModeJourEntity.CurrencyCode', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CurrencyCode), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchRate), 'AxxTYPaymModeJourEntity.ExchRate', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchRate), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransDate), 'AxxTYPaymModeJourEntity.TransDate', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransDate), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Portfolio), 'AxxTYPaymModeJourEntity.Portfolio', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Portfolio), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Status), 'AxxTYPaymModeJourEntity.Status', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Status), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentDate), 'AxxTYPaymModeJourEntity.DocumentDate', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentNum), 'AxxTYPaymModeJourEntity.DocumentNum', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Cancel), 'AxxTYPaymModeJourEntity.Cancel', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Cancel), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AmountMST), 'AxxTYPaymModeJourEntity.AmountMST', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountMST), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeTableRefRecId), 'AxxTYPaymModeJourEntity.ChequeTableRefRecId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeTableRefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TransOrigin), 'AxxTYPaymModeJourEntity.TransOrigin', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransOrigin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, LedgerDimension), 'AxxTYPaymModeJourEntity.LedgerDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, LedgerDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, AccountType), 'AxxTYPaymModeJourEntity.AccountType', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AccountType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ExchNum), 'AxxTYPaymModeJourEntity.ExchNum', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DefaulDimension), 'AxxTYPaymModeJourEntity.DefaulDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DefaulDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ClearingId), 'AxxTYPaymModeJourEntity.ClearingId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ClearingId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DocumentVATNum), 'AxxTYPaymModeJourEntity.DocumentVATNum', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentVATNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHRegimeId), 'AxxTYPaymModeJourEntity.WHRegimeId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHRegimeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, WHCertNum), 'AxxTYPaymModeJourEntity.WHCertNum', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHCertNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, BankId), 'AxxTYPaymModeJourEntity.BankId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, BankId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, JurisdictionId), 'AxxTYPaymModeJourEntity.JurisdictionId', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, JurisdictionId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DueDate), 'AxxTYPaymModeJourEntity.DueDate', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DueDate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, TaxType), 'AxxTYPaymModeJourEntity.TaxType', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TaxType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CanBeReversed), 'AxxTYPaymModeJourEntity.CanBeReversed', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CanBeReversed), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ChequeOwner), 'AxxTYPaymModeJourEntity.ChequeOwner', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeOwner), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToLedgerDimension), 'AxxTYPaymModeJourEntity.PayedToLedgerDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToLedgerDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromLedgerDimension), 'AxxTYPaymModeJourEntity.ReceivedFromLedgerDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromLedgerDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToAccountType), 'AxxTYPaymModeJourEntity.PayedToAccountType', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToAccountType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromAccountType), 'AxxTYPaymModeJourEntity.ReceivedFromAccountType', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromAccountType), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToDefaultDimension), 'AxxTYPaymModeJourEntity.PayedToDefaultDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToDefaultDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromDefaultDimension), 'AxxTYPaymModeJourEntity.ReceivedFromDefaultDimension', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromDefaultDimension), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayTo), 'AxxTYPaymModeJourEntity.PayTo', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayTo), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, CreateBy), 'AxxTYPaymModeJourEntity.CreateBy', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CreateBy), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, Reconciled), 'AxxTYPaymModeJourEntity.Reconciled', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Reconciled), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToName), 'AxxTYPaymModeJourEntity.PayedToName', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromName), 'AxxTYPaymModeJourEntity.ReceivedFromName', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromName), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, DepositBank), 'AxxTYPaymModeJourEntity.DepositBank', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DepositBank), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, StatusOrigin), 'AxxTYPaymModeJourEntity.StatusOrigin', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, StatusOrigin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, ReceivedFromCompany), 'AxxTYPaymModeJourEntity.ReceivedFromCompany', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromCompany), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTYPaymModeJourEntity, fieldnum(AxxTYPaymModeJourEntity, PayedToCompany), 'AxxTYPaymModeJourEntity.PayedToCompany', _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToCompany), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTYPaymModeJourEntity, _dataSourceCtx, _axxTYPaymModeJour) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTYPaymModeJour _axxTYPaymModeJour, AxxTYPaymModeJour _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransId), _matchingRecord, fieldnum(AxxTYPaymModeJour, TransId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PaymMode), _matchingRecord, fieldnum(AxxTYPaymModeJour, PaymMode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountCur), _matchingRecord, fieldnum(AxxTYPaymModeJour, AmountCur), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CurrencyCode), _matchingRecord, fieldnum(AxxTYPaymModeJour, CurrencyCode), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchRate), _matchingRecord, fieldnum(AxxTYPaymModeJour, ExchRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransDate), _matchingRecord, fieldnum(AxxTYPaymModeJour, TransDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Portfolio), _matchingRecord, fieldnum(AxxTYPaymModeJour, Portfolio), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Status), _matchingRecord, fieldnum(AxxTYPaymModeJour, Status), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentDate), _matchingRecord, fieldnum(AxxTYPaymModeJour, DocumentDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentNum), _matchingRecord, fieldnum(AxxTYPaymModeJour, DocumentNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Cancel), _matchingRecord, fieldnum(AxxTYPaymModeJour, Cancel), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AmountMST), _matchingRecord, fieldnum(AxxTYPaymModeJour, AmountMST), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeTableRefRecId), _matchingRecord, fieldnum(AxxTYPaymModeJour, ChequeTableRefRecId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TransOrigin), _matchingRecord, fieldnum(AxxTYPaymModeJour, TransOrigin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, LedgerDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, LedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, AccountType), _matchingRecord, fieldnum(AxxTYPaymModeJour, AccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ExchNum), _matchingRecord, fieldnum(AxxTYPaymModeJour, ExchNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DefaulDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, DefaulDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ClearingId), _matchingRecord, fieldnum(AxxTYPaymModeJour, ClearingId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DocumentVATNum), _matchingRecord, fieldnum(AxxTYPaymModeJour, DocumentVATNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHRegimeId), _matchingRecord, fieldnum(AxxTYPaymModeJour, WHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, WHCertNum), _matchingRecord, fieldnum(AxxTYPaymModeJour, WHCertNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, BankId), _matchingRecord, fieldnum(AxxTYPaymModeJour, BankId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, JurisdictionId), _matchingRecord, fieldnum(AxxTYPaymModeJour, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DueDate), _matchingRecord, fieldnum(AxxTYPaymModeJour, DueDate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, TaxType), _matchingRecord, fieldnum(AxxTYPaymModeJour, TaxType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CanBeReversed), _matchingRecord, fieldnum(AxxTYPaymModeJour, CanBeReversed), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ChequeOwner), _matchingRecord, fieldnum(AxxTYPaymModeJour, ChequeOwner), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToLedgerDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayedToLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromLedgerDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, ReceivedFromLedgerDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToAccountType), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayedToAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromAccountType), _matchingRecord, fieldnum(AxxTYPaymModeJour, ReceivedFromAccountType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToDefaultDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayedToDefaultDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromDefaultDimension), _matchingRecord, fieldnum(AxxTYPaymModeJour, ReceivedFromDefaultDimension), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayTo), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayTo), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, CreateBy), _matchingRecord, fieldnum(AxxTYPaymModeJour, CreateBy), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, Reconciled), _matchingRecord, fieldnum(AxxTYPaymModeJour, Reconciled), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToName), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayedToName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromName), _matchingRecord, fieldnum(AxxTYPaymModeJour, ReceivedFromName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, DepositBank), _matchingRecord, fieldnum(AxxTYPaymModeJour, DepositBank), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, StatusOrigin), _matchingRecord, fieldnum(AxxTYPaymModeJour, StatusOrigin), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, ReceivedFromCompany), _matchingRecord, fieldnum(AxxTYPaymModeJour, ReceivedFromCompany), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTYPaymModeJour, fieldnum(AxxTYPaymModeJour, PayedToCompany), _matchingRecord, fieldnum(AxxTYPaymModeJour, PayedToCompany), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTYPaymModeJourEntity), _axxTYPaymModeJour, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTYPaymModeJour_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTYPaymModeJour', m_AxxTYPaymModeJour, this.getDataSourceId('AxxTYPaymModeJour'), this.getDataSourceRuntimeId('AxxTYPaymModeJour'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTYPaymModeJour LookForUniqueKeyMatch_DS1(AxxTYPaymModeJourEntity _axxTYPaymModeJourEntity, AxxTYPaymModeJour _axxTYPaymModeJour)
+    {
+        AxxTYPaymModeJour axxTYPaymModeJour_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTYPaymModeJour_
+        where
+            axxTYPaymModeJour_.TransId == _axxTYPaymModeJour.TransId
+        ;
+        
+        if (axxTYPaymModeJour_)
+        {
+            return axxTYPaymModeJour_;
+        }
+        
+        return axxTYPaymModeJour_;
+    }
+
+}
+

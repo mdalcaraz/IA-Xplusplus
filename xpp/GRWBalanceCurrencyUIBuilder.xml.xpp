@@ -1,0 +1,64 @@
+
+class GRWBalanceCurrencyUIBuilder extends SysOperationAutomaticUIBuilder//SrsReportDataContractUIBuilder
+{
+    //LedgerPostingLayerMultiSelectLookup postingLayerLookup;
+    GRWBalanceCurrencyContract  contract;
+
+    DialogField     dlgPostingLayer;
+    DialogField     dlgDimensionSetName;
+
+    public void build()
+    {
+        DialogGroup dlgGrp;
+        Dialog      dlg;
+        /*
+        if (this.controller() is GRWBalanceCurrencyController)
+        {
+            return;
+        }*/
+
+        contract    = this.dataContractObject() as GRWBalanceCurrencyContract;
+        dlg         = this.dialog();
+        dlgGrp      = dlg.addGroup("@SYS343126");
+        dlgGrp.columns(3);
+        
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmFromDate), contract);
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmToDate), contract);
+        //this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmDateCode), contract);
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmCurrencyCode), contract);
+        
+        dlgGrp      = dlg.addGroup("@GeneralLedger:TrialBalanceListPageCustomFilterTransactionGroupCaption");
+        dlgGrp.columns(2);
+        
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmFromMainAccount), contract);
+        dlgDimensionSetName = this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmDimensionRange), contract);
+        //dlgPostingLayer     = this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmPostingLayers), contract);
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmToMainAccount), contract);
+        this.addDialogField(methodStr(GRWBalanceCurrencyContract, parmIncludeTotals), contract);
+    }
+
+    public void postBuild()
+    {
+        super();
+
+        dlgDimensionSetName.registerOverrideMethod(methodStr(FormStringControl, lookup), methodStr(GRWBalanceCurrencyUIBuilder, lookupDimensionSetName), this);
+        //dlgPostingLayer.registerOverrideMethod(methodStr(FormStringControl, lookup), methodStr(GRWBalanceCurrencyUIBuilder, lookupPostigLayer), this);
+    }
+
+    public void lookupDimensionSetName(FormStringControl _ctrlDimensionSetName)
+    {
+        DimensionHierarchySupportProvider::lookupDimensionSet(_ctrlDimensionSetName, true, DimensionFocusBalanceInitializationState::Initialized);
+    }
+
+    /*public void lookupPostigLayer(FormStringControl _ctrlPostigLayer)
+    {
+        if (!postingLayerLookup)
+        {
+            postingLayerLookup = LedgerPostingLayerMultiSelectLookup::construct(_ctrlPostigLayer);            
+        }
+        postingLayerLookup.lookupPostingLayer();
+        
+    }
+    */
+
+}

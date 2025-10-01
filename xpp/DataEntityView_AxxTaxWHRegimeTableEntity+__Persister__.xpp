@@ -1,0 +1,244 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxWHRegimeTable_ID(1)
+    
+    // Data source buffers
+    AxxTaxWHRegimeTable m_AxxTaxWHRegimeTable;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxWHRegimeTable'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHRegimeTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHRegimeTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHRegimeTable');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxWHRegimeTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxWHRegimeTable]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxWHRegimeTable'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxWHRegimeTable');
+            // deletes data source [AxxTaxWHRegimeTable].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHRegimeTable _axxTaxWHRegimeTable, AxxTaxWHRegimeTableEntity _axxTaxWHRegimeTableEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeId), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeDescription), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeDescription), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHIs4ThCategory), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHIs4ThCategory), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxValue), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxValue), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxWHRegimeTable, _axxTaxWHRegimeTableEntity);
+        _axxTaxWHRegimeTable.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHRegimeTable _axxTaxWHRegimeTable, AxxTaxWHRegimeTableEntity _axxTaxWHRegimeTableEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeId), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeId), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeDescription), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeDescription), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHIs4ThCategory), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHIs4ThCategory), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxValue), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxValue), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxWHRegimeTable, _axxTaxWHRegimeTableEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxWHRegimeTableEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxWHRegimeTable);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxWHRegimeTableEntity _axxTaxWHRegimeTableEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxWHRegimeTableEntity.isFieldSet(fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeId)))
+        {
+            return true;
+        }
+        if(_axxTaxWHRegimeTableEntity.isFieldSet(fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeDescription)))
+        {
+            return true;
+        }
+        if(_axxTaxWHRegimeTableEntity.isFieldSet(fieldnum(AxxTaxWHRegimeTableEntity, TaxWHIs4ThCategory)))
+        {
+            return true;
+        }
+        if(_axxTaxWHRegimeTableEntity.isFieldSet(fieldnum(AxxTaxWHRegimeTableEntity, TaxValue)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxWHRegimeTableEntity, 'AxxTaxWHRegimeTable', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxWHRegimeTableEntity _axxTaxWHRegimeTableEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHRegimeTable _axxTaxWHRegimeTable)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeId), 'AxxTaxWHRegimeTableEntity.TaxWHRegimeId', _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHRegimeDescription), 'AxxTaxWHRegimeTableEntity.TaxWHRegimeDescription', _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeDescription), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxWHIs4ThCategory), 'AxxTaxWHRegimeTableEntity.TaxWHIs4ThCategory', _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHIs4ThCategory), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['PE'], _axxTaxWHRegimeTableEntity, fieldnum(AxxTaxWHRegimeTableEntity, TaxValue), 'AxxTaxWHRegimeTableEntity.TaxValue', _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxValue), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxWHRegimeTableEntity, _dataSourceCtx, _axxTaxWHRegimeTable) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxWHRegimeTable _axxTaxWHRegimeTable, AxxTaxWHRegimeTable _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeId), _matchingRecord, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeDescription), _matchingRecord, fieldnum(AxxTaxWHRegimeTable, TaxWHRegimeDescription), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxWHIs4ThCategory), _matchingRecord, fieldnum(AxxTaxWHRegimeTable, TaxWHIs4ThCategory), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxWHRegimeTable, fieldnum(AxxTaxWHRegimeTable, TaxValue), _matchingRecord, fieldnum(AxxTaxWHRegimeTable, TaxValue), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxWHRegimeTableEntity), _axxTaxWHRegimeTable, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxWHRegimeTable_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxWHRegimeTable', m_AxxTaxWHRegimeTable, this.getDataSourceId('AxxTaxWHRegimeTable'), this.getDataSourceRuntimeId('AxxTaxWHRegimeTable'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxWHRegimeTable LookForUniqueKeyMatch_DS1(AxxTaxWHRegimeTableEntity _axxTaxWHRegimeTableEntity, AxxTaxWHRegimeTable _axxTaxWHRegimeTable)
+    {
+        AxxTaxWHRegimeTable axxTaxWHRegimeTable_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                axxTaxWHRegimeTable_
+        where
+            axxTaxWHRegimeTable_.TaxWHRegimeId == _axxTaxWHRegimeTable.TaxWHRegimeId
+        ;
+        
+        if (axxTaxWHRegimeTable_)
+        {
+            return axxTaxWHRegimeTable_;
+        }
+        
+        return axxTaxWHRegimeTable_;
+    }
+
+}
+

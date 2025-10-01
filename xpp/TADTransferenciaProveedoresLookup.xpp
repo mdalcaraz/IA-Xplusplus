@@ -1,0 +1,50 @@
+ublic class TADTransferenciaProveedoresLookup
+{
+    
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="_formControl"></param>
+    public static void createLookup(FormReferenceGroupControl  _formControl)
+    {
+        Query query = new Query();
+        FormDataSource inventTransferTable_ds = _formControl.formRun().dataSource(formDataSourceStr(InventTransferOrders, InventTransferTable));
+        InventTransferTable inventTransferTable = inventTransferTable_ds.cursor();
+        VendTable vendTable;
+
+        select vendTable where vendTable.AccountNum == inventTransferTable.TADOrderAccount;
+
+        SysReferenceTableLookup sysTableLookup = SysReferenceTableLookup::newParameters(tablenum(LogisticsPostalAddress), _formControl);
+        QueryBuildDataSource qbd = query.addDataSource(tableNum(LogisticsPostalAddress));
+
+        qbd = qbd.addDataSource(tableNum(DirPartyPostalAddressView));
+        qbd.joinMode(JoinMode::InnerJoin);
+        qbd.relations(false);
+        qbd.addLink(fieldNum(LogisticsPostalAddress, Location), fieldNum(DirPartyPostalAddressView, Location));
+        QueryBuildRange qbdr = qbd.addRange(fieldNum(DirPartyPostalAddressView, Party));
+        qbdr.value(strFmt("%1", vendTable.Party));
+
+        sysTableLookup.addLookupfield(fieldnum(LogisticsPostalAddress, Street));
+        sysTableLookup.addLookupfield(fieldnum(LogisticsPostalAddress, City));
+        sysTableLookup.addLookupfield(fieldnum(LogisticsPostalAddress, State));
+        sysTableLookup.addLookupfield(fieldnum(LogisticsPostalAddress, ZipCode));
+
+        sysTableLookup.parmQuery(query);
+        sysTableLookup.performFormLookup();
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    [FormControlEventHandler(formControlStr(InventTransferOrders, InventTransferTable_TADDeliveryPostalAddress), FormControlEventType::Lookup)]
+    public static void InventTransferTable_TADDeliveryPostalAddress_OnLookup(FormControl sender, FormControlEventArgs e)
+    {
+        TADTransferenciaProveedoresLookup::createLookup(sender);
+
+        FormControlCancelableSuperEventArgs cancelableArgs = e as FormControlCancelableSuperEventArgs;
+        cancelableArgs.CancelSuperCall();
+    }
+
+}

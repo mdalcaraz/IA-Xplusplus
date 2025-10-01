@@ -1,0 +1,174 @@
+
+final class MarRunSnapshotDetailedExpenses
+{
+
+    public static void main(Args _args)
+    {
+        LedgerTrialBalanceSnapshotHeader        ledgerTrialBalanceSnapshotHeader = _args.record();
+        if(!ledgerTrialBalanceSnapshotHeader) return;
+
+        
+        MarRendimientoDetail        marRendimientoDetail;
+        GeneralJournalAccountEntry  generalJournalAccountEntry;
+        GeneralJournalEntry         generalJournalEntry;
+        LedgerJournalTrans          ledgerJournalTrans;
+        VendInvoiceJour             vendInvoiceJour;
+        MainAccount                 mainAccount;
+        LedgerJournalTable          ledgerJournalTable;
+        DimensionAttributeValueSet  dimensionAttributeValueSet;
+        LedgerParameters            ledgerParameters = LedgerParameters::find();
+        int marPeriod = ledgerTrialBalanceSnapshotHeader.MarPeriod;
+        RecId recId = ledgerTrialBalanceSnapshotHeader.FiscalCalendarYearRecId;
+        str periodName = strFmt("Período %1", ledgerTrialBalanceSnapshotHeader.MarPeriod);
+        FiscalCalendarPeriod fiscalCalendarPeriod = FiscalCalendarPeriod::findByCalendarYearPeriod(recId, periodName);
+
+       
+      
+        while select generalJournalAccountEntry where mainAccount.MarPerformance == NoYes::Yes
+            join mainAccount where mainAccount.RecId == generalJournalAccountEntry.MainAccount
+            join generalJournalEntry where generalJournalEntry.RecId == generalJournalAccountEntry.GeneralJournalEntry
+            && generalJournalEntry.FiscalCalendarPeriod == fiscalCalendarPeriod.RecId
+        {
+            select firstonly forupdate marRendimientoDetail 
+                where   marRendimientoDetail.GeneralJournalAccountEntryRecId == generalJournalAccountEntry.RecId
+                &&      marRendimientoDetail.ExternalTrackingId == ledgerTrialBalanceSnapshotHeader.ExternalTrackingId;
+
+            select firstonly ledgerJournalTrans where ledgerJournalTrans.Voucher == generalJournalEntry.SubledgerVoucher
+                && ledgerJournalTrans.Invoice == generalJournalEntry.DocumentNumber;
+
+            select firstonly vendInvoiceJour where  vendInvoiceJour.LedgerVoucher == generalJournalEntry.SubledgerVoucher
+                && vendInvoiceJour.InvoiceDate == generalJournalEntry.AccountingDate;
+
+            marRendimientoDetail.GeneralJournalAccountEntryRecId = generalJournalAccountEntry.RecId;
+            marRendimientoDetail.SnapshotHeader = ledgerTrialBalanceSnapshotHeader.RecId;
+            marRendimientoDetail.ExternalTrackingId = ledgerTrialBalanceSnapshotHeader.ExternalTrackingId;
+            marRendimientoDetail.Voucher = generalJournalEntry.SubledgerVoucher;
+            marRendimientoDetail.TransDate = generalJournalEntry.AccountingDate;
+            marRendimientoDetail.DocumentDate = generalJournalEntry.DocumentDate;
+            marRendimientoDetail.InvoiceId = vendInvoiceJour.InvoiceId;
+            marRendimientoDetail.Description = generalJournalAccountEntry.Text;
+            marRendimientoDetail.AxxPersonnelNumber = ledgerJournalTrans.AxxDocExpPersonnelNumber;
+
+            VendInvoiceInfoTable vendInvoiceInfoTable = VendInvoiceInfoTable::findFromVendInvoiceJour(
+            vendInvoiceJour.PurchId,
+            vendInvoiceJour.InvoiceId,
+            vendInvoiceJour.ParmId);
+
+            select firstonly ledgerJournalTable where ledgerJournalTable.JournalNum == ledgerJournaltrans.JournalNum;
+
+            if(ledgerJournalTable.CreatedBy)
+            {
+                marRendimientoDetail.TransactionCreatedBy = ledgerJournalTable.CreatedBy;
+            }
+            else if(vendInvoiceInfoTable.CreatedBy)
+            {
+                marRendimientoDetail.TransactionCreatedBy = vendInvoiceInfoTable.CreatedBy;
+            }
+            else
+            {
+                marRendimientoDetail.TransactionCreatedBy = vendInvoiceJour.CreatedBy;
+            }
+
+            marRendimientoDetail.CurrencyCode = generalJournalAccountEntry.TransactionCurrencyCode;
+            marRendimientoDetail.InvoiceTotalCur = vendInvoiceJour.InvoiceAmount;
+            marRendimientoDetail.InvoiceTotalMst = vendInvoiceJour.InvoiceAmountMST;
+            marRendimientoDetail.AccountingCurrencyAmount = generalJournalAccountEntry.AccountingCurrencyAmount;
+            marRendimientoDetail.ReportingCurrencyAmount = generalJournalAccountEntry.ReportingCurrencyAmount;
+
+            
+            DimensionAttributeValueCombination   dimAttrValueComb = DimensionAttributeValueCombination::find(generalJournalAccountEntry.LedgerDimension);
+            DimensionStorage        dimensionStorage = DimensionStorage::findById(generalJournalAccountEntry.LedgerDimension);
+            int                     hierarchyCount = dimensionStorage.hierarchyCount();
+            DimensionStorageSegment segment;
+            int                     segmentCount, segmentIndex;
+            int                     hierarchyIndex;
+            str                     segmentValue;
+            str                     segmentName, segmentDescription;
+
+            for(hierarchyIndex = 1; hierarchyIndex <= hierarchyCount; hierarchyIndex++)
+            {
+                setPrefix(strFmt("Hierarchy: %1", DimensionHierarchy::find(dimensionStorage.getHierarchyId(hierarchyIndex)).Name));
+                segmentCount = dimensionStorage.segmentCountForHierarchy(hierarchyIndex);
+
+                for (segmentIndex = 1; segmentIndex <= segmentCount; segmentIndex++)
+                {
+                    segment = dimensionStorage.getSegmentForHierarchy(hierarchyIndex, segmentIndex);
+
+                    if (segment.parmDimensionAttributeValueId() != 0)
+                    {
+                        segmentName = DimensionAttribute::find(DimensionAttributeValue::find(segment.parmDimensionAttributeValueId()).DimensionAttribute).Name;
+                        segmentValue        = segment.parmDisplayValue();
+                        segmentDescription  = segment.getName();
+                        
+                        switch (segmentName)
+                        {
+                            case "MainAccount":
+                                marRendimientoDetail.DimensionValue1 = segmentValue;
+                                break;
+                            case "Departamento":
+                                marRendimientoDetail.DimensionValue2 = segmentValue;
+                                break;
+                            case "Area":
+                                marRendimientoDetail.DimensionValue3 = segmentValue;
+                                break;
+                            case "Division":
+                                marRendimientoDetail.DimensionValue4 = segmentValue;
+                                break;
+                            case "Equipo":
+                                marRendimientoDetail.DimensionValue5 = segmentValue;
+                                break;
+                            case "Login":
+                                marRendimientoDetail.DimensionValue6 = segmentValue;
+                                break;
+                            case "Proyecto":
+                                marRendimientoDetail.DimensionValue7 = segmentValue;
+                                break;
+                            case "Actividad":
+                                marRendimientoDetail.DimensionValue8 = segmentValue;
+                                break;
+                            case "Unidad_Funcional":
+                                marRendimientoDetail.DimensionValue9 = segmentValue;
+                                break;
+                            //case 10:
+                            //    marRendimientoDetail.DimensionValue10 = segmentValue;
+                            //    break;
+                            //case 11:
+                            //    marRendimientoDetail.DimensionValue11 = segmentValue;
+                            //    break;
+                        }
+                    }
+                }
+            }          
+           
+            if(marRendimientoDetail.DimensionValue6 != ledgerParameters.MarExclusionDimension && generalJournalEntry.JournalCategory != LedgerTransType::Allocation)
+            {
+                ttsbegin;
+                if(marRendimientoDetail)
+                {
+                    marRendimientoDetail.update();
+                }
+                else
+                {
+                    marRendimientoDetail.insert();
+                }
+                ttscommit;
+            }
+            marRendimientoDetail.clear();
+        }
+
+        ttsbegin;
+        LedgerTrialBalanceSnapshotHeader ledgerTrialBalanceSnapshotHeaderTmp;
+        select forupdate ledgerTrialBalanceSnapshotHeaderTmp where ledgerTrialBalanceSnapshotHeaderTmp.RecId == ledgerTrialBalanceSnapshotHeader.RecId;
+        ledgerTrialBalanceSnapshotHeaderTmp.MarExpenseStatus = MarExpenseStatusBase::Complete;
+        ledgerTrialBalanceSnapshotHeaderTmp.update();
+        ttscommit;
+
+        FormRun form = _args.caller();
+        FormDataSource ledgerTrialBalanceSnapshotHeader_ds = form.dataSource(formDataSourceStr(LedgerTrialBalanceSnapshots,LedgerTrialBalanceSnapshotHeader)) as FormDataSource;
+        ledgerTrialBalanceSnapshotHeader_ds.executeQuery();
+        ledgerTrialBalanceSnapshotHeader_ds.refresh();
+        info("@Marval:INTEG_0006_GeneralAccountingEntriesAndExpenses010");
+
+    }
+
+}

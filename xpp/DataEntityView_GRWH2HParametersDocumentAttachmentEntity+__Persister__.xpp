@@ -1,0 +1,489 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.DocuRefEntity_ID(1)
+    #define.GRWH2HParameters_ID(2)
+    
+    // Data source buffers
+    DocuRefEntity m_DocuRefEntity;
+    GRWH2HParameters m_GRWH2HParameters;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('DocuRefEntity'));
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('GRWH2HParameters'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    private boolean isAnyFieldSet_DS2(GRWH2HParameters _gRWH2HParameters, DataEntityDataSourceRuntimeContext _dataSourceCtx, DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = false;
+        if(_gRWH2HParameters.isFieldSet(fieldnum(GRWH2HParameters,Key)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyFieldSet_Extensions(_entityCtx, _dataSourceCtx, _gRWH2HParameters) ? true : false;
+        return rtrn;
+    }
+    private void foreignKeyPropagation_DS1(DataEntityRuntimeContext _entityCtx, DocuRefEntity _docuRefEntity)
+    {
+        GRWH2HParameters gRWH2HParameters_ = _entityCtx.getRuntimeContextByName('GRWH2HParameters').getBuffer();
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_docuRefEntity.RefTableId != gRWH2HParameters_.TableId)
+        {
+            _docuRefEntity.RefTableId = gRWH2HParameters_.TableId;
+        }
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_docuRefEntity.RefCompanyId != gRWH2HParameters_.DataAreaId)
+        {
+            _docuRefEntity.RefCompanyId = gRWH2HParameters_.DataAreaId;
+        }
+        // do not set foreign key values if they are same to make sure validation is not fired unless value changed
+        if(_docuRefEntity.RefRecId != gRWH2HParameters_.RecId)
+        {
+            _docuRefEntity.RefRecId = gRWH2HParameters_.RecId;
+        }
+        
+        // foreign key value validation
+        boolean validationFailed = false;
+        DataEntityDatabaseOperation dataSourceDBOperation = _entityCtx.getRuntimeContextByName('DocuRefEntity').getDatabaseOperation();
+        GRWH2HParametersDocumentAttachmentEntity dataEntityRecord = _entityCtx.getEntityRecord();
+        
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'DocuRefEntity.RefTableId', _docuRefEntity, fieldnum(DocuRefEntity, RefTableId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'DocuRefEntity.RefCompanyId', _docuRefEntity, fieldnum(DocuRefEntity, RefCompanyId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        if(!this.validateDataSourceField(dataSourceDBOperation, 'DocuRefEntity.RefRecId', _docuRefEntity, fieldnum(DocuRefEntity, RefRecId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, false/*callValidateField*/, 1))
+        {
+            validationFailed = true;
+        }
+        
+        if(validationFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // save/update data sources referenced by [DocuRefEntity].
+            {
+                // handle datasources which are part of extensions and need to be saved before [GRWH2HParameters]
+                if(!this.preSaveDataSource(_entityCtx, 'GRWH2HParameters'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('GRWH2HParameters');
+                // propagates foreign key values from referenced data sources which are part of extensions.
+                this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+                if(this.isAnyFieldSet_DS2(_dataSourceCtx.getBuffer(),_dataSourceCtx,_entityCtx))
+                {
+                    // invoke conflict detection for read-only data source.
+                    GRWH2HParameters resolvedRecord = this.detectConflictForDataSource(_entityCtx, _dataSourceCtx);
+                    if(!resolvedRecord)
+                    {
+                        GRWH2HParameters gRWH2HParameters_ = _dataSourceCtx.getBuffer();
+                        if((gRWH2HParameters_.Key))
+                        {
+                            container dataSourceKeys = ["Key"];
+                            container resolvedRecordValues = [resolvedRecord.Key];
+                            container dataSourceConflictingValues = [gRWH2HParameters_.Key];
+                            str errorMessage = "";
+                            for(int i = 1; i <= conLen(dataSourceKeys); i++)
+                            {
+                                if(conPeek(dataSourceConflictingValues, i))
+                                {
+                                    errorMessage += strfmt("'%1': %2, ", conPeek(dataSourceKeys, i), conPeek(resolvedRecordValues, i));
+                                }
+                            }
+                            errorMessage = strDel(errorMessage, strLen(errorMessage) - 1, 2);
+                            checkFailed(strfmt("@ApplicationPlatform:DataEntityReadonlyDataSourceNotFoundWithKey", _dataSourceCtx.name(), errorMessage));
+                            throw Exception::ViewDataSourceValidation;
+                        }
+                    }
+                    // marks the read-only data source as 'saved' and skips actual insert/update operation.
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                // in case of update marks the read-only data source as 'saved' and skips actual insert/update operation.
+                else if(_dataSourceCtx.getDatabaseOperation() == DataEntityDatabaseOperation::Update)
+                {
+                    _dataSourceCtx.setDataSaved(true);
+                }
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // inserts/updates data source [GRWH2HParameters].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+            }
+            // handle datasources which are part of extensions and need to be saved before [DocuRefEntity]
+            if(!this.preSaveDataSource(_entityCtx, 'DocuRefEntity'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('DocuRefEntity');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // propagates foreign key values from referenced data sources.
+            this.foreignKeyPropagation_DS1(_entityCtx, _dataSourceCtx.getBuffer());
+            // inserts/updates data source [DocuRefEntity].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [DocuRefEntity]
+            if(!this.preSaveDataSource(_entityCtx, 'DocuRefEntity'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('DocuRefEntity');
+            // deletes data source [DocuRefEntity].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+            // deletes data sources referenced by [DocuRefEntity].
+            {
+                // handle datasources which are part of extensions and need to be saved before [GRWH2HParameters]
+                if(!this.preSaveDataSource(_entityCtx, 'GRWH2HParameters'))
+                {
+                    return false;
+                }
+                _dataSourceCtx = _entityCtx.getRuntimeContextByName('GRWH2HParameters');
+                // skips delete operation against read-only data source.
+                // marks the read-only data source as 'saved' and skips actual delete operation.
+                _dataSourceCtx.setDataSaved(true);
+                _dataSourceCtx.setDatabaseOperation(DataEntityDatabaseOperation::None);
+                // deletes data source [GRWH2HParameters].
+                if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+                {
+                    // returns from here if an inner joined data source fails to be saved.
+                    return false;
+                }
+                this.postSaveDataSource();
+            }
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, DocuRefEntity _docuRefEntity, GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, TypeId), _docuRefEntity, fieldnum(DocuRefEntity, TypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Name), _docuRefEntity, fieldnum(DocuRefEntity, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Notes), _docuRefEntity, fieldnum(DocuRefEntity, Notes), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Restriction), _docuRefEntity, fieldnum(DocuRefEntity, Restriction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileContents), _docuRefEntity, fieldnum(DocuRefEntity, FileContents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileName), _docuRefEntity, fieldnum(DocuRefEntity, FileName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileType), _docuRefEntity, fieldnum(DocuRefEntity, FileType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, ActualCompanyId), _docuRefEntity, fieldnum(DocuRefEntity, ActualCompanyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DefaultAttachment), _docuRefEntity, fieldnum(DocuRefEntity, DefaultAttachment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DocumentId), _docuRefEntity, fieldnum(DocuRefEntity, DocumentId), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _docuRefEntity, _gRWH2HParametersDocumentAttachmentEntity);
+        _docuRefEntity.trackFieldExternallySet(false);
+    }
+    private void mapToDataSource_DS2(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWH2HParameters _gRWH2HParameters, GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Key), _gRWH2HParameters, fieldnum(GRWH2HParameters, Key), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _gRWH2HParameters, _gRWH2HParametersDocumentAttachmentEntity);
+        _gRWH2HParameters.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWH2HParameters_ID:
+                this.mapToDataSource_DS2(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, DocuRefEntity _docuRefEntity, GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, TypeId), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, TypeId), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, Name), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Name), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, Notes), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Notes), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, Restriction), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Restriction), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, FileContents), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileContents), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, FileName), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileName), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, FileType), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileType), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, ActualCompanyId), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, ActualCompanyId), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, DefaultAttachment), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DefaultAttachment), false);
+        this.mapDataSourceFieldToEntityField(_docuRefEntity, fieldnum(DocuRefEntity, DocumentId), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DocumentId), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _docuRefEntity, _gRWH2HParametersDocumentAttachmentEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWH2HParametersDocumentAttachmentEntity.fromViewDataSource(_dataSourceCtx.id(), _docuRefEntity);
+    }
+    private void mapFromDataSource_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWH2HParameters _gRWH2HParameters, GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_gRWH2HParameters, fieldnum(GRWH2HParameters, Key), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Key), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _gRWH2HParameters, _gRWH2HParametersDocumentAttachmentEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _gRWH2HParametersDocumentAttachmentEntity.fromViewDataSource(_dataSourceCtx.id(), _gRWH2HParameters);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            case #GRWH2HParameters_ID:
+                this.mapFromDataSource_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            case #GRWH2HParameters_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS2(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, TypeId)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, Name)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, Notes)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, Restriction)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileContents)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileName)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileType)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, ActualCompanyId)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, DefaultAttachment)))
+        {
+            return true;
+        }
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, DocumentId)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWH2HParametersDocumentAttachmentEntity, 'DocuRefEntity', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS2(GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_gRWH2HParametersDocumentAttachmentEntity.isFieldSet(fieldnum(GRWH2HParametersDocumentAttachmentEntity, Key)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_gRWH2HParametersDocumentAttachmentEntity, 'GRWH2HParameters', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            case #GRWH2HParameters_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS2(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, DocuRefEntity _docuRefEntity)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, TypeId), 'GRWH2HParametersDocumentAttachmentEntity.TypeId', _docuRefEntity, fieldnum(DocuRefEntity, TypeId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Name), 'GRWH2HParametersDocumentAttachmentEntity.Name', _docuRefEntity, fieldnum(DocuRefEntity, Name), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Notes), 'GRWH2HParametersDocumentAttachmentEntity.Notes', _docuRefEntity, fieldnum(DocuRefEntity, Notes), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, Restriction), 'GRWH2HParametersDocumentAttachmentEntity.Restriction', _docuRefEntity, fieldnum(DocuRefEntity, Restriction), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileContents), 'GRWH2HParametersDocumentAttachmentEntity.FileContents', _docuRefEntity, fieldnum(DocuRefEntity, FileContents), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileName), 'GRWH2HParametersDocumentAttachmentEntity.FileName', _docuRefEntity, fieldnum(DocuRefEntity, FileName), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, FileType), 'GRWH2HParametersDocumentAttachmentEntity.FileType', _docuRefEntity, fieldnum(DocuRefEntity, FileType), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, ActualCompanyId), 'GRWH2HParametersDocumentAttachmentEntity.ActualCompanyId', _docuRefEntity, fieldnum(DocuRefEntity, ActualCompanyId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DefaultAttachment), 'GRWH2HParametersDocumentAttachmentEntity.DefaultAttachment', _docuRefEntity, fieldnum(DocuRefEntity, DefaultAttachment), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _gRWH2HParametersDocumentAttachmentEntity, fieldnum(GRWH2HParametersDocumentAttachmentEntity, DocumentId), 'GRWH2HParametersDocumentAttachmentEntity.DocumentId', _docuRefEntity, fieldnum(DocuRefEntity, DocumentId), false/*disallowEditOnCreate*/, true/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _gRWH2HParametersDocumentAttachmentEntity, _dataSourceCtx, _docuRefEntity) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, DocuRefEntity _docuRefEntity, DocuRefEntity _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, TypeId), _matchingRecord, fieldnum(DocuRefEntity, TypeId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, Name), _matchingRecord, fieldnum(DocuRefEntity, Name), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, Notes), _matchingRecord, fieldnum(DocuRefEntity, Notes), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, Restriction), _matchingRecord, fieldnum(DocuRefEntity, Restriction), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, FileContents), _matchingRecord, fieldnum(DocuRefEntity, FileContents), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, FileName), _matchingRecord, fieldnum(DocuRefEntity, FileName), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, FileType), _matchingRecord, fieldnum(DocuRefEntity, FileType), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, ActualCompanyId), _matchingRecord, fieldnum(DocuRefEntity, ActualCompanyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, DefaultAttachment), _matchingRecord, fieldnum(DocuRefEntity, DefaultAttachment), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, DocumentId), _matchingRecord, fieldnum(DocuRefEntity, DocumentId), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWH2HParametersDocumentAttachmentEntity), _docuRefEntity, _matchingRecord);
+        // map data changes in unbound FK fields
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, RefTableId), _matchingRecord, fieldnum(DocuRefEntity, RefTableId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, RefCompanyId), _matchingRecord, fieldnum(DocuRefEntity, RefCompanyId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _docuRefEntity, fieldnum(DocuRefEntity, RefRecId), _matchingRecord, fieldnum(DocuRefEntity, RefRecId), 1);
+    }
+    private void mapToMatchingRecord_DS2(DataEntityDataSourceRuntimeContext _dataSourceCtx, GRWH2HParameters _gRWH2HParameters, GRWH2HParameters _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _gRWH2HParameters, fieldnum(GRWH2HParameters, Key), _matchingRecord, fieldnum(GRWH2HParameters, Key), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(GRWH2HParametersDocumentAttachmentEntity), _gRWH2HParameters, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #DocuRefEntity_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            case #GRWH2HParameters_ID:
+                this.mapToMatchingRecord_DS2(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'DocuRefEntity', m_DocuRefEntity, this.getDataSourceId('DocuRefEntity'), this.getDataSourceRuntimeId('DocuRefEntity'), false/* optional */, false/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSource(_entityCtx, 'GRWH2HParameters', m_GRWH2HParameters, this.getDataSourceId('GRWH2HParameters'), this.getDataSourceRuntimeId('GRWH2HParameters'), false/* optional */, true/* readonly */, false/* oneToMany */, false/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private DocuRefEntity LookForUniqueKeyMatch_DS1(GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity, DocuRefEntity _docuRefEntity)
+    {
+        DocuRefEntity docuRefEntity_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+                docuRefEntity_
+        where
+            docuRefEntity_.DocumentId == _docuRefEntity.DocumentId
+        ;
+        
+        if (docuRefEntity_)
+        {
+            return docuRefEntity_;
+        }
+        
+        return docuRefEntity_;
+    }
+    private GRWH2HParameters LookForUniqueKeyMatch_DS2(GRWH2HParametersDocumentAttachmentEntity _gRWH2HParametersDocumentAttachmentEntity, GRWH2HParameters _gRWH2HParameters)
+    {
+        GRWH2HParameters gRWH2HParameters_ = null;
+        
+        // Ensuring only fields in the selection list should be accessed for read-only data source.
+        gRWH2HParameters_.checkInvalidFieldAccess(true);
+        
+        select
+            firstOnly
+                // Specify explicit field selection for read-only data source.
+                Key, TableId, DataAreaId, RecId
+            from
+                gRWH2HParameters_
+        where
+            gRWH2HParameters_.Key == _gRWH2HParameters.Key
+        ;
+        
+        if (gRWH2HParameters_)
+        {
+            return gRWH2HParameters_;
+        }
+        
+        return gRWH2HParameters_;
+    }
+
+}
+

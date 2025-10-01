@@ -1,0 +1,381 @@
+Private class __Persister__
+extends SysDataEntityPersister
+{
+    // Data source ID macros
+    #define.AxxTaxPCCustJurisdictionData_ID(1)
+    
+    // Data source buffers
+    AxxTaxPCCustJurisdictionData m_AxxTaxPCCustJurisdictionData;
+    
+    protected void mapEntityToDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.validateFieldFailed = false;
+        this.mapEntityToDataSource(_entityCtx, _entityCtx.getRuntimeContextByName('AxxTaxPCCustJurisdictionData'));
+        this.mapEntityToDataSourcesExtensions(_entityCtx);
+        if(this.validateFieldFailed)
+        {
+            throw Exception::ViewDataSourceValidation;
+        }
+    }
+    protected boolean saveDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // save data sources in topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxPCCustJurisdictionData]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxPCCustJurisdictionData'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxPCCustJurisdictionData');
+            // propagates foreign key values from referenced data sources which are part of extensions.
+            this.foreignKeyPropagationExtensions(_entityCtx, _dataSourceCtx);
+            // inserts/updates data source [AxxTaxPCCustJurisdictionData].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    protected boolean deleteDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        boolean rtrn = true;
+        DataEntityDataSourceRuntimeContext _dataSourceCtx = null;
+        // delete data sources in reverse topological order.
+        {
+            // handle datasources which are part of extensions and need to be saved before [AxxTaxPCCustJurisdictionData]
+            if(!this.preSaveDataSource(_entityCtx, 'AxxTaxPCCustJurisdictionData'))
+            {
+                return false;
+            }
+            _dataSourceCtx = _entityCtx.getRuntimeContextByName('AxxTaxPCCustJurisdictionData');
+            // deletes data source [AxxTaxPCCustJurisdictionData].
+            if(!this.saveDataSource(_entityCtx, _dataSourceCtx))
+            {
+                // returns from here if the root data source fails to be saved.
+                return false;
+            }
+            this.postSaveDataSource();
+        }
+        // handle datasources which are part of extensions and need to be saved in last 
+        this.preSaveDataSource(_entityCtx, '');
+        return rtrn;
+    }
+    private void mapToDataSource_DS1(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxPCCustJurisdictionData _axxTaxPCCustJurisdictionData, AxxTaxPCCustJurisdictionDataEntity _axxTaxPCCustJurisdictionDataEntity)
+    {
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRate), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRateByVatNum), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRateByVatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CMCoefficient), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CMCoefficient), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CollectionAgent), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CollectionAgent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CustAccount), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CustAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, DateUpdate), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, DateUpdate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomeNum), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomeNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomesBase), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomesBase), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, HighRisk), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, HighRisk), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Inscript), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Inscript), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionId), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ManualEditing), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ManualEditing), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ExemptionNum), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ExemptionNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, OvercomeMagnitudes), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, OvercomeMagnitudes), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Reference), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Reference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, SimpleCondition), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, SimpleCondition), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidTo), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidTo), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidFrom), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidFrom), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionDataOrigin), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionDataOrigin), 1);
+        
+        this.mapToDataSourceExtensions(_dataSourceCtx, _axxTaxPCCustJurisdictionData, _axxTaxPCCustJurisdictionDataEntity);
+        _axxTaxPCCustJurisdictionData.trackFieldExternallySet(false);
+    }
+    protected void doMapEntityToDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                this.mapToDataSource_DS1(_entityCtx, _dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapEntityToDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    private void mapFromDataSource_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxPCCustJurisdictionData _axxTaxPCCustJurisdictionData, AxxTaxPCCustJurisdictionDataEntity _axxTaxPCCustJurisdictionDataEntity)
+    {
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRate), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRateByVatNum), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRateByVatNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CMCoefficient), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CMCoefficient), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CollectionAgent), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CollectionAgent), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CustAccount), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CustAccount), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, DateUpdate), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, DateUpdate), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomeNum), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomeNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomesBase), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomesBase), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, HighRisk), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, HighRisk), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Inscript), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Inscript), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionId), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionId), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ManualEditing), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ManualEditing), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ExemptionNum), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ExemptionNum), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, OvercomeMagnitudes), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, OvercomeMagnitudes), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Reference), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Reference), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, SimpleCondition), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, SimpleCondition), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidTo), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidTo), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidFrom), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidFrom), false);
+        this.mapDataSourceFieldToEntityField(_axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionDataOrigin), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionDataOrigin), false);
+        this.mapFromDataSourceExtensions(_dataSourceCtx, _axxTaxPCCustJurisdictionData, _axxTaxPCCustJurisdictionDataEntity);
+        // map system fields (e.g. recid and recversion) from data source buffer to view record.
+        _axxTaxPCCustJurisdictionDataEntity.fromViewDataSource(_dataSourceCtx.id(), _axxTaxPCCustJurisdictionData);
+    }
+    protected void doMapDataSourceToEntity(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                this.mapFromDataSource_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _entityCtx.getEntityRecord());
+                break;
+            default :
+                this.doMapDataSourceToEntityExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+    }
+    protected Common doFindDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        Common rtrn = null;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                rtrn = this.LookForUniqueKeyMatch_DS1(_entityCtx.getEntityRecord(), _dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.doFindDataSourceExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet_DS1(AxxTaxPCCustJurisdictionDataEntity _axxTaxPCCustJurisdictionDataEntity, str disabledConfigKey = null)
+    {
+        boolean rtrn = false;
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRate)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRateByVatNum)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, CMCoefficient)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, CollectionAgent)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, CustAccount)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, DateUpdate)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomeNum)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomesBase)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, HighRisk)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, Inscript)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionId)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, ManualEditing)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, ExemptionNum)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, OvercomeMagnitudes)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, Reference)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, SimpleCondition)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidTo)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidFrom)))
+        {
+            return true;
+        }
+        if(_axxTaxPCCustJurisdictionDataEntity.isFieldSet(fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionDataOrigin)))
+        {
+            return true;
+        }
+        rtrn = this.isAnyMappedDataSourceExtensionFieldSet(_axxTaxPCCustJurisdictionDataEntity, 'AxxTaxPCCustJurisdictionData', disabledConfigKey);
+        return rtrn;
+    }
+    protected boolean isAnyMappedDataSourceFieldSet(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = false;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                rtrn = this.isAnyMappedDataSourceFieldSet_DS1(_entityCtx.getEntityRecord());
+                break;
+            default :
+                rtrn = this.isAnyMappedDataSourceFieldSet_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private boolean validateDataSource_DS1(DataEntityRuntimeContext _entityCtx, AxxTaxPCCustJurisdictionDataEntity _axxTaxPCCustJurisdictionDataEntity, DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxPCCustJurisdictionData _axxTaxPCCustJurisdictionData)
+    {
+        boolean rtrn = true;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRate), 'AxxTaxPCCustJurisdictionDataEntity.AgreeRate', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, AgreeRateByVatNum), 'AxxTaxPCCustJurisdictionDataEntity.AgreeRateByVatNum', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRateByVatNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CMCoefficient), 'AxxTaxPCCustJurisdictionDataEntity.CMCoefficient', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CMCoefficient), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CollectionAgent), 'AxxTaxPCCustJurisdictionDataEntity.CollectionAgent', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CollectionAgent), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, CustAccount), 'AxxTaxPCCustJurisdictionDataEntity.CustAccount', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CustAccount), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, DateUpdate), 'AxxTaxPCCustJurisdictionDataEntity.DateUpdate', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, DateUpdate), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomeNum), 'AxxTaxPCCustJurisdictionDataEntity.GrossIncomeNum', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomeNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, GrossIncomesBase), 'AxxTaxPCCustJurisdictionDataEntity.GrossIncomesBase', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomesBase), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, HighRisk), 'AxxTaxPCCustJurisdictionDataEntity.HighRisk', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, HighRisk), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Inscript), 'AxxTaxPCCustJurisdictionDataEntity.Inscript', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Inscript), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionId), 'AxxTaxPCCustJurisdictionDataEntity.JurisdictionId', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionId), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ManualEditing), 'AxxTaxPCCustJurisdictionDataEntity.ManualEditing', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ManualEditing), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR','UY','CO','PY','BO','VE','EC','PE','PA','DO','GT','CR','SV','NI','HN'], _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ExemptionNum), 'AxxTaxPCCustJurisdictionDataEntity.ExemptionNum', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ExemptionNum), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, OvercomeMagnitudes), 'AxxTaxPCCustJurisdictionDataEntity.OvercomeMagnitudes', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, OvercomeMagnitudes), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, Reference), 'AxxTaxPCCustJurisdictionDataEntity.Reference', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Reference), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, SimpleCondition), 'AxxTaxPCCustJurisdictionDataEntity.SimpleCondition', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, SimpleCondition), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidTo), 'AxxTaxPCCustJurisdictionDataEntity.ValidTo', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidTo), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', conNull(), _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, ValidFrom), 'AxxTaxPCCustJurisdictionDataEntity.ValidFrom', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidFrom), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateMappedDataSourceField(_entityCtx, _dataSourceCtx, '', '', ['AR'], _axxTaxPCCustJurisdictionDataEntity, fieldnum(AxxTaxPCCustJurisdictionDataEntity, JurisdictionDataOrigin), 'AxxTaxPCCustJurisdictionDataEntity.JurisdictionDataOrigin', _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionDataOrigin), false/*disallowEditOnCreate*/, false/*disallowEdit*/, true/*callValidateField*/, 1) ? rtrn : false;
+        rtrn = this.validateDataSourceExtensions(_entityCtx, _axxTaxPCCustJurisdictionDataEntity, _dataSourceCtx, _axxTaxPCCustJurisdictionData) ? rtrn : false;
+        return rtrn;
+    }
+    protected boolean validateDataSource(DataEntityRuntimeContext _entityCtx, DataEntityDataSourceRuntimeContext _dataSourceCtx)
+    {
+        boolean rtrn = true;
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                rtrn = this.validateDataSource_DS1(_entityCtx,_entityCtx.getEntityRecord(),_dataSourceCtx,_dataSourceCtx.getBuffer());
+                break;
+            default :
+                rtrn = this.validateDataSourceExtensions_DSExtensions(_entityCtx, _dataSourceCtx);
+                break;
+        }
+        return rtrn;
+    }
+    private void mapToMatchingRecord_DS1(DataEntityDataSourceRuntimeContext _dataSourceCtx, AxxTaxPCCustJurisdictionData _axxTaxPCCustJurisdictionData, AxxTaxPCCustJurisdictionData _matchingRecord)
+    {
+        // map data changes in bound fields.
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRate), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRateByVatNum), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, AgreeRateByVatNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CMCoefficient), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, CMCoefficient), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CollectionAgent), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, CollectionAgent), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, CustAccount), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, CustAccount), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, DateUpdate), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, DateUpdate), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomeNum), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomeNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomesBase), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, GrossIncomesBase), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, HighRisk), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, HighRisk), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Inscript), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, Inscript), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionId), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionId), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ManualEditing), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, ManualEditing), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ExemptionNum), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, ExemptionNum), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, OvercomeMagnitudes), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, OvercomeMagnitudes), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, Reference), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, Reference), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, SimpleCondition), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, SimpleCondition), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidTo), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, ValidTo), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, ValidFrom), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, ValidFrom), 1);
+        this.mapEntityFieldToDataSourceField(_dataSourceCtx.getDatabaseOperation(), _axxTaxPCCustJurisdictionData, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionDataOrigin), _matchingRecord, fieldnum(AxxTaxPCCustJurisdictionData, JurisdictionDataOrigin), 1);
+        this.mapToMatchingRecordExtensions(_dataSourceCtx, tablestr(AxxTaxPCCustJurisdictionDataEntity), _axxTaxPCCustJurisdictionData, _matchingRecord);
+    }
+    protected void mapDataSourceToMatchingRecord(DataEntityDataSourceRuntimeContext _dataSourceCtx, Common _matchingRecord)
+    {
+        switch(_dataSourceCtx.id())
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                this.mapToMatchingRecord_DS1(_dataSourceCtx, _dataSourceCtx.getBuffer(), _matchingRecord);
+                break;
+            default :
+                this.mapDataSourceToMatchingRecordExtensions(_dataSourceCtx, _matchingRecord);
+                break;
+        }
+    }
+    protected void validateConfigurationKeys(DataEntityRuntimeContext _entityCtx)
+    {
+        // Ensure that the entity configuration key is enabled
+        if(!isConfigurationKeyEnabled(configurationKeyName2Id('AxxSELocalization')))
+        {
+            // Entity configuration key is disabled
+            throw error(strfmt("@ApplicationPlatform:DataEntityConfigKeyDisabled",'AxxSELocalization'));
+        }
+    }
+    protected int getValidTimeStateUpdateModeForDataSource(DataEntityRuntimeContext _entityCtx, int _dataSourceId, str _dataSourceName)
+    {
+        int validTimeStateUpdate_ = ValidTimeStateUpdate::CreateNewTimePeriod;
+        
+        // returns ValidTimeStateUpdate value for date effective data sources.
+        
+        switch (_dataSourceId)
+        {
+            case #AxxTaxPCCustJurisdictionData_ID:
+                validTimeStateUpdate_ = ValidTimeStateUpdate::CreateNewTimePeriod;
+                break;
+            default : validTimeStateUpdate_ = super(_entityCtx,_dataSourceId,_dataSourceName);
+        }
+        return validTimeStateUpdate_;
+    }
+    protected void initializeDataSources(DataEntityRuntimeContext _entityCtx)
+    {
+        this.initializeDataSource(_entityCtx, 'AxxTaxPCCustJurisdictionData', m_AxxTaxPCCustJurisdictionData, this.getDataSourceId('AxxTaxPCCustJurisdictionData'), this.getDataSourceRuntimeId('AxxTaxPCCustJurisdictionData'), false/* optional */, false/* readonly */, false/* oneToMany */, true/* dateEffective */, false/* applyDateFilter */);
+        this.initializeDataSourcesExtensions(_entityCtx);
+    }
+    private AxxTaxPCCustJurisdictionData LookForUniqueKeyMatch_DS1(AxxTaxPCCustJurisdictionDataEntity _axxTaxPCCustJurisdictionDataEntity, AxxTaxPCCustJurisdictionData _axxTaxPCCustJurisdictionData)
+    {
+        AxxTaxPCCustJurisdictionData axxTaxPCCustJurisdictionData_ = null;
+        
+        select
+            forUpdate
+            firstOnly
+            // Applying min/max date range since ApplyDateFilter is No for date effective data source.
+            validTimeState(minimumDateTime, maximumDateTime)
+                axxTaxPCCustJurisdictionData_
+        where
+            axxTaxPCCustJurisdictionData_.CustAccount == _axxTaxPCCustJurisdictionData.CustAccount && axxTaxPCCustJurisdictionData_.JurisdictionId == _axxTaxPCCustJurisdictionData.JurisdictionId && axxTaxPCCustJurisdictionData_.ValidFrom == _axxTaxPCCustJurisdictionData.ValidFrom && axxTaxPCCustJurisdictionData_.ValidTo == _axxTaxPCCustJurisdictionData.ValidTo && axxTaxPCCustJurisdictionData_.ManualEditing == _axxTaxPCCustJurisdictionData.ManualEditing
+        ;
+        
+        if (axxTaxPCCustJurisdictionData_)
+        {
+            return axxTaxPCCustJurisdictionData_;
+        }
+        
+        return axxTaxPCCustJurisdictionData_;
+    }
+
+}
+

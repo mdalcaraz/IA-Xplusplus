@@ -1,0 +1,485 @@
+class TADFactPrintProy
+{
+    //Devuelve la cuenta bancaria configurada en el ws vinculado al talonario
+    static BankAccountTable findBankAccount(AxxDocCombinationId _axxDocCombinationId)
+    {
+        AxxDocSalesStructureSegmentSetup axxDocSalesStructureSegmentSetup;
+        AxxDocEInvoiceWSParameters       axxDocEInvoiceWSParameters;
+        BankAccountTable                 bankAccountTable;
+
+        select axxDocEInvoiceWSParameters
+            where axxDocEInvoiceWSParameters.CREDITBANKACCOUNTID!=''
+                exists join axxDocSalesStructureSegmentSetup
+                    where axxDocSalesStructureSegmentSetup.DocCombinationId==_axxDocCombinationId
+                          && axxDocSalesStructureSegmentSetup.EDOCUMENTTYPE==axxDocEInvoiceWSParameters.EDOCUMENTTYPE;
+
+        if(axxDocEInvoiceWSParameters.RecId)
+        {
+            BankAccountTable=BankAccountTable::find(axxDocEInvoiceWSParameters.CREDITBANKACCOUNTID);
+        }
+
+        return BankAccountTable;
+
+    }
+
+    //Devuelve el código de artículo dependiendo si se trata de un artículo o una categoría
+    static String255 findTadItemId(ItemId _itemId,SalesCategory _salesCategory)
+    {
+        EcoResCategory ecoResCategory;
+        String255 itemCode;
+        
+        if(_itemId=='' && _salesCategory!=0)
+        {
+            select ecoResCategory where ecoResCategory.RecId==_salesCategory;
+
+            if(ecoResCategory.RecId)
+            {
+                itemCode=ecoResCategory.Code;
+            }
+        }
+        else
+        {
+            itemCode=_itemId;
+        }
+
+        return itemCode;
+    
+    }
+
+    //Devuelve la tasa de interés que se cobrará por pago fuera de termino
+    static TadCurrencyRateType findCurrencyRate(SelectableDataArea _company, date _invoiceDate, CurrencyCode _currency)
+    {
+        TadCurrencyRate tadCurrencyRate;
+        TadCurrencyRateType tadCurrencyRateType;
+
+        select tadCurrencyRate
+            where tadCurrencyRate.CompanyId==_company
+                  && tadCurrencyRate.CurrencyCode==_currency
+                  && tadCurrencyRate.StartDate<=_invoiceDate
+                  && tadCurrencyRate.EndDate>=_invoiceDate;
+
+        tadCurrencyRateType=tadCurrencyRate.Rate;
+
+        return tadCurrencyRateType;
+    
+    }
+
+    //Devuelve el código de nomenclador dependiendo si se trata de un artículo o una categoría
+    static AxxCodeNCM findCode(ItemId _itemId,SalesId _salesId)
+    {
+        EcoResCategory ecoResCategory;
+        SalesLine salesLine;
+
+        if(_salesId)
+        {
+            select salesLine  where salesLine.SalesId == _salesId join ecoResCategory where salesLine.SalesCategory == ecoResCategory.RecId;
+            if(ecoResCategory.Code)
+            {
+                return ecoResCategory.Code;
+            }
+        }
+
+        return _itemId;   
+    }
+
+    //Devuelve el código de nomenclador dependiendo si se trata de un artículo o una categoría
+    static AxxCodeNCM findNCM(ProjInvoiceItem _projInvoiceItem, ProjInvoiceJour _projInvoiceJour)
+    {
+        SalesLine salesLine;
+        EcoResCategory ecoResCategory;
+        AxxCodeNCM axxCodeNCM;
+        InventTable inventTable;
+
+        if(_projInvoiceItem.SalesId && _projInvoiceItem.ItemId=='')
+        {
+            select salesLine  where salesLine.SalesId == _projInvoiceItem.SalesId join ecoResCategory where salesLine.SalesCategory == ecoResCategory.RecId;
+
+            if(ecoResCategory.RecId && ecoResCategory.TadPrintNCM==NoYes::No)
+            {
+                axxCodeNCM = ecoResCategory.AxxCodeNCM;
+            }
+        }
+        else if(_projInvoiceItem.ItemId!='' && _projInvoiceJour.AxxDocCombinationId == "TAFCA00025")
+        {
+            select inventTable where inventTable.ItemId==_projInvoiceItem.ItemId;
+            
+            if(inventTable)
+            {
+                axxCodeNCM = inventTable.AxxCodeNCM;
+            }
+        }
+        return axxCodeNCM;
+    
+    }
+
+    //Completa los campos de las tablas temporales que se utilizan en los reportes de facturas con las notas correspondientes
+    static Notes completeNotes(TadNoteType _tadNoteType,TadNotePosition _tadNotePosition, RefRecId _custInvoiceJourRefRecId)
+    {
+        TadFactNotesProy tadFactNotesProy;
+        Notes notes;
+
+        while select tadFactNotesProy
+            where tadFactNotesProy.RefRecId==_custInvoiceJourRefRecId
+            && tadFactNotesProy.TadNotePosition==_tadNotePosition
+            && tadFactNotesProy.TadNoteType==_tadNoteType
+        {
+            
+            if(!notes)
+            {
+                notes=tadFactNotesProy.Notes;
+            }
+            else
+            {
+                notes+=" "+tadFactNotesProy.Notes;
+            }
+        
+        }
+
+        return notes;
+
+    }
+
+    //Devuelve los remitos vinculados a una factura para sumarlos a los que se cargaron en notas manuales
+    static Notes getListPackingSlipId(ParmId _parmId, Notes _remitos)
+    {
+        SalesParmTable      salesParmTable;
+        SalesParmSubTable   salesParmSubTable;
+        CustPackingSlipJour custPackingSlipJour;
+
+        while select PackingSlipId from custPackingSlipJour
+        exists join salesParmSubTable
+            where salesParmSubTable.journalRefRecId     == custPackingSlipJour.RecId
+                &&  salesParmSubTable.journalRefTableId == custPackingSlipJour.TableId
+        exists join salesParmTable
+             where   salesParmTable.ParmId      == salesParmSubTable.ParmId
+                &&   salesParmTable.TableRefId  == salesParmSubTable.TableRefId
+                &&   salesParmTable.ParmId      == _parmId
+        {
+            _remitos += _remitos ? ',': '';
+            _remitos += custPackingSlipJour.PackingSlipId;
+        }
+
+        return _remitos;
+    }
+
+    //Determina si un comprobante es de tipo bono fiscal
+    static boolean bonoFiscalFlg(AxxDocCombinationId _axxDocCombinationId)
+    {
+        AxxDocSalesStructureSegmentSetup axxDocSalesStructure;
+        boolean bonoFiscal=false;
+
+        Select axxDocSalesStructure where axxDocSalesStructure.Doccombinationid==_axxDocCombinationId && axxDocSalesStructure.EdocumentType==9;
+
+        if(axxDocSalesStructure)
+        {
+            bonoFiscal=true;
+        }
+
+        return bonoFiscal;
+    
+    }
+
+    //Completa la nota de la pesificación de los impuestos de las tablas temporales que se utilizan en los reportes de facturas
+    static Notes completeTaxNotes(ProjInvoiceJour _projInvoiceJour)
+    {
+        TaxTrans taxTrans;
+        TaxTable taxTable;
+        ProjInvoiceItem  projInvoiceItem;
+        AmountMST baseImpMST;
+        Notes notes;
+        TaxAmount taxAmount;
+        TaxCode actualTaxCode;
+        TaxName taxName;
+        int perceptionCant;
+
+        //Busco la base imponible
+        if(_projInvoiceJour.AxxDocLetterId!="B")
+        {
+
+            while select projInvoiceItem
+                where projInvoiceItem.ProjInvoiceId==_projInvoiceJour.ProjInvoiceId
+                && projInvoiceItem.InvoiceDate==_projInvoiceJour.InvoiceDate
+            {
+                baseImpMST+=projInvoiceItem.LineAmount;
+            }
+
+            notes=strFmt("@Tadeo:Tad_CUS003_010", abs(baseImpMST));
+
+            //Busco el importe del IVA
+            while select taxTrans
+                where taxTrans.Voucher==_projInvoiceJour.LedgerVoucher
+                && taxTrans.TransDate==_projInvoiceJour.InvoiceDate
+              join taxTable
+                where taxTable.TaxCode==taxTrans.TaxCode && taxTable.AxxTaxType==AxxTaxType::VAT
+            {
+            
+                taxAmount+=abs(taxTrans.TaxAmount);
+            }
+         
+            notes+=" - "+strFmt("@Tadeo:Tad_CUS003_011",taxAmount);
+
+        }
+
+        //Busco las percepciones
+        taxAmount=0;
+
+        while select taxTrans
+            where taxTrans.Voucher==_projInvoiceJour.LedgerVoucher
+            && taxTrans.TransDate==_projInvoiceJour.InvoiceDate
+          join taxTable
+            where taxTable.TaxCode==taxTrans.TaxCode && taxTable.AxxTaxIsPerception==NoYes::Yes
+        {
+
+            if(actualTaxCode=="")
+            {
+                taxAmount=abs(taxTrans.TaxAmount);
+                actualTaxCode=taxTrans.TaxCode;
+                taxName=taxTable.TaxName;
+
+                if(notes)
+                {
+                    notes+=" - "+strFmt("@Tadeo:Tad_CUS003_012");
+                }
+                else
+                {
+                    notes=strFmt("@Tadeo:Tad_CUS003_012");
+                }
+
+                perceptionCant+=1;
+            }
+            else if (actualTaxCode!="" && actualTaxCode!=taxTable.TaxCode)
+            {
+
+                if(perceptionCant>1)
+                {
+                    notes+=" - "+strFmt("%1 $ %2",taxName,taxAmount);
+                }
+                else if(perceptionCant==1)
+                {
+                    notes+=" "+strFmt("%1 $ %2",taxName,taxAmount);
+                }
+
+                taxAmount=abs(taxTrans.TaxAmount);
+                actualTaxCode=taxTrans.TaxCode;
+                taxName=taxTable.TaxName;
+                perceptionCant+=1;
+
+            }
+            else
+            {
+                taxAmount+=abs(taxTrans.TaxAmount);
+            }
+
+        
+        }
+
+        if(perceptionCant>1)
+        {
+            notes+=" - "+strFmt("%1 $ %2",taxName,taxAmount);
+        }
+        else if(perceptionCant==1)
+        {
+            notes+=" "+strFmt("%1 $ %2",taxName,taxAmount);
+        }
+
+        return notes;
+
+    }
+
+    //Completa la nota de reexpresión en divisa
+    static Notes createNoteReexpresionDivisa(ProjInvoiceJour _projInvoiceJour)
+    {
+
+        TadFactNotes tadFactNotes;
+        ExchRate tadExchRate;
+        Notes notes;
+        CurrencyCode tadCurrency=Ledger::accountingCurrency(CompanyInfo::current());
+        CustTrans custTrans;
+
+        select * from custTrans
+            where custTrans.Invoice==_projInvoiceJour.ProjInvoiceId
+            && custTrans.AccountNum==_projInvoiceJour.InvoiceAccount
+            && custTrans.TransDate==_projInvoiceJour.InvoiceDate
+            && custTrans.Voucher==_projInvoiceJour.LedgerVoucher;
+
+        if(_projInvoiceJour.CurrencyId!=tadCurrency)
+        {
+            tadExchRate=custTrans.ExchRate/100;
+        }
+        else
+        {
+            //tadExchRate=CustTrans::findByVoucher(_custInvoiceJour.LedgerVoucher).ReportingCurrencyExchRate/100;
+            tadExchRate=1/(custTrans.ReportingCurrencyExchRate/100);
+        }
+        
+        if(_projInvoiceJour.AxxDocLetterId=="E" || (_projInvoiceJour.AxxDocLetterId=="B" && _projInvoiceJour.CurrencyId!=tadCurrency))
+        {
+            //notes=strFmt("@Tadeo:Tad_CUS003_005",num2expstr(tadExchRate,2,1),abs(_custInvoiceJour.InvoiceAmount*tadExchRate));
+            notes=strFmt("@Tadeo:Tad_CUS003_005",num2str(tadExchRate,1,4,2,1),abs(_projInvoiceJour.InvoiceAmount*tadExchRate));
+        }
+        else if (_projInvoiceJour.AxxDocLetterId=="A" && _projInvoiceJour.CurrencyId!=tadCurrency)
+        {
+            //notes=strFmt("@Tadeo:Tad_CUS003_001",num2expstr(tadExchRate,2,1));
+            notes=strFmt("@Tadeo:Tad_CUS003_001",num2str(tadExchRate,1,4,2,1));
+        }
+        else if((_projInvoiceJour.AxxDocLetterId=="A" || _projInvoiceJour.AxxDocLetterId=="B")
+          && _projInvoiceJour.CurrencyId==tadCurrency)
+        {
+            //notes=strFmt("@Tadeo:Tad_CUS003_003",abs(_custInvoiceJour.InvoiceAmount/tadExchRate),num2expstr(tadExchRate,2,1));
+            notes=strFmt("@Tadeo:Tad_CUS003_003",abs(_projInvoiceJour.InvoiceAmount/tadExchRate),num2str(tadExchRate,1,4,2,1));
+        }
+        
+        return notes;
+
+    }
+
+    //Devuelve las notas manuales de las líneas
+    static Notes completeLinesNotes(RefRecId _projInvoiceItemRecId)
+    {
+        TadFactNotesProyLines tadFactNotesProyLines;
+        Notes notes;
+
+        while select tadFactNotesProyLines
+            where tadFactNotesProyLines.RefRecId==_projInvoiceItemRecId
+        {
+            
+            if(!notes)
+            {
+                notes=tadFactNotesProyLines.Notes;
+            }
+            else
+            {
+                notes+=" "+tadFactNotesProyLines.Notes;
+            }
+        
+        }
+
+        return notes;
+
+    }
+
+    //Devuelve la dirección del cliente de la factura
+    static str findInvoiceAddress(RefRecId _invoicePostalAddress)
+    {
+        LogisticsPostalAddress logisticsPostalAddress;
+        LogisticsAddressCounty logisticsAddressCounty;
+        LogisticsAddressState logisticsAddressState;
+        str invoiceAddress;
+
+        logisticsPostalAddress=LogisticsPostalAddress::findRecId(_invoicePostalAddress);
+
+        //Calle
+        if(logisticsPostalAddress.Street)
+        {
+            invoiceAddress=logisticsPostalAddress.Street;
+        }
+
+        if(logisticsPostalAddress.StreetNumber)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=" "+logisticsPostalAddress.StreetNumber;
+            }
+            else
+            {
+                invoiceAddress=logisticsPostalAddress.StreetNumber;
+            }
+
+        }
+
+        //Complemento de edificio
+        if(logisticsPostalAddress.BuildingCompliment)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=" "+logisticsPostalAddress.BuildingCompliment;
+            }
+            else
+            {
+                invoiceAddress=logisticsPostalAddress.BuildingCompliment;
+            }
+
+        }
+
+        //Código postal
+        if(logisticsPostalAddress.ZipCode)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=", "+logisticsPostalAddress.ZipCode;
+            }
+            else
+            {
+                invoiceAddress=logisticsPostalAddress.ZipCode;
+            }
+
+        }
+
+        //Ciudad
+        /*
+        logisticsAddressCounty=LogisticsAddressCounty::find(logisticsPostalAddress.CountryRegionId,logisticsPostalAddress.State,logisticsPostalAddress.County);
+
+        if(logisticsAddressCounty.Name)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=", "+logisticsAddressCounty.Name;
+            }
+            else
+            {
+                invoiceAddress=logisticsAddressCounty.Name;
+            }
+
+        }
+        */
+
+        if(logisticsPostalAddress.City)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=", "+logisticsPostalAddress.City;
+            }
+            else
+            {
+                invoiceAddress=logisticsPostalAddress.City;
+            }
+
+        }
+
+        //Provincia
+        logisticsAddressState=LogisticsAddressState::find(logisticsPostalAddress.CountryRegionId,logisticsPostalAddress.State);
+
+        if(logisticsAddressState.Name)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=", "+logisticsAddressState.Name;
+            }
+            else
+            {
+                invoiceAddress=logisticsAddressState.Name;
+            }
+
+        }
+
+        //País
+        LogisticsAddressCountryRegionName shortNameText = LogisticsAddressCountryRegionTranslation::find(logisticsPostalAddress.CountryRegionId).ShortName;
+
+        if(shortNameText)
+        {
+            if(invoiceAddress)
+            {
+                invoiceAddress+=", "+shortNameText;
+            }
+            else
+            {
+                invoiceAddress=shortNameText;
+            }
+
+        }
+
+        return invoiceAddress;
+
+    }
+
+}

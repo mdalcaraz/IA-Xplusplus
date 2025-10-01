@@ -1,0 +1,157 @@
+
+class AxxTaxRptLedgerBookRptController extends SrsReportRunController
+{
+
+    #IsoCountryRegionCodes
+
+    public static void main(Args _args)
+    {
+        AxxTaxRptLedgerBookRptController  axxTaxRptLedgerBookReportController = new AxxTaxRptLedgerBookRptController();
+       // AxxTaxRptLedgerBookRptContract    contract = new AxxTaxRptLedgerBookRptContract();
+
+        axxTaxRptLedgerBookReportController.parmArgs(_args);
+       
+        axxTaxRptLedgerBookReportController.parmReportName(axxTaxRptLedgerBookReportController.getReportName( _args));
+
+        //axxTaxRptLedgerBookReportController.parmReportContract().parmRdpContract(contract);
+
+        axxTaxRptLedgerBookReportController.startOperation();
+    }
+
+    private SRSCatalogItemName getReportName(Args _args)
+    {
+        SRSCatalogItemName getReportName;
+
+        LogisticsAddressCountryRegionISOCode isoCountryCode = SysCountryRegionCode::countryInfo();
+
+        switch( isoCountryCode)
+        {
+            case #isoAR:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+
+            case #isoUY:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt_UY, Report);
+
+                break;
+            case #isoPE:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+
+            case #isoCO:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+
+            case #isoEC:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+
+            case #isoBO:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+
+            case #isoPY:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBook_PY_V2, Report);
+
+                break;
+            
+            case #isoPA:
+
+                getReportName = ssrsReportStr(AxxTaxRptLedgerBookRpt, Report);
+
+                break;
+        }
+
+        return getReportName;
+    }
+
+    //protected void runPrintMgmt()
+    //{
+    //    //docPaymReceiptJour = AxxDocPaymReceiptJour::findFromRecId(args.record().RecId);
+
+    //    //printMgmtReportRun.load( docPaymReceiptJour,
+    //    //                         docPaymReceiptJour,
+    //                             //Global::currentUserLanguage());
+    //    this.outputReports();
+    //}
+
+    /// <summary>
+    /// This method must be overriden to execute correclty print management
+    /// </summary>
+    //protected void initPrintMgmtReportRun()
+    //{
+    //    //printMgmtReportRun = printMgmtReportRun::construct(PrintMgmtHierarchyType::Sales, PrintMgmtNodeType::Sales, PrintMgmtDocumentType::AxxDocPaymReceipt);
+
+    //    super();
+    //}
+
+    ///// <summary>
+    /////
+    ///// </summary>
+    ///// <returns></returns>
+    //public boolean showPrintSettings()
+    //{
+    //    // When using print management settings, do not show printer settings
+    //    // to the user on the report dialog
+
+    //    return false;
+    //}
+
+    /// <summary>
+    ///
+    /// </summary>
+    protected void prePromptModifyContract()
+    {
+        if (SysCountryRegionCode::isLegalEntityInCountryRegion([#isoPY]))
+        {
+            AxxTaxRptLedgerBookRptContract_PY contract_PY = this.parmReportContract().parmRdpContract() ;
+
+            switch (this.parmArgs().record().tableId)
+            {
+                case TableNum(AxxTaxRptLedgerBookTable):
+                    AxxTaxRptLedgerBookTable axxTaxRptLedgerBookTable = this.parmArgs().record();
+                    contract_PY.parmSubledgerId(axxTaxRptLedgerBookTable.SubledgerId);
+                    AxxTaxRptLedgerBookSetup axxTaxRptLedgerBookSetup;
+                    select firstonly * from  axxTaxRptLedgerBookSetup
+                    where axxTaxRptLedgerBookSetup.Module == axxTaxRptLedgerBookTable.Module;
+
+                    if ( axxTaxRptLedgerBookSetup)
+                    contract_PY.parmAxxTaxRptName(axxTaxRptLedgerBookSetup.LedgerBookSetup);
+            
+                    break;
+            }
+        }
+        else 
+        {
+            AxxTaxRptLedgerBookRptContract contract = this.parmReportContract().parmRdpContract() ;
+
+            switch (this.parmArgs().record().tableId)
+            {
+                case TableNum(AxxTaxRptLedgerBookTable):
+                    AxxTaxRptLedgerBookTable axxTaxRptLedgerBookTable = this.parmArgs().record();
+                    contract.parmSubledgerId(axxTaxRptLedgerBookTable.SubledgerId);
+                    AxxTaxRptLedgerBookSetup axxTaxRptLedgerBookSetup;
+                    select firstonly * from  axxTaxRptLedgerBookSetup
+                    where axxTaxRptLedgerBookSetup.Module == axxTaxRptLedgerBookTable.Module;
+
+                    if ( axxTaxRptLedgerBookSetup)
+                    contract.parmAxxTaxRptName(axxTaxRptLedgerBookSetup.LedgerBookSetup);
+            
+                    break;
+            }
+        }
+    }
+
+}

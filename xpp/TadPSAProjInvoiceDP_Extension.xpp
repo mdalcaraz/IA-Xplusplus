@@ -1,0 +1,234 @@
+[ExtensionOf(classStr(PSAProjInvoiceDP))]
+final class TadPSAProjInvoiceDP_Extension
+{
+    public void processReport()
+    {
+        next processReport();
+        ProjInvoiceJour  projInvoiceJour = this.projInvoiceJour;
+    }
+
+    protected void populatePSAProjInvoiceHeaderTmp()
+    {
+        next populatePSAProjInvoiceHeaderTmp();
+        tmpPSAProjInvoiceHeader.Address = PSAProjInvoiceDP::deleteEOL(tmpPSAProjInvoiceHeader.Address);
+        CustTable tadCustTable;
+        str relatedDocument;
+        str tadDocumentCode;
+        ProjInvoiceJour  projInvoiceJour = this.projInvoiceJour;
+        CompanyInfo _companyInfo = CompanyInfo::findRecId(CompanyInfo::current());
+        tadCustTable=CustTable::find(projInvoiceJour.OrderAccount);
+
+
+        //Leyendas de cabecera
+        tmpPSAProjInvoiceHeader.TadNotesTypeManualHeader=TADFactPrintProy::completeNotes(TadNoteType::Manual,TadNotePosition::Header,projInvoiceJour.RecId);
+        tmpPSAProjInvoiceHeader.TadNotesTypeRemitoHeader=TADFactPrintProy::completeNotes(TadNoteType::Remito,TadNotePosition::Header,projInvoiceJour.RecId);
+        tmpPSAProjInvoiceHeader.TadNotesTypeRemitoHeader=TADFactPrintProy::getListPackingSlipId(projInvoiceJour.ParmId,tmpPSAProjInvoiceHeader.TadNotesTypeRemitoHeader);
+        tmpPSAProjInvoiceHeader.TadCBU=projInvoiceJour.TadCBU;
+        tmpPSAProjInvoiceHeader.TadBankAccountAlias=projInvoiceJour.TadBankAccountAlias;
+        tmpPSAProjInvoiceHeader.TadCurrencySymbol=Currency::find(projInvoiceJour.CurrencyId).Symbol;
+        tmpPSAProjInvoiceHeader.TadSalesDistrictId=tadCustTable.SalesDistrictId;
+        tmpPSAProjInvoiceHeader.TadPurchOrderFormNum=ProjFundingSource::findCustAccount(projInvoiceJour.ProjInvoiceProjId).CustPurchaseOrder;
+        tmpPSAProjInvoiceHeader.TadCompanyAddress=TADFactPrintProy::findInvoiceAddress(DirParty::primaryPostalAddress(DirPartyTable::find(_companyInfo.PartyNumber).RecId).RecId);
+        tmpPSAProjInvoiceHeader.CustAddress=TadFactPrint::findInvoiceAddress(projInvoiceJour.DeliveryPostalAddress);
+
+        projInvoiceLocalizationTmp.InvoiceAccount=tadCustTable.AccountNum;
+
+        if(projInvoiceJour.AxxDocLetterId=="E")
+        {
+
+            if(tadcustTable.InvoiceAddress().CountryRegionId=="ARG")
+            {
+                tmpPSAProjInvoiceHeader.TadFiscalIdentification=strFmt("%1: %2", enum2symbol(enumnum(AxxTaxVATNumType),AxxTaxFiscalIdentificationType::findByRecId(tadCustTable.AxxTaxFiscalIdentificationType).VATNumType),projInvoiceJour.VATNum);
+            }
+            else
+            {
+                //tmpPSAProjInvoiceHeader.TadFiscalIdentification=strFmt("%1: %2","@Tadeo:Tad_CUS002_033",AxxDocSalesEInvoiceAFIPCodesRel::getCountryCuit(_custInvoiceJour));
+                tmpPSAProjInvoiceHeader.TadFiscalIdentification+="\n";
+                tmpPSAProjInvoiceHeader.TadFiscalIdentification+=strFmt("%1: %2: %3","@Tadeo:Tad_CUS002_034", enum2symbol(enumnum(AxxTaxVATNumType),AxxTaxFiscalIdentificationType::findByRecId(tadCustTable.AxxTaxFiscalIdentificationType).VATNumType),projInvoiceJour.VATNum);
+            }
+
+        }
+        else
+        {
+            //tmpPSAProjInvoiceHeader.TadFiscalIdentification=strFmt("%1: %2","@Tadeo:Tad_CUS002_033",tadCustTable.VATNum);
+            tmpPSAProjInvoiceHeader.TadFiscalIdentification=strFmt("%1: %2", enum2symbol(enumnum(AxxTaxVATNumType),AxxTaxFiscalIdentificationType::findByRecId(tadCustTable.AxxTaxFiscalIdentificationType).VATNumType),projInvoiceJour.VATNum);
+        }
+
+        //Leyendas del pie de página
+        tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot=TADFactPrintProy::completeNotes(TadNoteType::Manual,TadNotePosition::Foot,projInvoiceJour.RecId);
+        tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot=TADFactPrintProy::completeNotes(TadNoteType::ReexpresionDivisa,TadNotePosition::Foot,projInvoiceJour.RecId);
+
+        if(projInvoiceJour.CurrencyId!=Ledger::accountingCurrency(CompanyInfo::current()))
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot=TADFactPrintProy::createNoteReexpresionDivisa(projInvoiceJour);
+        }
+        else
+        {
+
+            if((projInvoiceJour.AxxDocLetterId=="A" || projInvoiceJour.AxxDocLetterId=="B") && projInvoiceJour.CurrencyId == 'USD' || projInvoiceJour.TadSaleUSDFlag)
+            {
+                tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot=TADFactPrintProy::createNoteReexpresionDivisa(projInvoiceJour);
+            }
+
+        }
+
+        if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot;
+        }
+        else if(tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeReexpresionDivisaFoot;
+        }
+
+        if((projInvoiceJour.AxxDocLetterId=="A" || projInvoiceJour.AxxDocLetterId=="B")
+            && Ledger::accountingCurrency(CompanyInfo::current())!=projInvoiceJour.CurrencyId)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeTaxDivisa=TADFactPrintProy::completeTaxNotes(projInvoiceJour);
+
+            if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypeTaxDivisa)
+            {
+                tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+                tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeTaxDivisa;
+            }
+            else if(tmpPSAProjInvoiceHeader.TadNotesTypeTaxDivisa)
+            {
+                tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeTaxDivisa;
+            }
+
+        }
+
+        tmpPSAProjInvoiceHeader.TadNotesTypeCancelacionDivisaFoot=TADFactPrintProy::completeNotes(TadNoteType::CancelacionDivisa,TadNotePosition::Foot,projInvoiceJour.RecId);
+
+        if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypeCancelacionDivisaFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeCancelacionDivisaFoot;
+        }
+        else if(tmpPSAProjInvoiceHeader.TadNotesTypeCancelacionDivisaFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeCancelacionDivisaFoot;
+        }
+
+        tmpPSAProjInvoiceHeader.TadNotesTypePagoFueraTerminoFoot=TADFactPrintProy::completeNotes(TadNoteType::PagoFueraTermino,TadNotePosition::Foot,projInvoiceJour.RecId);
+
+        if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypePagoFueraTerminoFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypePagoFueraTerminoFoot;
+        }
+        else if(tmpPSAProjInvoiceHeader.TadNotesTypePagoFueraTerminoFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypePagoFueraTerminoFoot;
+        }
+
+        tmpPSAProjInvoiceHeader.TadNotesTypeExencionIBBFoot=TADFactPrintProy::completeNotes(TadNoteType::ExencionPercepcionIIBB,TadNotePosition::Foot,projInvoiceJour.RecId);
+
+        if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypeExencionIBBFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeExencionIBBFoot;
+        }
+        else if(tmpPSAProjInvoiceHeader.TadNotesTypeExencionIBBFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeExencionIBBFoot;
+        }
+
+        tmpPSAProjInvoiceHeader.TadNotesTypeNoExportFoot=TADFactPrintProy::completeNotes(TadNoteType::NoExport,TadNotePosition::Foot,projInvoiceJour.RecId);
+
+        if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && tmpPSAProjInvoiceHeader.TadNotesTypeNoExportFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeNoExportFoot;
+        }
+        else if(tmpPSAProjInvoiceHeader.TadNotesTypeNoExportFoot)
+        {
+            tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=tmpPSAProjInvoiceHeader.TadNotesTypeNoExportFoot;
+        }
+       
+        if(projInvoiceJour.AxxDocLetterId=="E")
+        {
+            // TODO Consultar a localizacion
+            //tadDocumentCode=AxxDocEInvoiceARHelper::getEInvoiceAFIPCode(_custInvoiceJour);
+            if(tadDocumentCode=='020' || tadDocumentCode=='021')
+            {
+
+                relatedDocument+=AxxDocSSRSHelper::setRelatedDocumentInfo( projInvoiceJour);
+
+                if(tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot && relatedDocument)
+                {
+                    tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+="\n";
+                    tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=relatedDocument;
+                }
+                else if(relatedDocument)
+                {
+                    tmpPSAProjInvoiceHeader.TadNotesTypeManualFoot+=relatedDocument;
+                }
+
+            }
+
+        }
+        
+       
+    }
+
+    public static str deleteEOL(str _inputString)
+    {
+        for(int i = 0; i< strLen(_inputString)-1; i++)
+        {
+            str temp = subStr(_inputString, i, 1);
+            if(strCmp(temp,"\n")==0)
+            {
+                _inputString=strDel(_inputString, i, 1);
+                _inputString = strIns(_inputString, ", ", i);
+                i++;
+            }
+        }
+        return _inputString;
+    }
+
+    protected void populatePSAProjInvoiceTmp(Common _cursor, char _lineSign)
+    {
+        
+        next populatePSAProjInvoiceTmp(_cursor,_lineSign);
+        tmpPSAProjInvoice.ItemId =TADFactPrintProy::findCode(this.projInvoiceItem.ItemId, this.projInvoiceItem.salesId);
+        tmpPSAProjInvoice.TransTxt =  this.projInvoiceItem.Txt;
+
+        tmpPSAProjInvoice.LineDisc = this.projInvoiceItem.LineDisc;
+        tmpPSAProjInvoice.LinePercent = this.projInvoiceItem.LinePercent;
+        tmpPSAProjInvoice.SalesUnit = this.projInvoiceItem.SalesUnit;
+
+        Notes tadNotes;
+
+        tmpPSAProjInvoice.TadNotesLines = this.projInvoiceItem.Txt;
+
+        tmpPSAProjInvoice.TadAxxCodeNCM= this.projInvoiceItem.TadAxxCodeNCM;
+
+        tadNotes=TadFactPrintProy::completeLinesNotes(this.projInvoiceItem.RecId);
+
+        if(tmpPSAProjInvoice.TadNotesLines && tadNotes)
+        {
+            tmpPSAProjInvoice.TadNotesLines+="\n";
+            tmpPSAProjInvoice.TadNotesLines+=tadNotes;
+        }
+        else if(tadNotes)
+        {
+            tmpPSAProjInvoice.TadNotesLines=tadNotes;
+        }
+
+        if(tmpPSAProjInvoice.TadNotesLines && this.projInvoiceItem.TadAxxCodeNCM)
+        {
+            tmpPSAProjInvoice.TadNotesLines+="\n";
+            tmpPSAProjInvoice.TadNotesLines+=strFmt("%1: ","@Tadeo:Tad_CUS002_037");
+            tmpPSAProjInvoice.TadNotesLines+=this.projInvoiceItem.TadAxxCodeNCM;
+        }
+        else if(this.projInvoiceItem.TadAxxCodeNCM)
+        {
+            tmpPSAProjInvoice.TadNotesLines+=strFmt("%1: ","@Tadeo:Tad_CUS002_037");
+            tmpPSAProjInvoice.TadNotesLines+=this.projInvoiceItem.TadAxxCodeNCM;
+        }
+
+    }
+
+}
